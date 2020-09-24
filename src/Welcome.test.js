@@ -1,9 +1,9 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import App from './App';
+import Welcome from './Welcome';
 
 test('renders welcome', () => {
-  const { getByText } = render(<App />);
+  const { getByText } = render(<Welcome />);
   const headingElement = getByText(/Tervetuloa/i);
   expect(headingElement).toBeInTheDocument();
 });
