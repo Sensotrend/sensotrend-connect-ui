@@ -1,46 +1,43 @@
 @import url('https://fonts.googleapis.com/css?family=Montserrat:300,700|Quicksand:300,600&display=swap&subset=latin-ext');
 
-html {
-  height: 100%;
-}
-
 body {
   font-family: Montserrat, "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
   background-color: blue;
   background: linear-gradient(240deg, #3344FF, #3388FF, #5555FF);
   animation: animatedgradient 60s ease alternate infinite;
   background-size: 300% 300%;
-  min-height: 100%;
-  margin: auto;
-}
-
-#root {
   display: flex;
-  align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  background-color: white;
-  border: 4vw solid transparent;
-  border-radius: 10vw;
-  width: 100vw;
-  min-height: 100vh;
+  align-items: center;  
+  padding-bottom: 8em;
   position: relative;
 }
 
-#root > article > footer {
-  margin-top: 3em;
+#root {
+  background-color: white;
+  border: 4vw solid transparent;
+  border-radius: 9vw 3vw;
+  padding: 2em;
+  margin: 4em;
+}
+
+
+#root > footer {
+  position: absolute;
+  margin: 0 2em;
+  bottom: 1em;
+  left: 0;
+  width: calc(100% - 8vw);
   font-size: 1.2rem;
   font-weight: bold;
-  left: 0;
-  width: 100%;
   text-align: center;
-  color: blue;
+  color: white;
 }
 
 a.inline {
@@ -64,66 +61,6 @@ h1 {
   letter-spacing: 0.4px;
 }
 
-
-@media screen and (min-width: 1500px) and (min-height: 1000px) {
-  html {
-    max-height: 100vw;
-  }
-  body {
-    height: 100%;
-    background: none;
-    background-color: white;
-    overflow: hidden;
-  }
-  
-  #root {
-    position: inherit;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100vh;
-    height: 100vh;
-    border: none;
-    background: none;
-  }
-  #root > article {
-    background-color: white;
-    position: relative;
-    border-radius: 50%;
-    box-sizing: border-box;
-    height: 85%;
-    width: 85%;
-    margin: -10%;
-    padding: 20%;
-    overflow-y: scroll;
-  }
-  #root:after {
-    content: '';
-    position: absolute;
-    margin: auto;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: calc(100vh + 160px);
-    width: calc(100vh + 160px);
-    background: linear-gradient(240deg, #3344FF, #3388FF, #5555FF);
-    border-radius: 50%;
-    z-index: -1;
-    /*
-    animation: animatedgradient 60s ease alternate infinite;
-    */
-    animation: rotate 15s linear infinite;
-    background-size: 300% 300%;
-  }
-  
-  #root > article > footer {
-    color: white;
-    position: fixed;
-    bottom: 1.3em;
-    }
-}
-
 @keyframes animatedgradient {
 	0% {
 		background-position: 0% 75%;
@@ -133,11 +70,5 @@ h1 {
 	}
 	100% {
 		background-position: 0% 75%;
-	}
-}
-
-@keyframes rotate {
-	100% {
-		transform: rotate(1turn);
 	}
 }
