@@ -1,25 +1,32 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <article>
+      <header>
+        <h1>Tervetuloa!</h1>
       </header>
-    </div>
+      <main>
+        <section>
+          <h2>Onko sinulla jo Sensotrendin käyttäjätunnus?</h2>
+          <a href="">
+            <button>Kirjaudu sisään!</button>
+          </a>
+        </section>
+        <section>
+          <h2>Jos sinulla ei vielä ole käyttäjätunnusta</h2>
+          <a href="">
+            <button>Rekisteröidy!</button>
+          </a>
+        </section>
+      </main>
+      <footer>
+        <span>v.1.0.1 &copy;2020 Sensotrend Oy</span> &middot; <span><a className="inline"
+        href="">Käyttöehdot</a></span> &middot; <span><a className="inline" href="">Tietosuoja</a>
+        </span> &middot; <span><a className="inline" href="">Ohjeet</a></span>
+      </footer>
+    </article>
   );
 }
 
