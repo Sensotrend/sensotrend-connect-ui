@@ -1,0 +1,30 @@
+import React, { Fragment } from 'react';
+import { Link } from 'react-router-dom';
+
+function ConnectKantaPHR() {
+  return (
+    <Fragment>
+      <header>
+        <h1>Omatietovaranto</h1>
+      </header>
+      <main>
+        <p>
+          Kanta-palveluihin kuuluvaan <Link to="https://www.kanta.fi/web/guest/hyvinvointitiedot"
+          target="_blank" rel="noopener noreferrer">Omatietovarantoon</Link> voit tallentaa omia
+          hyvinvointitietojasi.
+        </p>
+        <p>
+          Se on erinomainen paikka kaikille diabeteksen hoidossa tarvittaville tiedoille.
+        </p>
+        <p>
+          Saat Omatietovarannon käyttöösi Omakanta-palvelussa.
+        </p>
+        <Link to="/connectKanta">
+          <button>Siirry Omakantaan!</button>
+        </Link>
+      </main>
+    </Fragment>
+  );
+}
+
+export default ConnectKantaPHR;

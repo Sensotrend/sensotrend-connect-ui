@@ -1,0 +1,80 @@
+import React, { Fragment, useEffect, useState } from 'react';
+import { Redirect, useHistory, useLocation } from 'react-router-dom';
+
+import './form.css';
+
+function CheckEmail() {
+  const location = useLocation();
+  const history = useHistory();
+
+  const [processing, setProcessing] = useState(false);
+  const [code, setCode] = useState('');
+
+  // A flag telling whether we're still mounted
+  let active = this;
+
+  useEffect(() => {
+    return () => {
+      active = undefined;
+    } 
+  }, []);
+
+  const { email } = location.state || {};
+  if (!email) {
+    return <Redirect to="/" />;
+  }
+
+  function processForm(event) {
+    event.preventDefault();
+    if (processing) {
+      return;
+    }
+    setProcessing(true);
+    window.setTimeout(() => {
+      if (active !== this) {
+        return;
+      }
+      setProcessing(false);
+      history.push('/valmis');
+    }, 600);
+  }
+
+  return (
+    <Fragment>
+      <header>
+        <h1>Tarkista sähköpostisi!</h1>
+      </header>
+      <main>
+        <p>Lähetimme vahvistusviestin osoitteeseen {email}.</p>
+        <p>
+          Klikkaa viestissä olevaa linkkiä tai kopioi viestin sisältämä vahvistuskoodi tähän
+          jatkaaksesi.
+        </p>
+        <form onSubmit={processForm}>
+          <section>
+            <div>
+              <input
+                id="code"
+                className={(code) ? 'has-content' : ''}
+                type="text"
+                name="code"
+                value={code}
+                onChange={(event) => setCode(event.target.value)}
+                placeholder=""
+              />
+              <label htmlFor="name">Vahvistuskoodi</label>
+              <span className="focus-border"></span>
+            </div>
+          </section>
+          <input
+            type="submit"
+            disabled={processing || !code}
+            value="OK"
+          />
+        </form>
+      </main>
+    </Fragment>
+  );
+}
+
+export default CheckEmail;

@@ -1,14 +1,19 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useHistory } from 'react-router-dom';
 
+import PasswordEye from './PasswordEye';
 import './form.css';
 
 function Register(props) {
+  const history = useHistory();
+
   const [processing, setProcessing] = useState(false);
 
   const [name, setName] = useState(props.name || '');
   const [email, setEmail] = useState(props.email || '');
   const [emailValid, setEmailValid] = useState(undefined);
   const [password, setPassword] = useState(props.password || '');
+  const [passwordVisible, setPasswordVisible] = useState(false);
   const [passwordValid, setPasswordValid] = useState(undefined);
   const [marketing, setMarketing] = useState(false);
   const [development, setDevelopment] = useState(false);
@@ -24,16 +29,17 @@ function Register(props) {
     if (!value) {
       return undefined;
     }
-    console.log('Validating email...');
-    return !!value.match(/^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$/);
+    return !!value.match(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+).([a-zA-Z]{2,5})$/);
   }
-  
-  /*
+
+  // A flag telling whether we're still mounted
+  let active = this;
+
   useEffect(() => {
-    validateEmail(email);
-    validatePassword(password);
-  }, [props.email, props.password]);
-  */
+    return () => {
+      active = undefined;
+    } 
+  }, []);
 
   function processForm(event) {
     event.preventDefault();
@@ -41,6 +47,13 @@ function Register(props) {
       return;
     }
     setProcessing(true);
+    window.setTimeout(() => {
+      if (active !== this) {
+        return;
+      }
+      setProcessing(false);
+      history.push({ pathname: '/vahvistus', state: { email }});
+    }, 600);
   }
 
   return (
@@ -87,10 +100,14 @@ function Register(props) {
             </div>
             <details>
               <summary>Kerro sähköpostiosoitteesi</summary>
-                Käytämme sähökpostiosoitettasi vakavista vikatilanteista imoittamiseen sekä
-                kertoaksemme muutoksista käyttöehtoihin ja tietosuojalausekkeeseen. Lisäksi
-                kerromme niin halutessasi palvelun kehityksestä sekä mahdollisuuksista osallistua
-                kehitykseen.
+                <p>
+                  Käytämme sähökpostiosoitettasi vakavista vikatilanteista imoittamiseen sekä<br />
+                  kertoaksemme muutoksista käyttöehtoihin ja tietosuojalausekkeeseen.
+                </p>
+                <p>
+                  Lisäksi kerromme niin halutessasi palvelun kehityksestä sekä mahdollisuuksista
+                  <br />osallistua kehitykseen.
+                </p>
               </details>
               {emailValid === false
               ? (<p className="error">
@@ -101,10 +118,11 @@ function Register(props) {
           </section>
           <section>
             <div>
+              <PasswordEye visible={passwordVisible} setVisible={setPasswordVisible} />
               <input
                 id="password"
                 className={(password) ? 'has-content' : ''}
-                type="password"
+                type={passwordVisible ? 'text' : 'password'}
                 name="password"
                 value={password}
                 pattern=".{8,}"
@@ -123,10 +141,10 @@ function Register(props) {
             </div>
             <details open={passwordValid === false}>
               <summary>Valitse salasana</summary>
-              <p>
-                Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota
-                käytät muihin palveluihin kirjautuessasi. <span className={`validation ${
-                passwordValid === false ? 'error' : ''}`}>Salasanassa täytyy olla vähintään 8 merkkiä.</span>
+              <p>Luo uusi salasana tätä käyttäjätunnusta varten.</p>
+              <p>Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi.</p>
+              <p className={`validation ${passwordValid === false ? 'error' : ''}`}>
+                Salasanassa täytyy olla vähintään 8 merkkiä.
               </p>
             </details>
           </section>
@@ -151,10 +169,16 @@ function Register(props) {
                 checked={development}
                 onChange={(event) => setDevelopment(event.target.checked)}
               />
-              <label htmlFor="development">Viestit mahdollisuuksista osallistua palvelun kehitykseen</label>
+              <label htmlFor="development">
+                Viestit mahdollisuuksista osallistua palvelun kehitykseen
+              </label>
             </div>
           </section>
-          <input type="submit" disabled={!name || !validateEmail(email) || !validatePassword(password)} value="OK" />
+          <input
+            type="submit"
+            disabled={processing || !name || !validateEmail(email) || !validatePassword(password)}
+            value="OK"
+          />
         </form>
       </main>
     </Fragment>

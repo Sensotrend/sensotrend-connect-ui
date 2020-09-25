@@ -1,6 +1,10 @@
 import React from 'react';
-import { BrowserRouter as Router, Link, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Link, Redirect, Route, Switch } from "react-router-dom";
+import CheckEmail from './CheckEmail';
+import Connected from './Connected';
+import ConnectKantaPHR from './ConnectKantaPHR';
 import Register from './Register';
+import Registered from './Registered';
 import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
@@ -22,8 +26,34 @@ function Routes() {
           <Route path="/dashboard">
             <RedirectExternal to="/dashboard-new/sharing/" />
           </Route>
-          <Route path="/register" component={Register} />
-          <Route path="/" component={Welcome} />
+          <Route path="/connectKanta">
+            <RedirectExternal
+              to={`${
+                document.location.origin
+              }/api/authenticate/omakanta?redirect=${
+                encodeURIComponent(`${
+                  document.location.href.substring(
+                    0,
+                    document.location.href.lastIndexOf('/'),
+                  )
+                }/liitetty`)
+              }`}
+            />
+          </Route>
+          <Route path="/tervetuloa" component={Welcome} />
+          <Route path="/tiedot" component={Register} />
+          <Route path="/vahvistus" component={CheckEmail} />
+          <Route path="/valmis" component={Registered} />
+          <Route path="/omatietovaranto" component={ConnectKantaPHR} />
+          <Route path="/liitetty" component={Connected} />
+          <Route path="/lataukset" component={Connected} />
+          <Route path="/api">
+            <Redirect to="/liitetty" />
+          </Route>
+
+          <Route path="/">
+            <Redirect to="/tervetuloa" />
+          </Route>
         </Switch>
       </article>
       <footer>

@@ -16,7 +16,7 @@ function Welcome() {
         </section>
         <section>
           <h2>Jos sinulla ei vielä ole käyttäjätunnusta</h2>
-          <Link to="/register">
+          <Link to="/tiedot">
             <button>Rekisteröidy!</button>
           </Link>
         </section>
