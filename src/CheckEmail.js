@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Redirect, useHistory, useLocation } from 'react-router-dom';
 
 import './form.css';
@@ -10,12 +10,11 @@ function CheckEmail() {
   const [processing, setProcessing] = useState(false);
   const [code, setCode] = useState('');
 
-  // A flag telling whether we're still mounted
-  let active = this;
+  const active = useRef(true);
 
   useEffect(() => {
     return () => {
-      active = undefined;
+      active.current = false;
     } 
   }, []);
 
@@ -31,7 +30,8 @@ function CheckEmail() {
     }
     setProcessing(true);
     window.setTimeout(() => {
-      if (active !== this) {
+      if (!active.current) {
+        // We have been unmounted already
         return;
       }
       setProcessing(false);

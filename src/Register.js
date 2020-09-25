@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
 import PasswordEye from './PasswordEye';
@@ -18,6 +18,8 @@ function Register(props) {
   const [marketing, setMarketing] = useState(false);
   const [development, setDevelopment] = useState(false);
 
+  const active = useRef(true);
+
   function validatePassword(value) {
     if (!value) {
       return undefined;
@@ -32,12 +34,9 @@ function Register(props) {
     return !!value.match(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+).([a-zA-Z]{2,5})$/);
   }
 
-  // A flag telling whether we're still mounted
-  let active = this;
-
   useEffect(() => {
     return () => {
-      active = undefined;
+      active.current = false;
     } 
   }, []);
 
@@ -48,7 +47,8 @@ function Register(props) {
     }
     setProcessing(true);
     window.setTimeout(() => {
-      if (active !== this) {
+      if (!active.current) {
+        // We have been unmounted already
         return;
       }
       setProcessing(false);
