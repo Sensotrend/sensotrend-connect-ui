@@ -11,11 +11,16 @@
     "react-router-dom": "^5.2.0",
     "react-scripts": "3.4.3"
   },
+  "devDependencies": {
+    "copyfiles": "^2.3.0"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "postbuild": "npm run clean && npm run copy-built",
+    "copy-built": "copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
+    "clean": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
+    "test": "react-scripts test"
   },
   "eslintConfig": {
     "extends": "react-app"
