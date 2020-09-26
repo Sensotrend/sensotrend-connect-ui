@@ -12,14 +12,14 @@
     "react-scripts": "3.4.3"
   },
   "devDependencies": {
-    "copyfiles": "^2.3.0"
+    "copyfiles": "^2.3.0",
+    "del-cli": "^3.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
+    "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
     "build": "react-scripts build",
-    "postbuild": "npm run clean && npm run copy-built",
-    "copy-built": "copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
-    "clean": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
+    "postbuild": "copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
     "test": "react-scripts test"
   },
   "eslintConfig": {

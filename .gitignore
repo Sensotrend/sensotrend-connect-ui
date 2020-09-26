@@ -10,6 +10,11 @@
 
 # production
 /build
+java-build/
+dist/
+WebContent/*
+!WebContent/WEB-INF
+!WebContent/META-INF
 
 # misc
 .DS_Store
