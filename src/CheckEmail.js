@@ -62,7 +62,7 @@ function CheckEmail() {
                 onChange={(event) => setCode(event.target.value)}
                 placeholder=""
               />
-              <label htmlFor="name">Vahvistuskoodi</label>
+              <label htmlFor="code">Vahvistuskoodi</label>
               <span className="focus-border"></span>
             </div>
           </section>

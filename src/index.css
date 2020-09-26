@@ -67,6 +67,44 @@ h1 {
   font-size: 4rem;
 }
 
+h2 {
+  margin: 2.8em 0 0.2em;
+}
+
+a.button {
+  display: inline-block;
+  min-width: 6em;
+  font-size: 1.5rem;
+  padding: 0.75em 2em;
+  text-decoration: none;
+  color: #3344FF;
+  border: 2px solid #3344FF;
+  font-weight: 400;
+  margin: 1em 0;
+  border-radius: 0.3em;
+  box-shadow: -2px 3px 6px  darkgray;
+}
+
+a.primary.button {
+  font-weight: 600;
+  background-color: #3344FF;
+  background-image: linear-gradient(182deg, #44BB55 0%, #33AA44 20%, #228833 100%);
+  border: 1px solid #5fc1ff;
+  color: white;
+  text-shadow: -1px 1px 1px rgba(255,255,255,0.5);
+}
+
+a.button:hover,
+a.button:focus {
+  background-image: linear-gradient(182deg, #55CC66 0%, #44BB55 20%, #339944 100%);
+}
+
+a.button:active {
+  margin-top: calc(1em + 2px);
+  margin-bottom: calc(1em - 2px);
+  box-shadow: -1px 1px 3px  darkgray;
+}
+
 @keyframes animatedgradient {
 	0% {
 		background-position: 0% 75%;

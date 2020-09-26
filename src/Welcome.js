@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+
+import CallToAction from './CallToAction';
 
 function Welcome() {
   return (
@@ -10,15 +11,15 @@ function Welcome() {
       <main>
         <section>
           <h2>Onko sinulla jo Sensotrendin käyttäjätunnus?</h2>
-          <Link to="/sharing">
-            <button>Kirjaudu sisään!</button>
-          </Link>
+          <CallToAction action="/sharing">
+            Kirjaudu sisään!
+          </CallToAction>
         </section>
         <section>
           <h2>Jos sinulla ei vielä ole käyttäjätunnusta</h2>
-          <Link to="/tiedot">
-            <button>Rekisteröidy!</button>
-          </Link>
+          <CallToAction action="/tiedot">
+            Rekisteröidy!
+          </CallToAction>
         </section>
       </main>
     </Fragment>

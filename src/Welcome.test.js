@@ -1,9 +1,15 @@
 import React from 'react';
 import { render } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+
 import Welcome from './Welcome';
 
 test('renders welcome', () => {
-  const { getByText } = render(<Welcome />);
+  const { getByText } = render(
+    <MemoryRouter>
+      <Welcome />
+    </MemoryRouter>
+  );
   const headingElement = getByText(/Tervetuloa/i);
   expect(headingElement).toBeInTheDocument();
 });

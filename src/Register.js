@@ -10,15 +10,21 @@ function Register(props) {
   const [processing, setProcessing] = useState(false);
 
   const [name, setName] = useState(props.name || '');
+  const [nameHelpOpen, setNameHelpOpen] = useState(false);
   const [email, setEmail] = useState(props.email || '');
   const [emailValid, setEmailValid] = useState(undefined);
+  const [emailHelpOpen, setEmailHelpOpen] = useState(false);
   const [password, setPassword] = useState(props.password || '');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [passwordValid, setPasswordValid] = useState(undefined);
+  const [passwordHelpOpen, setPasswordHelpOpen] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [development, setDevelopment] = useState(false);
 
   const active = useRef(true);
+  const nameRef = useRef(undefined);
+  const emailRef = useRef(undefined);
+  const passwordRef = useRef(undefined);
 
   function validatePassword(value) {
     if (!value) {
@@ -35,6 +41,7 @@ function Register(props) {
   }
 
   useEffect(() => {
+    nameRef.current.focus();
     return () => {
       active.current = false;
     } 
@@ -68,16 +75,19 @@ function Register(props) {
               <input
                 id="name"
                 className={(name) ? 'has-content' : ''}
+                ref={nameRef}
                 type="text"
                 name="name"
                 value={name}
+                onFocus={() => setNameHelpOpen(true)}
                 onChange={(event) => setName(event.target.value)}
+                onBlur={() => setNameHelpOpen(false)}
                 placeholder=""
               />
               <label htmlFor="name">Nimi</label>
               <span className="focus-border"></span>
             </div>
-            <details>
+            <details open={nameHelpOpen} tabIndex="-1">
               <summary>Kerro nimesi</summary>
                 Käytämme nimeäsi sovellusten käyttöliittymän osana.
               </details>
@@ -87,18 +97,26 @@ function Register(props) {
               <input
                 id="email"
                 className={(email) ? 'has-content' : ''}
+                ref={emailRef}
                 type="email"
                 name="email"
                 pattern="^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$"
                 value={email}
+                onFocus={() => setEmailHelpOpen(true)}
                 onChange={(event) => setEmail(event.target.value)}
-                onBlur={(event) => setEmailValid(validateEmail(event.target.value))}
+                onBlur={(event) => {
+                  const valid = validateEmail(event.target.value);
+                  setEmailValid(valid);
+                  if (valid) {
+                    setEmailHelpOpen(false);
+                  }
+                }}
                 placeholder=""
               />
               <label htmlFor="email">Sähköposti</label>
               <span className="focus-border"></span>
             </div>
-            <details>
+            <details open={emailHelpOpen} tabIndex="-1">
               <summary>Kerro sähköpostiosoitteesi</summary>
                 <p>
                   Käytämme sähökpostiosoitettasi vakavista vikatilanteista imoittamiseen sekä<br />
@@ -122,24 +140,32 @@ function Register(props) {
               <input
                 id="password"
                 className={(password) ? 'has-content' : ''}
+                ref={passwordRef}
                 type={passwordVisible ? 'text' : 'password'}
                 name="password"
                 value={password}
                 pattern=".{8,}"
-                title="Salasanassa on oltava vähintään 8 merkkiä."                
+                title="Salasanassa on oltava vähintään 8 merkkiä."
+                onFocus={() => setPasswordHelpOpen(true)}            
                 onChange={(event) => {
                   setPassword(event.target.value);
                   if (passwordValid === false) {
                     setPasswordValid(validatePassword(event.target.value));                    
                   }
                 }}
-                onBlur={(event) => setPasswordValid(validatePassword(event.target.value))}
+                onBlur={(event) => {
+                  const valid = validatePassword(event.target.value);
+                  setPasswordValid(valid);
+                  if (valid) {
+                    setPasswordHelpOpen(false);
+                  }
+                }}
                 placeholder=""
               />
               <label htmlFor="password">Salasana</label>
               <span className="focus-border"></span>
             </div>
-            <details open={passwordValid === false}>
+            <details open={passwordHelpOpen || passwordValid === false} tabIndex="-1">
               <summary>Valitse salasana</summary>
               <p>Luo uusi salasana tätä käyttäjätunnusta varten.</p>
               <p>Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi.</p>

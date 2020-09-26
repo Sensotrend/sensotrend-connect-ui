@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useContext, useEffect } from 'react';
 import { BrowserRouter as Router, Link, Redirect, Route, Switch } from "react-router-dom";
 import CheckEmail from './CheckEmail';
 import Connected from './Connected';
@@ -7,6 +7,7 @@ import Downloads from './Downloads';
 import Register from './Register';
 import Registered from './Registered';
 import Uploaders from './Uploaders';
+import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
@@ -21,6 +22,33 @@ function RedirectExternal({ to }) {
 }
 
 function Routes() {
+  const { userSettings, setUserSettings } = useContext(UserSettingsContext);
+
+  const search = document.location.search || '';
+  const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
+  const token = tokenMatch[2];
+  useEffect(() => {
+    if (token) {
+      setUserSettings({
+        ...userSettings,
+        token,
+      });
+    }
+  }, [setUserSettings, token, userSettings]);
+
+  const devicesMatch = search.match(/(\?d=|&d=)([^&]+)/) || [];
+  const preselectedDevices = devicesMatch[2];
+
+  useEffect(() => {
+    if (preselectedDevices !== userSettings.preselectedDevices) {
+      setUserSettings({
+        ...userSettings,
+        preselectedDevices,
+      });
+    }
+  }, [preselectedDevices, setUserSettings, userSettings]);
+
+
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
       <article>
@@ -33,16 +61,13 @@ function Routes() {
           </Route>
           <Route path="/connectKanta">
             <RedirectExternal
-              to={`${
-                document.location.origin
-              }/api/authenticate/omakanta?redirect=${
-                encodeURIComponent(`${
-                  document.location.href.substring(
-                    0,
-                    document.location.href.lastIndexOf('/'),
-                  )
-                }/liitetty`)
-              }`}
+              to={`${document.location.origin
+                }/api/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href.substring(
+                  0,
+                  document.location.href.lastIndexOf('/'),
+                )
+                  }/liitetty`)
+                }`}
             />
           </Route>
           <Route path="/tervetuloa" component={Welcome} />
@@ -53,11 +78,10 @@ function Routes() {
           <Route path="/liitetty" component={Connected} />
           <Route path="/lataukset" component={Downloads} />
           <Route path="/sovellukset" component={Uploaders} />
-          <Route path="/lataukset" component={Downloads} />
+          <Route path="/tulevaisuus" component={Connected} />
           <Route path="/api">
             <Redirect to="/liitetty" />
           </Route>
-
           <Route path="/">
             <Redirect to="/tervetuloa" />
           </Route>
@@ -66,9 +90,10 @@ function Routes() {
       <footer>
         <div>Sensotrend Connect v.1.0.1 &copy;2020 Sensotrend Oy</div>
         <div>
-          <span><Link className="inline" to="/ehdot">Käyttöehdot</Link></span> &middot; <span><Link
-          className="inline" to="/yksityisyys">Tietosuoja</Link></span> &middot; <span><Link
-          className="inline" to="/ohjeet">Ohjeet</Link></span></div>
+          <span><Link className="inline" to="/ehdot">Käyttöehdot</Link></span> &middot; <span>
+            <Link className="inline" to="/yksityisyys">Tietosuoja</Link></span> &middot; <span>
+            <Link className="inline" to="/ohjeet">Ohjeet</Link></span>
+        </div>
       </footer>
     </Router >
   );

@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 const UserSettingsContext = React.createContext({});
 
 export function UserSettingsContextProvider({ children }) {
-  const [userSettings, setUserSettings] = useState(defaultUserSettingss);
+  const [userSettings, setUserSettings] = useState({});
 
   const state = {
     userSettings,

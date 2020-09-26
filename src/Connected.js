@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+
+import CallToAction from './CallToAction';
 
 function Connected() {
   return (
@@ -10,9 +11,9 @@ function Connected() {
       <main>
         <p>Liitos Omatietovarantoon onnistui, hienoa!</p>
         <p>Voit nyt alkaa siirtämään tietoja tilillesi.</p>
-        <Link to="/lataukset">
-          <button>Jatketaan!</button>
-        </Link>
+        <CallToAction action="/lataukset">
+          Jatketaan!
+        </CallToAction>
       </main>
     </Fragment>
   );

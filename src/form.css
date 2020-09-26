@@ -1,8 +1,5 @@
-:focus {
-  outline: none;
-}
-
-form div {
+form div,
+div.input {
   margin: 50px 0 5px;
   position: relative;
 }
@@ -17,8 +14,9 @@ input {
 
 input[type="text"],
 input[type="email"],
+input[type="search"],
 input[type="password"] {
-  color: #333;
+    color: #333;
   width: 100%;
   box-sizing: border-box;
   letter-spacing: 1px;
@@ -26,7 +24,6 @@ input[type="password"] {
 input[name="password"] {
   width: calc(100% - 3em);
 }
-
 
 input[type="submit"] {
   float: right;
@@ -60,6 +57,7 @@ input ~ label {
 
 input[type="text"] ~ label,
 input[type="email"] ~ label,
+input[type="search"] ~ label,
 input[type="password"] ~ label {
   position: absolute;
   left: 0;
@@ -71,21 +69,23 @@ input[name="password"] ~ label {
   width: calc(100% - 3em) !important;
 }
 
-
 input:focus ~ label,
 input.has-content ~ label,
 input:checked ~ label {
-  font-size: 1rem;
-  color: #3399ff;
   transition: 0.3s;
+  color: black;
 }
 
 input[type="text"]:focus ~ label,
 input[type="email"]:focus ~ label,
+input[type="search"]:focus ~ label,
 input[type="password"]:focus ~ label,
 input[type="text"].has-content ~ label,
 input[type="email"].has-content ~ label,
-input[type="password"].has-content ~ label {
+input[type="search"].has-content ~ label,
+input[type="password"].has-content ~ label,
+input:checked ~ label {
+  color: #3399ff;
   top: -1.2em;
 }
 
@@ -127,4 +127,17 @@ form .error {
 .input-decoration {
   color: #aaa;
   fill: currentColor;
+}
+
+fieldset {
+  margin: 4em 0;
+}
+
+fieldset > div {
+  margin: 1.5em;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  margin: 0 0.5em 0 0;
 }

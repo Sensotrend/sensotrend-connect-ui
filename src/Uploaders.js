@@ -1,12 +1,15 @@
-import React, { Fragment } from 'react';
-import { Link, Redirect, useLocation } from 'react-router-dom';
+import React, { Fragment, useContext } from 'react';
+import { Redirect } from 'react-router-dom';
+
+import CallToAction from './CallToAction';
+import UserSettingsContext from './UserSettingsContext';
 
 function Uploaders() {
-  const location = useLocation();
-  const { state: devices } = location;
+  const { userSettings } = useContext(UserSettingsContext);
+  const { selectedDevices } = userSettings;
 
-  if (!devices) {
-    return <Redirect to="/downloads" />;
+  if (!selectedDevices) {
+    return <Redirect to="/lataukset" />;
   }
 
   return (
@@ -15,9 +18,9 @@ function Uploaders() {
         <h1>Lataussovellukset</h1>
       </header>
       <main>
-        <p>Valitsemillise laitteille sopivat seuraavat sovellukset:</p>
+        <p>Valitsemillesi laitteille sopivat seuraavat sovellukset:</p>
         <ul>
-          {devices.map(device => (
+          {selectedDevices.map(device => (
             <li key={device.name}>{device.title}</li>
           ))}
         </ul>
@@ -25,9 +28,9 @@ function Uploaders() {
           Kun olet siirtänyt tietoja Omatietovarantoon, pääset tarkastelemaan niitä esimerkiksi
           Sensotrend Dashboard -sovelluksella.
         </p>
-        <Link to="/dashboard">
-          <button>Tarkastele tietoja!</button>
-        </Link>
+        <CallToAction action="/dashboard">
+          Tarkastele tietoja!
+        </CallToAction>
       </main>
     </Fragment>
   );

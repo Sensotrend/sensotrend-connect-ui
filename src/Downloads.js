@@ -1,12 +1,15 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import UserSettingsContext from './UserSettingsContext';
 
 const glucometers = [
   {
+    id: 'A',
     name: 'nPop',
     title: 'CareSens N POP (i-Sens)',
   },
   {
+    id: 'B',
     name: 'contourNext',
     title: 'Contour NEXT (Ascensia)',
   },
@@ -14,49 +17,60 @@ const glucometers = [
 
 const cgms = [
   {
+    id: 1,
     name: 'libre',
     title: 'Freestyle Libre (Abbott)',
   },
   {
+    id: 2,
     name: 'dexcom',
     title: 'Dexcom',
   },
   {
+    id: 3,
     name: 'guardian',
     title: 'Guardian Connect (Medtronic)',
   },
   {
+    id: 4,
     name: 'eversense',
-    title: '',
+    title: 'Eversense',
   },
 ];
 
 const pumps = [
   {
+    id: 'a',
     name: 'combo',
     title: 'Accu-Chek Spirit Combo (Roche)',
   },
   {
+    id: 'b',
     name: 'insight',
     title: 'Accu-Chek Insight (Roche)',
   },
   {
+    id: 'c',
     name: 'solo',
     title: 'Accu-Chek Solo (Roche)',
   },
   {
-    name: 'series600',
+    id: 'd',
+    name: '640g',
     title: 'Minimed 640G (Medtronic)',
   },
   {
-    name: 'series600',
+    id: 'e',
+    name: '670g',
     title: 'Minimed 670G (Medtronic)',
   },
   {
-    name: 'series600',
+    id: 'f',
+    name: '780g',
     title: 'Minimed 780G (Medtronic)',
   },
   {
+    id: 'g',
     name: 'omnipod',
     title: 'Omnipod (Insulet)',
   },
@@ -64,26 +78,32 @@ const pumps = [
 
 const services = [
   {
+    id: 'u',
     name: 'carelink',
     title: 'CareLink (Medtronic)',
   },
   {
+    id: 'v',
     name: 'clarity',
     title: 'Clarity (Dexcom)',
   },
   {
+    id: 'w',
     name: 'libreView',
     title: 'LibreView (Abbott)',
   },
   {
+    id: 'x',
     name: 'nightscout',
     title: 'Nightscout',
   },
   {
+    id: 'y',
     name: 'smartLog',
     title: 'SmartLog (iSens)',
   },
   {
+    id: 'z',
     name: 'tidepool',
     title: 'Tidepool',
   },
@@ -112,36 +132,28 @@ const categories = [
   },
 ];
 
-function isSelected(device) {
-  return device.selected;
-}
-
 function Downloads() {
-  const preselectedDevices = {}; // get from context
+  const { userSettings, setUserSettings } = useContext(UserSettingsContext);
 
-  function checkSuggestions(device) {
-    // We would add the selected property here
-    return device;
-  }
+  const { preselectedDevices = '', selectedDevices = [] } = userSettings;
 
-  const [state, setState] = useState({
-    glucometers: glucometers.map(checkSuggestions),
-    cgms: cgms.map(checkSuggestions),
-    pumps: pumps.map(checkSuggestions),
-    services: services.map(checkSuggestions),
-  });
+  const selectedDeviceIds = selectedDevices.map(device => device.id).join('');
+
+  const [selectedState, setSelectedState] = useState(selectedDeviceIds || preselectedDevices);
+
+  const [search, setSearch] = useState('');
+
+
+  useEffect(() => {
+    if (!selectedState && preselectedDevices) {
+      // Initial info from the context
+      setSelectedState(preselectedDevices);
+    }
+  }, [preselectedDevices, selectedState, setSelectedState]);
 
   const [processing, setProcessing] = useState(false);
 
-  const active = useRef(true);
-
   const history = useHistory();
-
-  useEffect(() => {
-    return () => {
-      active.current = false;
-    } 
-  }, []);
 
   function processForm(event) {
     event.preventDefault();
@@ -149,21 +161,19 @@ function Downloads() {
       return;
     }
     setProcessing(true);
-    window.setTimeout(() => {
-      if (!active.current) {
-        // We have been unmounted already
-        return;
-      }
-      const devices = [];
-      state.glucometers.reduce(isSelected, devices);
-      state.cgms.reduce(isSelected, devices);
-      state.pumps.reduce(isSelected, devices);
-      state.services.reduce(isSelected, devices);
-      setProcessing(false);
-      history.push({ pathname: '/uploaders', state: devices });
-    }, 600);
+    const devices = categories.reduce((arr, category) => [
+      ...arr,
+      ...category.devices.filter(device => selectedState.indexOf(device.id) >= 0),
+    ], []);
+    setUserSettings({
+      ...userSettings,
+      selectedDevices: devices,
+    });
+    setProcessing(false);
+    history.push(devices ? '/sovellukset' : '/tulevaisuus');
   }
 
+  console.log({ categories, selectedState, userSettings });
 
   return (
     <Fragment>
@@ -172,32 +182,43 @@ function Downloads() {
       </header>
       <main>
         <p>Tietojen siirto Omatietovarantoon riippuu siitä, mitä laitteita käytät.</p>
-        <p>Valitse käyttämäsi laitteet tästä.</p>
+        <h2>Valitse käyttämäsi laitteet tästä.</h2>
+        <div className="input">
+          <input
+            id="search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value.toLowerCase())}
+          />
+          <label for="search">Etsi</label>
+        </div>
         <form onSubmit={processForm}>
           {categories.map(category => (
             <fieldset key={category.name}>
               <legend>{category.title}</legend>
-              {category.devices.map(entry => (
-                <div key={entry.name}>
-                  <input
-                    id={entry.name}
-                    type="checkbox"
-                    name={entry.name}
-                    checked={entry.selected}
-                    onChange={(event) => {
-                      // This is a bit of a hack.
-                      // Creating a fresh immutable state would be more complex.
-                      // Update the object directly in the state
-                      entry.selected = event.target.checked;
-                      // Notify react that we have changed something in state...
-                      setState({
-                        ...state,
-                        updated: new Date().getTime(),
-                      });
-                    }}
-                  />
-                  <label htmlFor={entry.name}>{entry.title}</label>
-                </div>
+              {category.devices.map(entry => (!search
+                || entry.title.toLowerCase().indexOf(search) >= 0
+                || entry.name.toLowerCase().indexOf(search) >= 0
+                ? (
+                  <div key={entry.id}>
+                    <input
+                      id={entry.name}
+                      type="checkbox"
+                      name={entry.name}
+                      checked={selectedState.indexOf(entry.id) >= 0}
+                      onChange={(event) => {
+                        console.log('Setting state', entry, event.target.checked, event.target.checked
+                          ? `${selectedState}${entry.id}`
+                          : selectedState.replace(entry.id, ''));
+                        setSelectedState(event.target.checked
+                          ? `${selectedState}${entry.id}`
+                          : selectedState.replace(entry.id, ''));
+                      }}
+                    />
+                    <label htmlFor={entry.name}>{entry.title}</label>
+                  </div>
+                )
+                : undefined
               ))}
             </fieldset>
           ))}

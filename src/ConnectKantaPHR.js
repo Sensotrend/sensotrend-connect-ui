@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import CallToAction from './CallToAction';
 
 function ConnectKantaPHR() {
   return (
@@ -19,9 +20,9 @@ function ConnectKantaPHR() {
         <p>
           Saat Omatietovarannon käyttöösi Omakanta-palvelussa.
         </p>
-        <Link to="/connectKanta">
-          <button>Siirry Omakantaan!</button>
-        </Link>
+        <CallToAction action="/connectKanta">
+          Siirry Omakantaan!
+        </CallToAction>
       </main>
     </Fragment>
   );
