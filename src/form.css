@@ -2,6 +2,7 @@ form div,
 div.input {
   margin: 50px 0 5px;
   position: relative;
+  transition: 3s;
 }
 
 input {
@@ -12,11 +13,16 @@ input {
   background-color: transparent;
 }
 
+input[type="submit"] {
+  padding: 0.2em 0.5em;
+  border: 1px solid #ccc;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="search"],
 input[type="password"] {
-    color: #333;
+  color: #333;
   width: 100%;
   box-sizing: border-box;
   letter-spacing: 1px;
@@ -38,6 +44,7 @@ input ~ .focus-border {
   background-color: #3399ff;
   transition: 0.4s;
 }
+
 input:focus ~ .focus-border,
 input.has-content ~ .focus-border {
   width: 100%;
@@ -91,6 +98,15 @@ input:checked ~ label {
 
 form details {
   width: 100%;
+  transition: 0.4s;
+}
+
+form details {
+  color: white;
+}
+
+form details[open] {
+  color: #333;
 }
 
 form details > summary {
@@ -104,7 +120,6 @@ form details:focus > summary,
 form details > summary:focus {
     color: #333;
 }
-
 
 form details > summary::after {
   content: '...';

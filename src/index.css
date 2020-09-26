@@ -14,7 +14,7 @@ body {
   background-size: 200% 200%;
   display: flex;
   justify-content: center;
-  align-items: center;  
+  align-items: center;
   padding-bottom: 4em;
   position: relative;
 }
@@ -23,7 +23,7 @@ body {
   max-width: 50em;
   background-color: white;
   border: 4vw solid transparent;
-  border-radius: 9vw 3vw;
+  border-radius: 9vw 20px;
   padding: 2em;
   margin: 4em;
 }
@@ -71,6 +71,14 @@ h2 {
   margin: 2.8em 0 0.2em;
 }
 
+a.button,
+input[type="submit"] {
+  margin: 1em 0;
+  font-weight: 400;
+  border-radius: 0.3em;
+  box-shadow: -2px 3px 6px darkgray;
+}
+
 a.button {
   display: inline-block;
   min-width: 6em;
@@ -79,13 +87,10 @@ a.button {
   text-decoration: none;
   color: #3344FF;
   border: 2px solid #3344FF;
-  font-weight: 400;
-  margin: 1em 0;
-  border-radius: 0.3em;
-  box-shadow: -2px 3px 6px  darkgray;
 }
 
-a.primary.button {
+a.button,
+input[type="submit"]:enabled {
   font-weight: 600;
   background-color: #3344FF;
   background-image: linear-gradient(182deg, #44BB55 0%, #33AA44 20%, #228833 100%);
@@ -95,14 +100,19 @@ a.primary.button {
 }
 
 a.button:hover,
-a.button:focus {
+a.button:focus,
+input[type="submit"]:enabled:hover,
+input[type="submit"]:enabled:focus {
   background-image: linear-gradient(182deg, #55CC66 0%, #44BB55 20%, #339944 100%);
 }
 
-a.button:active {
+a.button:active,
+a.button:disabled,
+input[type="submit"]:active,
+input[type="submit"]:disabled {
   margin-top: calc(1em + 2px);
   margin-bottom: calc(1em - 2px);
-  box-shadow: -1px 1px 3px  darkgray;
+  box-shadow: -1px 1px 3px darkgray;
 }
 
 @keyframes animatedgradient {
