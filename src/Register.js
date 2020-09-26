@@ -81,7 +81,7 @@ function Register(props) {
                 value={name}
                 onFocus={() => setNameHelpOpen(true)}
                 onChange={(event) => setName(event.target.value)}
-                onBlur={() => setNameHelpOpen(false)}
+                onBlur={(event) => event.target.value && setNameHelpOpen(false)}
                 placeholder=""
               />
               <label htmlFor="name">Nimi</label>
@@ -103,7 +103,12 @@ function Register(props) {
                 pattern="^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$"
                 value={email}
                 onFocus={() => setEmailHelpOpen(true)}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  if (emailValid === false) {
+                    setEmailValid(validateEmail(event.target.value));
+                  }
+                }}
                 onBlur={(event) => {
                   const valid = validateEmail(event.target.value);
                   setEmailValid(valid);
@@ -119,12 +124,12 @@ function Register(props) {
             <details open={emailHelpOpen} tabIndex="-1">
               <summary>Kerro sähköpostiosoitteesi</summary>
                 <p>
-                  Käytämme sähökpostiosoitettasi vakavista vikatilanteista imoittamiseen sekä<br />
+                  Käytämme sähökpostiosoitettasi vakavista vikatilanteista imoittamiseen sekä
                   kertoaksemme muutoksista käyttöehtoihin ja tietosuojalausekkeeseen.
                 </p>
                 <p>
                   Lisäksi kerromme niin halutessasi palvelun kehityksestä sekä mahdollisuuksista
-                  <br />osallistua kehitykseen.
+                  osallistua kehitykseen.
                 </p>
               </details>
               {emailValid === false
@@ -167,8 +172,10 @@ function Register(props) {
             </div>
             <details open={passwordHelpOpen || passwordValid === false} tabIndex="-1">
               <summary>Valitse salasana</summary>
-              <p>Luo uusi salasana tätä käyttäjätunnusta varten.</p>
-              <p>Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi.</p>
+              <p>
+                Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota
+                käytät muihin palveluihin kirjautuessasi.
+            </p>
               <p className={`validation ${passwordValid === false ? 'error' : ''}`}>
                 Salasanassa täytyy olla vähintään 8 merkkiä.
               </p>
