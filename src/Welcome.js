@@ -10,7 +10,7 @@ function Welcome() {
       <main>
         <section>
           <h2>Onko sinulla jo Sensotrendin käyttäjätunnus?</h2>
-          <Link to="/dashboard">
+          <Link to="/sharing">
             <button>Kirjaudu sisään!</button>
           </Link>
         </section>

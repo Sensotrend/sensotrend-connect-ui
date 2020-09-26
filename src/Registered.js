@@ -5,7 +5,7 @@ function Registered() {
   return (
     <Fragment>
       <header>
-        <h1>Valmista!</h1>
+        <h1>Valmista tuli!</h1>
       </header>
       <main>
         <p>Käyttäjätunnuksesi on nyt rekisteröity!</p>

@@ -3,8 +3,10 @@ import { BrowserRouter as Router, Link, Redirect, Route, Switch } from "react-ro
 import CheckEmail from './CheckEmail';
 import Connected from './Connected';
 import ConnectKantaPHR from './ConnectKantaPHR';
+import Downloads from './Downloads';
 import Register from './Register';
 import Registered from './Registered';
+import Uploaders from './Uploaders';
 import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
@@ -24,6 +26,9 @@ function Routes() {
       <article>
         <Switch>
           <Route path="/dashboard">
+            <RedirectExternal to="/dashboard-new/" />
+          </Route>
+          <Route path="/sharing">
             <RedirectExternal to="/dashboard-new/sharing/" />
           </Route>
           <Route path="/connectKanta">
@@ -46,7 +51,9 @@ function Routes() {
           <Route path="/valmis" component={Registered} />
           <Route path="/omatietovaranto" component={ConnectKantaPHR} />
           <Route path="/liitetty" component={Connected} />
-          <Route path="/lataukset" component={Connected} />
+          <Route path="/lataukset" component={Downloads} />
+          <Route path="/sovellukset" component={Uploaders} />
+          <Route path="/lataukset" component={Downloads} />
           <Route path="/api">
             <Redirect to="/liitetty" />
           </Route>
@@ -57,10 +64,11 @@ function Routes() {
         </Switch>
       </article>
       <footer>
-        <span>v.1.0.1 &copy;2020 Sensotrend Oy</span> &middot; <span><Link className="inline"
-        to="/ehdot">Käyttöehdot</Link></span> &middot; <span><Link className="inline"
-        to="/yksityisyys">Tietosuoja</Link></span> &middot; <span><Link className="inline"
-        to="/ohjeet">Ohjeet</Link></span>
+        <div>Sensotrend Connect v.1.0.1 &copy;2020 Sensotrend Oy</div>
+        <div>
+          <span><Link className="inline" to="/ehdot">Käyttöehdot</Link></span> &middot; <span><Link
+          className="inline" to="/yksityisyys">Tietosuoja</Link></span> &middot; <span><Link
+          className="inline" to="/ohjeet">Ohjeet</Link></span></div>
       </footer>
     </Router >
   );

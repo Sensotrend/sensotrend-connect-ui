@@ -20,6 +20,7 @@ body {
 }
 
 #root {
+  max-width: 50em;
   background-color: white;
   border: 4vw solid transparent;
   border-radius: 9vw 3vw;
@@ -33,11 +34,21 @@ body {
   margin: 0 2em;
   bottom: 1em;
   left: 0;
-  width: calc(100% - 8vw);
+  width: calc(100% - 4em);
   font-size: 1.2rem;
   font-weight: bold;
   text-align: center;
   color: white;
+}
+
+#root > footer > div {
+  display: inline-block;
+  margin: 0 0.6em;
+}
+
+#root > footer span {
+  padding: 0.15em;
+  letter-spacing: 0.4px;
 }
 
 a.inline {
@@ -54,11 +65,6 @@ h4 {
 
 h1 {
   font-size: 4rem;
-}
-
-#root > article > footer > span {
-  padding: 0.15em;
-  letter-spacing: 0.4px;
 }
 
 @keyframes animatedgradient {
