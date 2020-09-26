@@ -42,8 +42,7 @@ public class SPAErrorHandler extends HttpServlet {
 		} else {
 			// This is not an asset, rather a specified route.
 			// Let's return the index file, for the client to handle.
-			
-			resource = "/200.html";
+			resource = "/index.html";
 			logger.info("Redirecting request for path " + originalRequest + " to " + resource);
 			response.setStatus(200);
 		}
