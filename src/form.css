@@ -26,8 +26,9 @@ input[type="password"] {
   width: 100%;
   box-sizing: border-box;
   letter-spacing: 1px;
+  outline: none;
 }
-input[name="password"] {
+input[type="password"] {
   width: calc(100% - 3em);
 }
 
@@ -87,6 +88,10 @@ input[type="text"]:focus ~ label,
 input[type="email"]:focus ~ label,
 input[type="search"]:focus ~ label,
 input[type="password"]:focus ~ label,
+input[type="text"]:active ~ label,
+input[type="email"]:active ~ label,
+input[type="search"]:active ~ label,
+input[type="password"]:active ~ label,
 input[type="text"].has-content ~ label,
 input[type="email"].has-content ~ label,
 input[type="search"].has-content ~ label,

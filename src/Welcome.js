@@ -11,7 +11,7 @@ function Welcome() {
       <main>
         <section>
           <h2>Onko sinulla jo Sensotrendin käyttäjätunnus?</h2>
-          <CallToAction action="/sharing">
+          <CallToAction action="/kirjaudu">
             Kirjaudu sisään!
           </CallToAction>
         </section>
