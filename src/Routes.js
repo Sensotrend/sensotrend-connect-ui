@@ -1,13 +1,18 @@
 import React, { useContext, useEffect } from 'react';
-import { BrowserRouter as Router, Link, Redirect, Route, Switch } from "react-router-dom";
+import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
+
 import CheckEmail from './CheckEmail';
 import Connected from './Connected';
 import ConnectKantaPHR from './ConnectKantaPHR';
 import Downloads from './Downloads';
+import EmailSignIn from './EmailSignIn';
+import Footer from './Footer';
+import Instructions from './Instructions';
 import Register from './Register';
 import Registered from './Registered';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
+import VerifyEmail from './VerifyEmail';
 import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
@@ -48,6 +53,31 @@ function Routes() {
     }
   }, [preselectedDevices, setUserSettings, userSettings]);
 
+  const emailVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
+  const emailVerificationToken = emailVerificationTokenMatch[2];
+
+  useEffect(() => {
+    if (emailVerificationToken !== userSettings.emailVerificationToken) {
+      setUserSettings({
+        ...userSettings,
+        emailVerificationToken,
+      });
+    }
+  }, [setUserSettings, userSettings, emailVerificationToken]);
+
+  const passwordVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
+  const passwordVerificationToken = passwordVerificationTokenMatch[2];
+
+  useEffect(() => {
+    if (passwordVerificationToken !== userSettings.passwordVerificationToken) {
+      setUserSettings({
+        ...userSettings,
+        passwordVerificationToken,
+      });
+    }
+  }, [setUserSettings, userSettings, passwordVerificationToken]);
+
+
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
@@ -71,14 +101,19 @@ function Routes() {
             />
           </Route>
           <Route path="/tervetuloa" component={Welcome} />
+          <Route path="/kirjaudu" component={EmailSignIn} />
           <Route path="/tiedot" component={Register} />
           <Route path="/vahvistus" component={CheckEmail} />
+          <Route path="/vahvista" component={VerifyEmail} />
           <Route path="/valmis" component={Registered} />
           <Route path="/omatietovaranto" component={ConnectKantaPHR} />
           <Route path="/liitetty" component={Connected} />
           <Route path="/lataukset" component={Downloads} />
           <Route path="/sovellukset" component={Uploaders} />
           <Route path="/tulevaisuus" component={Connected} />
+          <Route path="/ehdot" />
+          <Route path="/yksityisyys" />
+          <Route path="/ohjeet" component={Instructions} />
           <Route path="/api">
             <Redirect to="/liitetty" />
           </Route>
@@ -87,14 +122,7 @@ function Routes() {
           </Route>
         </Switch>
       </article>
-      <footer>
-        <div>Sensotrend Connect v.1.0.1 &copy;2020 Sensotrend Oy</div>
-        <div>
-          <span><Link className="inline" to="/ehdot">Käyttöehdot</Link></span> &middot; <span>
-            <Link className="inline" to="/yksityisyys">Tietosuoja</Link></span> &middot; <span>
-            <Link className="inline" to="/ohjeet">Ohjeet</Link></span>
-        </div>
-      </footer>
+      <Footer />
     </Router >
   );
 }
