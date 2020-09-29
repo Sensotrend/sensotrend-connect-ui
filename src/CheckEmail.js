@@ -57,7 +57,7 @@ function CheckEmail() {
                 id="code"
                 className={(code) ? 'has-content' : ''}
                 type="text"
-                name="code"
+                name="one-time-code"
                 value={code}
                 onChange={(event) => setCode(event.target.value)}
                 placeholder=""

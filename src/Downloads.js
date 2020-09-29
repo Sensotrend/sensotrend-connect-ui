@@ -190,7 +190,7 @@ function Downloads() {
             value={search}
             onChange={(event) => setSearch(event.target.value.toLowerCase())}
           />
-          <label for="search">Etsi</label>
+          <label htmlFor="search">Etsi</label>
         </div>
         <form onSubmit={processForm}>
           {categories.map(category => (
