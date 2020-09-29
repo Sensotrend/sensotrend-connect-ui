@@ -6,8 +6,10 @@ import Connected from './Connected';
 import ConnectKantaPHR from './ConnectKantaPHR';
 import Downloads from './Downloads';
 import EmailSignIn from './EmailSignIn';
+import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import Privacy from './Privacy';
 import Register from './Register';
 import Registered from './Registered';
 import Uploaders from './Uploaders';
@@ -111,8 +113,8 @@ function Routes() {
           <Route path="/lataukset" component={Downloads} />
           <Route path="/sovellukset" component={Uploaders} />
           <Route path="/tulevaisuus" component={Connected} />
-          <Route path="/ehdot" />
-          <Route path="/yksityisyys" />
+          <Route path="/ehdot" component={Eula} />
+          <Route path="/yksityisyys" component={Privacy} />
           <Route path="/ohjeet" component={Instructions} />
           <Route path="/api">
             <Redirect to="/liitetty" />
