@@ -16,13 +16,15 @@ main.pg3 {
   counter-reset: section-counter 9;
 }
 
-main > .numbered-section {
+main > section h4 {
   margin-top: 4em;
   counter-increment: section-counter;
   list-style-type: none;
+  display: inline-block;
+  margin: 0;
 }
 
-main > .numbered-section::before {
+main > section h4::before {
   font-weight: bold;
   padding-right: 0.5em;
   display: inline-block;
@@ -53,7 +55,61 @@ figure img {
 .smiley-helper-face {
   position: absolute;
   font-size: 3em;
-  left: -100px;
+  left: -2em;
   top: 8px;
   display: inline;
+}
+
+section {
+  position: relative;
+}
+
+.question-helper {
+  position: absolute;
+  font-size: 0.8em;
+  right: -60px;
+  top: 8px;
+  display: inline;
+  opacity: 0.5;
+  transition: font-size 0.1s, right 0.1s, top 0.1s, text-shadow 0.1s, opacity 0.1s;
+  transition-timing-function: ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.question-helper:hover {
+  opacity: 1;
+  font-size: 1em;
+  right: -65px;
+  top: 3px;
+}
+
+.question-helper:focus,
+.question-helper:active,
+.question-helper:visited {
+  text-shadow: 0 0 3px #ff00009c, 0 0 15px #ffa6009f;
+  opacity: 1;
+}
+
+.question-helper details {
+  cursor: pointer;
+  color: green;
+}
+
+.question-helper-details {
+  margin: 1em 0em;
+  box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.19);
+  padding: 1em;
+}
+.question-helper-details summary {
+  font-weight: bold;
+  margin: 0;
+  padding: 1em;
+  cursor: pointer;
+  background-color: rgb(238, 238, 238);
+  border-top: 5px solid #ffffff;
+}
+
+.question-helper-details details {
+  background-color: white;
 }
