@@ -3,7 +3,8 @@ import React, { Fragment, Children } from 'react';
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
-import loginImage from './images/sensotrend_connect_old_login_eng.png';
+import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
+import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
 import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus_fi.png';
 import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
 import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
@@ -15,6 +16,7 @@ function Instructions() {
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
+        <h3>Sensotrend Connect käyttöönotto</h3>
       </header>
       <main id="instructions">
         <section>
@@ -59,7 +61,7 @@ function Instructions() {
         <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Jos valitsit kohdassa 1.1 “Kirjaudu sisään!”</h4>, sinut ohjataan kirjautumissivulle. Voit kirjautua Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja painamalla tämän jälkeen “OK”-painiketta (2). Voit suorittaa kirjautumisen myös Google- tai Facebook-tunnuksillasi käyttäen sinisiä painikkeita.
+                <h4>Jos valitsit kohdassa 1 “Kirjaudu sisään!”</h4>, sinut ohjataan kirjautumissivulle. Voit kirjautua Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja painamalla tämän jälkeen “OK”-painiketta (2).
               </Fragment>
             }
             questionsAndAnswers = {
@@ -84,7 +86,7 @@ function Instructions() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Jos valitsit kohdassa 1.1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1) ja paina tämän jälkeen “OK”-painiketta (2). Lähetämme sähköpostiisi vahvistusviestin.
+                <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Lähetämme sähköpostiisi vahvistusviestin. 
               </Fragment>
             }
             questionsAndAnswers = {
@@ -101,9 +103,13 @@ function Instructions() {
           <figure>
             <img src={accountCreationImage} alt="Rekisteröidy Sensotrend Connect palveluun" />
           </figure>
-                Nyt palvelu pyytää sinulta vahvistuskoodia, jonka lähetimme sähköpostiisi. Voit kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2) tai vaihtoehtoisesti vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä.
+          Nyt palvelu pyytää sinulta vahvistuskoodia, jonka lähetimme sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
           <figure>
-            <img  src={checkEmailImage} alt="Tarkista sähköposti" />
+            <img src={checkEmailImage} alt="Tarkista sähköposti" />
+          </figure>
+          Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Eteenpäin!" -painiketta (1). 
+          <figure>
+            <img src={loginComplete} alt="Tarkista sähköposti" />
           </figure>
         </section>
 
@@ -132,7 +138,7 @@ function Instructions() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Lopuksi Omatietovaranto pyytää</h4> sinua hyväksymään Sensotrend Connect -palvelun käyttöoikeudet “Hyväksyn”-painikkeella (1).
+                <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -palvelun käyttöoikeudet “Hyväksyn”-painikkeella (1). 
               </Fragment>
             }
             questionsAndAnswers = {
