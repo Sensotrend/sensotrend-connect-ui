@@ -5,8 +5,10 @@ function InstructionBlock( {instructionText, questionsAndAnswers} ) {
   const onClick = () => setShowHelp(!showHelp)
   return (
     <Fragment>
-      <span onClick={onClick} className="question-helper">🙋❔</span>
-      {instructionText}
+      <div className="instructionTextContainer">
+        <span onClick={onClick} className="question-helper">🙋❔</span>
+        {instructionText}
+      </div>
       
       { showHelp ? 
         <div  className="question-helper-details">
