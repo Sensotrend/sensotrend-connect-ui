@@ -9,7 +9,7 @@ const [processing, ready, error] = ['processing', 'ready', 'error'];
 function VerifyEmail() {
   const [state, setState] = useState(processing);
 
-  const { userSettings, setUserSettings } = useContext(UserSettingsContext);
+  const { userSettings } = useContext(UserSettingsContext);
   const { emailVerificationToken } = userSettings;
 
   useEffect(() => {

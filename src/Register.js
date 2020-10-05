@@ -3,7 +3,7 @@ import { useHistory } from 'react-router-dom';
 
 import PasswordEye from './PasswordEye';
 import './form.css';
-import { API, getJson, handleError, postRequestConfig } from './api';
+import { API, handleError, postRequestConfig } from './api';
 
 function Register(props) {
   const history = useHistory();
@@ -12,14 +12,11 @@ function Register(props) {
   const [error, setError] = useState(undefined);
 
   const [name, setName] = useState(props.name || '');
-  const [nameHelpOpen, setNameHelpOpen] = useState(false);
   const [email, setEmail] = useState(props.email || '');
   const [emailValid, setEmailValid] = useState(undefined);
-  const [emailHelpOpen, setEmailHelpOpen] = useState(false);
   const [password, setPassword] = useState(props.password || '');
   const [passwordVisible, setPasswordVisible] = useState(false);
   const [passwordValid, setPasswordValid] = useState(undefined);
-  const [passwordHelpOpen, setPasswordHelpOpen] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [development, setDevelopment] = useState(false);
 
@@ -109,9 +106,7 @@ function Register(props) {
                 autoFocus
                 required
                 title="Käytämme nimeäsi sovellusten käyttöliittymän osana."
-                onFocus={() => setNameHelpOpen(true)}
                 onChange={(event) => setName(event.target.value)}
-                onBlur={(event) => event.target.value && setNameHelpOpen(false)}
                 placeholder=""
               />
               <label
@@ -122,12 +117,6 @@ function Register(props) {
               </label>
               <span className="focus-border"></span>
             </div>
-            {/*
-              <details open={nameHelpOpen} tabIndex="-1">
-                <summary>Kerro nimesi</summary>
-                <p>Käytämme nimeäsi sovellusten käyttöliittymän osana.</p>
-              </details>
-             */}
           </section>
           <section>
             <div>
@@ -144,7 +133,6 @@ function Register(props) {
                   kertoaksemme muutoksista käyttöehtoihin ja tietosuojalausekkeeseen.
                   Lisäksi kerromme niin halutessasi palvelun kehityksestä sekä mahdollisuuksista
                   osallistua kehitykseen."
-                onFocus={() => setEmailHelpOpen(true)}
                 onChange={(event) => {
                   setEmail(event.target.value);
                   if (emailValid === false) {
@@ -154,9 +142,6 @@ function Register(props) {
                 onBlur={(event) => {
                   const valid = validateEmail(event.target.value);
                   setEmailValid(valid);
-                  if (valid) {
-                    setEmailHelpOpen(false);
-                  }
                 }}
                 placeholder=""
               />
@@ -171,19 +156,6 @@ function Register(props) {
               </label>
               <span className="focus-border"></span>
             </div>
-            {/*
-            <details open={emailHelpOpen} tabIndex="-1">
-              <summary>Kerro sähköpostiosoitteesi</summary>
-                <p>
-                  Käytämme sähökpostiosoitettasi vakavista vikatilanteista ilmoittamiseen sekä
-                  kertoaksemme muutoksista käyttöehtoihin ja tietosuojalausekkeeseen.
-                </p>
-                <p>
-                  Lisäksi kerromme niin halutessasi palvelun kehityksestä sekä mahdollisuuksista
-                  osallistua kehitykseen.
-                </p>
-              </details>
-             */}
               {emailValid === false
               ? (<p className="error">
                 Tarkista sähköpostiosoitteen kirjoitusasu.
@@ -204,7 +176,6 @@ function Register(props) {
                 pattern=".{8,}"
                 required
                 title="Salasanassa on oltava vähintään 8 merkkiä."
-                onFocus={() => setPasswordHelpOpen(true)}            
                 onChange={(event) => {
                   setPassword(event.target.value);
                   if (passwordValid === false) {
@@ -214,9 +185,6 @@ function Register(props) {
                 onBlur={(event) => {
                   const valid = validatePassword(event.target.value);
                   setPasswordValid(valid);
-                  if (valid) {
-                    setPasswordHelpOpen(false);
-                  }
                 }}
                 placeholder=""
               />
@@ -229,22 +197,10 @@ function Register(props) {
               </label>
               <span className="focus-border"></span>
             </div>
-            {/*
-            <details open={passwordHelpOpen || passwordValid === false} tabIndex="-1">
-              <summary>Valitse salasana</summary>
-              <p>
-                Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota
-                käytät muihin palveluihin kirjautuessasi.
-            </p>
-              <p className={`validation ${passwordValid === false ? 'error' : ''}`}>
-                Salasanassa täytyy olla vähintään 8 merkkiä.
-              </p>
-            </details>
-            */}
-              {passwordValid === false
+            {passwordValid === false
               ? <p className="error">Salasanassa täytyy olla vähintään 8 merkkiä.</p>
               : undefined
-              }
+            }
           </section>
           <section>
             <div>
@@ -278,7 +234,7 @@ function Register(props) {
             value="OK"
           />
         </form>
-        { error
+        {error
           ? <p className="error">{error.message || JSON.stringify(error)}</p>
           : undefined
         }
