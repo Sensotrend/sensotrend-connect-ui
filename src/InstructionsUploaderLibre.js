@@ -2,12 +2,14 @@ import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
-import uploaderImage from './images/uploader-libre-1.png';
+import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSendDeviceImage from './images/uploader-libre-2.png';
 import uploaderUploadingImage from './images/uploader-libre-3.png';
 import uploaderFinishImage from './images/uploader-libre-4.png';
 import uploaderChooseDevicesImage from './images/uploader-libre-problem-1.png';
 import uploaderTryAgainImage from './images/uploader-libre-problem-2.png';
+import uploaderSearchWin from './images/uploader-search-win.png';
+import omatietovarantoImage from './images/omatietovaranto.png';
 
 import './instructions.css';
 
@@ -16,9 +18,10 @@ function InstructionsUploaderLibre() {
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - Abbot Freestyle Libre</h3>
+        <h3>Sensotrend Uploader - Abbott Freestyle Libre</h3>
       </header>
       <main id="instructions">
+        
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
@@ -27,10 +30,36 @@ function InstructionsUploaderLibre() {
         </section>
 
         <section>
+         <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader -sovellus avaa sinulle kirjautumissivun.</h4> Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Miten saan Sensotrend Uploaderin käyntiin?" :
+                  <Fragment>
+                    <span>
+                      😊 Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                    </span>
+                    <figure>
+                      <img src={uploaderSearchWin} alt="Hakutoiminto" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+        <figure>
+          <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+        </figure>
+        </section>
+        
+        <section>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun käynnistät Sensotrend Uploader -sovelluksen, sovellusikkunan pitäisi näyttää tältä.</h4>
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke FreeStyle Libren lukija tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
               </Fragment>
             }
             questionsAndAnswers = {
@@ -43,24 +72,7 @@ function InstructionsUploaderLibre() {
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
                     </figure>
-                  </Fragment>
-              }
-            }
-          />
-        <figure>
-          <img src={uploaderImage} alt="Uploader näkymä" />
-        </figure>
-        </section>
-        
-        <section>
-          <InstructionBlock
-            instructionText = {
-              <Fragment>
-                <h4>Kun haluat ladata tietosi Omatietovatantoon,</h4> kytke FreeStyle Libren lukija tietokoneeseen USB-kaapelilla paina sen jälkeen “Lähetä”-painikkeella (1).
-              </Fragment>
-            }
-            questionsAndAnswers = {
-              {
+                  </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
@@ -82,14 +94,14 @@ function InstructionsUploaderLibre() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Aloitettuasi tiedonsiirron, Lataa-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4> Suuren tietomäärän siirto Omatietovarantoon kestää kauan. 20 minuutin latausaika, jossa lataus pysähtyy 75 % kohdalle, on aivan tyypillistä. Varaathan siis tietojen purkuun riittävästi aikaa!
+                <h4>Aloitettuasi tiedonsiirron, "Lataa"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
               </Fragment>
             }
             questionsAndAnswers = {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
                   <span>
-                    😅 Valitettavasti tietojen siirto kestää melko kauan. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole puolen tunnin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                    😅 Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
               }
@@ -104,7 +116,7 @@ function InstructionsUploaderLibre() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun lataus on päättynyt, näyttää Sensotrend Connectin sovellusikkuna tältä.</h4> Tiedot ovat nyt siirtyneet Omatietovarantoon ja niitä pystyy tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1). Takaisin aloitusnäyttöön pääset “OK”-painikkeella (2).
+                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).
               </Fragment>
             }
             questionsAndAnswers = {
@@ -124,11 +136,17 @@ function InstructionsUploaderLibre() {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme.
+            Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>
-            Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link>
+          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
           </p>
+          <p>
+          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          </p>
+          <figure>
+            <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />
+          </figure>
         </section>
       </main>
     </Fragment>
