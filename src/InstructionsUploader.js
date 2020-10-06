@@ -1,0 +1,227 @@
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
+
+import CallToAction from './CallToAction';
+import InstructionBlock from './InstructionBlock';
+import tidepoolImage from './images/tidepool_install_en.png';
+import uploaderImage from './images/sensotrend_uploader.png';
+import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-password.png';
+import uploaderDevicesImage from './images/sensotrend_uploader_devices.png';
+import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png';
+import './instructions.css';
+
+function InstructionsUploader() {
+  // Check OS and choose css styles accordingly
+  const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!=-1) ? "download-link-highlight" : "download-link";
+  const macLinkStyle = (navigator.appVersion.indexOf("Mac")!=-1) ? "download-link-highlight" : "download-link";
+
+  const windowsDownload = <p className={windowsLinkStyle}>Windows: <a href=""  target="_blank">Lataa</a></p>;
+  const macDownload = <p className={macLinkStyle}>Mac: <a href=""  target="_blank">Lataa</a></p>;
+  
+  // Determine which one to show first (based on chosen css className), combine two JSX parts into one
+  const downloadLinks = (macLinkStyle === "download-link-highlight") ? [macDownload, windowsDownload] : [windowsDownload, macDownload];
+
+  return (
+    <Fragment>
+      <header>
+        <h1>Käyttöohjeet</h1>
+        <h3>Sensotrend Uploader käyttöönotto</h3>
+      </header>
+      <main id="instructions" className="pg2">
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Seuraavaksi asennamme sinulle Sensotrend Uploader -sovelluksen, joka löytyy alla olevista linkeistä</h4>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Mitä laitteisto- ja ohjelmistovaatimuksia sovelluksella on?" :
+                  <span>
+                    😊 Käytössäsi tulee olle nykyaikainen Windows tai Mac tietokone.
+                  </span>
+              }
+            }
+          />
+          {downloadLinks}
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Asenna sovellus asennusohjelman ohjeiden mukaan.</h4>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Miksi sovelluksen asennuksen yhteydessä tulee näkyviin englanninkielisiä ikkunoita?" :
+                  <span>
+                    😊 Sovelluksemme käyttää Tidepoolin USB-ajureita, jotka asennetaan tässä yhteydessä.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={tidepoolImage} alt="Sovelluksen asennus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Käynnistä nyt asentamasi Sensotrend Uploader.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "En muista salasanaani Sensotrend-palveluihin." :
+                  <Fragment>
+                    <span>
+                      😊 Ei hätää. Sovelluksen kirjautumisikkunassa on linkki (1), jonka avulla voit asettaa uuden salasanan.
+                    </span>
+                    <figure>
+                      <img src={uploaderForgottenPassImage} alt="Sensotrend Uploader unohtunut salasana." />
+                    </figure>
+                  </Fragment>,
+                  "En pysty kirjautumaan, vaikka annan sähköpostiosoitteeni ja salasanani." :
+                  <span>
+                    😊 Käyttäjätunnuksenasi toimii se sähköpostiosoite, jolla olet rekisteröitynyt Sensotrend-palveluiden käyttäjäksi. Salasana on itse valitsemasi salasana, jonka olet antanut palveluiden käyttäjäksi rekisteröityäksesi. Yritä antaa tämä käyttäjätunnus ja salasanan. Jos et muista salasanaasi, voit palauttaa sen edellisen kohdan ohjeiden mukaisesti.
+                  </span>
+              }
+            }
+          />
+          
+          <figure>
+            <img src={uploaderImage} alt="Sensotrend Uploader -ohjelma" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla sovellus pyytää sinua valitsemaan käyttämäsi laitteet.</h4> Valitse luettelosta (1) käytössäsi olevat laitteet ja paina sen jälkeen “Valmis”-painiketta (2).
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Käyttämääni laitetta ei löydy luettelosta." :
+                <Fragment>
+                  <span>
+                    😊 Kaikki tuetut laitteet eivät mahdu näytölle kerralla. Saat näkyviin lisää laitteita vierittämällä ikkunan oikeassa laidassa olevaa palkkia (1).
+                  </span>
+                  <figure>
+                    <img src={uploaderDevicesScrollImage} alt="Valitse käyttämäsi laitteet vaihtoehdoista" />
+                  </figure>
+                </Fragment>,
+                  "Minulla on käytössäni sekä insuliinipumppu että glukoosisensori. Kuinka toimin?" :
+                  <span>
+                    😊 Voit valita luettelosta niin monta laitetta kuin haluat. Tällöin ne tulevan näkyviin Sensotrend Uploaderiin allekkain niin, että jokaisella laitteella on oma “Lähetä”-painike. 
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderDevicesImage} alt="Valitse käyttämäsi laitteet vaihtoehdoista" />
+          </figure>
+        </section>
+
+        <section>
+          <p class="smiley-helper">
+            <span class="smiley-helper-face">😊</span>
+            Olet nyt valmis purkamaan laitteidesi tallentamat tiedot Omatietovarantoon!
+          </p>
+        </section>
+
+        <section>
+        <InstructionBlock
+            instructionText = {
+                <h4>Laitekohtaiset ohjeet laitteen tietojen purkamiseen Omatietovarantoon</h4>
+            }
+            questionsAndAnswers = {
+              {
+                "Käyttämälleni laitteelle ei löydy ohjetta" :
+                <span>
+                  😊 Valitettavasti kaikille laitteille ei löydy vielä yksittäisiä ohjeita. Toistaiseksi voit katsoa esimerkkiä jo olemassa olevista ohjeista, ja soveltaa niitä omaan laitteeseesi, jos siitä on apua. Jos jäät asennuksessa jumiin, voit ottaa yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme.</a>
+                </span>
+              }
+            }
+          />
+          <ul>
+            <li>
+              <Link to="/ohjeet/uploader-libre">Abbott FreeStyle Libre</Link>
+            </li>
+            <li>
+              Abbott FreeStyle Lite & Freedom Lite
+            </li>
+            <li>
+              Abbott FreeStyle Precision/Optium Neo
+            </li>
+            <li>
+              Abbott Precision Xtra
+            </li>          
+            <li>
+              Animas
+            </li>
+            <li>
+              Ascensia (Bayer) Contour Next
+            </li>
+            <li>
+              Ascensia (Bayer) Contour Next EZ, Contour or Contour Link
+            </li>
+            <li>
+              Dexcom
+            </li>
+            <li>
+              Insulet OmniPod
+            </li>
+            <li>
+              Medtronic 523, 723, Veo or 530G (using Contour Next Link)
+            </li>
+            <li>
+              Medtronic 630G, 640G, 670G (using Contour Next Link 2.4)
+            </li>
+            <li>
+              OneTouch Verio & Verio Flex
+            </li>
+            <li>
+              OneTouch VerioIQ
+            </li>
+            <li>
+              OneTouch UltraMini
+            </li>
+            <li>
+              OneTouch Ultra 2
+            </li>
+            <li>
+              Roche Accu-Chek Aviva Connect, Guide & Guide Me
+            </li>
+            <li>
+              Tandem
+            </li>
+            <li>
+              Trividia Health True Metrix
+            </li>
+          </ul>
+        </section>
+
+
+
+        <section>
+          <p class="smiley-helper">
+            <span class="smiley-helper-face">😀</span>
+            Lopuksi tarvitset vielä sovelluksen, jolla voit tarkastella tietojasi. 
+          </p>
+        </section>
+
+        <CallToAction action="/ohjeet/sensotrend-connect">&larr; Takaisin</CallToAction>
+        <CallToAction action="/ohjeet/sensotrend-dashboard-intro" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+      </main>
+    </Fragment>
+  );
+}
+
+export default InstructionsUploader;

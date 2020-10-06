@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat:300,700|Quicksand:300,600&display=swap&subset=latin-ext');
+
+body {
+  font-family: Montserrat, "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-color: blue;
+  background: linear-gradient(240deg, #3344FF, #3388FF, #5555FF);
+  animation: animatedgradient 60s ease alternate infinite;
+  background-size: 200% 200%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 4em;
+  position: relative;
+}
+
+#root {
+  max-width: 50em;
+  background-color: white;
+  border: 4vw solid transparent;
+  border-radius: 9vw 20px;
+  padding: 2em;
+  margin: 4em;
+}
+
+
+#root > footer {
+  position: absolute;
+  margin: 0 2em;
+  bottom: 1em;
+  left: 0;
+  width: calc(100% - 4em);
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: white;
+}
+
+#root > footer > div {
+  display: inline-block;
+  margin: 0 0.6em;
+}
+
+#root > footer span {
+  padding: 0.15em;
+  letter-spacing: 0.4px;
+}
+
+main {
+  counter-reset: section-counter;
+}
+
+main.pg2 {
+  counter-reset: section-counter 5;
+}
+
+main.pg3 {
+  counter-reset: section-counter 9;
+}
+
+main > .numbered-section {
+  margin-top: 4em;
+  counter-increment: section-counter;
+  list-style-type: none;
+}
+
+main > .numbered-section::before {
+  font-weight: bold;
+  padding-right: 0.5em;
+  display: inline-block;
+  content: counter(section-counter) ". ";
+}
+
+img {
+  width: 100%;
+  padding-top: 1.5em;
+  padding-bottom: 1em;
+}
+
+a.inline {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.download-link {
+  color: darkgreen;
+  font-weight: bold;
+  margin-left: 1em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Quicksand, "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+
+h1 {
+  font-size: 4rem;
+}
+
+h2 {
+  margin: 2.8em 0 0.2em;
+}
+
+
+a[class^='button'] {
+  font-weight: 400;
+  background-color: #3344FF;
+  background-image: linear-gradient(182deg, #44BB55 0%, #33AA44 20%, #228833 100%);
+  border: 1px solid #5fc1ff;
+  color: white;
+  font-size: 1.8em;
+  padding: 17px 30px;
+  margin: 10px;
+  float: right;
+  text-shadow: -1px 1px 1px rgba(255,255,255,0.5);
+  border-radius: 1.2em;
+  text-decoration: none;
+}
+
+a[class^='button-back'] {
+  float: left;
+}
+
+a[class^='button']:hover,
+a[class^='button']:focus {
+  background-image: linear-gradient(182deg, #55CC66 0%, #44BB55 20%, #339944 100%);
+}
+
+a[class^='button']:active,
+a[class^='button']:disabled {
+  box-shadow: -1px 1px 6px 1px darkgray;
+}
+
+@keyframes animatedgradient {
+	0% {
+		background-position: 0% 75%;
+	}
+	50% {
+		background-position: 75% 50%;
+	}
+	100% {
+		background-position: 0% 75%;
+	}
+}
+
+.smiley-helper {
+  position: relative;
+  font-weight: 600;
+  color: white;
+  max-width: 30em;
+  background-color: #ed7d31;
+  border: 0.8em solid transparent;
+  border-radius: 1.3em 3.5em;
+  padding: 1.5em;
+  margin: 4em 7em;
+  box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.19);
+}
+
+.smiley-helper-face {
+  position: absolute;
+  font-size: 3em;
+  left: -100px;
+  top: 8px;
+  display: inline;
+}

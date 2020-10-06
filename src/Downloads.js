@@ -4,12 +4,12 @@ import UserSettingsContext from './UserSettingsContext';
 
 const glucometers = [
   {
-    id: 'A',
+    id: 'a',
     name: 'nPop',
     title: 'CareSens N POP (i-Sens)',
   },
   {
-    id: 'B',
+    id: 'b',
     name: 'contourNext',
     title: 'Contour NEXT (Ascensia)',
   },
@@ -40,37 +40,37 @@ const cgms = [
 
 const pumps = [
   {
-    id: 'a',
+    id: 'A',
     name: 'combo',
     title: 'Accu-Chek Spirit Combo (Roche)',
   },
   {
-    id: 'b',
+    id: 'B',
     name: 'insight',
     title: 'Accu-Chek Insight (Roche)',
   },
   {
-    id: 'c',
+    id: 'C',
     name: 'solo',
     title: 'Accu-Chek Solo (Roche)',
   },
   {
-    id: 'd',
+    id: 'D',
     name: '640g',
     title: 'Minimed 640G (Medtronic)',
   },
   {
-    id: 'e',
+    id: 'E',
     name: '670g',
     title: 'Minimed 670G (Medtronic)',
   },
   {
-    id: 'f',
+    id: 'F',
     name: '780g',
     title: 'Minimed 780G (Medtronic)',
   },
   {
-    id: 'g',
+    id: 'G',
     name: 'omnipod',
     title: 'Omnipod (Insulet)',
   },
@@ -78,38 +78,38 @@ const pumps = [
 
 const services = [
   {
-    id: 'u',
+    id: 'U',
     name: 'carelink',
     title: 'CareLink (Medtronic)',
   },
   {
-    id: 'v',
+    id: 'V',
     name: 'clarity',
     title: 'Clarity (Dexcom)',
   },
   {
-    id: 'w',
+    id: 'W',
     name: 'libreView',
     title: 'LibreView (Abbott)',
   },
   {
-    id: 'x',
+    id: 'X',
     name: 'nightscout',
     title: 'Nightscout',
   },
   {
-    id: 'y',
+    id: 'Y',
     name: 'smartLog',
     title: 'SmartLog (iSens)',
   },
   {
-    id: 'z',
+    id: 'Z',
     name: 'tidepool',
     title: 'Tidepool',
   },
 ];
 
-const categories = [
+export const categories = [
   {
     name: 'glucometers',
     title: 'Verensokerimittarit',
@@ -131,6 +131,13 @@ const categories = [
     devices: services,
   },
 ];
+
+export function populateDevices(devicesString = '') {
+  return categories.reduce((arr, category) => [
+    ...arr,
+    ...category.devices.filter(device => devicesString.indexOf(device.id) >= 0),
+  ], []);
+}
 
 function Downloads() {
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
@@ -161,10 +168,7 @@ function Downloads() {
       return;
     }
     setProcessing(true);
-    const devices = categories.reduce((arr, category) => [
-      ...arr,
-      ...category.devices.filter(device => selectedState.indexOf(device.id) >= 0),
-    ], []);
+    const devices = populateDevices(selectedState);
     setUserSettings({
       ...userSettings,
       selectedDevices: devices,
@@ -172,8 +176,6 @@ function Downloads() {
     setProcessing(false);
     history.push(devices ? '/sovellukset' : '/tulevaisuus');
   }
-
-  console.log({ categories, selectedState, userSettings });
 
   return (
     <Fragment>
@@ -207,9 +209,6 @@ function Downloads() {
                       name={entry.name}
                       checked={selectedState.indexOf(entry.id) >= 0}
                       onChange={(event) => {
-                        console.log('Setting state', entry, event.target.checked, event.target.checked
-                          ? `${selectedState}${entry.id}`
-                          : selectedState.replace(entry.id, ''));
                         setSelectedState(event.target.checked
                           ? `${selectedState}${entry.id}`
                           : selectedState.replace(entry.id, ''));
