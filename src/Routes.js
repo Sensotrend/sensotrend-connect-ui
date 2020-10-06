@@ -13,6 +13,7 @@ import InstructionsUploader from './InstructionsUploader';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
 import InstructionsUploaderLibre from './InstructionsUploaderLibre';
+import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Register from './Register';
@@ -125,6 +126,7 @@ function Routes() {
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/ohjeet/linkit" component={InstructionsLinks} />
           <Route path="/ohjeet/uploader-libre" component={InstructionsUploaderLibre} />
+          <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />
