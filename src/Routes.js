@@ -1,24 +1,22 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
-import CheckEmail from './CheckEmail';
+import { API, defaultRequestConfig, handleError } from './api';
 import Connected from './Connected';
 import ConnectKantaPHR from './ConnectKantaPHR';
 import Downloads from './Downloads';
-import EmailSignIn from './EmailSignIn';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
 import Privacy from './Privacy';
-import Register from './Register';
 import Registered from './Registered';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import VerifyEmail from './VerifyEmail';
 import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
+const noUser = {};
 
 function RedirectExternal({ to }) {
   if (navigator.userAgent !== 'ReactSnap') {
@@ -30,6 +28,7 @@ function RedirectExternal({ to }) {
 
 function Routes() {
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
+  const [user, setUser] = useState(undefined);
 
   const search = document.location.search || '';
   const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
@@ -79,7 +78,42 @@ function Routes() {
     }
   }, [setUserSettings, userSettings, passwordVerificationToken]);
 
+  useEffect(() => {
+    if (user === undefined) {
+      fetch(`${API}/user`, defaultRequestConfig)
+      .then(handleError)
+      .then((user) => {
+        setUser(user);
+      })
+      .catch(() => {
+        // no user
+        setUser(noUser);
+      });
+    }
+  }, [user, setUser]);
 
+  function ProtectedRoute({ children, ...rest }) {
+    return (
+      <Route
+        {...rest}
+        render={({ location }) =>
+          user !== noUser
+           ? (
+            children
+          ) : (
+            <RedirectExternal
+              to={`/signin?redirect=${encodeURIComponent(document.location.href)}`}
+            />
+          )
+        }
+      />
+    );
+  }
+
+  if (user === undefined) {
+    // Still initializing
+    return <div>...</div>
+  }
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
@@ -91,7 +125,7 @@ function Routes() {
           <Route path="/sharing">
             <RedirectExternal to="/dashboard-new/sharing/" />
           </Route>
-          <Route path="/connectKanta">
+          <ProtectedRoute path="/connectKanta">
             <RedirectExternal
               to={`${document.location.origin
                 }/api/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href.substring(
@@ -101,15 +135,17 @@ function Routes() {
                   }/liitetty`)
                 }`}
             />
-          </Route>
+          </ProtectedRoute>
           <Route path="/tervetuloa" component={Welcome} />
-          <Route path="/kirjaudu" component={EmailSignIn} />
-          <Route path="/tiedot" component={Register} />
-          <Route path="/vahvistus" component={CheckEmail} />
-          <Route path="/vahvista" component={VerifyEmail} />
-          <Route path="/valmis" component={Registered} />
-          <Route path="/omatietovaranto" component={ConnectKantaPHR} />
-          <Route path="/liitetty" component={Connected} />
+          <ProtectedRoute path="/valmis">
+            <Registered />
+          </ProtectedRoute>
+          <ProtectedRoute path="/omatietovaranto">
+            <ConnectKantaPHR />
+          </ProtectedRoute> 
+          <ProtectedRoute path="/liitetty">
+            <Connected />
+          </ProtectedRoute>
           <Route path="/lataukset" component={Downloads} />
           <Route path="/sovellukset" component={Uploaders} />
           <Route path="/tulevaisuus" component={Connected} />
@@ -118,6 +154,9 @@ function Routes() {
           <Route path="/ohjeet" component={Instructions} />
           <Route path="/api">
             <Redirect to="/liitetty" />
+          </Route>
+          <Route path="/signin">
+            <Redirect to="/tervetuloa" />
           </Route>
           <Route path="/">
             <Redirect to="/tervetuloa" />
