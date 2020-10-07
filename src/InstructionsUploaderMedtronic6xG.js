@@ -76,6 +76,12 @@ function InstructionsUploaderMedtronic6xG() {
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
                     </figure>
                   </Fragment>,
+                "En löydä insuliinipumpustani sarjanumeroa." :
+                  <Fragment>
+                    <span>
+                      😊 Joissain insuliinipumpuissa on takana vyöklipsi, jonka alta sarjanumero löytyy. Katso insuliinipumpun käyttöohjeesta, kuinka vyöklipsin saa irrotettua.
+                    </span>
+                  </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
