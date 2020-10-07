@@ -15,8 +15,8 @@ function InstructionsUploader() {
   const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!=-1) ? "download-link-highlight" : "download-link";
   const macLinkStyle = (navigator.appVersion.indexOf("Mac")!=-1) ? "download-link-highlight" : "download-link";
 
-  const windowsDownload = <p className={windowsLinkStyle}>Windows: <a href=""  target="_blank">Lataa</a></p>;
-  const macDownload = <p className={macLinkStyle}>Mac: <a href=""  target="_blank">Lataa</a></p>;
+  const windowsDownload = <p className={windowsLinkStyle}>Windows: <a href="http://sensotrend.fi/download/Sensotrend%20Uploader%20Setup%202.33.0.exe"  target="_blank">Lataa</a></p>;
+  const macDownload = <p className={macLinkStyle}>Mac: <a href="https://www.sensotrend.fi/download/Sensotrend%20Uploader-2.33.0-mac.zip"  target="_blank">Lataa</a></p>;
   
   // Determine which one to show first (based on chosen css className), combine two JSX parts into one
   const downloadLinks = (macLinkStyle === "download-link-highlight") ? [macDownload, windowsDownload] : [windowsDownload, macDownload];
