@@ -173,6 +173,12 @@ function InstructionsUploader() {
               Ascensia (Bayer) Contour Next EZ, Contour or Contour Link
             </li>
             <li>
+              <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
+            </li>
+            <li>
+              CareSens N Premier & Dual (Bletoothia käyttäen)
+            </li>
+            <li>
               Dexcom
             </li>
             <li>

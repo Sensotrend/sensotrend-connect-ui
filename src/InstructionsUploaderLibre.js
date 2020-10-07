@@ -25,7 +25,7 @@ function InstructionsUploaderLibre() {
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tässä sinulle ohjeet Abbot FreeStyle Libren lukijan tietojen purkamiseksi Omatietovarantoon!
+            Tässä sinulle ohjeet Abbott FreeStyle Libren lukijan tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
 

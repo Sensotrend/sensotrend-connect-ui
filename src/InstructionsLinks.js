@@ -47,6 +47,12 @@ function InstructionsLinks() {
                     Ascensia (Bayer) Contour Next EZ, Contour or Contour Link
                   </li>
                   <li>
+                    <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
+                  </li>
+                  <li>
+                    CareSens N Premier & Dual (Bletoothia käyttäen)
+                  </li>
+                  <li>
                     Dexcom
                   </li>
                   <li>
@@ -56,7 +62,7 @@ function InstructionsLinks() {
                     Medtronic 523, 723, Veo or 530G (using Contour Next Link)
                   </li>
                   <li>
-                  <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (using Contour Next Link 2.4)</Link>
+                    <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
                   </li>
                   <li>
                     OneTouch Verio & Verio Flex
