@@ -182,7 +182,7 @@ function InstructionsUploader() {
               Medtronic 523, 723, Veo or 530G (using Contour Next Link)
             </li>
             <li>
-              Medtronic 630G, 640G, 670G (using Contour Next Link 2.4)
+              <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
             </li>
             <li>
               OneTouch Verio & Verio Flex
