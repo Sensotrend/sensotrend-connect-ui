@@ -29,22 +29,22 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
                   </li>
                   <li>
-                    Abbott FreeStyle Lite & Freedom Lite
+                    <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite</Link>
                   </li>
                   <li>
-                    Abbott FreeStyle Precision/Optium Neo
+                    <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
                   </li>
                   <li>
-                    Abbott Precision Xtra
+                    <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
                   </li>          
                   <li>
                     Animas
                   </li>
                   <li>
-                    Ascensia (Bayer) Contour Next
+                    <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
                   </li>
                   <li>
-                    Ascensia (Bayer) Contour Next EZ, Contour or Contour Link
+                    <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour or Contour Link</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>

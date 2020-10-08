@@ -16,6 +16,8 @@ import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
 import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
 import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
+import InstructionsUploaderAscensiaContour from './InstructionsUploaderAscensiaContour';
+import InstructionsUploaderAscensiaContourNextMeter from './InstructionsUploaderAscensiaContourNextMeter';
 import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
 import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
 import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
@@ -134,6 +136,8 @@ function Routes() {
           <Route path="/ohjeet/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
           <Route path="/ohjeet/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
           <Route path="/ohjeet/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
+          <Route path="/ohjeet/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
+          <Route path="/ohjeet/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
           <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
           <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
           <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />

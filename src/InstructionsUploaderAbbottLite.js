@@ -86,7 +86,7 @@ function InstructionsUploaderAbbottLite() {
                     <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
                     <p>2. Tarkista, että verensokerimittari latautuu, kun se on kytketty kaapeliin. Jos se ei lataudu, kaapeli tai tietokoneen portti saattaa olla viallinen.</p>
                     <p>3. Irrota verensokerimittari kaapelista ja kytke se uudelleen. Odota, että verensokerimittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                    <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                    <p>4. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
                   </span>
                 </Fragment>
               }
