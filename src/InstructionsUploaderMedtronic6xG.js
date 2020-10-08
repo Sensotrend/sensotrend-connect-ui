@@ -62,7 +62,7 @@ function InstructionsUploaderMedtronic6xG() {
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-                <p>Jos insuliinipumppusi ei ole yhdistetty Contour Next Link 2.4 -mittariin, varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
+                <p><b>Vaihtoehto A:</b> Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -103,7 +103,7 @@ function InstructionsUploaderMedtronic6xG() {
           <InstructionBlock
             instructionText = {
               <Fragment>                
-                <p>Jos insuliinipumppusi on yhdistetty Contour Next Link 2.4 -mittariin, varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
+                <p><b>Vaihtoehto B:</b> Insuliinipumppusi ON YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
               </Fragment>
             }
             questionsAndAnswers = {

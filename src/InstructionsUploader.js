@@ -152,7 +152,7 @@ function InstructionsUploader() {
           />
           <ul>
             <li>
-              <Link to="/ohjeet/uploader-libre">Abbott FreeStyle Libre</Link>
+              <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
             </li>
             <li>
               Abbott FreeStyle Lite & Freedom Lite
@@ -179,7 +179,7 @@ function InstructionsUploader() {
               CareSens N Premier & Dual (Bletoothia käyttäen)
             </li>
             <li>
-              Dexcom
+              <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
             </li>
             <li>
               Insulet OmniPod

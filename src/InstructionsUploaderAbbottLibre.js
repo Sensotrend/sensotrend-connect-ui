@@ -13,7 +13,7 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 
 import './instructions.css';
 
-function InstructionsUploaderLibre() {
+function InstructionsUploaderAbbottLibre() {
   return (
     <Fragment>
       <header>
@@ -76,11 +76,20 @@ function InstructionsUploaderLibre() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä FreeStyle Libren lukija uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä FreeStyle Libren lukija uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
                   </figure>
+                  <span>
+                    <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
+                    <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
+                    <p>2. Tarkista, että laite latautuu, kun se on kytketty kaapeliin - jos se ei lataudu, vastaanottimessa saattaa olla viallinen kaapeli tai viallinen USB-portti.</p>
+                    <p>3. Irrota laite USB-kaapelista ja kytke se takaisin. Odota, että vastaanotin vahvistaa, että se latautuu, ennen kuin napsautat uudelleen "Lähetä".</p>
+                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että vastaanotin vahvistaa latautumisen, ennen kuin napsautat uudelleen "Lähetä".</p>
+                    <p>5. Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.</p>
+                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                  </span>
                 </Fragment>
               }
             }
@@ -153,4 +162,4 @@ function InstructionsUploaderLibre() {
   );
 }
 
-export default InstructionsUploaderLibre;
+export default InstructionsUploaderAbbottLibre;
