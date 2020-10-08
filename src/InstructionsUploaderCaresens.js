@@ -94,7 +94,7 @@ function InstructionsUploaderCaresens() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Aloitettuasi tiedonsiirron, "Lataa"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+                <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
               </Fragment>
             }
             questionsAndAnswers = {

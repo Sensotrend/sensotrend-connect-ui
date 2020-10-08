@@ -12,9 +12,12 @@ import Instructions from './Instructions';
 import InstructionsUploader from './InstructionsUploader';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
+import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
+import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
+import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
+import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
 import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
 import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
-import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
@@ -128,6 +131,9 @@ function Routes() {
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/ohjeet/linkit" component={InstructionsLinks} />
           <Route path="/ohjeet/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
+          <Route path="/ohjeet/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
+          <Route path="/ohjeet/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
+          <Route path="/ohjeet/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
           <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
           <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
           <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />

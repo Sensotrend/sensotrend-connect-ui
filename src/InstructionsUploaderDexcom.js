@@ -25,7 +25,7 @@ function InstructionsUploaderDexcom() {
 
       <section>
         <figure>
-          <img src={dexcomImage} alt="Dexcom lukijat" />
+          <img src={dexcomImage} alt="Dexcom vastaanottimet" />
         </figure>
       </section>
         
@@ -66,7 +66,7 @@ function InstructionsUploaderDexcom() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke Dexcomin lukija tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke Dexcomin vastaanotin tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
               </Fragment>
             }
             questionsAndAnswers = {
@@ -83,7 +83,7 @@ function InstructionsUploaderDexcom() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Dexcomin lukija uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Dexcomin vastaanotin uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
@@ -91,12 +91,11 @@ function InstructionsUploaderDexcom() {
                   <span>
                     <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
                     <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
-                    <p>2. Tarkista, että laite latautuu, kun se on kytketty kaapeliin - jos se ei lataudu, vastaanottimessa saattaa olla viallinen kaapeli tai viallinen USB-portti.</p>
-                    <p>3. Irrota laite USB-kaapelista ja kytke se takaisin. Odota, että vastaanotin vahvistaa, että se latautuu, ennen kuin napsautat uudelleen "Lähetä".</p>
-                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että vastaanotin vahvistaa latautumisen, ennen kuin napsautat uudelleen "Lähetä".</p>
+                    <p>2. Tarkista, että vastaanotin latautuu, kun se on kytketty kaapeliin. Jos se ei lataudu, kaapeli tai USB-portti saattaa olla viallinen.</p>
+                    <p>3. Irrota vastaanotin USB-kaapelista ja kytke se uudelleen. Odota, että vastaanotin vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että vastaanotin vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                     <p>5. Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.</p>
-                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
-                  </span>
+                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>                 </span>
                 </Fragment>
               }
             }
@@ -110,7 +109,7 @@ function InstructionsUploaderDexcom() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Aloitettuasi tiedonsiirron, "Lataa"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+                <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
               </Fragment>
             }
             questionsAndAnswers = {

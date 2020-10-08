@@ -155,13 +155,13 @@ function InstructionsUploader() {
               <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
             </li>
             <li>
-              Abbott FreeStyle Lite & Freedom Lite
+            <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite</Link>
             </li>
             <li>
-              Abbott FreeStyle Precision/Optium Neo
+            <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
             </li>
             <li>
-              Abbott Precision Xtra
+            <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
             </li>          
             <li>
               Animas
