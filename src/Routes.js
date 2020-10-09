@@ -19,8 +19,13 @@ import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
 import InstructionsUploaderAscensiaContour from './InstructionsUploaderAscensiaContour';
 import InstructionsUploaderAscensiaContourNextMeter from './InstructionsUploaderAscensiaContourNextMeter';
 import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
+import InstructionsUploaderCaresensBt from './InstructionsUploaderCaresensBt';
 import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
 import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
+import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVerio';
+import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
+import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
+import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Register from './Register';
@@ -139,8 +144,13 @@ function Routes() {
           <Route path="/ohjeet/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
           <Route path="/ohjeet/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
           <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
+          <Route path="/ohjeet/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
           <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
           <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
+          <Route path="/ohjeet/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
+          <Route path="/ohjeet/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
+          <Route path="/ohjeet/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
+          <Route path="/ohjeet/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />

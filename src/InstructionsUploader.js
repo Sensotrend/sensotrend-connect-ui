@@ -176,7 +176,7 @@ function InstructionsUploader() {
               <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
             </li>
             <li>
-              CareSens N Premier & Dual (Bletoothia käyttäen)
+              <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen)</Link>
             </li>
             <li>
               <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
@@ -191,16 +191,16 @@ function InstructionsUploader() {
               <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
             </li>
             <li>
-              OneTouch Verio & Verio Flex
+              <Link to="/ohjeet/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect</Link>
             </li>
             <li>
-              OneTouch VerioIQ
+              <Link to="/ohjeet/uploader-oneTouchVerioIQ">OneTouch VerioIQ</Link>
             </li>
             <li>
-              OneTouch UltraMini
+              <Link to="/ohjeet/uploader-oneTouchUltraMini">OneTouch UltraMini</Link>
             </li>
             <li>
-              OneTouch Ultra 2
+              <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
             </li>
             <li>
               Roche Accu-Chek Aviva Connect, Guide & Guide Me
