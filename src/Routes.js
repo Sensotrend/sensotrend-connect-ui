@@ -126,7 +126,7 @@ function Routes() {
       <article>
         <Switch>
           <Route path="/dashboard">
-            <RedirectExternal to="/dashboard-new/" />
+            <RedirectExternal to="/dashboard-new/agp" />
           </Route>
           <Route path="/sharing">
             <RedirectExternal to="/dashboard-new/sharing/" />
