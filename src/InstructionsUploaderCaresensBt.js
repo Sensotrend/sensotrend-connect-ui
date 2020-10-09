@@ -25,7 +25,7 @@ function InstructionsUploaderCaresensBt() {
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tässä sinulle ohjeet Caresens N Premier ja Caresens Dual verensokerimittarien tietojen purkamiseksi Bluetoothia käyttääen Omatietovarantoon!
+            Tässä sinulle ohjeet Caresens N Premier ja Caresens Dual verensokerimittarien tietojen purkamiseksi Bluetoothia käyttäen Omatietovarantoon!
           </p>
         </section>
 
@@ -59,11 +59,10 @@ function InstructionsUploaderCaresensBt() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-                Kun haluat ladata tietosi Omatietovarantoon, toimi alla olevien ohjeen mukaisesti.
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, toimi alla olevien ohjeen mukaisesti.
                 <p>1. Pidä verensokerimittarin S-painiketta painettuna, kunnes näytöllä lukee “SET”.</p>
-                <p>2. Paina oikeanpuoleista nuolinäppäin valitaksesi “YES” ja paina S-painiketta.</p>
-                <p>3. Paina oikeanpuoleista nuolinäppäin, kunnes näytöllä lukee bT PAIr.</p>
+                <p>2. Paina oikeanpuoleista nuolinäppäintä valitaksesi “YES” ja paina S-painiketta.</p>
+                <p>3. Paina oikeanpuoleista nuolinäppäintä, kunnes näytöllä lukee bT PAIr.</p>
                 <p>4. Paina S-painiketta - näytöllä pitäisi lukea "PIn".</p>
                 <p>5. Paina "Lähetä"-painiketta (1) Sensotrend Uploader -ohjelmassa.</p>
                 <p>6. Syötä mittarissa näkyvä PIN-koodi ja paina "OK".</p>

@@ -88,7 +88,8 @@ function InstructionsUploaderOneTouchVerio() {
                     <p>3. Irrota verensokerimittari USB-kaapelista ja kytke se uudelleen. Odota, että verensokerimittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                     <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että verensokerimittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                     <p>5. Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.</p>
-                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>                 </span>
+                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                  </span>
                 </Fragment>
               }
             }

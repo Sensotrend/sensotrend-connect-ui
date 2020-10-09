@@ -59,7 +59,7 @@ function InstructionsLinks() {
                     Insulet OmniPod
                   </li>
                   <li>
-                    Medtronic 523, 723, Veo or 530G (using Contour Next Link)
+                    <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo or 530G (using Contour Next Link)</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
@@ -77,10 +77,10 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
                   </li>
                   <li>
-                    Roche Accu-Chek Aviva Connect, Guide & Guide Me
+                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me</Link>
                   </li>
                   <li>
-                    Tandem
+                    <Link to="/ohjeet/uploader-tandem">Tandem</Link>
                   </li>
                   <li>
                     Trividia Health True Metrix
