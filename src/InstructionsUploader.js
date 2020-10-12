@@ -151,9 +151,9 @@ function InstructionsUploader() {
             questionsAndAnswers = {
               {
                 "Käyttämälleni laitteelle ei löydy ohjetta" :
-                <span>
-                  😊 Valitettavasti kaikille laitteille ei löydy vielä yksittäisiä ohjeita. Toistaiseksi voit katsoa esimerkkiä jo olemassa olevista ohjeista, ja soveltaa niitä omaan laitteeseesi, jos siitä on apua. Jos jäät asennuksessa jumiin, voit ottaa yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme.</a>
-                </span>
+                  <span>
+                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, mitä laitteilta meiltä vielä puuttuu!
+                  </span>
               }
             }
           />
