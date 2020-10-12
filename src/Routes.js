@@ -138,10 +138,10 @@ function Routes() {
       <article>
         <Switch>
           <Route path="/dashboard">
-            <RedirectExternal to="/dashboard-new/agp" />
+            <RedirectExternal to="/dashboard/agp" />
           </Route>
           <Route path="/sharing">
-            <RedirectExternal to="/dashboard-new/sharing/" />
+            <RedirectExternal to="/dashboard/sharing/" />
           </Route>
           <ProtectedRoute path="/connectKanta">
             <RedirectExternal
