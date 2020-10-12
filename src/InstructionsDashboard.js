@@ -1,4 +1,5 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
+import { useLocation } from "react-router-dom";
 
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
@@ -6,6 +7,13 @@ import dashboardDayViewImage from './images/dashboard-2.png';
 import './instructions.css';
 
 function InstructionsDashboard() {
+
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Fragment>
       <header>
