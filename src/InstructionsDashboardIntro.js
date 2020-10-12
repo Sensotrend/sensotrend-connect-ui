@@ -1,4 +1,5 @@
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
+import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -11,6 +12,13 @@ import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakami
 import './instructions.css';
 
 function InstructionsDashboardIntro() {
+  
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Fragment>
       <header>

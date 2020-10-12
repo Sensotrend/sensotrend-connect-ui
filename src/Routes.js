@@ -42,6 +42,7 @@ import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
 import VerifyEmail from './VerifyEmail';
 import Welcome from './Welcome';
+//import ScrollToTop from './ScrollToTop';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -109,6 +110,7 @@ function Routes() {
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
+      {/*<ScrollToTop />*/}
       <article>
         <Switch>
           <Route path="/dashboard">
