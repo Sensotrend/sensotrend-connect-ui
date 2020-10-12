@@ -33,61 +33,61 @@ function InstructionsLinks() {
                 <b>Laitekohtaiset ohjeet laitteen tietojen purkamiseen Omatietovarantoon</b>
                 <ul>
                   <li>
-                    <Link to="/ohjeet/uploader-libre">Abbott FreeStyle Libre</Link>
+                    <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
                   </li>
                   <li>
-                    Abbott FreeStyle Lite & Freedom Lite
+                    <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite</Link>
                   </li>
                   <li>
-                    Abbott FreeStyle Precision/Optium Neo
+                    <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
                   </li>
                   <li>
-                    Abbott Precision Xtra
+                    <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
                   </li>          
                   <li>
                     Animas
                   </li>
                   <li>
-                    Ascensia (Bayer) Contour Next
+                    <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
                   </li>
                   <li>
-                    Ascensia (Bayer) Contour Next EZ, Contour or Contour Link
+                    <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour or Contour Link</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
                   </li>
                   <li>
-                    CareSens N Premier & Dual (Bletoothia käyttäen)
+                    <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen)</Link>
                   </li>
                   <li>
-                    Dexcom
+                    <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
                   </li>
                   <li>
                     Insulet OmniPod
                   </li>
                   <li>
-                    Medtronic 523, 723, Veo or 530G (using Contour Next Link)
+                    <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo or 530G (using Contour Next Link)</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
                   </li>
                   <li>
-                    OneTouch Verio & Verio Flex
+                    <Link to="/ohjeet/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect</Link>
                   </li>
                   <li>
-                    OneTouch VerioIQ
+                    <Link to="/ohjeet/uploader-oneTouchVerioIQ">OneTouch VerioIQ</Link>
                   </li>
                   <li>
-                    OneTouch UltraMini
+                    <Link to="/ohjeet/uploader-oneTouchUltraMini">OneTouch UltraMini</Link>
                   </li>
                   <li>
-                    OneTouch Ultra 2
+                    <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
                   </li>
                   <li>
-                    Roche Accu-Chek Aviva Connect, Guide & Guide Me
+                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me</Link>
                   </li>
                   <li>
-                    Tandem
+                    <Link to="/ohjeet/uploader-tandem">Tandem</Link>
                   </li>
                   <li>
                     Trividia Health True Metrix

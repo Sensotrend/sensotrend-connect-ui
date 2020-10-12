@@ -61,8 +61,8 @@ function InstructionsUploaderMedtronic6xG() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-                <p>Jos insuliinipumppusi ei ole yhdistetty Contour Next Link 2.4 -mittariin, varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat tallentaa insuliinipumppusi sisältämät tiedot Omatietovatantoon, kytke ensin Contour Next Link 2.4 -mittarisi tietokoneesi USB-porttiin ja toimi sen jälkeen seuraavien vaihtoehtojen mukaan.
+                <p><b>Vaihtoehto A:</b> Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -85,11 +85,19 @@ function InstructionsUploaderMedtronic6xG() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
                   </figure>
+                  <span>
+                    <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
+                    <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
+                    <p>2. Tarkista, että Contour Next Link 2.4 -mittari latautuu, kun se on kytketty USB-porttiin. Jos se ei lataudu, USB-portti saattaa olla viallinen.</p>
+                    <p>3. Irrota Contour Next Link 2.4 -mittari USB-portista ja kytke se uudelleen. Odota, että Contour Next Link 2.4 -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että Contour Next Link 2.4 -mittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                  </span>
                 </Fragment>
               }
             }
@@ -103,7 +111,7 @@ function InstructionsUploaderMedtronic6xG() {
           <InstructionBlock
             instructionText = {
               <Fragment>                
-                <p>Jos insuliinipumppusi on yhdistetty Contour Next Link 2.4 -mittariin, varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
+                <p><b>Vaihtoehto B:</b> Insuliinipumppusi ON YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
               </Fragment>
             }
             questionsAndAnswers = {

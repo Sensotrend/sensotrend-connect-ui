@@ -12,9 +12,23 @@ import Instructions from './Instructions';
 import InstructionsUploader from './InstructionsUploader';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
+import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
+import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
+import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
+import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
+import InstructionsUploaderAscensiaContour from './InstructionsUploaderAscensiaContour';
+import InstructionsUploaderAscensiaContourNextMeter from './InstructionsUploaderAscensiaContourNextMeter';
 import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
-import InstructionsUploaderLibre from './InstructionsUploaderLibre';
+import InstructionsUploaderCaresensBt from './InstructionsUploaderCaresensBt';
+import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
+import InstructionsUploaderMedtronic from './InstructionsUploaderMedtronic';
 import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
+import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVerio';
+import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
+import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
+import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
+import InstructionsUploaderRoche from './InstructionsUploaderRoche';
+import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Register from './Register';
@@ -128,9 +142,23 @@ function Routes() {
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/ohjeet/linkit" component={InstructionsLinks} />
+          <Route path="/ohjeet/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
+          <Route path="/ohjeet/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
+          <Route path="/ohjeet/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
+          <Route path="/ohjeet/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
+          <Route path="/ohjeet/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
+          <Route path="/ohjeet/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
           <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
-          <Route path="/ohjeet/uploader-libre" component={InstructionsUploaderLibre} />
+          <Route path="/ohjeet/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
+          <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
+          <Route path="/ohjeet/uploader-medtronic" component={InstructionsUploaderMedtronic} />
           <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
+          <Route path="/ohjeet/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
+          <Route path="/ohjeet/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
+          <Route path="/ohjeet/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
+          <Route path="/ohjeet/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
+          <Route path="/ohjeet/uploader-roche" component={InstructionsUploaderRoche} />
+          <Route path="/ohjeet/uploader-tandem" component={InstructionsUploaderTandem} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />

@@ -1,38 +1,32 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
-import uploaderSendDeviceImage from './images/uploader-libre-2.png';
-import uploaderUploadingImage from './images/uploader-libre-3.png';
-import uploaderFinishImage from './images/uploader-libre-4.png';
-import uploaderChooseDevicesImage from './images/uploader-libre-problem-1.png';
-import uploaderTryAgainImage from './images/uploader-libre-problem-2.png';
+import uploaderSendDeviceImage from './images/uploader-ascensiaContour-2.png';
+import uploaderUploadingImage from './images/uploader-ascensiaContour-3.png';
+import uploaderFinishImage from './images/uploader-ascensiaContour-4.png';
+import uploaderChooseDevicesImage from './images/uploader-ascensiaContour-problem-1.png';
+import uploaderTryAgainImage from './images/uploader-ascensiaContour-problem-2.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 
 import './instructions.css';
 
-function InstructionsUploaderLibre() {  
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
+function InstructionsUploaderAscensiaContour() {
   return (
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - Abbott Freestyle Libre</h3>
+        <h3>Sensotrend Uploader - Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link</h3>
       </header>
       <main id="instructions">
         
       <section>
+        <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContourNextMeter">täältä</Link>.</p>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tässä sinulle ohjeet Abbott FreeStyle Libren lukijan tietojen purkamiseksi Omatietovarantoon!
+            Tässä sinulle ohjeet Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
 
@@ -66,15 +60,15 @@ function InstructionsUploaderLibre() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke FreeStyle Libren lukija tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).
               </Fragment>
             }
             questionsAndAnswers = {
               {
-                "Abbott FreeStyle Libre ei näy Sensotrend Uploader -sovellusikkunassa." :
+                "Ascensia (Bayer) Contour Next EZ, Contour or Contour Link ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Abbott FreeStyle Libre (2) ja painamalla “Valmis”-painiketta (3).
+                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Ascensia (Bayer) Contour Next EZ, Contour or Contour Link (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -83,11 +77,19 @@ function InstructionsUploaderLibre() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä FreeStyle Libren lukija uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
                   </figure>
+                  <span>
+                    <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
+                    <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
+                    <p>2. Tarkista, että verensokerimittari latautuu, kun se on kytketty kaapeliin. Jos se ei lataudu, kaapeli tai USB-portti saattaa olla viallinen.</p>
+                    <p>3. Irrota verensokerimittari USB-kaapelista ja kytke se uudelleen. Odota, että verensokerimittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että verensokerimittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                  </span>
                 </Fragment>
               }
             }
@@ -101,7 +103,7 @@ function InstructionsUploaderLibre() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Aloitettuasi tiedonsiirron, "Lataa"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+                <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -160,4 +162,4 @@ function InstructionsUploaderLibre() {
   );
 }
 
-export default InstructionsUploaderLibre;
+export default InstructionsUploaderAscensiaContour;

@@ -59,7 +59,7 @@ function InstructionsUploaderCaresens() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke Caresens verensokerimittarisi lukija tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke Caresens verensokerimittarisi tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta
               </Fragment>
             }
             questionsAndAnswers = {
@@ -94,7 +94,7 @@ function InstructionsUploaderCaresens() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Aloitettuasi tiedonsiirron, "Lataa"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+                <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
               </Fragment>
             }
             questionsAndAnswers = {
