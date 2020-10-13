@@ -63,7 +63,7 @@ function InstructionsUploaderMedtronic() {
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-                <p>Valitsemalla luettelosta Medtronic 523, 723, Veo tai 530G (1) ja painamalla “Valmis”-painiketta (2).</p>
+                <p>Valitse luettelosta Medtronic 523, 723, Veo tai 530G (1) ja paina “Valmis”-painiketta (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {

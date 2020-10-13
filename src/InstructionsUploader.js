@@ -152,7 +152,7 @@ function InstructionsUploader() {
               {
                 "Käyttämälleni laitteelle ei löydy ohjetta" :
                   <span>
-                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, mitä laitteilta meiltä vielä puuttuu!
+                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                   </span>
               }
             }

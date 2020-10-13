@@ -20,14 +20,14 @@ function InstructionsUploaderCaresens() {
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - Caresens N Premier & Dual</h3>
+        <h3>Sensotrend Uploader - CareSens N Premier & Dual</h3>
       </header>
       <main id="instructions">
         
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tässä sinulle ohjeet Caresens N Premier ja Caresens Dual verensokerimittarien tietojen purkamiseksi Omatietovarantoon!
+            Tässä sinulle ohjeet CareSens N Premier ja CareSens Dual verensokerimittarien tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
 
@@ -63,12 +63,12 @@ function InstructionsUploaderCaresens() {
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-                <p>Valitsemalla luettelosta Caresens N Premier & Dual (1) ja painamalla “Valmis”-painiketta (2).</p>
+                <p>Valitse luettelosta CareSens N Premier & Dual (1) ja paina “Valmis”-painiketta (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
               {
-                "Caresens N Premier & Dual ei löydy luettelosta" :
+                "CareSens N Premier & Dual ei löydy luettelosta" :
                   <Fragment>
                     <span>
                       😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
@@ -90,15 +90,15 @@ function InstructionsUploaderCaresens() {
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-                <p>Kun haluat ladata tietosi Omatietovarantoon, kytke Caresens verensokerimittarisi tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta</p>
+                <p>Kun haluat ladata tietosi Omatietovarantoon, kytke CareSens verensokerimittarisi tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta</p>
               </Fragment>
             }
             questionsAndAnswers = {
               {
-                "Caresens N Premier & Dual ei näy Sensotrend Uploader -sovellusikkunassa." :
+                "CareSens N Premier & Dual ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Caresens N Premier & Dual (2) ja painamalla “Valmis”-painiketta (3).
+                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -107,7 +107,7 @@ function InstructionsUploaderCaresens() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Caresens verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />

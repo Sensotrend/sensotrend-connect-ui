@@ -63,7 +63,7 @@ function InstructionsUploaderOneTouchVerioIQ() {
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-                <p>Valitsemalla luettelosta OneTouch Verio IQ (1) ja painamalla “Valmis”-painiketta (2).</p>
+                <p>Valitse luettelosta OneTouch VerioIQ (1) ja paina “Valmis”-painiketta (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -98,7 +98,7 @@ function InstructionsUploaderOneTouchVerioIQ() {
                 "OneTouch Verio IQ ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta OneTouch Verio IQ (2) ja painamalla “Valmis”-painiketta (3).
+                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta OneTouch VerioIQ (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />

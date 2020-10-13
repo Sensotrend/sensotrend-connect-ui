@@ -63,7 +63,7 @@ function InstructionsUploaderOneTouchVerio() {
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-                <p>Valitsemalla luettelosta OneTouch Verio, Verio Flex ja Verio Reflect (1) ja painamalla “Valmis”-painiketta (2).</p>
+                <p>Valitse luettelosta OneTouch Verio, Verio Flex ja Verio Reflect (1) ja paina “Valmis”-painiketta (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {

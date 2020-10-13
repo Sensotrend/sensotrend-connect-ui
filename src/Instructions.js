@@ -55,7 +55,7 @@ function Instructions() {
                 "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
                   "😊 Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.",
                 "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
+                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
               }
             }
           />
