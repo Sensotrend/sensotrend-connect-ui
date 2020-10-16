@@ -1,79 +1,247 @@
 import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+
 import UserSettingsContext from './UserSettingsContext';
+import './form.css'
 
 const glucometers = [
   {
     id: 'a',
-    name: 'nPop',
-    title: 'CareSens N POP (i-Sens)',
+    name: 'accuckekAvivaConnect',
+    title: 'Accu-Chek Aviva Connect (Roche)',
   },
   {
     id: 'b',
+    name: 'accuchekGuide',
+    title: 'Accu-Chek Guide (Roche)',
+  },
+  {
+    id: 'c',
+    name: 'accuchekGuideMe',
+    title: 'Accu-Chek Guide Me (Roche)',
+  },
+  {
+    id: 'd',
     name: 'contourNext',
-    title: 'Contour NEXT (Ascensia)',
+    title: 'Contour Next (Ascensia / Bayer)',
+  },
+  {
+    id: 'e',
+    name: 'contourNextLink',
+    title: 'Contour Next Link (Ascensia / Bayer)',
+  },
+  {
+    id: 'f',
+    name: 'contourNextLink24',
+    title: 'Contour Next Link 2.4 (Ascensia / Bayer)',
+  },
+  {
+    id: 'g',
+    name: 'contourNextOne',
+    title: 'Contour Next One (Ascensia / Bayer)',
+  },
+  {
+    id: 'h',
+    name: 'contourNextUsb',
+    title: 'Contour Next USB (Ascensia / Bayer)',
+  },
+  {
+    id: 'i',
+    name: 'contourUsb',
+    title: 'Contour USB (Ascensia / Bayer)',
+  },
+  {
+    id: 'j',
+    name: 'caresensDualBle',
+    title: 'CareSens Dual BLE (iSens)',
+  },
+  {
+    id: 'k',
+    name: 'caresensNPop',
+    title: 'CareSens N POP (iSens)',
+  },
+  {
+    id: 'l',
+    name: 'caresensNPremierBle',
+    title: 'CareSens N Premier BLE (iSens)',
+  },
+  {
+    id: 'm',
+    name: 'freestyleFreedomLite',
+    title: 'Freestyle Freedom Lite (Abbott)',
+  },
+  {
+    id: 'n',
+    name: 'freestyleLite',
+    title: 'Freestyle Lite (Abbott)',
+  },
+  {
+    id: 'o',
+    name: 'OnetouchUltra2',
+    title: 'OneTouch Ultra 2 (Lifescan)',
+  },
+  {
+    id: 'p',
+    name: 'OnetouchUltraMini',
+    title: 'OneTouch UltraMini (Lifescan)',
+  },
+  {
+    id: 'q',
+    name: 'OnetouchVerio',
+    title: 'OneTouch Verio (Lifescan)',
+  },
+  {
+    id: 'r',
+    name: 'OnetouchVerioFlex',
+    title: 'OneTouch Verio Flex (Lifescan)',
+  },
+  {
+    id: 's',
+    name: 'OnetouchVerioIq',
+    title: 'OneTouch Verio IQ (Lifescan)',
+  },
+  {
+    id: 't',
+    name: 'precisionXtra',
+    title: 'Precision Xtra (Abbott)',
   },
 ];
 
 const cgms = [
   {
     id: 1,
-    name: 'libre',
-    title: 'Freestyle Libre (Abbott)',
+    name: 'dexcomG4',
+    title: 'Dexcom G4',
   },
   {
     id: 2,
-    name: 'dexcom',
-    title: 'Dexcom',
+    name: 'dexcomG5',
+    title: 'Dexcom G5',
   },
   {
     id: 3,
-    name: 'guardian',
-    title: 'Guardian Connect (Medtronic)',
+    name: 'dexcomG6',
+    title: 'Dexcom G6',
   },
   {
     id: 4,
     name: 'eversense',
-    title: 'Eversense',
+    title: 'Eversense (Senseonics)',
+  },
+  {
+    id: 5,
+    name: 'freestyleLibre',
+    title: 'Freestyle Libre (Abbott)',
+  },
+  {
+    id: 6,
+    name: 'freestyleLibrePro',
+    title: 'Freestyle Libre Pro (Abbott)',
+  },
+  {
+    id: 7,
+    name: 'guardianConnect',
+    title: 'Guardian Connect (Medtronic)',
   },
 ];
 
 const pumps = [
   {
     id: 'A',
-    name: 'combo',
+    name: 'accuchekCombo',
     title: 'Accu-Chek Spirit Combo (Roche)',
   },
   {
     id: 'B',
-    name: 'insight',
+    name: 'accuchekInsight',
     title: 'Accu-Chek Insight (Roche)',
   },
   {
     id: 'C',
-    name: 'solo',
+    name: 'accuchekSolo',
     title: 'Accu-Chek Solo (Roche)',
   },
   {
     id: 'D',
-    name: '640g',
-    title: 'Minimed 640G (Medtronic)',
+    name: 'animasPing',
+    title: 'Animas Ping',
   },
   {
     id: 'E',
+    name: 'animasVibe',
+    title: 'Animas Vibe',
+  },
+  {
+    id: 'F',
+    name: 'minimed523',
+    title: 'Minimed 523 (Medtronic)',
+  },
+  {
+    id: 'G',
+    name: 'minimed530G',
+    title: 'Minimed 530G (Medtronic)',
+  },
+  {
+    id: 'H',
+    name: 'minimed554',
+    title: 'Minimed 554 (Medtronic)',
+  },
+  {
+    id: 'I',
+    name: 'minimed640G',
+    title: 'Minimed 640G (Medtronic)',
+  },
+  {
+    id: 'J',
     name: '670g',
     title: 'Minimed 670G (Medtronic)',
   },
   {
-    id: 'F',
-    name: '780g',
+    id: 'K',
+    name: 'minimed723',
+    title: 'Minimed 723 (Medtronic)',
+  },
+  {
+    id: 'L',
+    name: 'minimed754',
+    title: 'Minimed 754 (Medtronic)',
+  },
+  {
+    id: 'M',
+    name: 'minimed780G',
     title: 'Minimed 780G (Medtronic)',
   },
   {
-    id: 'G',
+    id: 'N',
     name: 'omnipod',
     title: 'Omnipod (Insulet)',
   },
+  {
+    id: 'O',
+    name: 'omnipodDash',
+    title: 'Omnipod DASH (Insulet)',
+  },
+  {
+    id: 'P',
+    name: 'tFlex',
+    title: 't:flex (Tandem)',
+  },
+  {
+    id: 'Q',
+    name: 'tSlim',
+    title: 't:slim (Tandem)',
+  },
+  {
+    id: 'R',
+    name: 'tSlimG4',
+    title: 't:slim G4 (Tandem)',
+  },
+  {
+    id: 'S',
+    name: 'tSlimX2',
+    title: 't:slim X2 (Tandem)',
+  },
+  
 ];
 
 const services = [
@@ -174,7 +342,7 @@ function Downloads() {
       selectedDevices: devices,
     });
     setProcessing(false);
-    history.push(devices ? '/sovellukset' : '/tulevaisuus');
+    history.push(devices ? '/uploaders' : '/coming');
   }
 
   return (
@@ -188,8 +356,10 @@ function Downloads() {
         <div className="input">
           <input
             id="search"
+            className={(search) ? 'has-content' : ''}
             type="search"
             value={search}
+            autoFocus
             onChange={(event) => setSearch(event.target.value.toLowerCase())}
           />
           <label htmlFor="search">Etsi</label>

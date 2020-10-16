@@ -20,7 +20,7 @@ function ConnectKantaPHR() {
         <p>
           Saat Omatietovarannon käyttöösi Omakanta-palvelussa.
         </p>
-        <CallToAction action="/connectKanta">
+        <CallToAction action="/omakanta">
           Siirry Omakantaan!
         </CallToAction>
       </main>

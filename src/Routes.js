@@ -3,14 +3,15 @@ import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-d
 
 import { API, defaultRequestConfig, handleError } from './api';
 import Connected from './Connected';
+import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
-import Downloads from './Downloads';
+import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
-import InstructionsUploader from './InstructionsUploader';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
+import InstructionsUploader from './InstructionsUploader';
 import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
 import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
@@ -28,6 +29,7 @@ import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUl
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Registered from './Registered';
+import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
@@ -36,7 +38,27 @@ const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
 const noUser = {};
 
+// Check whether we're just running in dev mode.
+// In that case, don't try to redirect...
+const dev = !!document.location.origin.indexOf(':3000') > 0;
+
 function RedirectExternal({ to }) {
+  if (dev) {
+    const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
+    const redirect = decodeURIComponent(redirectMatch[2]);
+    if (redirect) {
+      console.log('Redirecting', { redirect });
+      document.location = redirect;
+      return null;
+
+      /*
+
+      return (
+        <Redirect to={redirect} />
+      );
+      */
+    }
+  }
   if (navigator.userAgent !== 'ReactSnap') {
     console.log('Redirecting', { to });
     document.location.replace(to.pathname || to);
@@ -115,7 +137,7 @@ function Routes() {
       <Route
         {...rest}
         render={({ location }) =>
-          user !== noUser
+          ((user !== noUser) || dev)
            ? (
             children
           ) : (
@@ -137,38 +159,52 @@ function Routes() {
     <Router basename={base} forceRefresh={!supportsHistory}>
       <article>
         <Switch>
+          <Route path="/signin">
+            <RedirectExternal
+              to={`/signin?redirect=${
+                encodeURIComponent(
+                  `${
+                    document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                  }/registered`
+                )
+              }`}
+          />
+          </Route>
           <Route path="/dashboard">
             <RedirectExternal to="/dashboard/agp" />
           </Route>
           <Route path="/sharing">
             <RedirectExternal to="/dashboard/sharing/" />
           </Route>
-          <ProtectedRoute path="/connectKanta">
+          <ProtectedRoute path="/omakanta">
             <RedirectExternal
               to={`${document.location.origin
-                }/api/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href.substring(
-                  0,
-                  document.location.href.lastIndexOf('/'),
-                )
-                  }/liitetty`)
+                }/api/authenticate/omakanta?redirect=${
+                  encodeURIComponent(
+                    `${
+                      document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                    }/connected`
+                  )
                 }`}
             />
           </ProtectedRoute>
-          <Route path="/tervetuloa" component={Welcome} />
-          <ProtectedRoute path="/valmis">
+          <Route path="/welcome" component={Welcome} />
+          <ProtectedRoute path="/registered">
             <Registered />
           </ProtectedRoute>
-          <ProtectedRoute path="/omatietovaranto">
+          <ProtectedRoute path="/kanta">
             <ConnectKantaPHR />
           </ProtectedRoute> 
-          <ProtectedRoute path="/liitetty">
+          <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
-          <Route path="/lataukset" component={Downloads} />
-          <Route path="/sovellukset" component={Uploaders} />
-          <Route path="/tulevaisuus" component={Connected} />
-          <Route path="/ehdot" component={Eula} />
-          <Route path="/yksityisyys" component={Privacy} />
+          <Route path="/devices" component={Devices} />
+          <Route path="/uploaders" component={Uploaders} />
+          <Route path="/uploader" component={Uploader} />
+          <Route path="/download/:os" component={Download} />
+          <Route path="/coming" component={Connected} />
+          <Route path="/eula" component={Eula} />
+          <Route path="/privacy" component={Privacy} />
           <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
@@ -192,13 +228,13 @@ function Routes() {
             <Redirect to="/ohjeet/sensotrend-connect" />
           </Route>
           <Route path="/api">
-            <Redirect to="/liitetty" />
+            <Redirect to="/connected" />
           </Route>
           <Route path="/signin">
-            <Redirect to="/tervetuloa" />
+            <Redirect to="/connected" />
           </Route>
           <Route path="/">
-            <Redirect to="/tervetuloa" />
+            <Redirect to="/welcome" />
           </Route>
         </Switch>
       </article>

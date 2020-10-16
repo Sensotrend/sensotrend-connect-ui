@@ -11,7 +11,7 @@ function Registered() {
       </header>
       <main>
         <p>Käyttäjätunnuksesi on nyt rekisteröity.</p>
-        <CallToAction action="/omatietovaranto">
+        <CallToAction action="/kanta">
           Eteenpäin!
         </CallToAction>
       </main>
