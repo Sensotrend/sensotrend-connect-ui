@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
+import uploaderSelectDeviceImage from './images/uploader-caresensBt-1.png';
 import uploaderSendDeviceImage from './images/uploader-caresensBt-2.png';
 import uploaderUploadingImage from './images/uploader-caresensBt-3.png';
 import uploaderFinishImage from './images/uploader-caresensBt-4.png';
 import uploaderChooseDevicesImage from './images/uploader-caresensBt-problem-1.png';
 import uploaderTryAgainImage from './images/uploader-caresensBt-problem-2.png';
+import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 
@@ -18,14 +20,14 @@ function InstructionsUploaderCaresensBt() {
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - Caresens N Premier & Dual (Bluetoothia käyttääen)</h3>
+        <h3>Sensotrend Uploader - CareSens N Premier & Dual (Bluetoothia käyttääen)</h3>
       </header>
       <main id="instructions">
         
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">🤗</span>
-            Tässä sinulle ohjeet Caresens N Premier ja Caresens Dual verensokerimittarien tietojen purkamiseksi Bluetoothia käyttääen Omatietovarantoon!
+            Tässä sinulle ohjeet CareSens N Premier ja CareSens Dual verensokerimittarien tietojen purkamiseksi Bluetoothia käyttäen Omatietovarantoon!
           </p>
         </section>
 
@@ -33,7 +35,8 @@ function InstructionsUploaderCaresensBt() {
          <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader -sovellus avaa sinulle kirjautumissivun.</h4> Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.
+                <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
+                <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -50,20 +53,46 @@ function InstructionsUploaderCaresensBt() {
               }
             }
           />
-        <figure>
-          <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
-        </figure>
+          <figure>
+            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+          </figure>
+        </section>
+
+        <section>
+         <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
+                <p>Valitse luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (1) ja paina “Valmis”-painiketta (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "CareSens N Premier & Dual (Bluetoothia käyttäen) ei löydy luettelosta" :
+                  <Fragment>
+                    <span>
+                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                    </span>
+                    <figure>
+                      <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+          </figure>
         </section>
         
         <section>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-                Kun haluat ladata tietosi Omatietovarantoon, toimi alla olevien ohjeen mukaisesti.
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, toimi alla olevien ohjeen mukaisesti.
                 <p>1. Pidä verensokerimittarin S-painiketta painettuna, kunnes näytöllä lukee “SET”.</p>
-                <p>2. Paina oikeanpuoleista nuolinäppäin valitaksesi “YES” ja paina S-painiketta.</p>
-                <p>3. Paina oikeanpuoleista nuolinäppäin, kunnes näytöllä lukee bT PAIr.</p>
+                <p>2. Paina oikeanpuoleista nuolinäppäintä valitaksesi “YES” ja paina S-painiketta.</p>
+                <p>3. Paina oikeanpuoleista nuolinäppäintä, kunnes näytöllä lukee bT PAIr.</p>
                 <p>4. Paina S-painiketta - näytöllä pitäisi lukea "PIn".</p>
                 <p>5. Paina "Lähetä"-painiketta (1) Sensotrend Uploader -ohjelmassa.</p>
                 <p>6. Syötä mittarissa näkyvä PIN-koodi ja paina "OK".</p>
@@ -71,10 +100,10 @@ function InstructionsUploaderCaresensBt() {
             }
             questionsAndAnswers = {
               {
-                "Caresens N Premier & Dual ei näy Sensotrend Uploader -sovellusikkunassa." :
+                "CareSens N Premier & Dual (Bluetoothia käyttäen) ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Caresens N Premier & Dual (2) ja painamalla “Valmis”-painiketta (3).
+                      😊 Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -83,7 +112,7 @@ function InstructionsUploaderCaresensBt() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Varmista, että tietokoneesi Bluetooth yhteys on päällä. Yhdistä sen jälkeen Caresens verensokerimittarisi uudelleen tietokoneeseesi ja paina “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Varmista, että tietokoneesi Bluetooth yhteys on päällä. Yhdistä sen jälkeen CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
@@ -123,7 +152,8 @@ function InstructionsUploaderCaresensBt() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).
+                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
+                <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {

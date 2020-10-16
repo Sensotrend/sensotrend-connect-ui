@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
-import uploaderSendDeviceImage1 from './images/uploader-medtronic6xG-1.png';
-import uploaderSendDeviceImage2 from './images/uploader-medtronic6xG-2.png';
+import uploaderSelectDeviceImage from './images/uploader-medtronic6xG-1.png';
+import uploaderSendDeviceImage1 from './images/uploader-medtronic6xG-2-1.png';
+import uploaderSendDeviceImage2 from './images/uploader-medtronic6xG-2-2.png';
 import uploaderUploadingImage from './images/uploader-medtronic6xG-3.png';
 import uploaderFinishImage from './images/uploader-medtronic6xG-4.png';
 import uploaderChooseDevicesImage from './images/uploader-medtronic6xG-problem-1.png';
 import uploaderTryAgainImage from './images/uploader-medtronic6xG-problem-2.png';
+import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import medtronic6xG from './images/medtronic6xG.png';
@@ -35,7 +37,8 @@ function InstructionsUploaderMedtronic6xG() {
          <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader -sovellus avaa sinulle kirjautumissivun.</h4> Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.
+                <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
+                <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -52,9 +55,36 @@ function InstructionsUploaderMedtronic6xG() {
               }
             }
           />
-        <figure>
-          <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
-        </figure>
+          <figure>
+            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+          </figure>
+        </section>
+
+        <section>
+         <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
+                <p>Valitse luettelosta Medtronic 630G, 640G, 670G (1) ja paina “Valmis”-painiketta (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Medtronic 630G, 640G, 670G ei löydy luettelosta" :
+                  <Fragment>
+                    <span>
+                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                    </span>
+                    <figure>
+                      <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+          </figure>
         </section>
         
         <section>
@@ -62,6 +92,7 @@ function InstructionsUploaderMedtronic6xG() {
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
+                <p>Kun haluat tallentaa insuliinipumppusi sisältämät tiedot Omatietovatantoon, kytke ensin Contour Next Link 2.4 -mittarisi tietokoneesi USB-porttiin ja toimi sen jälkeen seuraavien vaihtoehtojen mukaan.</p>
                 <p><b>Vaihtoehto A:</b> Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
               </Fragment>
             }
@@ -85,11 +116,19 @@ function InstructionsUploaderMedtronic6xG() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
                   </figure>
+                  <span>
+                    <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
+                    <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
+                    <p>2. Tarkista, että Contour Next Link 2.4 -mittari latautuu, kun se on kytketty USB-porttiin. Jos se ei lataudu, USB-portti saattaa olla viallinen.</p>
+                    <p>3. Irrota Contour Next Link 2.4 -mittari USB-portista ja kytke se uudelleen. Odota, että Contour Next Link 2.4 -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että Contour Next Link 2.4 -mittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                  </span>
                 </Fragment>
               }
             }
@@ -181,7 +220,8 @@ function InstructionsUploaderMedtronic6xG() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).
+                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
+                <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {

@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
+import uploaderSelectDeviceImage from './images/uploader-abbottLite-1.png';
 import uploaderSendDeviceImage from './images/uploader-abbottLite-2.png';
 import uploaderUploadingImage from './images/uploader-abbottLite-3.png';
 import uploaderFinishImage from './images/uploader-abbottLite-4.png';
 import uploaderChooseDevicesImage from './images/uploader-abbottLite-problem-1.png';
 import uploaderTryAgainImage from './images/uploader-abbottLite-problem-2.png';
+import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 
@@ -33,7 +35,8 @@ function InstructionsUploaderAbbottLite() {
          <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader -sovellus avaa sinulle kirjautumissivun.</h4> Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.
+                <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
+                <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -50,16 +53,44 @@ function InstructionsUploaderAbbottLite() {
               }
             }
           />
-        <figure>
-          <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
-        </figure>
+          <figure>
+            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+          </figure>
+        </section>
+
+        <section>
+         <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
+                <p>Valitse luettelosta Abbott FreeStyle Lite & Freedom Lite (1) ja paina “Valmis”-painiketta (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Abbott FreeStyle Lite & Freedom Lite ei löydy luettelosta" :
+                  <Fragment>
+                    <span>
+                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                    </span>
+                    <figure>
+                      <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+          </figure>
         </section>
         
         <section>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).
+                <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
+                <p>Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -123,7 +154,8 @@ function InstructionsUploaderAbbottLite() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).
+                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
+                <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {

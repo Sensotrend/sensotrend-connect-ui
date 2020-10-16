@@ -16,16 +16,24 @@ import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
 import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
 import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
+import InstructionsUploaderAnimas from './InstructionsUploaderAnimas';
 import InstructionsUploaderAscensiaContour from './InstructionsUploaderAscensiaContour';
 import InstructionsUploaderAscensiaContourNextMeter from './InstructionsUploaderAscensiaContourNextMeter';
 import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
 import InstructionsUploaderCaresensBt from './InstructionsUploaderCaresensBt';
 import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
+import InstructionsUploaderInsuletOmnipod from './InstructionsUploaderInsuletOmnipod';
+import InstructionsUploaderInsuletOmnipodDASH from './InstructionsUploaderInsuletOmnipodDASH';
+import InstructionsUploaderMedtronic from './InstructionsUploaderMedtronic';
 import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
 import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVerio';
 import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
 import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
 import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
+import InstructionsUploaderRoche from './InstructionsUploaderRoche';
+import InstructionsUploaderTandem from './InstructionsUploaderTandem';
+import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
+import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Registered from './Registered';
@@ -33,6 +41,7 @@ import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
+//import ScrollToTop from './ScrollToTop';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -157,6 +166,7 @@ function Routes() {
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
+      {/*<ScrollToTop />*/}
       <article>
         <Switch>
           <Route path="/signin">
@@ -213,16 +223,24 @@ function Routes() {
           <Route path="/ohjeet/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
           <Route path="/ohjeet/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
           <Route path="/ohjeet/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
+          <Route path="/ohjeet/uploader-animas" component={InstructionsUploaderAnimas} />
           <Route path="/ohjeet/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
           <Route path="/ohjeet/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
           <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
           <Route path="/ohjeet/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
           <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
+          <Route path="/ohjeet/uploader-insuletOmnipod" component={InstructionsUploaderInsuletOmnipod} />
+          <Route path="/ohjeet/uploader-insuletOmnipodDASH" component={InstructionsUploaderInsuletOmnipodDASH} />
+          <Route path="/ohjeet/uploader-medtronic" component={InstructionsUploaderMedtronic} />
           <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
           <Route path="/ohjeet/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
           <Route path="/ohjeet/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
           <Route path="/ohjeet/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
           <Route path="/ohjeet/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
+          <Route path="/ohjeet/uploader-roche" component={InstructionsUploaderRoche} />
+          <Route path="/ohjeet/uploader-tandem" component={InstructionsUploaderTandem} />
+          <Route path="/ohjeet/uploader-trivia" component={InstructionsUploaderTrividia} />
+          <Route path="/ohjeet/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />

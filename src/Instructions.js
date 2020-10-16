@@ -1,4 +1,5 @@
-import React, { Fragment, Children } from 'react';
+import React, { Fragment, Children, useEffect } from 'react';
+import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -12,6 +13,13 @@ import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksym
 import './instructions.css';
 
 function Instructions() {
+  
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  
   return (
     <Fragment>
       <header>
@@ -47,7 +55,7 @@ function Instructions() {
                 "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
                   "😊 Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.",
                 "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
+                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
               }
             }
           />

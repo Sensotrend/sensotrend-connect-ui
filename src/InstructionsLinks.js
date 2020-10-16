@@ -1,11 +1,18 @@
-import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
+import React, { Fragment, useEffect } from 'react';
+import { Link, useLocation } from "react-router-dom";
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 function InstructionsLinks() {
-  return (
+
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  
+  return (  
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
@@ -38,13 +45,13 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
                   </li>          
                   <li>
-                    Animas
+                  <Link to="/ohjeet/uploader-animas">Animas</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour or Contour Link</Link>
+                    <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
@@ -56,10 +63,13 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
                   </li>
                   <li>
-                    Insulet OmniPod
+                    <Link to="/ohjeet/uploader-insuletOmnipod">Insulet OmniPod</Link>
                   </li>
                   <li>
-                    Medtronic 523, 723, Veo or 530G (using Contour Next Link)
+                    <Link to="/ohjeet/uploader-insuletOmnipodDASH">Insulet OmniPod DASH</Link>
+                  </li>
+                  <li>
+                    <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link)</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
@@ -77,13 +87,16 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
                   </li>
                   <li>
-                    Roche Accu-Chek Aviva Connect, Guide & Guide Me
+                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me</Link>
                   </li>
                   <li>
-                    Tandem
+                    <Link to="/ohjeet/uploader-tandem">Tandem</Link>
                   </li>
                   <li>
-                    Trividia Health True Metrix
+                    <Link to="/ohjeet/uploader-trivia">Trividia Health True Metrix ja True Metrix Air</Link>
+                  </li>
+                  <li>
+                    <Link to="/ohjeet/uploader-triviaGo">Trividia Health True Metrix Go</Link>
                   </li>
                 </ul>
               </Fragment>
@@ -92,7 +105,7 @@ function InstructionsLinks() {
               {
                 "Käyttämälleni laitteelle ei löydy ohjetta" :
                   <span>
-                    😊 Valitettavasti kaikille laitteille ei löydy vielä yksittäisiä ohjeita. Toistaiseksi voit katsoa esimerkkiä jo olemassa olevista ohjeista, ja soveltaa niitä omaan laitteeseesi, jos siitä on apua. Jos jäät asennuksessa jumiin, voit ottaa yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme.</a>
+                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                   </span>
               }
             }
