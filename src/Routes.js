@@ -37,11 +37,11 @@ import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
 import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Registered from './Registered';
+import ScrollToTop from './ScrollToTop';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
-//import ScrollToTop from './ScrollToTop';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -166,7 +166,6 @@ function Routes() {
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
-      {/*<ScrollToTop />*/}
       <article>
         <Switch>
           <Route path="/signin">
@@ -255,6 +254,7 @@ function Routes() {
             <Redirect to="/welcome" />
           </Route>
         </Switch>
+        <ScrollToTop />
       </article>
       <Footer />
     </Router >

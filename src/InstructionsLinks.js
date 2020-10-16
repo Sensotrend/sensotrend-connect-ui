@@ -1,17 +1,11 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 function InstructionsLinks() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  
   return (  
     <Fragment>
       <header>

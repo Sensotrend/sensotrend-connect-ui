@@ -1,5 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
@@ -16,12 +16,6 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
 
 function InstructionsUploaderAbbottLibre() {  
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Fragment>

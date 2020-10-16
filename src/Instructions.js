@@ -1,5 +1,4 @@
-import React, { Fragment, Children, useEffect } from 'react';
-import { useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -13,12 +12,6 @@ import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksym
 import './instructions.css';
 
 function Instructions() {
-  
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
   
   return (
     <Fragment>

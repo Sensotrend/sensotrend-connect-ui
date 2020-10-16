@@ -1,6 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
-import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -21,12 +20,6 @@ function InstructionsUploader() {
   
   // Determine which one to show first (based on chosen css className), combine two JSX parts into one
   const downloadLinks = (macLinkStyle === "download-link-highlight") ? [macDownload, windowsDownload] : [windowsDownload, macDownload];
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Fragment>
