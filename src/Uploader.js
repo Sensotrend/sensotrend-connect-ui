@@ -13,7 +13,7 @@ export const OS =
 (navigator.appVersion.indexOf('X11') >= 0 && Unix) ||
 unknown;
 
-const others = [Windows, Mac, Linux, Unix].filter(os => os != OS);
+const others = [Windows, Mac, Linux, Unix].filter(os => os !== OS);
 
 function Uploader() {
 
@@ -29,7 +29,7 @@ function Uploader() {
         <p>
           Valitse alta oikea asennustiedosto tietokoneesi käyttöjärjestelmän mukaan.
         </p>
-        { OS != unknown
+        { OS !== unknown
         ? (
           <Fragment>
             <h3>

@@ -12,8 +12,8 @@ import './instructions.css';
 
 function InstructionsUploader() {
   // Check OS and choose css styles accordingly
-  const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!=-1) ? "download-link-highlight" : "download-link";
-  const macLinkStyle = (navigator.appVersion.indexOf("Mac")!=-1) ? "download-link-highlight" : "download-link";
+  const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!==-1) ? "download-link-highlight" : "download-link";
+  const macLinkStyle = (navigator.appVersion.indexOf("Mac")!==-1) ? "download-link-highlight" : "download-link";
 
   const windowsDownload = <p className={windowsLinkStyle}>Windows: <a href="http://sensotrend.fi/download/Sensotrend%20Uploader%20Setup%202.33.0.exe"  target="_blank">Lataa</a></p>;
   const macDownload = <p className={macLinkStyle}>Mac: <a href="https://www.sensotrend.fi/download/Sensotrend%20Uploader-2.33.0-mac.zip"  target="_blank">Lataa</a></p>;
