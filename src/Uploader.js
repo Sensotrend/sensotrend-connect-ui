@@ -46,7 +46,7 @@ function Uploader() {
         : undefined
         }
         { others.map(os => (
-          <div>
+          <div key={os}>
             <Link className="small button" to={`/download/${os}`}>
               {`Lataa ${os}-versio`}
             </Link>

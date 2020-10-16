@@ -1,19 +1,20 @@
 import React, { Fragment, useEffect } from 'react';
 import { Link, Redirect, useParams } from 'react-router-dom';
 
+import { dev } from './Routes';
 import './downloads.css';
 
 function Download() {
 
   const { os } = useParams();
 
-  const downloadFile = `https://www.sensotrend.fi/download?os=${os}`;
+  const downloadFile = `/download/uploader?os=${os}`;
 
-  /*
   useEffect(() => {
-    window.location = downloadFile;
+    if (!dev) {
+      window.location = downloadFile;
+    }
   }, []);
-  */
 
   if (!os) {
     return (

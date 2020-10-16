@@ -49,7 +49,10 @@ const noUser = {};
 
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
-const dev = !!document.location.origin.indexOf(':3000') > 0;
+export const dev = document.location.origin.indexOf(':3000') > 0;
+if (dev) {
+  console.log('Running in dev mode, with external links disabled.', document.location.origin.indexOf(':3000'));
+}
 
 function RedirectExternal({ to }) {
   if (dev) {
@@ -59,13 +62,6 @@ function RedirectExternal({ to }) {
       console.log('Redirecting', { redirect });
       document.location = redirect;
       return null;
-
-      /*
-
-      return (
-        <Redirect to={redirect} />
-      );
-      */
     }
   }
   if (navigator.userAgent !== 'ReactSnap') {
