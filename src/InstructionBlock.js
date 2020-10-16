@@ -19,9 +19,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers} ) {
                     <summary>
                       {key}
                     </summary>
-                    <p>
-                      {value}
-                    </p>
+                    {value}
                   </details>
                 )
               })

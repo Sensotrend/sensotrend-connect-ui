@@ -44,9 +44,9 @@ function InstructionsUploaderAbbottLibre() {
               {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
-                    <span>
-                      😊 Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
-                    </span>
+                    <p>
+                      <span role="img" aria-label="hymy">😊</span> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                    </p>
                     <figure>
                       <img src={uploaderSearchWin} alt="Hakutoiminto" />
                     </figure>
@@ -181,6 +181,7 @@ function InstructionsUploaderAbbottLibre() {
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
+          <p />
           <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4>
           <p>
           Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
