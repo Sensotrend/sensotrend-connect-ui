@@ -25,8 +25,8 @@ function InstructionsUploaderCaresens() {
       <main id="instructions">
         
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet CareSens N Premier ja CareSens Dual verensokerimittarien tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -166,8 +166,8 @@ function InstructionsUploaderCaresens() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

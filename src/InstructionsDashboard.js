@@ -15,8 +15,8 @@ function InstructionsDashboard() {
       </header>
       <main id="instructions">
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Nyt pääsemme itse asiaan! Visualisoinnit ovat tehokas keino oppia juuri sinun glukoositasapainoosi vaikuttavista asioista.
           </p>
         </section>
@@ -43,8 +43,8 @@ function InstructionsDashboard() {
       </section>
 
       <section>
-        <p class="smiley-helper">
-          <span class="smiley-helper-face">😀</span>
+        <p className="smiley-helper">
+          <span className="smiley-helper-face">😀</span>
           Yksittäisen päivän tapahtumia pääset tarkastelemaan täältä!
         </p>
       </section>
@@ -69,8 +69,8 @@ function InstructionsDashboard() {
       </section>
       
       <section>
-        <p class="smiley-helper">
-          <span class="smiley-helper-face">😊</span>
+        <p className="smiley-helper">
+          <span className="smiley-helper-face">😊</span>
           Vielä loppuun vinkki hyvästä diebetesliiton artikkelista. Tämän avulla voit oikeasti oppia, miten diabeteksen kanssa on helpompi elää omahoitotietoja hyödyntäen!
         </p>
         <a href="https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/">https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/</a>

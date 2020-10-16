@@ -25,8 +25,8 @@ function InstructionsUploaderMedtronic() {
       <main id="instructions">
         
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet Medtronic 523, 554, 530G, 723 ja 754 insuliinipumppujen tietojen purkamiseksi Omatietovarantoon! 
           </p>
         </section>
@@ -180,8 +180,8 @@ function InstructionsUploaderMedtronic() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

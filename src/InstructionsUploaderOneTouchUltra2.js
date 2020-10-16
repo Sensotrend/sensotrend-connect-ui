@@ -25,8 +25,8 @@ function InstructionsUploaderOneTouchUltra2() {
       <main id="instructions">
        
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet OneTouch Ultra 2 verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -172,8 +172,8 @@ function InstructionsUploaderOneTouchUltra2() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

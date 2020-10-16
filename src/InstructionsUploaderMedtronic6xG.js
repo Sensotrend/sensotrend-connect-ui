@@ -27,8 +27,8 @@ function InstructionsUploaderMedtronic6xG() {
       <main id="instructions">
         
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet Medtronic 630G, 640G ja 670G insuliinipumppujen tietojen purkamiseksi Omatietovarantoon! 
           </p>
         </section>
@@ -239,8 +239,8 @@ function InstructionsUploaderMedtronic6xG() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

@@ -113,8 +113,8 @@ function InstructionsDashboardIntro() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">😊</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😊</span>
             Enää yksi asetus ja sitten on valmista! 
           </p>
         </section>
@@ -165,8 +165,8 @@ function InstructionsDashboardIntro() {
 
         
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Valmista tuli! <br/><br/>Palvelukokonaisuus on nyt otettu onnistuneesti käyttöösi! 
           </p>
         </section>

@@ -26,8 +26,8 @@ function InstructionsUploaderAscensiaContourNextMeter() {
         
       <section>
         <p>Jos käytössäsi on vanhempi <b>Contour, Contour Next EZ tai Contour Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContour">täältä</Link>.</p>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet Ascensia (Bayer) Contour Next verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -176,8 +176,8 @@ function InstructionsUploaderAscensiaContourNextMeter() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

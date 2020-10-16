@@ -32,8 +32,8 @@ function InstructionsUploaderDexcom() {
       </section>
         
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Jos sinulla on jokin kuvan mukaisista Dexcom-lukijoista, tietojen purkaminen onnistuu näillä ohjeilla.
           </p>
         </section>
@@ -181,8 +181,8 @@ function InstructionsUploaderDexcom() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

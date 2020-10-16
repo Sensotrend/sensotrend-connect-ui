@@ -26,8 +26,8 @@ function InstructionsUploaderInsuletOmnipod() {
 
       <section>
         <p>Jos käytössäsi on  <b>Insulet OmniPod DASH -järjestelmä</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-insuletOmnipodDash">täältä</Link>.</p>  
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet Insulet OmniPod insuliinipumpun tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -181,8 +181,8 @@ function InstructionsUploaderInsuletOmnipod() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

@@ -25,8 +25,8 @@ function InstructionsUploaderAbbottLite() {
       <main id="instructions">
         
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tässä sinulle ohjeet Abbott FreeStyle Lite ja Freedom Lite verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -173,8 +173,8 @@ function InstructionsUploaderAbbottLite() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

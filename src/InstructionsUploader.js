@@ -130,8 +130,8 @@ function InstructionsUploader() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">😊</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😊</span>
             Olet nyt valmis purkamaan laitteidesi tallentamat tiedot Omatietovarantoon!
           </p>
         </section>
@@ -223,8 +223,8 @@ function InstructionsUploader() {
 
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">😀</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😀</span>
             Lopuksi tarvitset vielä sovelluksen, jolla voit tarkastella tietojasi. 
           </p>
         </section>
