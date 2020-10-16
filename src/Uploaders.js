@@ -326,9 +326,9 @@ function Uploaders() {
           Kun olet siirtänyt tietoja Omatietovarantoon, pääset tarkastelemaan niitä esimerkiksi
           Sensotrend Dashboard -sovelluksella.
         </p>
-        <CallToAction action="/dashboard">
+        <Link className="button" to="/dashboard">
           Tarkastele tietoja!
-        </CallToAction>
+        </Link>
       </main>
     </Fragment>
   );
