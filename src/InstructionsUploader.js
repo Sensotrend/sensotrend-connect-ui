@@ -4,6 +4,9 @@ import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
+import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
+import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
+
 import tidepoolImage from './images/tidepool_install_en.png';
 import uploaderImage from './images/sensotrend_uploader.png';
 import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-password.png';
@@ -31,47 +34,30 @@ function InstructionsUploader() {
   return (
     <Fragment>
       <header>
-        <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader käyttöönotto</h3>
+        <h1>Käyttöönotto-ohjeet</h1>
+        <h3>Tietojen siirtäminen Omatietovarantoon</h3>
       </header>
       <main id="instructions" className="pg2">
-        <section>
-          <InstructionBlock
-            instructionText = {
-              <Fragment>
-                <h4>Seuraavaksi asennamme sinulle Sensotrend Uploader -sovelluksen, joka löytyy alla olevista linkeistä</h4>
-              </Fragment>
-            }
-            questionsAndAnswers = {
-              {
-                "Mitä laitteisto- ja ohjelmistovaatimuksia sovelluksella on?" :
-                  <span>
-                    😊 Käytössäsi tulee olle nykyaikainen Windows tai Mac tietokone.
-                  </span>
-              }
-            }
-          />
-          {downloadLinks}
-        </section>
 
-        <section>
+      <section>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Asenna sovellus asennusohjelman ohjeiden mukaan.</h4>
+                <h4>Sinut ohjataan nyt automaattisesti Sensotrend Uploader -sovelluksen asennukseen.</h4>
+                <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (3). Laittetita voit etsit "Etsi" -toiminnolla (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
               {
-                "Miksi sovelluksen asennuksen yhteydessä tulee näkyviin englanninkielisiä ikkunoita?" :
+                "Kysymys?" :
                   <span>
-                    😊 Sovelluksemme käyttää Tidepoolin USB-ajureita, jotka asennetaan tässä yhteydessä.
+                    😊 Vastaus.
                   </span>
               }
             }
           />
           <figure>
-            <img src={tidepoolImage} alt="Sovelluksen asennus" />
+            <img src={selectDevicesImage} alt="Sovelluksen asennus" />
           </figure>
         </section>
 
@@ -79,7 +65,29 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Käynnistä nyt asentamasi Sensotrend Uploader.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
+                <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistä laitevalinnoista.</h4>
+                <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Latausohjeet" -ikkuna. Samalla Sensotrend Uploader sovelluksen lataus alkaa.</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={selectAppsImage} alt="Sovelluksen asennus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Käynnistä lataamasi Sensotrend Uploader -sovellus, kun lataus on valmis.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
               </Fragment>
             }
             questionsAndAnswers = {
