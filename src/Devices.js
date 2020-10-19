@@ -342,7 +342,7 @@ function Downloads() {
       selectedDevices: devices,
     });
     setProcessing(false);
-    history.push(devices ? '/uploaders' : '/coming');
+    history.push(devices ? `/uploaders?d=${selectedState}` : '/coming');
   }
 
   return (
