@@ -5,6 +5,14 @@ div.input {
   transition: 3s;
 }
 
+form > section > p {
+  margin-top: 30px;
+}
+
+form > section > p ~ div {
+  margin-top: 1em;
+}
+
 input {
   font-size: 1.5rem;
   border: 0;
@@ -21,19 +29,25 @@ input[type="submit"] {
 input[type="text"],
 input[type="email"],
 input[type="search"],
-input[type="password"] {
+input#password {
   color: #333;
   width: 100%;
   box-sizing: border-box;
   letter-spacing: 1px;
   outline: none;
 }
-input[type="password"] {
+input#password {
   width: calc(100% - 3em);
 }
 
 input[type="submit"] {
   float: right;
+}
+
+form::after {
+  content: '';
+  clear: both;
+  display: block;
 }
 
 input ~ .focus-border {
@@ -52,8 +66,9 @@ input.has-content ~ .focus-border {
   transition: 0.4s;
 }
 
-input[name="password"].has-content ~ .focus-border {
-  width: calc(100% - 3em);
+input#password:focus ~ .focus-border,
+input#password.has-content ~ .focus-border {
+  width: calc(100% - 3em) !important;
 }
 
 input ~ label {
@@ -66,15 +81,14 @@ input ~ label {
 input[type="text"] ~ label,
 input[type="email"] ~ label,
 input[type="search"] ~ label,
-input[type="password"] ~ label {
+input#password ~ label {
   position: absolute;
   left: 0;
   width: 100%;
   bottom: 0.2em;
 }
 
-input[type="search"] ~ label,
-input[name="password"] ~ label {
+input#password ~ label {
   width: calc(100% - 3em) !important;
 }
 
@@ -88,15 +102,15 @@ input:checked ~ label {
 input[type="text"]:focus ~ label,
 input[type="email"]:focus ~ label,
 input[type="search"]:focus ~ label,
-input[type="password"]:focus ~ label,
+input#password:focus ~ label,
 input[type="text"]:active ~ label,
 input[type="email"]:active ~ label,
 input[type="search"]:active ~ label,
-input[type="password"]:active ~ label,
+input#password:active ~ label,
 input[type="text"].has-content ~ label,
 input[type="email"].has-content ~ label,
 input[type="search"].has-content ~ label,
-input[type="password"].has-content ~ label,
+input#password.has-content ~ label,
 input:checked ~ label {
   color: #3399ff;
   top: -1.2em;
@@ -135,7 +149,7 @@ form details > summary::-webkit-details-marker {
   display: none;
 }
 
-form .error {
+.error {
   color: red;
 }
 
