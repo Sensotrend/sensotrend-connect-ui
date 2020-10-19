@@ -42,6 +42,8 @@ import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
+import Upload from './Upload';
+import View from './View';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -207,6 +209,8 @@ function Routes() {
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
           <Route path="/download/:os" component={Download} />
+          <Route path="/upload" component={Upload} />
+          <Route path="/view" component={View} />
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
@@ -239,12 +243,6 @@ function Routes() {
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />
-          </Route>
-          <Route path="/api">
-            <Redirect to="/connected" />
-          </Route>
-          <Route path="/signin">
-            <Redirect to="/connected" />
           </Route>
           <Route path="/">
             <Redirect to="/welcome" />
