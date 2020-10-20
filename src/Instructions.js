@@ -12,7 +12,7 @@ import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.p
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
 import './instructions.css';
 
-function Instructions() {
+function Instructions({isPrinting = false}) {
   
   // Quick fix for scrolltotop
   const { pathname } = useLocation();
@@ -174,7 +174,10 @@ function Instructions() {
           <p>Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.</p>
         </section>
 
+        {isPrinting ?
+          null :
         <CallToAction action="/ohjeet/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        }
       </main>
     </Fragment>
   );

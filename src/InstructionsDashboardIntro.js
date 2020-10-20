@@ -11,7 +11,7 @@ import dashboardSharingLinkImage from './images/sensotrend_dashboard_linkki_tiet
 import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakaminen.png';
 import './instructions.css';
 
-function InstructionsDashboardIntro() {
+function InstructionsDashboardIntro({isPrinting = false}) {
   
   // Quick fix for scrolltotop
   const { pathname } = useLocation();
@@ -178,8 +178,13 @@ function InstructionsDashboardIntro() {
           </p>
         </section>
 
-        <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Takaisin</CallToAction>
-        <CallToAction action="/ohjeet/linkit" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        {isPrinting ?
+          null :
+          <Fragment>
+            <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Takaisin</CallToAction>
+            <CallToAction action="/ohjeet/linkit" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+          </Fragment>
+        }
       </main>
     </Fragment>
   );

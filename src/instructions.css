@@ -31,8 +31,13 @@ main > section h4::before {
   content: counter(section-counter) ". ";
 }
 
+figure {
+  text-align: center;
+}
+
 figure img {
   width: 100%;
+  max-width: 80%;
   padding-top: 1.5em;
   padding-bottom: 1em;
 }
@@ -128,4 +133,32 @@ section {
   color: #3344FF;
   font-weight: none;
   margin-left: 1rem;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+  a:after {
+      content:" (" attr(href) ") ";
+  }
+  h1 {
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+  p, figure {
+    page-break-inside: avoid;
+    overflow: visible;
+  }
+  .question-helper {
+    visibility: hidden;
+  }
+}
+
+@page {
+  margin-top: 2cm;
+  margin-bottom: 2cm;
+  margin-left: 2cm;
+  margin-right: 2cm;
 }

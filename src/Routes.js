@@ -138,6 +138,7 @@ function Routes() {
           <Route path="/tulevaisuus" component={Connected} />
           <Route path="/ehdot" component={Eula} />
           <Route path="/yksityisyys" component={Privacy} />
+          <Route path="/ohjeet/print" component={InstructionsPrint} />
           <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />

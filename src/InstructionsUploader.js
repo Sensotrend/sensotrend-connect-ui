@@ -11,7 +11,7 @@ import uploaderDevicesImage from './images/sensotrend_uploader_devices.png';
 import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png';
 import './instructions.css';
 
-function InstructionsUploader() {
+function InstructionsUploader({isPrinting = false}) {
   // Check OS and choose css styles accordingly
   const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!=-1) ? "download-link-highlight" : "download-link";
   const macLinkStyle = (navigator.appVersion.indexOf("Mac")!=-1) ? "download-link-highlight" : "download-link";
@@ -229,9 +229,13 @@ function InstructionsUploader() {
             Lopuksi tarvitset vielä sovelluksen, jolla voit tarkastella tietojasi. 
           </p>
         </section>
-
-        <CallToAction action="/ohjeet/sensotrend-connect">&larr; Takaisin</CallToAction>
-        <CallToAction action="/ohjeet/sensotrend-dashboard-intro" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        {isPrinting ?
+          null :
+          <Fragment>
+            <CallToAction action="/ohjeet/sensotrend-connect">&larr; Takaisin</CallToAction>
+            <CallToAction action="/ohjeet/sensotrend-dashboard-intro" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+          </Fragment>
+        }
       </main>
     </Fragment>
   );
