@@ -132,7 +132,6 @@ function InstructionsLinks() {
           </p>
         </section>
 
-        <CallToAction action="/ohjeet/sensotrend-dashboard-intro">&larr; Takaisin</CallToAction>
       </main>
     </Fragment>
   );

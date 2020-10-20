@@ -6,7 +6,11 @@ import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
 import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
-
+import downloadImage from './images/sensotrend_uploader_lataus_fi.png';
+import installImage from './images/sensotrend_uploader_asenna_fi.png';
+import uploaderInstalledImage from './images/sensotrend_uploader_asenna2_fi.png';
+import uploadDataImage from './images/sensotrend_lataa_tietojasi_fi.png';
+import uploadData2Image from './images/sensotrend_lataa_tietojasi2_fi.png';
 import tidepoolImage from './images/tidepool_install_en.png';
 import uploaderImage from './images/sensotrend_uploader.png';
 import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-password.png';
@@ -66,7 +70,7 @@ function InstructionsUploader() {
             instructionText = {
               <Fragment>
                 <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistä laitevalinnoista.</h4>
-                <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Latausohjeet" -ikkuna. Samalla Sensotrend Uploader sovelluksen lataus alkaa.</p>
+                <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Sensotrend Uploader" -ikkuna, jossa on vihreällä latauspainike sinulle todennäköisimmin soveltuvaan sovellusversioon. Paina nyt latauspainiketta (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -87,7 +91,121 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Käynnistä lataamasi Sensotrend Uploader -sovellus, kun lataus on valmis.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
+                <h4>Seuraavaksi sinua pyydetään asentamaan Sensotrend Uploader -sovellus.</h4>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={installImage} alt="Asenna sovellus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa etenemme Windows-käyttöjärjestelmän mukaan.
+                <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
+                <p>1. Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Avaa se "Avaa tiedosto" -linkistä (1).</p>
+                <p>2. Listaus ohjelmatiedostoista aukeaa näyttöönn. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
+                <p>3. Tiedostot on pakattu tiedonsiirron ajaksi. Pura tiedoston painamalla "Pura kaikki" -painiketta (3).</p>
+                <p>4. Paina "Avaa" (4).</p>
+                <p>5. Valitse halutessasi tiedostojen toinen sijainti (5) ja paina sitten "Pura" -painiketta (6).</p>
+                <p>6. Suorita purettu "Sensotrend Uploader.exe" (7) tuplaklikkaamalla sitä.</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={downloadImage} alt="Sovelluksen lataus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Asenna Sensotrend Uploader asennusohjelman ohjeiden mukaisesti.</h4>
+                <p>Sovellus käyttää Tidepoolin ajureita, jotka asennetaan asennuksen yhteydessä. Tämän vuoksi asennuksen aikana näkyy alla olevat ilmoitukset.</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={tidepoolImage} alt="Asenna sovellus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ikkuna loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
+                <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käytttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderInstalledImage} alt="Sovellus asennettu" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Seuraavaksi näet tällaisen ikkunan.</h4>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={uploadDataImage} alt="Asenna sovellus" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Käynnistä nyt hetki sitten asentamasi Sensotrend Uploader.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
               </Fragment>
             }
             questionsAndAnswers = {
@@ -235,16 +353,38 @@ function InstructionsUploader() {
           </ul>
         </section>
 
-
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Nyt olet siirtänyt laitteidesi tiedot Omatietovarantoon.</h4>
+                <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Ettenpäin!" -painikkeella (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                  <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={uploadData2Image} alt="Asenna sovellus" />
+          </figure>
+        </section>
 
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">😀</span>
-            Lopuksi tarvitset vielä sovelluksen, jolla voit tarkastella tietojasi. 
+            Tietosi ovat nyt Omatietovarannossa ja voimme alkaa tarkasetelemaan niitä. 
           </p>
         </section>
 
-        <CallToAction action="/ohjeet/sensotrend-connect">&larr; Takaisin</CallToAction>
+
+
+        <CallToAction action="/ohjeet/sensotrend-connect">&larr; Edellinen</CallToAction>
         <CallToAction action="/ohjeet/sensotrend-dashboard-intro" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
       </main>
     </Fragment>
