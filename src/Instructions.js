@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
+import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
 import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
@@ -10,6 +11,7 @@ import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus
 import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
 import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
+import connectedImage from './images/sensotrend_connect_liitetty_fi.png';
 import './instructions.css';
 
 function Instructions({isPrinting = false}) {
@@ -23,8 +25,8 @@ function Instructions({isPrinting = false}) {
   return (
     <Fragment>
       <header>
-        <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Connect käyttöönotto</h3>
+        <h1>Käyttöönotto-ohjeet</h1>
+        <h3>Palvelun liittäminen Omatietovarantoon</h3>
       </header>
       <main id="instructions">
         <section>
@@ -38,14 +40,15 @@ function Instructions({isPrinting = false}) {
         </section>
         <section>
           <p>
-            <h4>Ensiksi otamme käyttöön Sensotrend Connect -palvelun tiedonsiirtoa varten.</h4>
+            <h4>Ensiksi liitämme Sensotrendin palvelun Omatietovarantoon.</h4>
           </p>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                Mene osoitteeseen <a href="https://connect.sensotrend.fi" target="_blank">https://connect.sensotrend.fi</a> (1).
-                Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (2).
-                Voit myös rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (3).
+                Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" target="_blank">https://www.sensotrend.fi/connect</a> (1).
+                Aloita palvelun kayttö "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
+                Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (3)
+                tai rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (4).
               </Fragment>
             }
             questionsAndAnswers = {
@@ -55,11 +58,14 @@ function Instructions({isPrinting = false}) {
                 "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
                   "😊 Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.",
                 "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensoternd.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
+                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
               }
             }
           />
 
+          <figure>
+            <img src={welcomeImage} alt="Tervetuloa-sivu" />
+          </figure>
           <figure>
             <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
           </figure>
@@ -146,7 +152,7 @@ function Instructions({isPrinting = false}) {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -palvelun käyttöoikeudet “Hyväksyn”-painikkeella (1). 
+                <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Merkitse rasti käyttöehtojen hyväksymisen merkiksi (1) ja paina sen jälkeen “Hyväksyn”-painiketta (2). 
               </Fragment>
             }
             questionsAndAnswers = {
@@ -174,9 +180,30 @@ function Instructions({isPrinting = false}) {
           <p>Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.</p>
         </section>
 
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Paina "Jatketaan!" -painiketta (1) jatkaaksesi.</h4> 
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Kysymys?" :
+                <span>
+                    😊 Vastaus.
+                  </span>
+              }
+            }
+            />
+          <figure>
+            <img src={connectedImage} alt="Sensotrend Connect liitetty" />
+          </figure>
+        </section>       
+
         {isPrinting ?
           null :
-        <CallToAction action="/ohjeet/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+          <CallToAction action="/ohjeet/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
         }
       </main>
     </Fragment>

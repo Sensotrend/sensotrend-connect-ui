@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
-import uploaderSendDeviceImage2 from './images/uploader-medtronic-2.png';
+import uploaderSelectDeviceImage from './images/uploader-medtronic-1.png';
+import uploaderSendDeviceImage from './images/uploader-medtronic-2.png';
 import uploaderUploadingImage from './images/uploader-medtronic-3.png';
 import uploaderFinishImage from './images/uploader-medtronic-4.png';
 import uploaderChooseDevicesImage from './images/uploader-medtronic-problem-1.png';
 import uploaderTryAgainImage from './images/uploader-medtronic-problem-2.png';
+import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 
@@ -33,7 +35,8 @@ function InstructionsUploaderMedtronic() {
          <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader -sovellus avaa sinulle kirjautumissivun.</h4> Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.
+                <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
+                <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -50,9 +53,36 @@ function InstructionsUploaderMedtronic() {
               }
             }
           />
-        <figure>
-          <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
-        </figure>
+          <figure>
+            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+          </figure>
+        </section>
+
+        <section>
+         <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
+                <p>Valitse luettelosta Medtronic 523, 723, Veo tai 530G (1) ja paina “Valmis”-painiketta (2).</p>
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Medtronic 523, 723, Veo tai 530G ei löydy luettelosta" :
+                  <Fragment>
+                    <span>
+                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                    </span>
+                    <figure>
+                      <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+          <figure>
+            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+          </figure>
         </section>
         
         <section>
@@ -91,18 +121,17 @@ function InstructionsUploaderMedtronic() {
                   <span>
                     <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
                     <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
-                    <p>2. Tarkista, että Contour Next Link -mittari latautuu, kun se on kytketty kaapeliin. Jos se ei lataudu, kaapeli tai USB-portti saattaa olla viallinen.</p>
-                    <p>3. Irrota Contour Next Link -mittari USB-kaapelista ja kytke se uudelleen. Odota, että Contour Next Link -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
+                    <p>2. Tarkista, että Contour Next Link -mittari latautuu, kun se on kytketty USB-porttiin. Jos se ei lataudu, USB-portti saattaa olla viallinen.</p>
+                    <p>3. Irrota Contour Next Link -mittari USB-portista ja kytke se uudelleen. Odota, että Contour Next Link -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                     <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että Contour Next Link -mittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                    <p>5. Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.</p>
-                    <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                    <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
                   </span>
                 </Fragment>
               }
             }
           />
         <figure>
-          <img src={uploaderSendDeviceImage2} alt="Lähetä laitteet" />
+          <img src={uploaderSendDeviceImage} alt="Lähetä laitteet" />
         </figure>
         </section>
 
@@ -132,7 +161,8 @@ function InstructionsUploaderMedtronic() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).
+                <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
+                <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {

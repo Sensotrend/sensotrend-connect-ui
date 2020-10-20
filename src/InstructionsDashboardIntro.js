@@ -1,9 +1,9 @@
 import React, { Fragment, useEffect } from 'react';
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
-import dashboardHomepageImage from './images/sensotrend_dashboard_homepage.png';
+import dashboardHomepageImage from './images/sensotrend_tarkastele_tietojasi_fi.png';
 import sensotrendConnectLoginImage from './images/sensotrend_connect_kirjaudu_fi.png';
 import dashboardSourcesImage from './images/sensotrend_dashboard_tietolahteet_fi.png';
 import omakantaLoginImage from './images/omakanta_tunnistautuminen_fi.png';
@@ -22,23 +22,23 @@ function InstructionsDashboardIntro({isPrinting = false}) {
   return (
     <Fragment>
       <header>
-        <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Dashboard käyttöönotto</h3>
+        <h1>Käyttöönotto-ohjeet</h1>
+        <h3>Tietojen tarkastelu</h3>
       </header>
       <main id="instructions" className="pg3">
         <section>
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Otamme vielä käyttöön Sensotrend Dashboard -sovelluksen tietojesi katselua varten.</h4> Sovelluksen löydät osoitteesta <a href="https://www.sensotrend.fi/dashboard">https://www.sensotrend.fi/dashboard</a>.
-                <p>Paina “Aloita käyttö tästä!” -painiketta (1) aloitussivulla.</p>
+                <h4>Otamme vielä käyttöön Sensotrend Dashboard -sovelluksen tietojesi katselua varten.</h4>
+                <p>Pääset sovellukseen painamalla “Tarkastele tietoja!” -painiketta (1).</p>
               </Fragment>
             }
             questionsAndAnswers = {
               {
-                "Linkki ei aukea." :
+                "Kysymys?" :
                   <span>
-                    😊 Yritä kopioida tai kirjoittaa osoite internet-selaimen osoitekenttään.
+                    😊 Vastaus
                   </span>
               }
             }
@@ -177,13 +177,16 @@ function InstructionsDashboardIntro({isPrinting = false}) {
             Valmista tuli! <br/><br/>Palvelukokonaisuus on nyt otettu onnistuneesti käyttöösi! 
           </p>
         </section>
+        <section>
+        <Fragment>
+          <b>Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät <Link to="/ohjeet/dashboard">täältä</Link>.</b>
+          <p></p>
+        </Fragment>
+        </section>
 
         {isPrinting ?
           null :
-          <Fragment>
-            <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Takaisin</CallToAction>
-            <CallToAction action="/ohjeet/linkit" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
-          </Fragment>
+          <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Edellinen</CallToAction>
         }
       </main>
     </Fragment>
