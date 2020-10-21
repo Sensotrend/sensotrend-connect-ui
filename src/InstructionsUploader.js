@@ -53,9 +53,11 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Miksi luettelo on noin hirveän pitkä?" :                  
+                    "😊 Kyllä, luettelo on pitkä. Palvelumme tukevat lukuisia diabeetikoiden käyttämiä laitteita, joiden tietoja pystytään välittämään Omatietovarantoon useiden eri sovellusten avulla. Luettelo on pitkä, jotta juuri sinun käyttämäsi laite löytyisi luettelosta.",
+                "En löydä käyttämääni laitetta luettelosta" :
                   <span>
-                    😊 Vastaus.
+                    🤔 Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
                   </span>
               }
             }
@@ -75,9 +77,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Mitä muut vaihtoehdot ovat? Mikä on Nightscout?" :
                   <span>
-                    😊 Vastaus.
+                    😊 Nightscout on avoimen lähdekoodin kehittäjäyhteisö, joka tekee tuotteita diabeetikoiden elämän helpottamiseksi. Jos jo käytät Nightscout-sovelluksia, voit siirtää myös näiden sovellusten keräämiä tietoja Omatietovarantoon sovelluksillamme.
                   </span>
               }
             }
@@ -96,9 +98,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Miksi tarvitsen Sensotrend Uploaderia? Mihin sitä voi käyttää?" :
                   <span>
-                    😊 Vastaus.
+                    😊 Sensotrend Uploader on tietokonesovellus, jonka avulla pystyt siirtämään tietojasi käyttämistäsi laitteista Omatietovarantoon..
                   </span>
               }
             }
@@ -124,9 +126,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Tarvitsenko Windows-tietokoneen?" :
                   <span>
-                    😊 Vastaus.
+                    😊 Sensotrend Uploader toimii myös Mac- ja Linux-tietokoneilla. Näillä käyttöjärjestelmillä asennustiedoston purkaminen poikkeaa hieman tässä esitetyistä Windows-käyttöjärjestelmän kuvista, mutta toimii kuitenkin saman periaatteen mukaisesti.
                   </span>
               }
             }
@@ -146,9 +148,11 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Asennusohjelma pyytää lupaa tehdä muutoksia tietokoneeseeni." :
+                  "😊 Tämä on aivan normaalia, jos et ole kirjautuneena järjestelmänvalvojan tunnuksilla. Voit antaa luvan huoleti.",
+                "Minulla ei ole lupaa asentaa sovelluksia tietokoneelleni." :
                   <span>
-                    😊 Vastaus.
+                    😊 Pyydä mikrotukea tai muuta henkilöä, jolla on järjestelmänvalvojan oikeudet tietokoneellesi, asenatamaan ohjelman.
                   </span>
               }
             }
@@ -168,9 +172,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "En löydä tätä valintaa." :
                   <span>
-                    😊 Vastaus.
+                    😊 Kohdassa 9 sinua pyydettiin asentamaan Sensotrend Uploader. Tämä näkymä on sen ikkunan alaosasta. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 9 jälkeen.
                   </span>
               }
             }
@@ -189,9 +193,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Mitä tietoja minun pitäisi ladata?" :
                   <span>
-                    😊 Vastaus.
+                    😊 Tällä tarkoitetaan käyttämiesi laitteiden (insuliinipumppu, verensokerimittari, jne.) keräämiä tietoja, joita voit ladata juuri asentamallasi Sensotrend Uploaderilla Omatietovarantoon.
                   </span>
               }
             }
@@ -363,9 +367,9 @@ function InstructionsUploader() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "En löydä tätä valintaa." :
                   <span>
-                    😊 Vastaus.
+                    😊 Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.
                   </span>
               }
             }

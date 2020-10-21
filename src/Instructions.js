@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
+import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
 import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
@@ -82,9 +83,9 @@ function Instructions() {
               {
                 "Minulla on Sensotrend-käyttäjätunnus, mutta olen unohtanut salasanani." :
                   <Fragment>
-                    <span>😊 Ei hätää. Kirjautumis-sivulta löytyy linkki (1) salasana palauttamista varten.</span>
+                    <span>😊 Ei hätää. Kirjautumis-sivulta löytyy linkki (1) uuden salasanan asettamista varten.</span>
                     <figure>
-                      <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+                      <img src={setPwdImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
                     </figure>
                   </Fragment>
               }
@@ -189,9 +190,9 @@ function Instructions() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Mitä voin tehdä nyt käyttöönotetulla Sensotrend Connect -palvelulla?" :
                   <span>
-                    😊 Vastaus.
+                    😊 Sensotrend Connect on tietojen välityspalvelu, joka mahdollistaa tietojesi siirron Omatietovarantoon ja niiden lukemisen muita Sensotrend-palveluita käyttäen. Tämä palvelu ei toimi itsenäisesti, vaan on edellytys tietojesi siirtämiseen Omatietovarantoon ja niiden tehokkaaseen hyödyntämiseen sieltä.
                   </span>
               }
             }

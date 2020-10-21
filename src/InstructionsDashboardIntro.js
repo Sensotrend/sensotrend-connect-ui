@@ -36,9 +36,9 @@ function InstructionsDashboardIntro() {
             }
             questionsAndAnswers = {
               {
-                "Kysymys?" :
+                "Onko minulla muita tapoja nähdä Sensotrend Uploaderilla Omatietovarantoon lataamiani tietoja?" :
                   <span>
-                    😊 Vastaus
+                    😊 Tietoja pystyy tarkastelemaan myös Omatietovarannon käyttöliittymän kautta kirjautumalla Kanta-palveluihin.
                   </span>
               }
             }
@@ -81,7 +81,7 @@ function InstructionsDashboardIntro() {
                 "Mitä näkymässä olevat ensisijaiset ja toissijaiset tietolähteet ovat?" :
                   <Fragment>
                     <span>
-                      😊 Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinainen terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja laitteiden tuottamalla tiedolla, joka auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
+                      😊 Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinaiset terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja -laitteiden tuottamalla tiedolla, mikä auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
                     </span>
                   </Fragment>,
                   "Miten saan liitettyä palveluun muita tietolähteitä, kuten ravintopäiväkirjan tai urheilusovelluksia?" :
@@ -159,7 +159,7 @@ function InstructionsDashboardIntro() {
                 "Onko minulla mahdollisuus perua antamani lupa?" :
                 <Fragment>
                   <span>
-                  😊 Kyllä on. Pystyt hallitsemaan antamiasi lupi tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioitahan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa..
+                  😊 Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
                   </span>
                 </Fragment>
               }
