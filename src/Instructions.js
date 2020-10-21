@@ -35,18 +35,18 @@ function Instructions() {
           </p>
           <p className="smiley-helper">
             <span className="smiley-helper-face">😊</span>
-            Näillä ohjeilla autamme sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
+            Nämä ohjeet auttavat sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
           </p>
         </section>
         <section>
           <p>
-            <h4>Ensiksi liitämme Sensotrendin palvelun Omatietovarantoon.</h4>
+            <h4>Aloita liittämällä Sensotrendin palvelu Omatietovarantoon.</h4>
           </p>
           <InstructionBlock
             instructionText = {
               <Fragment>
                 Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" target="_blank">https://www.sensotrend.fi/connect</a> (1).
-                Aloita palvelun kayttö "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
+                Aloita palvelun käyttöönotto "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
                 Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (3)
                 tai rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (4).
               </Fragment>
@@ -100,7 +100,7 @@ function Instructions() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Lähetämme sähköpostiisi vahvistusviestin. 
+                <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Saat sähköpostiisi vahvistusviestin. 
               </Fragment>
             }
             questionsAndAnswers = {
@@ -117,7 +117,7 @@ function Instructions() {
           <figure>
             <img src={accountCreationImage} alt="Rekisteröidy Sensotrend Connect palveluun" />
           </figure>
-          Nyt palvelu pyytää sinulta vahvistuskoodia, jonka lähetimme sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
+          Palvelu pyytää sinulta vahvistuskoodia, jonka sait sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
           <figure>
             <img src={checkEmailImage} alt="Tarkista sähköposti" />
           </figure>

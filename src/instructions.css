@@ -9,11 +9,11 @@ main {
 }
 
 main.pg2 {
-  counter-reset: section-counter 5;
+  counter-reset: section-counter 6;
 }
 
 main.pg3 {
-  counter-reset: section-counter 10;
+  counter-reset: section-counter 17;
 }
 
 main > section h4 {

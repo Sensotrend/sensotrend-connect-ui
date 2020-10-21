@@ -48,7 +48,7 @@ function InstructionsUploader() {
             instructionText = {
               <Fragment>
                 <h4>Sinut ohjataan nyt automaattisesti Sensotrend Uploader -sovelluksen asennukseen.</h4>
-                <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (3). Laittetita voit etsit "Etsi" -toiminnolla (2).</p>
+                <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (2). Laitteita voit etsiä "Etsi" -toiminnolla (3).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -69,7 +69,7 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistä laitevalinnoista.</h4>
+                <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistäsi laitevalinnoista.</h4>
                 <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Sensotrend Uploader" -ikkuna, jossa on vihreällä latauspainike sinulle todennäköisimmin soveltuvaan sovellusversioon. Paina nyt latauspainiketta (2).</p>
               </Fragment>
             }
@@ -91,7 +91,7 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Seuraavaksi sinua pyydetään asentamaan Sensotrend Uploader -sovellus.</h4>
+                <h4>Sinua pyydetään asentamaan Sensotrend Uploader -sovellus.</h4>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -112,10 +112,10 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa etenemme Windows-käyttöjärjestelmän mukaan.
+                <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa edetään Windows-käyttöjärjestelmän mukaan.
                 <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
                 <p>1. Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Avaa se "Avaa tiedosto" -linkistä (1).</p>
-                <p>2. Listaus ohjelmatiedostoista aukeaa näyttöönn. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
+                <p>2. Listaus tiedostoista aukeaa näyttöön. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
                 <p>3. Tiedostot on pakattu tiedonsiirron ajaksi. Pura tiedoston painamalla "Pura kaikki" -painiketta (3).</p>
                 <p>4. Paina "Avaa" (4).</p>
                 <p>5. Valitse halutessasi tiedostojen toinen sijainti (5) ja paina sitten "Pura" -painiketta (6).</p>
@@ -162,8 +162,8 @@ function InstructionsUploader() {
           <InstructionBlock
             instructionText = {
               <Fragment>
-                <h4>Ikkuna loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
-                <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käytttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
+                <h4>Ikkunan loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
+                <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käyttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -358,7 +358,7 @@ function InstructionsUploader() {
             instructionText = {
               <Fragment>
                 <h4>Nyt olet siirtänyt laitteidesi tiedot Omatietovarantoon.</h4>
-                <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Ettenpäin!" -painikkeella (2).</p>
+                <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Eteenpäin!" -painikkeella (2).</p>
               </Fragment>
             }
             questionsAndAnswers = {
@@ -378,7 +378,7 @@ function InstructionsUploader() {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face">😀</span>
-            Tietosi ovat nyt Omatietovarannossa ja voimme alkaa tarkasetelemaan niitä. 
+            Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä. 
           </p>
         </section>
 
