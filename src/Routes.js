@@ -9,6 +9,7 @@ import EmailSignIn from './EmailSignIn';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import InstructionsPrint from './InstructionsPrint';
 import InstructionsUploader from './InstructionsUploader';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
@@ -144,6 +145,7 @@ function Routes() {
           <Route path="/ehdot" component={Eula} />
           <Route path="/yksityisyys" component={Privacy} />
           <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
+          <Route path="/ohjeet/print" component={InstructionsPrint} />
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/ohjeet/linkit" component={InstructionsLinks} />
