@@ -11,7 +11,7 @@ function Connected() {
       <main>
         <p>Liitos Omatietovarantoon onnistui, hienoa!</p>
         <p>Voit nyt alkaa siirtämään tietoja tilillesi.</p>
-        <CallToAction action="/lataukset">
+        <CallToAction action="/devices">
           Jatketaan!
         </CallToAction>
       </main>

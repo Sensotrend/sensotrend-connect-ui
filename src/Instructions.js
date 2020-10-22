@@ -1,14 +1,173 @@
 import React, { Fragment } from 'react';
 
+import CallToAction from './CallToAction';
+import InstructionBlock from './InstructionBlock';
+import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
+import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
+import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
+import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus_fi.png';
+import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
+import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
+import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
+import './instructions.css';
+
 function Instructions() {
+  
   return (
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
+        <h3>Sensotrend Connect käyttöönotto</h3>
       </header>
       <main id="instructions">
         <section>
+          <p>
+            Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla.
+          </p>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😊</span>
+            Näillä ohjeilla autamme sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
+          </p>
         </section>
+        <section>
+          <p>
+            <h4>Ensiksi otamme käyttöön Sensotrend Connect -palvelun tiedonsiirtoa varten.</h4>
+          </p>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                Mene osoitteeseen <a href="https://connect.sensotrend.fi" target="_blank">https://connect.sensotrend.fi</a> (1).
+                Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (2).
+                Voit myös rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (3).
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Linkki ei aukea." :
+                  "😊 Yritä kopioida tai kirjoittaa osoite internet-selaimen osoitekenttään.",
+                "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
+                  "😊 Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.",
+                "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
+                  <span>🤔 Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
+              }
+            }
+          />
+
+          <figure>
+            <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+          </figure>
+        </section>
+        
+        <section>
+        <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Jos valitsit kohdassa 1 “Kirjaudu sisään!”</h4>, sinut ohjataan kirjautumissivulle. Voit kirjautua Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja painamalla tämän jälkeen “OK”-painiketta (2).
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Minulla on Sensotrend-käyttäjätunnus, mutta olen unohtanut salasanani." :
+                  <Fragment>
+                    <span>😊 Ei hätää. Kirjautumis-sivulta löytyy linkki (1) salasana palauttamista varten.</span>
+                    <figure>
+                      <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+                    </figure>
+                  </Fragment>
+              }
+            }
+          />
+          
+          <figure>
+            <img src={loginImage} alt="Old Sensotrend Connect login view" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Lähetämme sähköpostiisi vahvistusviestin. 
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "En saa sähköpostiviestiä, missä vahvistuskoodi pitäisi olla." :
+                  <span>
+                    😊 Oletko katsonut roskaposteja? Joskus palvelumme lähettämät viestit valitettavasti ohjautuvat sinne. 
+                    <br/><br/>
+                    Sähköpostien välittämisessä voi myös olla pieni viive. Kannattaa siis odotella hetki, jos viestiä ei heti tule.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={accountCreationImage} alt="Rekisteröidy Sensotrend Connect palveluun" />
+          </figure>
+          Nyt palvelu pyytää sinulta vahvistuskoodia, jonka lähetimme sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
+          <figure>
+            <img src={checkEmailImage} alt="Tarkista sähköposti" />
+          </figure>
+          Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Eteenpäin!" -painiketta (1). 
+          <figure>
+            <img src={loginComplete} alt="Tarkista sähköposti" />
+          </figure>
+        </section>
+
+        <section>
+        <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Seuraavaksi sinut ohjataan Omatietovarannon kirjautumiseen.</h4> Valitse tunnistustapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1).
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Miksi minun pitää kirjautua erikseen Omatietovarantoon ja Sensotrend-palveluihin? Miksi yksi kirjautuminen ei riitä?" :
+                  <span>
+                    😊 Omatietovaranto on Kanta-palveluihin kuuluva palvelu, jota ylläpitää Kela. Tämän vuoksi erillinen kirjautuminen Omatietovarantoon on tarpeen. Tunnistautuminen tarvitsee kuitenkin tehdä ainoastaan Sensotrend-palveluiden käyttöönoton yhteydessä. Palveluitamme käyttäessäsi sinun ei enää tarvitse huolehtia Omatietovarantoon kirjautumisesta.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={omakantaIdentificationImage} alt="Omakanta tunnistautuminen" />
+          </figure>
+        </section>
+
+        <section>
+          <InstructionBlock
+            instructionText = {
+              <Fragment>
+                <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -palvelun käyttöoikeudet “Hyväksyn”-painikkeella (1). 
+              </Fragment>
+            }
+            questionsAndAnswers = {
+              {
+                "Mihin tietoni päätyvät, jos annan Sensotrend Connectille luvan käsitellä tietojani?" :
+                  <span>
+                    😊 Palvelumme ei luovuta tietojasi eteenpäin ilman lupaasi. Emme myöskään tallenna itse tietojasi tai käytä niitä profilointiin.
+                    <br/>
+                    <br/>
+                    Sensotrend Connect -palvelu tallentaa tietojasi Omatietovarantoon, josta muut palvelut voivat hyödyntää niitä. Tämäkin tapahtuu kuitenkin vain sinun luvallasi. Jokainen palvelu pyytää erikseen lupaa tietojesi käsittelyyn.
+                  </span>
+              }
+            }
+          />
+          <figure>
+            <img src={omakantaApprovalImage} alt="Omakanta Sensotrend Connectin oikeuksien hyväksyminen" />
+          </figure>
+        </section>
+        
+        <section>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😀</span>
+            Ensimmäinen vaihe on nyt valmis. 
+          </p>
+          <p>Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.</p>
+        </section>
+
+        <CallToAction action="/ohjeet/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
       </main>
     </Fragment>
   );

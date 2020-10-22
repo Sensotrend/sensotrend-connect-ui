@@ -1,0 +1,130 @@
+#eula,
+#privacy,
+#instructions {
+  font-size: 1.6rem;
+}
+
+main {
+  counter-reset: section-counter;
+}
+
+main.pg2 {
+  counter-reset: section-counter 5;
+}
+
+main.pg3 {
+  counter-reset: section-counter 10;
+}
+
+#instructions > section h4 {
+  counter-increment: section-counter;
+  list-style-type: none;
+  display: inline;
+  margin: 0;
+}
+
+#instructions > section h4::before {
+  font-weight: bold;
+  padding-right: 0.5em;
+  display: inline-block;
+  content: counter(section-counter) ". ";
+}
+
+figure img {
+  width: 100%;
+  padding-top: 1.5em;
+  padding-bottom: 1em;
+}
+
+.smiley-helper {
+  position: relative;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+  max-width: 30em;
+  background-color: #ed7d31;
+  border: 0.8em solid transparent;
+  border-radius: 1.3em 3.5em;
+  padding: 1.5em;
+  margin: 4em 7em;
+  box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.19);
+}
+
+.smiley-helper-face {
+  position: absolute;
+  font-size: 3em;
+  left: -2em;
+  top: 8px;
+  display: inline;
+}
+
+section {
+  position: relative;
+}
+
+.instructionTextContainer {
+  position: relative;
+}
+
+.question-helper {
+  position: absolute;
+  font-size: 0.8em;
+  left: -60px;
+  bottom: 8px;
+  display: inline;
+  opacity: 0.5;
+  transition: font-size 0.1s, right 0.1s, top 0.1s, text-shadow 0.1s, opacity 0.1s;
+  transition-timing-function: ease-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.question-helper:hover {
+  opacity: 1;
+  font-size: 1em;
+  left: -65px;
+  bottom: 3px;
+}
+
+.question-helper:focus,
+.question-helper:active,
+.question-helper:visited {
+  text-shadow: 0 0 3px #ff00009c, 0 0 15px #ffa6009f;
+  opacity: 1;
+}
+
+.question-helper details {
+  cursor: pointer;
+  color: green;
+}
+
+.question-helper-details {
+  margin: 1em 0em;
+  box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.19);
+  padding: 1em;
+}
+.question-helper-details summary {
+  font-weight: bold;
+  margin: 0;
+  padding: 1em;
+  cursor: pointer;
+  background-color: rgb(238, 238, 238);
+  border-top: 5px solid #ffffff;
+}
+
+.question-helper-details details {
+  background-color: white;
+}
+
+.download-link-highlight {
+  color: #3344FF;
+  font-weight: bold;
+  margin: 1rem 1rem;
+  font-size: 2em;
+}
+.download-link {
+  color: #3344FF;
+  font-weight: none;
+  margin-left: 1rem;
+}
