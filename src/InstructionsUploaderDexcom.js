@@ -1,5 +1,5 @@
-import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
+import React, { Fragment, useEffect } from 'react';
+import { Link, useLocation } from "react-router-dom";
 
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
