@@ -124,7 +124,7 @@ function Routes() {
         passwordVerificationToken,
       });
     }
-  }, [setUserSettings, userSettings, passwordVerificationToken]);
+  }, [passwordVerificationToken, setUserSettings, userSettings]);
 
   useEffect(() => {
     if (user === undefined) {
@@ -143,7 +143,7 @@ function Routes() {
         setUser(noUser);
       });
     }
-  }, [user, setUser, setUserSettings]);
+  }, [user, setUser, setUserSettings, userSettings]);
 
   function ProtectedRoute({ children, ...rest }) {
     return (

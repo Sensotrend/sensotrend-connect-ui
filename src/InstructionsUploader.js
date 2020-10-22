@@ -5,9 +5,7 @@ import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiGrinningFace from './images/emojiGrinningFace.png';
-import emojiHuggingFace from './images/emojiHuggingFace.png';
 import emojiThinkingFace from './images/emojiThinkingFace.png';
-import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
 import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
 import downloadImage from './images/sensotrend_uploader_lataus_fi.png';
@@ -21,7 +19,6 @@ import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-p
 import uploaderDevicesImage from './images/sensotrend_uploader_devices.png';
 import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png';
 import './instructions.css';
-import Uploaders from './Uploaders';
 
 export function Header() {
   return(
@@ -51,7 +48,7 @@ export function UploaderDeviceOptions(props) {
               </span>,
             "En löydä käyttämääni laitetta luettelosta" :
               <span className="answers">
-                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
+                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
               </span>
           }
         }
@@ -355,7 +352,7 @@ export function DeviceTransferGuidesLinks(props) {
             {
               "Käyttämälleni laitteelle ei löydy ohjetta" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                 </span>
             }
           }

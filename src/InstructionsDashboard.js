@@ -1,14 +1,9 @@
 import React, { Fragment } from 'react';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
-import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
-import emojiThinkingFace from './images/emojiThinkingFace.png';
-import emojiGrinningSweat from './images/emojiGrinningSweat.png';
-
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
-
 import './instructions.css';
 
 function InstructionsDashboard() {
@@ -50,7 +45,7 @@ function InstructionsDashboard() {
 
       <section>
         <p className="smiley-helper">
-          <span className="smiley-helper-face">😀</span>
+          <span className="smiley-helper-face" role="img" aria-label="hymy">😀</span>
           Yksittäisen päivän tapahtumia pääset tarkastelemaan täältä!
         </p>
       </section>

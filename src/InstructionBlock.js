@@ -1,7 +1,7 @@
-import React, { Fragment, useState, useContext } from 'react';
+import React, { Fragment, useState } from 'react';
 
 function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswerOnly = false, 
-  isPrinting = false, helpOpen = false, restContent = null, QATitle = null} ) {
+  isPrinting = false, restContent = null, QATitle = null} ) {
 
   const [showHelp,setShowHelp] = useState(questionAnswerOnly);
   const onClick = () => setShowHelp(!showHelp)
@@ -14,7 +14,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
       }
       { !questionAnswerOnly ? // If this is InstructionBlock is not QA-only, show instruction text as well.
         <div className="instructionTextContainer">
-          <span onClick={onClick} className="question-helper">🙋❔</span>
+          <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋</span>❔
           {instructionText}
         </div>
       :

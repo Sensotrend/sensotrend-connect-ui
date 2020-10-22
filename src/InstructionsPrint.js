@@ -1,5 +1,5 @@
-import React, { Fragment, Children, useEffect, useState } from 'react';
-import { useLocation } from "react-router-dom";
+import React from 'react';
+
 import useDetectPrinting from './useDetectPrinting';
 import { 
   Content as ConnectContent, 
@@ -25,7 +25,6 @@ import {
     DeviceTransferGuidesLinks,
     TransferDoneCheckbox,
   } from './InstructionsUploader'
-
 import { Content as DashboardContent, 
   Header as DashboardHeader,
   Continue as DashboardContinue,
@@ -35,8 +34,6 @@ import { Content as DashboardContent,
   DashboardSharing,
   DashboardSharingAllow
 } from './InstructionsDashboardIntro';
-
-import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 
@@ -113,7 +110,6 @@ function InstructionsPrint() {
         <span>Kohta</span>
           <DashboardSharingAllow questionAnswerOnly isPrinting={isPrinting} />
       </section>
-        
     </main>
   );
 }

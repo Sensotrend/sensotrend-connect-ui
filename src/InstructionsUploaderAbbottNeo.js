@@ -1,11 +1,9 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
-import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
-import emojiThinkingFace from './images/emojiThinkingFace.png';
 import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 
 import InstructionBlock from './InstructionBlock';
@@ -194,7 +192,7 @@ function InstructionsUploaderAbbottNeo() {
           <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
           </p>
           <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank" rel="noopener noreferrer">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
           </p>
           <figure>
             <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />

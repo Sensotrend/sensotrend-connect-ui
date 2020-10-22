@@ -3,11 +3,8 @@ import { Link } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
-import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
-import emojiThinkingFace from './images/emojiThinkingFace.png';
 import emojiGrinningSweat from './images/emojiGrinningSweat.png';
-
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSelectDeviceImage from './images/uploader-roche-1.png';
@@ -19,7 +16,6 @@ import uploaderTryAgainImage from './images/uploader-roche-problem-2.png';
 import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
-
 import './instructions.css';
 
 function InstructionsUploaderRoche() {
@@ -194,7 +190,7 @@ function InstructionsUploaderRoche() {
           <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
           </p>
           <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" rel="noopener noreferrer" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
           </p>
           <figure>
             <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />

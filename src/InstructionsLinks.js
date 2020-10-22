@@ -1,6 +1,5 @@
 import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
-import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
@@ -15,7 +14,7 @@ function InstructionsLinks() {
       <main id="instructions">
       <section>
           <p className="smiley-helper">
-            <span className="smiley-helper-face">😊</span>
+            <span className="smiley-helper-face" role="img" aria-label="hymy">😊</span>
             Tässä linkit ohjeisiin, jotka auttavat sinua palveluidemme käytössä.
           </p>
         </section>
@@ -99,7 +98,7 @@ function InstructionsLinks() {
               {
                 "Käyttämälleni laitteelle ei löydy ohjetta" :
                   <span>
-                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                    <span role="img" aria-label="hymy">😊</span> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                   </span>
               }
             }
@@ -119,7 +118,7 @@ function InstructionsLinks() {
 
         <section>
           <p className="smiley-helper">
-            <span className="smiley-helper-face">🤗</span>
+            <span className="smiley-helper-face" role="img" aria-label="hymy">🤗</span>
             Tietosi ovat nyt hyötykäytössä!
             <br/><br/>
             Isot kiitokset yhteistyöstä ja palveluidemme käytöstä!
