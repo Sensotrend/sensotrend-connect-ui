@@ -54,7 +54,7 @@ function Download() {
         <section>
           <figure>
             <img src={uploaderImage} alt="Ruutukaappaus Sensotrend Uploader -sovelluksesta"></img>
-            <figcaption>Asennetun tiedoston piätisi näyttää suunnilleen taällaiselta.</figcaption>
+            <figcaption>Asennetun tiedoston piätisi näyttää suunnilleen tällaiselta.</figcaption>
           </figure>
         </section>
         <section>
