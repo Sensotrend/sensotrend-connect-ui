@@ -112,7 +112,6 @@ function InstructionsPrint() {
           <DashboardSharing questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
           <DashboardSharingAllow questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
       </section>
         
     </main>
