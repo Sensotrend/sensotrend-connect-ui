@@ -48,7 +48,7 @@ export function UploaderDeviceOptions(props) {
               </span>,
             "En löydä käyttämääni laitetta luettelosta" :
               <span className="answers">
-                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
+                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
               </span>
           }
         }
@@ -352,7 +352,7 @@ export function DeviceTransferGuidesLinks(props) {
             {
               "Käyttämälleni laitteelle ei löydy ohjetta" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                 </span>
             }
           }
