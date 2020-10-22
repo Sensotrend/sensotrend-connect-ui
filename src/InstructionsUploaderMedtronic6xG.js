@@ -20,7 +20,7 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import medtronic6xG from './images/medtronic6xG.png';
 import './instructions.css';
 
-function InstructionsUploaderMedtronic6xG() {
+function InstructionsUploaderMedtronic6xG(props) {
 
   const isPrinting = useDetectPrinting();
   document.body.style.background = (isPrinting) ? "white" : null;
@@ -42,6 +42,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
@@ -52,7 +53,7 @@ function InstructionsUploaderMedtronic6xG() {
               {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
                     </span>
                     <figure>
@@ -69,6 +70,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
@@ -79,7 +81,7 @@ function InstructionsUploaderMedtronic6xG() {
               {
                 "Medtronic 630G, 640G, 670G ei löydy luettelosta" :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
                     </span>
                     <figure>
@@ -96,6 +98,7 @@ function InstructionsUploaderMedtronic6xG() {
         
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
@@ -107,7 +110,7 @@ function InstructionsUploaderMedtronic6xG() {
               {
                 "Medtronic 630G, 640G, 670G ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Medtronic 630G, 640G, 670G (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
@@ -116,13 +119,13 @@ function InstructionsUploaderMedtronic6xG() {
                   </Fragment>,
                 "En löydä insuliinipumpustani sarjanumeroa." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Joissain insuliinipumpuissa on takana vyöklipsi, jonka alta sarjanumero löytyy. Katso insuliinipumpun käyttöohjeesta, kuinka vyöklipsin saa irrotettua.
                     </span>
                   </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
@@ -147,6 +150,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>                
                 <p><b>Vaihtoehto B:</b> Insuliinipumppusi ON YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
@@ -156,7 +160,7 @@ function InstructionsUploaderMedtronic6xG() {
               {
                 "Medtronic 630G, 640G ja 670G ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Medtronic 630G, 640G, 670G (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
@@ -165,7 +169,7 @@ function InstructionsUploaderMedtronic6xG() {
                   </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
                   </span>
                   <figure>
@@ -182,6 +186,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
@@ -190,7 +195,7 @@ function InstructionsUploaderMedtronic6xG() {
             questionsAndAnswers = {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
-                  <span>
+                  <span className="answers">
                     <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
@@ -204,6 +209,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 Jos Contour Next Link 2.4 -mittarisi ei ole kytketty insuliinipumppuusi, sinun tulee hyväksyä yhteyspyyntä insuliinipumpustasi "Kyllä"-painikkeella (1).
@@ -212,7 +218,7 @@ function InstructionsUploaderMedtronic6xG() {
             questionsAndAnswers = {
               {
                 "Insuliinipumppuuni ei tule yhteyspyyntöä." :
-                  <span>
+                  <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Yhteys ei nyt ole jostain syystä kunnossa. Kannattaa aloittaa uudelleen tämän ohjeen alusta ja yrittää vielä kerran.
                   </span>
               }
@@ -225,6 +231,7 @@ function InstructionsUploaderMedtronic6xG() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
@@ -234,7 +241,7 @@ function InstructionsUploaderMedtronic6xG() {
             questionsAndAnswers = {
               {
                 "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
-                  <span>
+                  <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
                   </span>
               }

@@ -19,7 +19,7 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 
 import './instructions.css';
 
-function InstructionsUploaderAbbottXtra() {
+function InstructionsUploaderAbbottXtra(props) {
 
   const isPrinting = useDetectPrinting();
   document.body.style.background = (isPrinting) ? "white" : null;
@@ -41,6 +41,7 @@ function InstructionsUploaderAbbottXtra() {
 
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
@@ -51,7 +52,7 @@ function InstructionsUploaderAbbottXtra() {
               {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
                     </span>
                     <figure>
@@ -68,6 +69,7 @@ function InstructionsUploaderAbbottXtra() {
 
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
@@ -78,7 +80,7 @@ function InstructionsUploaderAbbottXtra() {
               {
                 "Abbott Precision Xtra ei löydy luettelosta" :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
                     </span>
                     <figure>
@@ -95,6 +97,7 @@ function InstructionsUploaderAbbottXtra() {
         
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
@@ -105,7 +108,7 @@ function InstructionsUploaderAbbottXtra() {
               {
                 "Abbott Precision Xtra ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                       <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Abbott Precision Xtra (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
@@ -114,7 +117,7 @@ function InstructionsUploaderAbbottXtra() {
                   </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
-                    <span>
+                    <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä  verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
@@ -140,6 +143,7 @@ function InstructionsUploaderAbbottXtra() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
@@ -148,7 +152,7 @@ function InstructionsUploaderAbbottXtra() {
             questionsAndAnswers = {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
-                  <span>
+                  <span className="answers">
                     <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
@@ -162,6 +166,7 @@ function InstructionsUploaderAbbottXtra() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
@@ -171,7 +176,7 @@ function InstructionsUploaderAbbottXtra() {
             questionsAndAnswers = {
               {
                 "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
-                  <span>
+                  <span className="answers">
                     <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
                   </span>
               }
