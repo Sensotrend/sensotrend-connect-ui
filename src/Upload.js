@@ -61,7 +61,7 @@ function Upload() {
             type="submit"
             title="Siirry Sensotrend Dashboard -sovellukseen"
             disabled={!uploaded}
-            value="Tarkastele tietoja!"
+            value="Eteenpäin!"
           />
           </form>
         </section>
