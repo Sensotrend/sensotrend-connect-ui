@@ -21,7 +21,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
         null
       }
       { !questionAnswerOnly && isPrinting ?  // If printing, refer to the end of the document (pdf or print)
-        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>Jumissa? Katso apua ohjeen lopusta (Kysymys & Vastaus -osio, kohta <span className="fillMe"></span>)</p>  
+        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>Ongelmia? Katso apua ohjeen lopusta (Kysymys & Vastaus -osio, kohta <span className="fillMe"></span>)</p>  
         :
         showHelp ? // If not printing, and showHelp has been toggled, show help box
         <div  className="question-helper-details">
