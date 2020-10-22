@@ -75,7 +75,7 @@ export function ConnectOmatietovaranto(props) {
               <img src={welcomeImage} alt="Tervetuloa-sivu" />
             </figure>
             <figure>
-              <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+              <img src={signupImage} style={{maxWidth:"60%"}} alt="Kirjautuminen Sensotrend Connect palveluun" />
             </figure>
           </Fragment>
         }
@@ -107,7 +107,7 @@ export function Signin(props) {
         }
         restContent = {
           <figure>
-            <img src={loginImage} alt="Old Sensotrend Connect login view" />
+            <img src={loginImage} style={{maxWidth:"100%"}} alt="Kirjaudu sisään" />
           </figure>
         }
       />
@@ -138,7 +138,7 @@ export function Register(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img src={accountCreationImage} alt="Rekisteröidy Sensotrend Connect palveluun" />
+              <img src={accountCreationImage} style={{maxWidth:"100%"}} alt="Rekisteröidy Sensotrend Connect palveluun" />
             </figure>
             Palvelu pyytää sinulta vahvistuskoodia, jonka sait sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
             <figure>
@@ -146,7 +146,7 @@ export function Register(props) {
             </figure>
             Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Eteenpäin!" -painiketta (1). 
             <figure>
-              <img src={loginComplete} alt="Tarkista sähköposti" />
+              <img src={loginComplete} style={{maxWidth:"50%"}} alt="Valmista tuli" />
             </figure>
           </Fragment>
         }
@@ -175,7 +175,7 @@ export function SigninOmatietovaranto(props) {
         }
         restContent = {
           <figure>
-            <img src={omakantaIdentificationImage} alt="Omakanta tunnistautuminen" />
+            <img src={omakantaIdentificationImage} style={{maxWidth:"100%"}} alt="Omakanta tunnistautuminen" />
           </figure>
         }
       />
@@ -206,7 +206,7 @@ export function ApprovalOmatietovaranto(props) {
         }
         restContent = {
           <figure>
-            <img src={omakantaApprovalImage} alt="Omakanta Sensotrend Connectin oikeuksien hyväksyminen" />
+            <img src={omakantaApprovalImage} style={{maxWidth:"100%"}} alt="Omakanta Sensotrend Connectin oikeuksien hyväksyminen" />
           </figure>
         }
       />
@@ -246,7 +246,7 @@ export function Continue(props) {
         }
         restContent = {
           <figure>
-            <img src={connectedImage} alt="Sensotrend Connect liitetty" />
+            <img src={connectedImage} style={{maxWidth:"50%"}} alt="Sensotrend Connect liitetty" />
           </figure>
         }
         />

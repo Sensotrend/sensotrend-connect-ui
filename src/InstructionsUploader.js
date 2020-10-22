@@ -57,7 +57,7 @@ export function UploaderDeviceOptions(props) {
         }
         restContent = {
           <figure>
-            <img src={selectDevicesImage} alt="Sovelluksen asennus" />
+            <img src={selectDevicesImage} style={{maxWidth:"50%"}} alt="Sovelluksen asennus" />
           </figure>
         }
       />
@@ -97,7 +97,7 @@ export function UploaderDownload(props) {
         }
         restContent = {
           <figure>
-            <img src={selectAppsImage} alt="Sovelluksen asennus" />
+            <img src={selectAppsImage} style={{maxWidth:"100%"}} alt="Sovelluksen asennus" />
           </figure>
         }
       />
@@ -160,7 +160,7 @@ export function UploaderUnzip(props) {
         }
         restContent = {
           <figure>
-            <img src={downloadImage} alt="Sovelluksen lataus" />
+            <img src={downloadImage} style={{maxWidth:"100%"}} alt="Sovelluksen lataus" />
           </figure>
         }
       />
@@ -193,7 +193,7 @@ export function UploaderInstall(props) {
         }
         restContent = {
           <figure>
-            <img src={tidepoolImage} alt="Asenna sovellus" />
+            <img src={tidepoolImage} style={{maxWidth:"100%"}} alt="Asenna sovellus" />
           </figure>
         }
       />
