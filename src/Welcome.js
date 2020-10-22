@@ -23,7 +23,7 @@ function Welcome() {
             Aloitetaan!
           </CallToAction>
           <a className="button" target="instructions" rel="noopener noreferrer" href="/ohjeet">
-            YKsityiskohtaiset ohjeet
+            Yksityiskohtaiset ohjeet
           </a>
         </section>
       </main>
