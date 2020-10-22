@@ -5,7 +5,7 @@
 }
 
 main {
-  counter-reset: section-counter var(--startCounterPrevValue);
+  counter-reset: section-counter var(--startCounterPrevValue, 0);
 }
 
 main > section h4 {
