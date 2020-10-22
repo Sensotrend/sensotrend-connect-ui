@@ -31,15 +31,15 @@ export function Continue(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Otamme vielä käyttöön Sensotrend Dashboard -sovelluksen tietojesi katselua varten.</h4>
+            <h4>Ota tietojesi tarkastelua varten käyttöön Sensotrend Dashboard -sovellus.</h4>
             <p>Pääset sovellukseen painamalla “Tarkastele tietoja!” -painiketta (1).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Onko minulla muita tapoja nähdä Sensotrend Uploaderilla Omatietovarantoon lataamiani tietoja?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus
+                <img src={emojiSmilingFace} /> Tietoja pystyy tarkastelemaan myös Omatietovarannon käyttöliittymän kautta kirjautumalla Kanta-palveluihin.
               </span>
           }
         }
@@ -60,7 +60,7 @@ export function DashboardSignin(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Seuraavaksi sinut ohjataan kirjautumissivulle.</h4> Voit kirjautua Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja painamalla tämän jälkeen “OK”-painiketta (2). 
+            <h4>Seuraavaksi sinut ohjataan kirjautumissivulle.</h4> Kirjaudu Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja paina tämän jälkeen “OK”-painiketta (2). 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -88,17 +88,17 @@ export function DashboardSources(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Kirjautumisen jälkeen avautuu tietolähteiden valintaikkuna.</h4> Valitse tietolähteeksi Omatietovaranto (1). 
+            <h4>Kirjautumisen jälkeen avautuu tietolähteiden valintaikkuna.</h4> Valitse tietolähteeksi Omatietovaranto (1).
           </Fragment>
         }
         questionsAndAnswers = {
           {
             "Mitä näkymässä olevat ensisijaiset ja toissijaiset tietolähteet ovat?" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinainen terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja laitteiden tuottamalla tiedolla, joka auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
+                  <img src={emojiSmilingFace} /> Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinaiset terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja -laitteiden tuottamalla tiedolla, mikä auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
                 </span>
                 ,
-              "Miten saan liitettyä palveluun muita tietolähteitä, kuten ravintopäiväkirjan tai urheilusovelluksia?" :
+                "Miten saan liitettyä palveluun muita tietolähteitä, kuten ravintopäiväkirjan tai urheilusovelluksia?" :
               <span className="answers">
                 <img src={emojiSmilingFace} /> Ohje/vastaus tähän….
               </span>
@@ -121,7 +121,7 @@ export function OmakantaLogin(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Nyt Kanta-palvelu pyytää sinua tunnistautumaan Omakantaan.</h4> Valitse seuraavaksi tunnistustapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1). 
+            <h4>Nyt Kanta-palvelu pyytää sinua tunnistautumaan Omakantaan.</h4> Valitse seuraavaksi tunnistautumistapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1). 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -160,7 +160,7 @@ export function DashboardSharing(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Käyttöönotto on nyt valmis ja voit alkaa hyödyntää laitteidesi keräämiä tietoja.</h4> Tätä ennen on kuitenkin hyvä käydä antamassa sinua hoitavalle ammattilaiselle lupa tietojesi katseluun. Tätä varten sinua hoitava terveydenhuollon yksikkö on lähettänyt sinulle pyynnön saada katsella tietojasi. Pyynnöt pääset näkemään klikkaamalla näkymän oikeassa yläkulmassa olevaa nimeäsi (1) ja valitsemalla “Tietojen jakaminen” (2).
+            <h4>Käyttöönotto on nyt valmis ja voit alkaa hyödyntämään laitteidesi keräämiä tietoja.</h4> Tätä ennen on kuitenkin hyvä käydä antamassa sinua hoitaville ammattilaisille lupa tietojesi katseluun. Tätä varten sinua hoitava terveydenhuollon yksikkö on lähettänyt sinulle pyynnön saada katsella tietojasi. Pyynnöt pääset näkemään klikkaamalla näkymän oikeassa yläkulmassa olevaa nimeäsi (1) ja valitsemalla “Tietojen jakaminen” (2).
           </Fragment>
         }
         questionsAndAnswers = {
@@ -195,7 +195,7 @@ export function DashboardSharingAllow(props) {
           {
             "Onko minulla mahdollisuus perua antamani lupa?" :
               <span className="answers">
-              <img src={emojiSmilingFace} /> Kyllä on. Pystyt hallitsemaan antamiasi lupi tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioitahan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa..
+              <img src={emojiSmilingFace} /> Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
               </span>
           }
         }

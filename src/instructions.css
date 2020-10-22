@@ -162,16 +162,16 @@ section {
     overflow: visible;
     overflow-wrap: break-word;
   }
-  a:after {
+  /*a:after {
       content:" (" attr(href) ") ";
-  }
+  }*/
   h1 {
     page-break-before: always;
     page-break-after: avoid;
   }
 
   h4 {
-    page-break-after: 
+    page-break-after: avoid;
   }
 
   p, figure {

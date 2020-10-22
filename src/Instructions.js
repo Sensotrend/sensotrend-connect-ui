@@ -8,6 +8,7 @@ import emojiGrinningFace from './images/emojiGrinningFace.png'
 import emojiHuggingFace from './images/emojiHuggingFace.png'
 import emojiThinkingFace from './images/emojiThinkingFace.png'
 import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
+import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
 import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
@@ -35,7 +36,7 @@ export function Intro() {
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>
-        Näillä ohjeilla autamme sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
+        Nämä ohjeet auttavat sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
       </p>
     </section>
   )
@@ -49,10 +50,10 @@ export function ConnectOmatietovaranto(props) {
        instructionText = {
           <Fragment>
             <p>
-              <h4>Ensiksi liitämme Sensotrendin palvelun Omatietovarantoon.</h4>
+              <h4>Aloita liittämällä Sensotrendin palvelu Omatietovarantoon.</h4>
             </p>
             Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" target="_blank">https://www.sensotrend.fi/connect</a> (1).
-            Aloita palvelun kayttö "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
+            Aloita palvelun käyttöönotto "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
             Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (3)
             tai rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (4).
           </Fragment>
@@ -96,9 +97,9 @@ export function Signin(props) {
           {
             "Minulla on Sensotrend-käyttäjätunnus, mutta olen unohtanut salasanani." :
               <Fragment>
-                <span className="answers"><img src={emojiSmilingFace} /> Ei hätää. Kirjautumis-sivulta löytyy linkki (1) salasana palauttamista varten.</span>
+                <span className="answers"><img src={emojiSmilingFace} /> Ei hätää. Kirjautumis-sivulta löytyy linkki (1) uuden salasanan asettamista varten.</span>
                 <figure>
-                  <img src={signupImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+                  <img src={setPwdImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
                 </figure>
               </Fragment>
           }
@@ -120,7 +121,7 @@ export function Register(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Lähetämme sähköpostiisi vahvistusviestin. 
+            <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Saat sähköpostiisi vahvistusviestin. 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -138,7 +139,7 @@ export function Register(props) {
             <figure>
               <img src={accountCreationImage} alt="Rekisteröidy Sensotrend Connect palveluun" />
             </figure>
-            Nyt palvelu pyytää sinulta vahvistuskoodia, jonka lähetimme sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
+            Palvelu pyytää sinulta vahvistuskoodia, jonka sait sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
             <figure>
               <img src={checkEmailImage} alt="Tarkista sähköposti" />
             </figure>
@@ -236,9 +237,9 @@ export function Continue(props) {
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Mitä voin tehdä nyt käyttöönotetulla Sensotrend Connect -palvelulla?" :
             <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Sensotrend Connect on tietojen välityspalvelu, joka mahdollistaa tietojesi siirron Omatietovarantoon ja niiden lukemisen muita Sensotrend-palveluita käyttäen. Tämä palvelu ei toimi itsenäisesti, vaan on edellytys tietojesi siirtämiseen Omatietovarantoon ja niiden tehokkaaseen hyödyntämiseen sieltä.
               </span>
           }
         }

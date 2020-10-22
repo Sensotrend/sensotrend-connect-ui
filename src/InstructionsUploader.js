@@ -40,14 +40,18 @@ export function UploaderDeviceOptions(props) {
         instructionText = {
           <Fragment>
             <h4>Sinut ohjataan nyt automaattisesti Sensotrend Uploader -sovelluksen asennukseen.</h4>
-            <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (3). Laittetita voit etsit "Etsi" -toiminnolla (2).</p>
+            <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (2). Laitteita voit etsiä "Etsi" -toiminnolla (3).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Miksi luettelo on noin hirveän pitkä?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> "Kyllä, luettelo on pitkä. Palvelumme tukevat lukuisia diabeetikoiden käyttämiä laitteita, joiden tietoja pystytään välittämään Omatietovarantoon useiden eri sovellusten avulla. Luettelo on pitkä, jotta juuri sinun käyttämäsi laite löytyisi luettelosta."
+              </span>,
+            "En löydä käyttämääni laitetta luettelosta" :
+              <span className="answers">
+                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
               </span>
           }
         }
@@ -79,15 +83,15 @@ export function UploaderDownload(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistä laitevalinnoista.</h4>
+            <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistäsi laitevalinnoista.</h4>
             <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Sensotrend Uploader" -ikkuna, jossa on vihreällä latauspainike sinulle todennäköisimmin soveltuvaan sovellusversioon. Paina nyt latauspainiketta (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Mitä muut vaihtoehdot ovat? Mikä on Nightscout?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Nightscout on avoimen lähdekoodin kehittäjäyhteisö, joka tekee tuotteita diabeetikoiden elämän helpottamiseksi. Jos jo käytät Nightscout-sovelluksia, voit siirtää myös näiden sovellusten keräämiä tietoja Omatietovarantoon sovelluksillamme.
               </span>
           }
         }
@@ -113,9 +117,9 @@ export function UploaderInstallPhase(props) {
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Miksi tarvitsen Sensotrend Uploaderia? Mihin sitä voi käyttää?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Sensotrend Uploader on tietokonesovellus, jonka avulla pystyt siirtämään tietojasi käyttämistäsi laitteista Omatietovarantoon..
               </span>
           }
         }
@@ -136,21 +140,21 @@ export function UploaderUnzip(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa etenemme Windows-käyttöjärjestelmän mukaan.
-            <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
-            <p>1. Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Avaa se "Avaa tiedosto" -linkistä (1).</p>
-            <p>2. Listaus ohjelmatiedostoista aukeaa näyttöönn. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
-            <p>3. Tiedostot on pakattu tiedonsiirron ajaksi. Pura tiedoston painamalla "Pura kaikki" -painiketta (3).</p>
-            <p>4. Paina "Avaa" (4).</p>
-            <p>5. Valitse halutessasi tiedostojen toinen sijainti (5) ja paina sitten "Pura" -painiketta (6).</p>
-            <p>6. Suorita purettu "Sensotrend Uploader.exe" (7) tuplaklikkaamalla sitä.</p>
-          </Fragment>
+          <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa edetään Windows-käyttöjärjestelmän mukaan.
+          <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
+          <p>1. Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Avaa se "Avaa tiedosto" -linkistä (1).</p>
+          <p>2. Listaus tiedostoista aukeaa näyttöön. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
+          <p>3. Tiedostot on pakattu tiedonsiirron ajaksi. Pura tiedoston painamalla "Pura kaikki" -painiketta (3).</p>
+          <p>4. Paina "Avaa" (4).</p>
+          <p>5. Valitse halutessasi tiedostojen toinen sijainti (5) ja paina sitten "Pura" -painiketta (6).</p>
+          <p>6. Suorita purettu "Sensotrend Uploader.exe" (7) tuplaklikkaamalla sitä.</p>
+        </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Tarvitsenko Windows-tietokoneen?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Sensotrend Uploader toimii myös Mac- ja Linux-tietokoneilla. Näillä käyttöjärjestelmillä asennustiedoston purkaminen poikkeaa hieman tässä esitetyistä Windows-käyttöjärjestelmän kuvista, mutta toimii kuitenkin saman periaatteen mukaisesti.
               </span>
           }
         }
@@ -177,9 +181,13 @@ export function UploaderInstall(props) {
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Asennusohjelma pyytää lupaa tehdä muutoksia tietokoneeseeni." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Tämä on aivan normaalia, jos et ole kirjautuneena järjestelmänvalvojan tunnuksilla. Voit antaa luvan huoleti.
+              </span>,
+            "Minulla ei ole lupaa asentaa sovelluksia tietokoneelleni." :
+              <span className="answers">
+                <img src={emojiSmilingFace} /> Pyydä mikrotukea tai muuta henkilöä, jolla on järjestelmänvalvojan oikeudet tietokoneellesi, asenatamaan ohjelman.
               </span>
           }
         }
@@ -200,15 +208,15 @@ export function UploaderCheckbox(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Ikkuna loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
-            <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käytttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
+            <h4>Ikkunan loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
+            <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käyttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "En löydä tätä valintaa." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Kohdassa 9 sinua pyydettiin asentamaan Sensotrend Uploader. Tämä näkymä on sen ikkunan alaosasta. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 9 jälkeen.
               </span>
           }
         }
@@ -234,9 +242,9 @@ export function TransferDataView(props) {
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "Mitä tietoja minun pitäisi ladata?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Tällä tarkoitetaan käyttämiesi laitteiden (insuliinipumppu, verensokerimittari, jne.) keräämiä tietoja, joita voit ladata juuri asentamallasi Sensotrend Uploaderilla Omatietovarantoon.
               </span>
           }
         }
@@ -434,14 +442,14 @@ export function TransferDoneCheckbox(props) {
         instructionText = {
           <Fragment>
             <h4>Nyt olet siirtänyt laitteidesi tiedot Omatietovarantoon.</h4>
-            <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Ettenpäin!" -painikkeella (2).</p>
+            <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Eteenpäin!" -painikkeella (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kysymys?" :
+            "En löydä tätä valintaa." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Vastaus.
+                <img src={emojiSmilingFace} /> Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.
               </span>
           }
         }
@@ -460,7 +468,7 @@ export function SmileyReadyToViewData() {
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiGrinningFace} /></span>
-        Tietosi ovat nyt Omatietovarannossa ja voimme alkaa tarkasetelemaan niitä. 
+        Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä. 
       </p>
     </section>
   )
