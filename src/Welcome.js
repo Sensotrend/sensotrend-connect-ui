@@ -19,7 +19,7 @@ function Welcome() {
             visualisointiin ja analysointiin, ja voit myös jakaa tietosi lääkärisi ja hoitajasi
             kanssa.
           </p>
-          <CallToAction action="/signin">
+          <CallToAction action="/kanta">
             Aloitetaan!
           </CallToAction>
         </section>

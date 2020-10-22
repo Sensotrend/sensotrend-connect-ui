@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
-import { API, defaultRequestConfig, handleError } from './api';
+import { API, defaultRequestConfig, getJson, handleError } from './api';
 import Connected from './Connected';
 import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
@@ -129,17 +129,23 @@ function Routes() {
     if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
       .then(handleError)
+      .then(getJson)
       .then((user) => {
         setUser(user);
+        setUserSettings({
+          ...userSettings,
+          user,
+        });
       })
       .catch(() => {
         // no user
         setUser(noUser);
       });
     }
-  }, [user, setUser]);
+  }, [user, setUser, setUserSettings]);
 
   function ProtectedRoute({ children, ...rest }) {
+    console.log('Rendering protected route', { user, children });
     return (
       <Route
         {...rest}
@@ -162,6 +168,8 @@ function Routes() {
     return <div>...</div>
   }
 
+  console.log('Rendering routes', { user });
+
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
       <article>
@@ -183,6 +191,13 @@ function Routes() {
           <Route path="/sharing">
             <RedirectExternal to="/dashboard/sharing/" />
           </Route>
+          <Route path="/welcome" component={Welcome} />
+          <ProtectedRoute path="/registered">
+            <Registered />
+          </ProtectedRoute>
+          <ProtectedRoute path="/kanta">
+              <ConnectKantaPHR />
+           </ProtectedRoute>
           <ProtectedRoute path="/omakanta">
             <RedirectExternal
               to={`${document.location.origin
@@ -195,13 +210,6 @@ function Routes() {
                 }`}
             />
           </ProtectedRoute>
-          <Route path="/welcome" component={Welcome} />
-          <ProtectedRoute path="/registered">
-            <Registered />
-          </ProtectedRoute>
-          <ProtectedRoute path="/kanta">
-            <ConnectKantaPHR />
-          </ProtectedRoute> 
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
