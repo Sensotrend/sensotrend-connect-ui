@@ -104,6 +104,34 @@ input[type="submit"]:enabled {
   text-shadow: -1px 1px 1px rgba(255,255,255,0.5);
 }
 
+@media screen and (max-width: 999px) {
+  a.button {
+    display: block;
+  }
+  a.button + a.button {
+    margin-left: 0;
+  }
+}
+
+@media screen and (min-width: 1000px) {
+  a.button {
+    display: inline-block;
+  }
+}
+
+@media screen and (min-width: 1000px) and (max-width: 1199px) {
+  a.button + a.button {
+    margin-left: 2em;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  a.button + a.button {
+    margin-left: 5em;
+  }
+}
+
+
 a.button:hover,
 a.button:focus,
 input[type="submit"]:enabled:hover,

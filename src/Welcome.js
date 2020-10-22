@@ -22,6 +22,9 @@ function Welcome() {
           <CallToAction action="/kanta">
             Aloitetaan!
           </CallToAction>
+          <a className="button" target="instructions" rel="noopener noreferrer" href="/ohjeet">
+            YKsityiskohtaiset ohjeet
+          </a>
         </section>
       </main>
     </Fragment>
