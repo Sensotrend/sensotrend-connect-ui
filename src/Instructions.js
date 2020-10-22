@@ -1,5 +1,5 @@
 import React, { Fragment, Children, useEffect } from 'react';
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -18,6 +18,7 @@ import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.p
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
 import connectedImage from './images/sensotrend_connect_liitetty_fi.png';
 import './instructions.css';
+import pdf from './insructions/Sensotrend_kayttoon-otto.pdf'
 
 export function Header() {
   return (
@@ -32,7 +33,7 @@ export function Intro() {
   return (
     <section>
       <p>
-        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla.
+        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={pdf} target="_blank">täältä!</a>
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>
