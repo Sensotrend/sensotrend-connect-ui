@@ -45,7 +45,7 @@ export function Continue(props) {
         }
         restContent = {
           <figure>
-            <img src={dashboardHomepageImage} alt="Dashboard etusivu" />
+            <img src={dashboardHomepageImage} alt="Tarkastele tietojasi" />
           </figure>
         }
       />
@@ -73,7 +73,7 @@ export function DashboardSignin(props) {
         }
         restContent = {
           <figure>
-            <img src={sensotrendConnectLoginImage} alt="Sensotrend Connect Login" />
+            <img src={sensotrendConnectLoginImage} style={{maxWidth:"100%"}} alt="Sensotrend Connect Login" />
           </figure>
         }
       />
@@ -106,7 +106,7 @@ export function DashboardSources(props) {
         }
         restContent = {
           <figure>
-            <img src={dashboardSourcesImage} alt="Dashboard tietolähteet" />
+            <img src={dashboardSourcesImage} style={{maxWidth:"100%"}} alt="Dashboard tietolähteet" />
           </figure>
         }
       />
@@ -134,7 +134,7 @@ export function OmakantaLogin(props) {
         }
         restContent = {
           <figure>
-            <img src={omakantaLoginImage} alt="Omakanta login" />
+            <img src={omakantaLoginImage} style={{maxWidth:"100%"}} alt="Omakanta login" />
           </figure>
         }
       />
@@ -173,7 +173,7 @@ export function DashboardSharing(props) {
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingLinkImage} alt="Dashboard Sharing" />
+            <img src={dashboardSharingLinkImage} style={{maxWidth:"100%"}} alt="Tietojen jakaminen" />
           </figure>
         }
       />
@@ -201,7 +201,7 @@ export function DashboardSharingAllow(props) {
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingImage} alt="Dashboard Sharing" />
+            <img src={dashboardSharingImage} style={{maxWidth:"100%"}} alt="Tietojen jakaminen" />
           </figure>
         }
       />

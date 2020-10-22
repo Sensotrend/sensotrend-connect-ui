@@ -45,7 +45,7 @@ function InstructionsDashboard() {
         </ol>
         AGP-raportin normaali tarkastelujakso on 14 päivää. Tarkastelujaksosta toiseen pystyy siirtymään “Päivittäiset glukoosiprofiilit” -otsikon (4) päivämääristä tai nuolinäppäimillä. Tarkastelujaksosta voi myös poistaa tietyt päivät klikkaamalla päivittäisten glukoosiprofiilien viikonpäivää tai päivämäärää. 
         <figure>
-          <img src={dashboardAGPImage} alt="AGP näkymä" />
+          <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt="AGP näkymä" />
         </figure>
       </section>
 
@@ -71,7 +71,7 @@ function InstructionsDashboard() {
         </ol>
         Myös tässä näkymässä on mahdollista siirtyä päivästä toiseen “Päivittäiset glukoosiprofiilit” -otsikon (3) päivämääristä tai nuolinäppäimien avulla.
         <figure>
-          <img src={dashboardDayViewImage} alt="Päivänäkymä" />
+          <img src={dashboardDayViewImage} style={{maxWidth:"100%"}} alt="Päivänäkymä" />
         </figure>
       </section>
       
