@@ -17,6 +17,13 @@ import dexcomImage from './images/dexcom.png';
 import './instructions.css';
 
 function InstructionsUploaderDexcom() {
+
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Fragment>
       <header>

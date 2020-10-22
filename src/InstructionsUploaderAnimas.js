@@ -18,6 +18,13 @@ import animasIRImage from './images/animas_IR.png';
 import './instructions.css';
 
 function InstructionsUploaderAnimas() {
+
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Fragment>
       <header>

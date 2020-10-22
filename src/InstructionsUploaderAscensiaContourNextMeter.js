@@ -16,6 +16,13 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
 
 function InstructionsUploaderAscensiaContourNextMeter() {
+
+  // Quick fix for scrolltotop
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <Fragment>
       <header>
