@@ -1,5 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
@@ -23,12 +23,6 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
 
 function InstructionsUploaderMedtronic() {
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   const isPrinting = useDetectPrinting();
   document.body.style.background = (isPrinting) ? "white" : null;

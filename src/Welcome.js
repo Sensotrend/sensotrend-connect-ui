@@ -10,15 +10,17 @@ function Welcome() {
       </header>
       <main>
         <section>
-          <h2>Onko sinulla jo Sensotrendin käyttäjätunnus?</h2>
-          <CallToAction action="/kirjaudu">
-            Kirjaudu sisään!
-          </CallToAction>
-        </section>
-        <section>
-          <h2>Jos sinulla ei vielä ole käyttäjätunnusta</h2>
-          <CallToAction action="/tiedot">
-            Rekisteröidy!
+          <p>
+            Sensotrend Connect auttaa sinua siirtämään tiedot verensokerimittareista,
+            glukoosisensoreista ja insuliinipumpuista Kanta-palveluiden Omatietovarantoon.
+          </p>
+          <p>
+            Kun tiedot ovat Omatietovarannossa, voit käyttää haluamiasi sovelluksia tietojen
+            visualisointiin ja analysointiin, ja voit myös jakaa tietosi lääkärisi ja hoitajasi
+            kanssa.
+          </p>
+          <CallToAction action="/kanta">
+            Aloitetaan!
           </CallToAction>
         </section>
       </main>

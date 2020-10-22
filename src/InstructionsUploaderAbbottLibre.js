@@ -1,5 +1,5 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
@@ -23,12 +23,6 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
 
 function InstructionsUploaderAbbottLibre() {  
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   const isPrinting = useDetectPrinting();
   document.body.style.background = (isPrinting) ? "white" : null;
@@ -196,11 +190,11 @@ function InstructionsUploaderAbbottLibre() {
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
-          <p>
           <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
-          </p>
+          <p />
+          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4>
           <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
           </p>
           <figure>
             <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />

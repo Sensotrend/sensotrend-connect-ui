@@ -1,15 +1,15 @@
 package com.sensotrend.spa;
 
 import java.io.IOException;
+import java.util.logging.Logger;
 
+import javax.servlet.ServletConfig;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 /**
  * Servlet implementation class SPAErrorHandler
@@ -20,8 +20,15 @@ import org.apache.logging.log4j.Logger;
 )
 public class SPAErrorHandler extends HttpServlet {
 	private static final long serialVersionUID = 1L;
+
+	Logger logger = Logger.getGlobal();
 	
-	private final Logger logger = LogManager.getLogger(this.getClass());
+	@Override
+	public void init() throws ServletException {
+		ServletConfig config = getServletConfig();
+		String name = config.getServletName();
+		logger.info("Initializing SPA route handler for " + name + "...");
+	}
 	
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
@@ -32,7 +39,7 @@ public class SPAErrorHandler extends HttpServlet {
 		// We want to return 404 only for content we know should exist.
 		// For instance, i18n can then fall back to other languages.
 		// All other paths should get the index file, with status 200.
-		// It is then up to the client to parse the route
+		// It is then up to the client to parse the route.
 		if ((originalRequest != null)
 			&& ((originalRequest.indexOf("/locales/") >= 0)
 			|| (originalRequest.indexOf("/static/") >= 0))) {

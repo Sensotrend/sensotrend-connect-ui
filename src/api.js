@@ -2,6 +2,8 @@ import 'whatwg-fetch';
 
 import { isLocalhost } from './serviceWorker';
 
+const { origin } = document.location;
+
 export const API = isLocalhost
   ? `${origin.substring(0, origin.indexOf(':', 7))}${origin.startsWith('https:') ? ':8443' : ':8080'}/api`
   : '/api';
@@ -24,27 +26,7 @@ export const postRequestConfig = {
   method: 'POST',
 };
 
-let checkLogin;
-
 export const handleError = (response) => {
-  if (response.status === 403) {
-    if (!checkLogin) {
-      checkLogin = fetch(`${API}/user`, defaultRequestConfig)
-      .then((response2) => {
-        checkLogin = undefined;
-        if (response2.status === 205 || response2.status === 404) {
-          // console.log('NOT RELOADING!');
-          // document.location.reload();
-          return ({ json: () => undefined });
-        }
-        const error = new Error(response.statusText || response.status);
-        error.response = response;
-        return Promise.reject(error);
-      });
-    }
-    return checkLogin;
-  }
-
   if (response.status < 200 || response.status >= 300) {
     const error = new Error(response.statusText || response.status);
     error.response = response;
@@ -53,11 +35,9 @@ export const handleError = (response) => {
 
   if (response.status === 205) {
     // TODO: cache something in localstorage?
-    // console.log('Session information expired, SHOULD RELOAD!');
+    // console.log('Session information expired, reloading!');
     // document.location.reload();
-    const error = new Error('Session expired!');
-    error.response = response;
-    return Promise.reject(error);
+    return Promise.reject({});
   }
   return response;
 };

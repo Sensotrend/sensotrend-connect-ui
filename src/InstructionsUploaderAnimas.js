@@ -26,12 +26,6 @@ import './instructions.css';
 
 function InstructionsUploaderAnimas() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
   const isPrinting = useDetectPrinting();
   document.body.style.background = (isPrinting) ? "white" : null;
   

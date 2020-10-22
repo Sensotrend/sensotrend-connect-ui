@@ -1,5 +1,4 @@
-import React, { Fragment, useEffect } from 'react';
-import { useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiGrinningFace from './images/emojiGrinningFace.png';
@@ -13,12 +12,6 @@ import dashboardDayViewImage from './images/dashboard-2.png';
 import './instructions.css';
 
 function InstructionsDashboard() {
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Fragment>
@@ -56,8 +49,8 @@ function InstructionsDashboard() {
       </section>
 
       <section>
-        <p class="smiley-helper">
-          <span class="smiley-helper-face">😀</span>
+        <p className="smiley-helper">
+          <span className="smiley-helper-face">😀</span>
           Yksittäisen päivän tapahtumia pääset tarkastelemaan täältä!
         </p>
       </section>

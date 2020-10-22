@@ -1,17 +1,11 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 function InstructionsLinks() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  
   return (  
     <Fragment>
       <header>
@@ -20,8 +14,8 @@ function InstructionsLinks() {
       </header>
       <main id="instructions">
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">😊</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">😊</span>
             Tässä linkit ohjeisiin, jotka auttavat sinua palveluidemme käytössä.
           </p>
         </section>
@@ -124,8 +118,8 @@ function InstructionsLinks() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face">🤗</span>
             Tietosi ovat nyt hyötykäytössä!
             <br/><br/>
             Isot kiitokset yhteistyöstä ja palveluidemme käytöstä!

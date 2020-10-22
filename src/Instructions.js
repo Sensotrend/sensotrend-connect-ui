@@ -1,5 +1,4 @@
-import React, { Fragment, Children, useEffect } from 'react';
-import { useLocation, Link } from "react-router-dom";
+import React, { Fragment } from 'react';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
