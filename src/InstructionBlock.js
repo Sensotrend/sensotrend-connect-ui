@@ -14,7 +14,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
       }
       { !questionAnswerOnly ? // If this is InstructionBlock is not QA-only, show instruction text as well.
         <div className="instructionTextContainer">
-          <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋</span>❔
+          <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span>
           {instructionText}
         </div>
       :
