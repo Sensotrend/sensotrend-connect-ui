@@ -2,6 +2,12 @@ import React, { Fragment, useEffect } from 'react';
 import { Link, useLocation } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
+import emojiGrinningSweat from './images/emojiGrinningSweat.png';
+
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSelectDeviceImage from './images/uploader-caresensBt-1.png';
@@ -37,7 +43,7 @@ function InstructionsUploaderCaresensBt() {
         
       <section>
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet CareSens N Premier ja CareSens Dual verensokerimittarien tietojen purkamiseksi Bluetoothia käyttäen Omatietovarantoon!
           </p>
         </section>
@@ -55,7 +61,7 @@ function InstructionsUploaderCaresensBt() {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
                     <span>
-                      😊 Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
                     </span>
                     <figure>
                       <img src={uploaderSearchWin} alt="Hakutoiminto" />
@@ -82,7 +88,7 @@ function InstructionsUploaderCaresensBt() {
                 "CareSens N Premier & Dual (Bluetoothia käyttäen) ei löydy luettelosta" :
                   <Fragment>
                     <span>
-                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
                     </span>
                     <figure>
                       <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
@@ -114,7 +120,7 @@ function InstructionsUploaderCaresensBt() {
                 "CareSens N Premier & Dual (Bluetoothia käyttäen) ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -123,7 +129,7 @@ function InstructionsUploaderCaresensBt() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Varmista, että tietokoneesi Bluetooth yhteys on päällä. Yhdistä sen jälkeen CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Varmista, että tietokoneesi Bluetooth yhteys on päällä. Yhdistä sen jälkeen CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
@@ -148,7 +154,7 @@ function InstructionsUploaderCaresensBt() {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
                   <span>
-                    😅 Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                    <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
               }
@@ -171,7 +177,7 @@ function InstructionsUploaderCaresensBt() {
               {
                 "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
                   <span>
-                    😊 Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
                   </span>
               }
             }
@@ -183,7 +189,7 @@ function InstructionsUploaderCaresensBt() {
 
         <section>
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>

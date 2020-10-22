@@ -4,10 +4,11 @@ import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
-import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png'
-import emojiGrinningFace from './images/emojiGrinningFace.png'
-import emojiHuggingFace from './images/emojiHuggingFace.png'
-import emojiThinkingFace from './images/emojiThinkingFace.png'
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
+import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
 import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
 import downloadImage from './images/sensotrend_uploader_lataus_fi.png';

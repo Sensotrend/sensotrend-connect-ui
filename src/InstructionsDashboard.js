@@ -1,6 +1,12 @@
 import React, { Fragment, useEffect } from 'react';
 import { useLocation } from "react-router-dom";
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
+import emojiGrinningSweat from './images/emojiGrinningSweat.png';
+
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
 
@@ -23,7 +29,7 @@ function InstructionsDashboard() {
       <main id="instructions">
       <section>
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Nyt pääsemme itse asiaan! Visualisoinnit ovat tehokas keino oppia juuri sinun glukoositasapainoosi vaikuttavista asioista.
           </p>
         </section>
@@ -77,7 +83,7 @@ function InstructionsDashboard() {
       
       <section>
         <p class="smiley-helper">
-          <span class="smiley-helper-face">😊</span>
+          <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="Emoji Smiling Face" /></span>
           Vielä loppuun vinkki hyvästä diebetesliiton artikkelista. Tämän avulla voit oikeasti oppia, miten diabeteksen kanssa on helpompi elää omahoitotietoja hyödyntäen!
         </p>
         <a href="https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/">https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/</a>

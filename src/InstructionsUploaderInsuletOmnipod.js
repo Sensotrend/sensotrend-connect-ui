@@ -2,6 +2,12 @@ import React, { Fragment, useEffect } from 'react';
 import { Link, useLocation } from "react-router-dom";
 import useDetectPrinting from './useDetectPrinting';
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
+import emojiGrinningSweat from './images/emojiGrinningSweat.png';
+
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSelectDeviceImage from './images/uploader-insuletOmnipod-1.png';
@@ -38,7 +44,7 @@ function InstructionsUploaderInsuletOmnipod() {
       <section>
         <p>Jos käytössäsi on  <b>Insulet OmniPod DASH -järjestelmä</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-insuletOmnipodDash">täältä</Link>.</p>  
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Insulet OmniPod insuliinipumpun tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
@@ -56,7 +62,7 @@ function InstructionsUploaderInsuletOmnipod() {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
                     <span>
-                      😊 Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
                     </span>
                     <figure>
                       <img src={uploaderSearchWin} alt="Hakutoiminto" />
@@ -83,7 +89,7 @@ function InstructionsUploaderInsuletOmnipod() {
                 "Insulet OmniPod ei löydy luettelosta" :
                   <Fragment>
                     <span>
-                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
                     </span>
                     <figure>
                       <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
@@ -110,7 +116,7 @@ function InstructionsUploaderInsuletOmnipod() {
                 "Insulet OmniPod ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
                     <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Insulet OmniPod (2) ja painamalla “Valmis”-painiketta (3).
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Insulet OmniPod (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -119,7 +125,7 @@ function InstructionsUploaderInsuletOmnipod() {
                 "PMD:n näytölle ei tule 'USB device ready' -tekstiä." :
                   <Fragment>
                     <span>
-                    😊 USB-yhteys ei nyt jostain syystä toimi. Käy läpi alla oleva tarkistuslista ongelman selvittämiseksi.
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> USB-yhteys ei nyt jostain syystä toimi. Käy läpi alla oleva tarkistuslista ongelman selvittämiseksi.
                   </span>
                   <span>
                     <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
@@ -133,7 +139,7 @@ function InstructionsUploaderInsuletOmnipod() {
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
                     <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Insulet OmniPodin vastaanotin uudelleen tietokoneeseesi. Varmista, että PMD:n näytöllä lukee "USB device ready" ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Insulet OmniPodin vastaanotin uudelleen tietokoneeseesi. Varmista, että PMD:n näytöllä lukee "USB device ready" ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
@@ -158,7 +164,7 @@ function InstructionsUploaderInsuletOmnipod() {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
                   <span>
-                    😅 Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                    <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
               }
@@ -181,7 +187,7 @@ function InstructionsUploaderInsuletOmnipod() {
               {
                 "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
                   <span>
-                    😊 Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
                   </span>
               }
             }
@@ -193,7 +199,7 @@ function InstructionsUploaderInsuletOmnipod() {
 
         <section>
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>
