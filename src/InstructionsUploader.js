@@ -496,12 +496,6 @@ export function Content(props) {
 
 function InstructionsUploader() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
   return (
     <Fragment>
       <Header />
