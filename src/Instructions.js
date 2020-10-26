@@ -1,12 +1,10 @@
-import React, { Fragment, Children, useEffect } from 'react';
-import { useLocation, Link } from "react-router-dom";
+import React, { Fragment } from 'react';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
-import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png'
-import emojiGrinningFace from './images/emojiGrinningFace.png'
-import emojiHuggingFace from './images/emojiHuggingFace.png'
-import emojiThinkingFace from './images/emojiThinkingFace.png'
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
 import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
 import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
@@ -33,7 +31,7 @@ export function Intro() {
   return (
     <section>
       <p>
-        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={pdf} target="_blank">täältä!</a>
+        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={pdf} rel="noopener noreferrer" target="_blank">täältä!</a>
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>
@@ -53,7 +51,7 @@ export function ConnectOmatietovaranto(props) {
             <p>
               <h4>Aloita liittämällä Sensotrendin palvelu Omatietovarantoon.</h4>
             </p>
-            Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" target="_blank">https://www.sensotrend.fi/connect</a> (1).
+            Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" rel="noopener noreferrer" target="_blank">https://www.sensotrend.fi/connect</a> (1).
             Aloita palvelun käyttöönotto "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
             Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (3)
             tai rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (4).
@@ -66,7 +64,7 @@ export function ConnectOmatietovaranto(props) {
             "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
             <span className="answers"><img src={emojiSmilingFace} /> Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.</span>,
             "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-              <span className="answers"><img src={emojiThinkingFace} /> Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, niin yritämme selvittää ongelmaa.</span>
+              <span className="answers"><img src={emojiThinkingFace} /> Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, niin yritämme selvittää ongelmaa.</span>
           }
         }
         restContent = {
@@ -271,12 +269,6 @@ export function Content(props) {
 
 function Instructions() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  
   return (
     <Fragment>
       <Header />

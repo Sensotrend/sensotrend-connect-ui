@@ -1,7 +1,7 @@
-import React, { Fragment, useState, useContext } from 'react';
+import React, { Fragment, useState } from 'react';
 
 function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswerOnly = false, 
-  isPrinting = false, helpOpen = false, restContent = null, QATitle = null} ) {
+  isPrinting = false, restContent = null, QATitle = null} ) {
 
   const [showHelp,setShowHelp] = useState(questionAnswerOnly);
   const onClick = () => setShowHelp(!showHelp)
@@ -14,14 +14,14 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
       }
       { !questionAnswerOnly ? // If this is InstructionBlock is not QA-only, show instruction text as well.
         <div className="instructionTextContainer">
-          <span onClick={onClick} className="question-helper">🙋❔</span>
+          <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span>
           {instructionText}
         </div>
       :
         null
       }
       { !questionAnswerOnly && isPrinting ?  // If printing, refer to the end of the document (pdf or print)
-        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>Jumissa? Katso apua ohjeen lopusta (Kysymys & Vastaus -osio, kohta <span className="fillMe"></span>)</p>  
+        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>Ongelmia? Katso apua ohjeen lopusta (Kysymys & Vastaus -osio, kohta <span className="fillMe"></span>)</p>  
         :
         showHelp ? // If not printing, and showHelp has been toggled, show help box
         <div  className="question-helper-details">
@@ -32,9 +32,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
                     <summary>
                       {key}
                     </summary>
-                    <p>
-                      {value}
-                    </p>
+                    {value}
                   </details>
                 )
               })

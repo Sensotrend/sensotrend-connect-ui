@@ -1,18 +1,19 @@
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
-import CheckEmail from './CheckEmail';
+import { API, defaultRequestConfig, getJson, handleError } from './api';
 import Connected from './Connected';
+import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
-import Downloads from './Downloads';
-import EmailSignIn from './EmailSignIn';
+import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
-import InstructionsPrint from './InstructionsPrint';
-import InstructionsUploader from './InstructionsUploader';
+import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
+import InstructionsPrint from './InstructionsPrint';
+import InstructionsUploader from './InstructionsUploader';
 import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
 import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
@@ -35,20 +36,37 @@ import InstructionsUploaderRoche from './InstructionsUploaderRoche';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
-import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
-import Register from './Register';
 import Registered from './Registered';
+import ScrollToTop from './ScrollToTop';
+import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import VerifyEmail from './VerifyEmail';
 import Welcome from './Welcome';
-//import ScrollToTop from './ScrollToTop';
+import Upload from './Upload';
+import View from './View';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
+const noUser = {};
+
+// Check whether we're just running in dev mode.
+// In that case, don't try to redirect...
+export const dev = document.location.origin.indexOf(':3000') > 0;
+if (dev) {
+  console.log('Running in dev mode, with external links disabled.', document.location.origin.indexOf(':3000'));
+}
 
 function RedirectExternal({ to }) {
+  if (dev) {
+    const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
+    const redirect = decodeURIComponent(redirectMatch[2]);
+    if (redirect) {
+      console.log('Redirecting', { redirect });
+      document.location = redirect;
+      return null;
+    }
+  }
   if (navigator.userAgent !== 'ReactSnap') {
     console.log('Redirecting', { to });
     document.location.replace(to.pathname || to);
@@ -58,6 +76,7 @@ function RedirectExternal({ to }) {
 
 function Routes() {
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
+  const [user, setUser] = useState(undefined);
 
   const search = document.location.search || '';
   const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
@@ -105,45 +124,102 @@ function Routes() {
         passwordVerificationToken,
       });
     }
-  }, [setUserSettings, userSettings, passwordVerificationToken]);
+  }, [passwordVerificationToken, setUserSettings, userSettings]);
 
+  useEffect(() => {
+    if (user === undefined) {
+      fetch(`${API}/user`, defaultRequestConfig)
+      .then(handleError)
+      .then(getJson)
+      .then((user) => {
+        setUser(user);
+        setUserSettings({
+          ...userSettings,
+          user,
+        });
+      })
+      .catch(() => {
+        // no user
+        setUser(noUser);
+      });
+    }
+  }, [user, setUser, setUserSettings, userSettings]);
 
+  function ProtectedRoute({ children, ...rest }) {
+    return (
+      <Route
+        {...rest}
+        render={({ location }) =>
+          ((user !== noUser) || dev)
+           ? (
+            children
+          ) : (
+            <RedirectExternal
+              to={`/signin?redirect=${encodeURIComponent(document.location.href)}`}
+            />
+          )
+        }
+      />
+    );
+  }
+
+  if (user === undefined) {
+    // Still initializing
+    return <div>...</div>
+  }
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
-      {/*<ScrollToTop />*/}
       <article>
         <Switch>
+          <Route path="/signin">
+            <RedirectExternal
+              to={`/signin?redirect=${
+                encodeURIComponent(
+                  `${
+                    document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                  }/registered`
+                )
+              }`}
+          />
+          </Route>
           <Route path="/dashboard">
-            <RedirectExternal to="/dashboard-new/" />
+            <RedirectExternal to="/dashboard/agp" />
           </Route>
           <Route path="/sharing">
-            <RedirectExternal to="/dashboard-new/sharing/" />
+            <RedirectExternal to="/dashboard/sharing/" />
           </Route>
-          <Route path="/connectKanta">
+          <Route path="/welcome" component={Welcome} />
+          <ProtectedRoute path="/registered">
+            <Registered />
+          </ProtectedRoute>
+          <ProtectedRoute path="/kanta">
+              <ConnectKantaPHR />
+           </ProtectedRoute>
+          <ProtectedRoute path="/omakanta">
             <RedirectExternal
               to={`${document.location.origin
-                }/api/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href.substring(
-                  0,
-                  document.location.href.lastIndexOf('/'),
-                )
-                  }/liitetty`)
+                }/api/authenticate/omakanta?redirect=${
+                  encodeURIComponent(
+                    `${
+                      document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                    }/connected`
+                  )
                 }`}
             />
-          </Route>
-          <Route path="/tervetuloa" component={Welcome} />
-          <Route path="/kirjaudu" component={EmailSignIn} />
-          <Route path="/tiedot" component={Register} />
-          <Route path="/vahvistus" component={CheckEmail} />
-          <Route path="/vahvista" component={VerifyEmail} />
-          <Route path="/valmis" component={Registered} />
-          <Route path="/omatietovaranto" component={ConnectKantaPHR} />
-          <Route path="/liitetty" component={Connected} />
-          <Route path="/lataukset" component={Downloads} />
-          <Route path="/sovellukset" component={Uploaders} />
-          <Route path="/tulevaisuus" component={Connected} />
-          <Route path="/ehdot" component={Eula} />
-          <Route path="/yksityisyys" component={Privacy} />
+          </ProtectedRoute>
+          <ProtectedRoute path="/connected">
+            <Connected />
+          </ProtectedRoute>
+          <Route path="/devices" component={Devices} />
+          <Route path="/uploaders" component={Uploaders} />
+          <Route path="/uploader" component={Uploader} />
+          <Route path="/download/:os" component={Download} />
+          <Route path="/upload" component={Upload} />
+          <Route path="/view" component={View} />
+          <Route path="/coming" component={Connected} />
+          <Route path="/eula" component={Eula} />
+          <Route path="/privacy" component={Privacy} />
           <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
           <Route path="/ohjeet/print" component={InstructionsPrint} />
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
@@ -175,13 +251,11 @@ function Routes() {
           <Route path="/ohjeet">
             <Redirect to="/ohjeet/sensotrend-connect" />
           </Route>
-          <Route path="/api">
-            <Redirect to="/liitetty" />
-          </Route>
           <Route path="/">
-            <Redirect to="/tervetuloa" />
+            <Redirect to="/welcome" />
           </Route>
         </Switch>
+        <ScrollToTop />
       </article>
       <Footer />
     </Router >

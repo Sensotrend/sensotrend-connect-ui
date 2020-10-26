@@ -1,13 +1,11 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
-import { useLocation } from "react-router-dom";
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
-import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png'
-import emojiGrinningFace from './images/emojiGrinningFace.png'
-import emojiHuggingFace from './images/emojiHuggingFace.png'
-import emojiThinkingFace from './images/emojiThinkingFace.png'
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiGrinningFace from './images/emojiGrinningFace.png';
+import emojiThinkingFace from './images/emojiThinkingFace.png';
 import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
 import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
 import downloadImage from './images/sensotrend_uploader_lataus_fi.png';
@@ -23,7 +21,6 @@ import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png'
 import connectLocationImage from './images/sensotrend_uploader_sijainti.png';
 import findAppImage from './images/uploader-search-win.png';
 import './instructions.css';
-import Uploaders from './Uploaders';
 
 export function Header() {
   return(
@@ -53,7 +50,7 @@ export function UploaderDeviceOptions(props) {
               </span>,
             "En löydä käyttämääni laitetta luettelosta" :
               <span className="answers">
-                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
+                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
               </span>
           }
         }
@@ -389,7 +386,7 @@ export function DeviceTransferGuidesLinks(props) {
             {
               "Käyttämälleni laitteelle ei löydy ohjetta" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                 </span>
             }
           }
@@ -530,12 +527,6 @@ export function Content(props) {
 }
 
 function InstructionsUploader() {
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Fragment>

@@ -1,17 +1,10 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
-import CallToAction from './CallToAction';
+import React, { Fragment } from 'react';
+import { Link } from "react-router-dom";
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 function InstructionsLinks() {
 
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  
   return (  
     <Fragment>
       <header>
@@ -20,8 +13,8 @@ function InstructionsLinks() {
       </header>
       <main id="instructions">
       <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">😊</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face" role="img" aria-label="hymy">😊</span>
             Tässä linkit ohjeisiin, jotka auttavat sinua palveluidemme käytössä.
           </p>
         </section>
@@ -105,7 +98,7 @@ function InstructionsLinks() {
               {
                 "Käyttämälleni laitteelle ei löydy ohjetta" :
                   <span>
-                    😊 Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä <a href="mailto:support@sensotrend.com" target="_blank">tuotetukeemme</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                    <span role="img" aria-label="hymy">😊</span> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                   </span>
               }
             }
@@ -124,8 +117,8 @@ function InstructionsLinks() {
         </section>
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face" role="img" aria-label="hymy">🤗</span>
             Tietosi ovat nyt hyötykäytössä!
             <br/><br/>
             Isot kiitokset yhteistyöstä ja palveluidemme käytöstä!

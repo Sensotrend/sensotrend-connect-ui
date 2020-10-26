@@ -1,8 +1,25 @@
-import React, { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import React, { Fragment, useContext } from 'react';
+import { Link, Redirect } from 'react-router-dom';
+
 import CallToAction from './CallToAction';
+import UserSettingsContext from './UserSettingsContext';
 
 function ConnectKantaPHR() {
+  const { userSettings } = useContext(UserSettingsContext);
+  const { user = {} } = userSettings;
+
+  // TODO: verify that the connection is valid.
+  // If not, prompt for a new connection...
+  if (user.services && user.services.some(s => s.name === 'omakanta')) {
+    console.log('Redirecting', { user });
+    // Already connected!
+    return (
+      <Redirect to="/devices" />
+    );
+  } else {
+    console.log('Not redirecting', { user, userSettings });
+  }
+
   return (
     <Fragment>
       <header>
@@ -20,7 +37,7 @@ function ConnectKantaPHR() {
         <p>
           Saat Omatietovarannon käyttöösi Omakanta-palvelussa.
         </p>
-        <CallToAction action="/connectKanta">
+        <CallToAction action="/omakanta">
           Siirry Omakantaan!
         </CallToAction>
       </main>

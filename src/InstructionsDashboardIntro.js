@@ -1,12 +1,10 @@
-import React, { Fragment, useEffect } from 'react';
-import { Link, useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
-import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png'
-import emojiGrinningFace from './images/emojiGrinningFace.png'
-import emojiHuggingFace from './images/emojiHuggingFace.png'
-import emojiThinkingFace from './images/emojiThinkingFace.png'
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
 import dashboardHomepageImage from './images/sensotrend_tarkastele_tietojasi_fi.png';
 import sensotrendConnectLoginImage from './images/sensotrend_connect_kirjaudu_fi.png';
 import dashboardSourcesImage from './images/sensotrend_dashboard_tietolahteet_fi.png';
@@ -247,12 +245,6 @@ export function Content(props) {
 
 function InstructionsDashboardIntro() {
   
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
   return (
     <Fragment>
       <Header />

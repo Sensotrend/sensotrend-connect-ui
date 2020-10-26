@@ -1,18 +1,12 @@
-import React, { Fragment, useEffect } from 'react';
-import { useLocation } from "react-router-dom";
+import React, { Fragment } from 'react';
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
-
 import './instructions.css';
 
 function InstructionsDashboard() {
-
-  // Quick fix for scrolltotop
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <Fragment>
@@ -23,7 +17,7 @@ function InstructionsDashboard() {
       <main id="instructions">
       <section>
           <p class="smiley-helper">
-            <span class="smiley-helper-face">🤗</span>
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Nyt pääsemme itse asiaan! Visualisoinnit ovat tehokas keino oppia juuri sinun glukoositasapainoosi vaikuttavista asioista.
           </p>
         </section>
@@ -50,8 +44,8 @@ function InstructionsDashboard() {
       </section>
 
       <section>
-        <p class="smiley-helper">
-          <span class="smiley-helper-face">😀</span>
+        <p className="smiley-helper">
+          <span className="smiley-helper-face" role="img" aria-label="hymy">😀</span>
           Yksittäisen päivän tapahtumia pääset tarkastelemaan täältä!
         </p>
       </section>
@@ -77,7 +71,7 @@ function InstructionsDashboard() {
       
       <section>
         <p class="smiley-helper">
-          <span class="smiley-helper-face">😊</span>
+          <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="Emoji Smiling Face" /></span>
           Vielä loppuun vinkki hyvästä diebetesliiton artikkelista. Tämän avulla voit oikeasti oppia, miten diabeteksen kanssa on helpompi elää omahoitotietoja hyödyntäen!
         </p>
         <a href="https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/">https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/</a>
