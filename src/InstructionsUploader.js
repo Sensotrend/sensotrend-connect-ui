@@ -20,6 +20,8 @@ import uploaderImage from './images/sensotrend_uploader.png';
 import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-password.png';
 import uploaderDevicesImage from './images/sensotrend_uploader_devices.png';
 import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png';
+import connectLocationImage from './images/sensotrend_uploader_sijainti.png';
+import findAppImage from './images/uploader-search-win.png';
 import './instructions.css';
 import Uploaders from './Uploaders';
 
@@ -208,8 +210,7 @@ export function UploaderCheckbox(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Ikkunan loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4>
-            <p>Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käyttöönottoa "Siirrä tietoja! -painikkeella (2).</p>
+            <h4>Ikkunan loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4> Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käyttöönottoa "Siirrä tietoja! -painikkeella (2).
           </Fragment>
         }
         questionsAndAnswers = {
@@ -258,6 +259,39 @@ export function TransferDataView(props) {
   )
 }
 
+export function UploaderStartUp(props) {
+  return(
+    <section>
+      <InstructionBlock
+       {...props} 
+        instructionText = {
+          <Fragment>
+            <h4>Käynnistä nyt hetki sitten asentamasi Sensotrend Uploader.</h4> Sovellus löytyy suorittamastasi asennuksesta riippuen esimerkiksi Työpöydältä (1) tai sovellusluettelosta (2). 
+          </Fragment>
+        }
+        questionsAndAnswers = {
+          {
+            "En löydä Sensotrend Uploader -sovellusta." :
+              <Fragment>
+                <span className="answers">
+                  <img src={emojiSmilingFace} /> Voit yrittää etsiä sovellusta esimerkiksi ruudun vasemmassa alakulmassa olevalla Etsi-toiminnolla (Windows).
+                </span>
+                <figure>
+                  <img src={findAppImage} alt="Etsi sovellusta." />
+                </figure>
+              </Fragment>
+          }
+        }
+        restContent = {
+          <figure>
+            <img src={connectLocationImage} style={{maxWidth:"40%"}} alt="Sensotrend Uploader -ohjelma" />
+          </figure>
+        }
+      />
+    </section>
+  )
+}
+
 export function UploaderLogin(props) {
   return(
     <section>
@@ -265,7 +299,7 @@ export function UploaderLogin(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Käynnistä nyt hetki sitten asentamasi Sensotrend Uploader.</h4> Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1). Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
+            <h4>Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1).</h4> Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
           </Fragment>
         }
         questionsAndAnswers = {
@@ -484,6 +518,7 @@ export function Content(props) {
       <UploaderInstall  {...props} />
       <UploaderCheckbox  {...props} />
       <TransferDataView  {...props} />
+      <UploaderStartUp  {...props} />
       <UploaderLogin  {...props} />
       <UploaderChooseDevices  {...props} />
       <SmileyBeginTransfer  {...props} />
