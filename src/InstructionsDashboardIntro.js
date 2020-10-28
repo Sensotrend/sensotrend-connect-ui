@@ -37,7 +37,7 @@ export function Continue(props) {
           {
             "Onko minulla muita tapoja nähdä Sensotrend Uploaderilla Omatietovarantoon lataamiani tietoja?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Tietoja pystyy tarkastelemaan myös Omatietovarannon käyttöliittymän kautta kirjautumalla Kanta-palveluihin.
+                <img src={emojiSmilingFace} alt="" /> Tietoja pystyy tarkastelemaan myös Omatietovarannon käyttöliittymän kautta kirjautumalla Kanta-palveluihin.
               </span>
           }
         }
@@ -65,7 +65,7 @@ export function DashboardSignin(props) {
           {
             "Olen jo kirjautunut/rekisteröitynyt käyttöönoton aiemmissa vaiheissa. Miksi minun pitää kirjautua/rekisteröityä uudelleen?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Tämä onkin hyvä kysymys! Tällä hetkellä palvelumme on toteutettu niin, että jokainen sovellus vaatii omaa kirjautumistaan. Kehitämme kuitenkin jatkuvasti palveluitamme entistä käyttäjäystävällisemmiksi ja sisäänkirjautumisen sujuvoittaminen on yksi tulevaisuuden kehitysideoistamme.
+                <img src={emojiSmilingFace} alt="" /> Tämä onkin hyvä kysymys! Tällä hetkellä palvelumme on toteutettu niin, että jokainen sovellus vaatii omaa kirjautumistaan. Kehitämme kuitenkin jatkuvasti palveluitamme entistä käyttäjäystävällisemmiksi ja sisäänkirjautumisen sujuvoittaminen on yksi tulevaisuuden kehitysideoistamme.
               </span>
           }
         }
@@ -93,12 +93,12 @@ export function DashboardSources(props) {
           {
             "Mitä näkymässä olevat ensisijaiset ja toissijaiset tietolähteet ovat?" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinaiset terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja -laitteiden tuottamalla tiedolla, mikä auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
+                  <img src={emojiSmilingFace} alt="" /> Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinaiset terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja -laitteiden tuottamalla tiedolla, mikä auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
                 </span>
                 ,
                 "Miten saan liitettyä palveluun muita tietolähteitä, kuten ravintopäiväkirjan tai urheilusovelluksia?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Ohje/vastaus tähän….
+                <img src={emojiSmilingFace} alt="" /> Ohje/vastaus tähän….
               </span>
           }
         }
@@ -126,7 +126,7 @@ export function OmakantaLogin(props) {
           {
             "Miksi taas pitää kirjautua Omatietovarantoon?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Omatietovarannon näkökulmasta tietojasi näyttävä sovellus on eri asia kuin tietoja sinne kirjoittava sovellus. Molemmilla sovelluksilla on oma käyttölupansa, joita sinä voit hallita itsenäisesti. Tämän vuoksi toinen kirjautuminen Omatietovarantoon on tarpeen. Tämä kirjaantuminen on tarpeen vain palvelun käyttöönottovaiheessa. Palvelua käyttäessäsi sinun ei tarvitse kirjautua Omatietovarantoon enää uudelleen.
+                <img src={emojiSmilingFace} alt="" /> Omatietovarannon näkökulmasta tietojasi näyttävä sovellus on eri asia kuin tietoja sinne kirjoittava sovellus. Molemmilla sovelluksilla on oma käyttölupansa, joita sinä voit hallita itsenäisesti. Tämän vuoksi toinen kirjautuminen Omatietovarantoon on tarpeen. Tämä kirjaantuminen on tarpeen vain palvelun käyttöönottovaiheessa. Palvelua käyttäessäsi sinun ei tarvitse kirjautua Omatietovarantoon enää uudelleen.
               </span>
           }
         }
@@ -144,7 +144,7 @@ export function SmileyOneMore() {
   return (
     <section>
       <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiSmilingFace} /></span>
+        <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
         Enää yksi asetus ja sitten on valmista! 
       </p>
     </section>
@@ -165,7 +165,7 @@ export function DashboardSharing(props) {
           {
             "Kenelle tietoni päätyvät, jos annan terveydenhuollon yksikölle luvan katsella niitä?" :
             <span className="answers">
-              <img src={emojiSmilingFace} /> Ainoastaan sinua hoitava terveydenhuollon ammattilainen pystyy katselemaan tietojasi hänen käytössään olevan potilastietojärjestelmän avulla. Tähän pätevät aivan samat käytännön kuin muihinkin tietoihisi, joita sinua hoitava ammattilainen joutuu käsittelemään sinua hoitaessaan.
+              <img src={emojiSmilingFace} alt="" /> Ainoastaan sinua hoitava terveydenhuollon ammattilainen pystyy katselemaan tietojasi hänen käytössään olevan potilastietojärjestelmän avulla. Tähän pätevät aivan samat käytännön kuin muihinkin tietoihisi, joita sinua hoitava ammattilainen joutuu käsittelemään sinua hoitaessaan.
             </span>
           }
         }
@@ -193,7 +193,7 @@ export function DashboardSharingAllow(props) {
           {
             "Onko minulla mahdollisuus perua antamani lupa?" :
               <span className="answers">
-              <img src={emojiSmilingFace} /> Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
+              <img src={emojiSmilingFace} alt="" /> Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
               </span>
           }
         }
@@ -211,7 +211,7 @@ export function SmileyDone () {
   return (
     <section>
       <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiHuggingFace} /></span>
+        <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
         Valmista tuli! <br/><br/>Palvelukokonaisuus on nyt otettu onnistuneesti käyttöösi! 
       </p>
     </section>

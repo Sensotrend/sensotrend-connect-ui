@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
-import useDetectPrinting from './useDetectPrinting';
 
 import './instructions.css';
 
@@ -19,7 +18,7 @@ function InstructionsLanding() {
             Jos olet ottamassa palvelua käyttöön ensimmäistä kertaa, <Link to="/ohjeet/sensotrend-connect">aloita tästä!</Link> 
           </p>
           <p>
-            <b>Linkit:</b>
+            <b>Muut linkit:</b>
           </p>
             <ul>
               <li>

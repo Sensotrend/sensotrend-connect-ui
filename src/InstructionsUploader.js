@@ -46,11 +46,11 @@ export function UploaderDeviceOptions(props) {
           {
             "Miksi luettelo on noin hirveän pitkä?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> "Kyllä, luettelo on pitkä. Palvelumme tukevat lukuisia diabeetikoiden käyttämiä laitteita, joiden tietoja pystytään välittämään Omatietovarantoon useiden eri sovellusten avulla. Luettelo on pitkä, jotta juuri sinun käyttämäsi laite löytyisi luettelosta."
+                <img src={emojiSmilingFace} alt="" /> "Kyllä, luettelo on pitkä. Palvelumme tukevat lukuisia diabeetikoiden käyttämiä laitteita, joiden tietoja pystytään välittämään Omatietovarantoon useiden eri sovellusten avulla. Luettelo on pitkä, jotta juuri sinun käyttämäsi laite löytyisi luettelosta."
               </span>,
             "En löydä käyttämääni laitetta luettelosta" :
               <span className="answers">
-                <img src={emojiThinkingFace} /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
+                <img src={emojiThinkingFace} alt="" /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
               </span>
           }
         }
@@ -90,7 +90,7 @@ export function UploaderDownload(props) {
           {
             "Mitä muut vaihtoehdot ovat? Mikä on Nightscout?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Nightscout on avoimen lähdekoodin kehittäjäyhteisö, joka tekee tuotteita diabeetikoiden elämän helpottamiseksi. Jos jo käytät Nightscout-sovelluksia, voit siirtää myös näiden sovellusten keräämiä tietoja Omatietovarantoon sovelluksillamme.
+                <img src={emojiSmilingFace} alt="" /> Nightscout on avoimen lähdekoodin kehittäjäyhteisö, joka tekee tuotteita diabeetikoiden elämän helpottamiseksi. Jos jo käytät Nightscout-sovelluksia, voit siirtää myös näiden sovellusten keräämiä tietoja Omatietovarantoon sovelluksillamme.
               </span>
           }
         }
@@ -118,7 +118,7 @@ export function UploaderInstallPhase(props) {
           {
             "Miksi tarvitsen Sensotrend Uploaderia? Mihin sitä voi käyttää?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Sensotrend Uploader on tietokonesovellus, jonka avulla pystyt siirtämään tietojasi käyttämistäsi laitteista Omatietovarantoon..
+                <img src={emojiSmilingFace} alt="" /> Sensotrend Uploader on tietokonesovellus, jonka avulla pystyt siirtämään tietojasi käyttämistäsi laitteista Omatietovarantoon..
               </span>
           }
         }
@@ -153,7 +153,7 @@ export function UploaderUnzip(props) {
           {
             "Tarvitsenko Windows-tietokoneen?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Sensotrend Uploader toimii myös Mac- ja Linux-tietokoneilla. Näillä käyttöjärjestelmillä asennustiedoston purkaminen poikkeaa hieman tässä esitetyistä Windows-käyttöjärjestelmän kuvista, mutta toimii kuitenkin saman periaatteen mukaisesti.
+                <img src={emojiSmilingFace} alt="" /> Sensotrend Uploader toimii myös Mac- ja Linux-tietokoneilla. Näillä käyttöjärjestelmillä asennustiedoston purkaminen poikkeaa hieman tässä esitetyistä Windows-käyttöjärjestelmän kuvista, mutta toimii kuitenkin saman periaatteen mukaisesti.
               </span>
           }
         }
@@ -182,11 +182,11 @@ export function UploaderInstall(props) {
           {
             "Asennusohjelma pyytää lupaa tehdä muutoksia tietokoneeseeni." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Tämä on aivan normaalia, jos et ole kirjautuneena järjestelmänvalvojan tunnuksilla. Voit antaa luvan huoleti.
+                <img src={emojiSmilingFace} alt="" /> Tämä on aivan normaalia, jos et ole kirjautuneena järjestelmänvalvojan tunnuksilla. Voit antaa luvan huoleti.
               </span>,
             "Minulla ei ole lupaa asentaa sovelluksia tietokoneelleni." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Pyydä mikrotukea tai muuta henkilöä, jolla on järjestelmänvalvojan oikeudet tietokoneellesi, asenatamaan ohjelman.
+                <img src={emojiSmilingFace} alt="" /> Pyydä mikrotukea tai muuta henkilöä, jolla on järjestelmänvalvojan oikeudet tietokoneellesi, asenatamaan ohjelman.
               </span>
           }
         }
@@ -214,7 +214,7 @@ export function UploaderCheckbox(props) {
           {
             "En löydä tätä valintaa." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Kohdassa 9 sinua pyydettiin asentamaan Sensotrend Uploader. Tämä näkymä on sen ikkunan alaosasta. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 9 jälkeen.
+                <img src={emojiSmilingFace} alt="" /> Kohdassa 9 sinua pyydettiin asentamaan Sensotrend Uploader. Tämä näkymä on sen ikkunan alaosasta. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 9 jälkeen.
               </span>
           }
         }
@@ -242,7 +242,7 @@ export function TransferDataView(props) {
           {
             "Mitä tietoja minun pitäisi ladata?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Tällä tarkoitetaan käyttämiesi laitteiden (insuliinipumppu, verensokerimittari, jne.) keräämiä tietoja, joita voit ladata juuri asentamallasi Sensotrend Uploaderilla Omatietovarantoon.
+                <img src={emojiSmilingFace} alt="" /> Tällä tarkoitetaan käyttämiesi laitteiden (insuliinipumppu, verensokerimittari, jne.) keräämiä tietoja, joita voit ladata juuri asentamallasi Sensotrend Uploaderilla Omatietovarantoon.
               </span>
           }
         }
@@ -271,7 +271,7 @@ export function UploaderStartUp(props) {
             "En löydä Sensotrend Uploader -sovellusta." :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Voit yrittää etsiä sovellusta esimerkiksi ruudun vasemmassa alakulmassa olevalla Etsi-toiminnolla (Windows).
+                  <img src={emojiSmilingFace} alt="" /> Voit yrittää etsiä sovellusta esimerkiksi ruudun vasemmassa alakulmassa olevalla Etsi-toiminnolla (Windows).
                 </span>
                 <figure>
                   <img src={findAppImage} alt="Etsi sovellusta." />
@@ -304,7 +304,7 @@ export function UploaderLogin(props) {
             "En muista salasanaani Sensotrend-palveluihin." :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Ei hätää. Sovelluksen kirjautumisikkunassa on linkki (1), jonka avulla voit asettaa uuden salasanan.
+                  <img src={emojiSmilingFace} alt="" /> Ei hätää. Sovelluksen kirjautumisikkunassa on linkki (1), jonka avulla voit asettaa uuden salasanan.
                 </span>
                 <figure>
                   <img src={uploaderForgottenPassImage} alt="Sensotrend Uploader unohtunut salasana." />
@@ -312,7 +312,7 @@ export function UploaderLogin(props) {
               </Fragment>,
               "En pysty kirjautumaan, vaikka annan sähköpostiosoitteeni ja salasanani." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Käyttäjätunnuksenasi toimii se sähköpostiosoite, jolla olet rekisteröitynyt Sensotrend-palveluiden käyttäjäksi. Salasana on itse valitsemasi salasana, jonka olet antanut palveluiden käyttäjäksi rekisteröityäksesi. Yritä antaa tämä käyttäjätunnus ja salasanan. Jos et muista salasanaasi, voit palauttaa sen edellisen kohdan ohjeiden mukaisesti.
+                <img src={emojiSmilingFace} alt="" /> Käyttäjätunnuksenasi toimii se sähköpostiosoite, jolla olet rekisteröitynyt Sensotrend-palveluiden käyttäjäksi. Salasana on itse valitsemasi salasana, jonka olet antanut palveluiden käyttäjäksi rekisteröityäksesi. Yritä antaa tämä käyttäjätunnus ja salasanan. Jos et muista salasanaasi, voit palauttaa sen edellisen kohdan ohjeiden mukaisesti.
               </span>
           }
         }
@@ -341,7 +341,7 @@ export function UploaderChooseDevices(props) {
             "Käyttämääni laitetta ei löydy luettelosta." :
             <Fragment>
               <span className="answers">
-                <img src={emojiSmilingFace} /> Kaikki tuetut laitteet eivät mahdu näytölle kerralla. Saat näkyviin lisää laitteita vierittämällä ikkunan oikeassa laidassa olevaa palkkia (1).
+                <img src={emojiSmilingFace} alt="" /> Kaikki tuetut laitteet eivät mahdu näytölle kerralla. Saat näkyviin lisää laitteita vierittämällä ikkunan oikeassa laidassa olevaa palkkia (1).
               </span>
               <figure>
                 <img src={uploaderDevicesScrollImage} alt="Valitse käyttämäsi laitteet vaihtoehdoista" />
@@ -349,7 +349,7 @@ export function UploaderChooseDevices(props) {
             </Fragment>,
               "Minulla on käytössäni sekä insuliinipumppu että glukoosisensori. Kuinka toimin?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Voit valita luettelosta niin monta laitetta kuin haluat. Tällöin ne tulevan näkyviin Sensotrend Uploaderiin allekkain niin, että jokaisella laitteella on oma “Lähetä”-painike. 
+                <img src={emojiSmilingFace} alt="" /> Voit valita luettelosta niin monta laitetta kuin haluat. Tällöin ne tulevan näkyviin Sensotrend Uploaderiin allekkain niin, että jokaisella laitteella on oma “Lähetä”-painike. 
               </span>
           }
         }
@@ -367,7 +367,7 @@ export function SmileyBeginTransfer() {
   return(
     <section>
       <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiSmilingFace} /></span>
+        <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
         Olet nyt valmis purkamaan laitteidesi tallentamat tiedot Omatietovarantoon!
       </p>
     </section>
@@ -387,7 +387,7 @@ export function DeviceTransferGuidesLinks(props) {
             {
               "Käyttämälleni laitteelle ei löydy ohjetta" :
                 <span className="answers">
-                  <img src={emojiSmilingFace} /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                  <img src={emojiSmilingFace} alt="" /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
                 </span>
             }
           }
@@ -481,7 +481,7 @@ export function TransferDoneCheckbox(props) {
           {
             "En löydä tätä valintaa." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.
+                <img src={emojiSmilingFace} alt="" /> Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.
               </span>
           }
         }
@@ -499,7 +499,7 @@ export function SmileyReadyToViewData() {
   return(
     <section>
       <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiGrinningFace} /></span>
+        <span class="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
         Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä. 
       </p>
     </section>
