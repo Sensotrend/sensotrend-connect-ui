@@ -130,9 +130,9 @@ function Privacy() {
         </p>
         <h2 id="muutoksetjapaivitykset">Muutokset ja päivitykset</h2>
         <p>
-          Päivitämme tätä tietosuojalauseketta tarpeen mukaan ja kerromme parhaamme mukaan
-          sinulle tehdyistä muutoksista - etenkin, jos ne jollain lailla vaikuttavat sinun
-          oikeuksiisi tai sinun tietojesi käsittelyyn.
+          Päivitämme tätä tietosuojalauseketta aika ajoin ja kerromme sinulle tehdyistä
+          muutoksista, jos ne jollain lailla vaikuttavat sinun oikeuksiisi tai sinun tietojesi
+          käsittelyyn.
         </p>
       </main>
     </Fragment>
