@@ -12,8 +12,8 @@ function Eula() {
         <h2 id="tiivistelmä">Käyttöehdot tiivistettyinä</h2>
         <p>
           <em>
-            Lyhyesti, emme vaadi sinulta muuta kuin että et käytä palveluitamme rikollisiin
-            tarkoituksiin tai vahingoittaaksesi ketään.
+            Lyhyesti, emme vaadi sinulta palvelun käytöstä maksua emmekä luovuta tietojasi
+            ulkopuolisille. Edellytämme vain, että käytät palveluitamme hyvien tapojen mukaisesti.
           </em>
         </p>
         <p>
@@ -59,12 +59,12 @@ function Eula() {
         </p>
         <h2 id="yleisetkayttoehdot">Yleiset käyttöehdot</h2>
         <p>
-          Me, Sensotrend Oy, kehitämme näitä palveluita ja tarjoamme niitä käyttöön uskoen ja
-          toivoen, että ne helpottavat elämää diabeteksen kanssa.
+          Me, Sensotrend Oy, kehitämme näitä palveluita helpottaaksemme ihmisten elämää diabeteksen
+          kanssa.
         </p>
         <p>
-          Emme kuitenkaan voi taata, että juuri sinä hyötyisit palveluistamme millään tietyllä
-          tavalla. Ihmisillä on eri elämäntilanteita, haasteita ja tavoitteita ja toivomme, että
+          Emme kuitenkaan voi taata, että palvelumme hyödyttäisi juuri sinua. Ihmisillä on eri
+          elämäntilanteita, haasteita ja tavoitteita ja omasta puolestamme toivomme, että
           jokainen löytäisi itseään parhaiten palvelevat sovellukset. Me toteutamme näitä
           palveluita omista lähtökohdistamme, oman ymmärryksemme ja osaamisemme mukaan. Otamme toki
           oikein mielellämme vastaan palautetta ja ehdotuksia palveluidemme kehittämiseksi.
@@ -109,16 +109,20 @@ function Eula() {
         <p>
           Toteuttamamme palvelut koostuvat pääosin ohjelmistokoodista. Ohjelmistokoodi on harvoin,
           jos koskaan, täysin virheetöntä ja kaikki todellisen maailman monimutkaiset ilmiöt on
-          mahdotonta mallintaa mukaan ohjelmistokoodiin. On siis hyvinkin mahdollista, että
-          joissain tilanteissa palvelumme ei toimi odotetulla tai tarkoitetulla tavalla. Sinun on
-          tärkeä ymmärtää virheen mahdollisuus, eikä sinun tule tehdä mitään suuria muutoksia
-          hoitoosi ainoastaan meidän palveluidemme antaman tiedon perusteella. Arvostamme kovasti
-          kaikkia ilmoituksia palveluidemme käyttöön liittyvistä ongelmatilanteista, ne auttavat
-          meitä tekemään tuotteistamme parempia.
+          mahdotonta mallintaa mukaan ohjelmistokoodiin. On siis aivan mahdollista, että joissain
+          tilanteissa palvelumme ei toimi odotetulla tai tarkoitetulla tavalla. Sinun on tärkeä
+          ymmärtää virheen mahdollisuus, eikä sinun tule tehdä mitään suuria muutoksia hoitoosi
+          ainoastaan meidän palveluidemme antaman tiedon perusteella. Arvostamme kovasti kaikkia
+          ilmoituksia palveluidemme käyttöön liittyvistä ongelmatilanteista, ne auttavat meitä
+          tekemään tuotteistamme parempia.
         </p>
         <h2 id="lopettaminen">Käytön lopettaminen</h2>
         <p>
-          Voit halutessasi milloin tahansa lopettaa palvelun käytön ja poistaa tietosi palvelusta.
+          Voit halutessasi milloin tahansa lopettaa palveluidemme käytön. Voit poistaa
+          käyttäjätilisi palveluistamme, jolloin tietosi poistetaan välittömästi. Katso tarkempi
+          kuvaus <Link to="/privacy#oikeutesipalvelunkayttajana">tietosuojalausekkeesta</Link>.
+        </p>
+        <p>
           Mikäli havaitsemme käyttäjätiliäsi käytettävän vastoin lakia tai asetuksia, voimme myös
           itse poistaa käyttäjätilisi tai estää sen käytön.
         </p>
