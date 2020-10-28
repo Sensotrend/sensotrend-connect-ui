@@ -20,6 +20,7 @@ import {
     UploaderInstall,
     UploaderCheckbox,
     TransferDataView,
+    UploaderStartUp,
     UploaderLogin,
     UploaderChooseDevices,
     DeviceTransferGuidesLinks,
@@ -105,6 +106,8 @@ function InstructionsPrint() {
           <UploaderCheckbox questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
           <TransferDataView questionAnswerOnly isPrinting={isPrinting} />
+        <span>Kohta</span>
+          <UploaderStartUp questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
           <UploaderLogin questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
