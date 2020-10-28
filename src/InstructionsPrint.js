@@ -39,15 +39,15 @@ import './instructions.css';
 function TableOfContents() {
   return(
     <Fragment>
-      <h1>Sensotrend Hoitopolku <br />-palvelukokonaisuus</h1>
-      <h2>Sisällysluettelo</h2>
+      <h1>Sensotrend Hoitopolku palvelukokonaisuus</h1>
+      <h3>Sisällysluettelo</h3>
       <ul className="toc">
         <li><span><b>Aihe</b></span><span><b>Sivu</b></span></li> <br />
         <li><span>Sensotrend Connect - Käyttöönotto</span><span>2</span></li>
         <li><span>Sensotrend Uploader - Käyttöönotto</span><span>10</span></li>
-        <li><span>Sensotrend Uploader - Laitekohtaiset käyttöohjeet</span><span>18</span></li>
-        <li><span>Sensotrend Dashboard - Käyttöönotto</span><span>20</span></li>
-        <li><span>Kysymys & Vastaus -osio</span><span>25</span></li>
+        <li><span>Sensotrend Uploader - Laitekohtaiset käyttöohjeet</span><span>19</span></li>
+        <li><span>Sensotrend Dashboard - Käyttöönotto</span><span>23</span></li>
+        <li><span>Kysymys & Vastaus -osio</span><span>29</span></li>
       </ul>
     </Fragment>
   )

@@ -218,10 +218,10 @@ export function SmileyDone () {
   )
 }
 
-export function LinkToDashboardGuide() {
+export function LinkToDashboardGuide({isPrinting}) {
   return (
     <section>
-        <b>Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät <Link to="/ohjeet/dashboard">täältä</Link>.</b>
+        <b>Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät <Link to="/ohjeet/dashboard" className="forceWrap">täältä {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/dashboard" : null}</Link>.</b>
         <p></p>
     </section>
   )

@@ -341,6 +341,7 @@ export function SmileyBeginTransfer() {
 }
 
 export function DeviceTransferGuidesLinks(props) {
+  const { isPrinting } = props;
   return(
     <section>
       <InstructionBlock
@@ -359,70 +360,70 @@ export function DeviceTransferGuidesLinks(props) {
           restContent = {
             <ul>
               <li>
-                <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
+                <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottLibre" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite</Link>
+                <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottLite" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
+                <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottNeo" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
+                <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottXtra" : null}</Link>
               </li>          
               <li>
-                <Link to="/ohjeet/uploader-animas">Animas</Link>
+                <Link to="/ohjeet/uploader-animas">Animas {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-animas" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
+                <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContourNextMeter" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link</Link>
+                <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContour" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
+                <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresens" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen)</Link>
+                <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresensBt" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
+                <Link to="/ohjeet/uploader-dexcom">Dexcom {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-dexcom" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-insuletOmnipod">Insulet OmniPod</Link>
+                <Link to="/ohjeet/uploader-insuletOmnipod">Insulet OmniPod {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipod" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-insuletOmnipodDASH">Insulet OmniPod DASH</Link>
+                <Link to="/ohjeet/uploader-insuletOmnipodDASH">Insulet OmniPod DASH {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipodDASH" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link)</Link>
+                <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-medtronic" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
+                <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-medtronic6xG" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect</Link>
+                <Link to="/ohjeet/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-oneTouchVerio" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-oneTouchVerioIQ">OneTouch VerioIQ</Link>
+                <Link to="/ohjeet/uploader-oneTouchVerioIQ">OneTouch VerioIQ {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-oneTouchVerioIQ" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-oneTouchUltraMini">OneTouch UltraMini</Link>
+                <Link to="/ohjeet/uploader-oneTouchUltraMini">OneTouch UltraMini {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-oneTouchUltraMini" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
+                <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2 {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-oneTouchUltra2" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me</Link>
+                <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-roche" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-tandem">Tandem</Link>
+                <Link to="/ohjeet/uploader-tandem">Tandem {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-tandem" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-trivia">Trividia Health True Metrix ja True Metrix Air</Link>
+                <Link to="/ohjeet/uploader-trivia">Trividia Health True Metrix ja True Metrix Air {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-trivia" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-triviaGo">Trividia Health True Metrix Go</Link>
+                <Link to="/ohjeet/uploader-triviaGo">Trividia Health True Metrix Go {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-triviaGo" : null}</Link>
               </li>
             </ul>
           }

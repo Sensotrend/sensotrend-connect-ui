@@ -27,11 +27,14 @@ export function Header() {
   )
 }
 
-export function Intro() {
+export function Intro({isPrinting}) {
   return (
     <section>
       <p>
-        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={pdf} rel="noopener noreferrer" target="_blank">täältä!</a>
+        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy { !isPrinting ? 
+                <a href={pdf} rel="noopener noreferrer" target="_blank">täältä!</a> 
+                : 
+                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/Sensotrend_kayttoon-otto.18d775d9.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/Sensotrend_kayttoon-otto.18d775d9.pdf</a></span>}
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>
@@ -255,7 +258,7 @@ export function Continue(props) {
 export function Content(props) {
   return (
     <Fragment>
-      <Intro />
+      <Intro {...props} />
       <ConnectOmatietovaranto {...props} />
       <Signin {...props} />
       <Register {...props} />
