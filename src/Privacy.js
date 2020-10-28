@@ -9,9 +9,12 @@ function Privacy() {
       </header>
       <main id="eula">
         <p>
-          Tällä sivulla kerromme miten ja miksi keräämme Sinua koskevia tietoja Sensotrend Connect
-          - ja Sensotrend Dashboard -palveluiden käyttäjänä ja kuinka huolehdimme
-          yksityisyydestäsi.
+          Tällä sivulla kerromme miten ja miksi keräämme Sinua koskevia tietoja Sensotrend
+          Hoitopolku -palvelukokonaisuuden käyttäjänä ja kuinka huolehdimme yksityisyydestäsi.
+        </p>
+        <p>
+          Sensotrend Hoitopolku -palvelukokonaisuus sisältää Sensotrend Uploader -, Sensotrend
+          Connect - ja Sensotrend Dashboard -ohjelmistotuotteet.
         </p>
         <h2 id="mitatietojakeraamme">Mitä tietoja keräämme?</h2>
         <p>
@@ -43,9 +46,15 @@ function Privacy() {
             palvelun vikatilanteista.
           </li>
           <li>
+            Mahdollinen tietojenkatselulupa, mikäli olet antanut terveydenhuollon
+            palveluntarjoajalle luvan tarkastella tietojasi, sekä luvan myöntämisen ja mahdollisen
+            perumisen ajankohta. Tähän liittyen tallennamme myös tiedot terveydenhuollon
+            ammattilaisista, jotka ovat käyneet tarkastelemassa tietojasi sinun luvallasi.
+          </li>
+          <li>
             Mahdollinen viestintälupa, mikäli olet sen erikseen antanut, sekä luvan
             myöntämisen ajankohta, jotta tiedämme haluatko, että kerromme sinulle palvelun
-            kehittymisestä ja mahsollisuuksista osallistua palvelun jatkokehitykseen.
+            kehittymisestä ja mahdollisuuksista osallistua palvelun jatkokehitykseen.
           </li>
           <li>
             Mahdolliset muut itsesi erikseen antaman suostumuksesi perusteella kerättävät
@@ -63,7 +72,7 @@ function Privacy() {
         </h2>
         <p>
           Palvelun teknistä toteuttamista vaatiman automaattisen tiedonkeruun lisäksi keräämme
-          henkilötioetoja ainoastaan silloin, kun palvelu kysyy Sinulta tietojasi. Otamme
+          henkilötietoja ainoastaan silloin, kun palvelu kysyy Sinulta tietojasi. Otamme
           yksityisyytesi suojan vakavasti ja keräämme sekä käsittelemme tietojasi ainoastaan,
           kun palvelun toteuttaminen sitä vaatii.
         </p>
@@ -75,9 +84,13 @@ function Privacy() {
         <ul>
           <li>Internet-palvelimen tekniset lokit</li>
           <li>Käyttöavaimet (access token)</li>
+          <li>
+            Antamasi luvat tietojesi katseluun sekä tiedot siitä, kun tietojasi katsellaan
+            luvan perusteella.
+          </li>
         </ul>
-        <h2 id="mitenvarmistammehenkilotiedontietosuojan">
-          Miten varmistamme henkilötiedon tietosuojan?
+        <h2 id="mitenvarmistammehenkilotietojentietosuojan">
+          Miten varmistamme henkilötietojen tietosuojan?
         </h2>
         <p>
           Noudatamme EU:n yleiseen tietosuoja-asetuksen (GDPR) vaatimia asianmukaisia
