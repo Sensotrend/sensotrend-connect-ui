@@ -87,7 +87,7 @@ function Eula() {
         </p>
         <h2 id="tietojenkasittely">Tietojesi käsittely</h2>
         <p>
-          <Link to="/privacy">Tietosuojaselosteemme</Link> on voimassa olevan
+          <Link to="/privacy">Tietosuojalausekkeemme</Link> on voimassa olevan
           tietosuoja-asetuksen (GDPR) mukainen.
         </p>
         <p>
