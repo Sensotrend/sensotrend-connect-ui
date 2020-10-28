@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.1.10-alpha",
+  "version": "2.1.12-alpha",
   "private": true,
   "dependencies": {
     "@testing-library/jest-dom": "^4.2.4",

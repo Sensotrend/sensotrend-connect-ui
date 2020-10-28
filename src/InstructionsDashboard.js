@@ -1,8 +1,9 @@
 import React, { Fragment } from 'react';
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
-
 import './instructions.css';
 
 function InstructionsDashboard() {
@@ -15,8 +16,8 @@ function InstructionsDashboard() {
       </header>
       <main id="instructions">
       <section>
-          <p className="smiley-helper">
-            <span className="smiley-helper-face">🤗</span>
+          <p class="smiley-helper">
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Nyt pääsemme itse asiaan! Visualisoinnit ovat tehokas keino oppia juuri sinun glukoositasapainoosi vaikuttavista asioista.
           </p>
         </section>
@@ -38,13 +39,13 @@ function InstructionsDashboard() {
         </ol>
         AGP-raportin normaali tarkastelujakso on 14 päivää. Tarkastelujaksosta toiseen pystyy siirtymään “Päivittäiset glukoosiprofiilit” -otsikon (4) päivämääristä tai nuolinäppäimillä. Tarkastelujaksosta voi myös poistaa tietyt päivät klikkaamalla päivittäisten glukoosiprofiilien viikonpäivää tai päivämäärää. 
         <figure>
-          <img src={dashboardAGPImage} alt="AGP näkymä" />
+          <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt="AGP näkymä" />
         </figure>
       </section>
 
       <section>
         <p className="smiley-helper">
-          <span className="smiley-helper-face">😀</span>
+          <span className="smiley-helper-face" role="img" aria-label="hymy">😀</span>
           Yksittäisen päivän tapahtumia pääset tarkastelemaan täältä!
         </p>
       </section>
@@ -64,13 +65,13 @@ function InstructionsDashboard() {
         </ol>
         Myös tässä näkymässä on mahdollista siirtyä päivästä toiseen “Päivittäiset glukoosiprofiilit” -otsikon (3) päivämääristä tai nuolinäppäimien avulla.
         <figure>
-          <img src={dashboardDayViewImage} alt="Päivänäkymä" />
+          <img src={dashboardDayViewImage} style={{maxWidth:"100%"}} alt="Päivänäkymä" />
         </figure>
       </section>
       
       <section>
-        <p className="smiley-helper">
-          <span className="smiley-helper-face">😊</span>
+        <p class="smiley-helper">
+          <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="Emoji Smiling Face" /></span>
           Vielä loppuun vinkki hyvästä diebetesliiton artikkelista. Tämän avulla voit oikeasti oppia, miten diabeteksen kanssa on helpompi elää omahoitotietoja hyödyntäen!
         </p>
         <a href="https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/">https://diabeteslehti.diabetes.fi/blog/2020/09/03/osaatko-hyodyntaa-sensorin-purkudatan-tietoja/</a>

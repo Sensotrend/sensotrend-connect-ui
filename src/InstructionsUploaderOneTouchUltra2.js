@@ -1,6 +1,10 @@
 import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
+import useDetectPrinting from './useDetectPrinting';
 
+import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
+import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSelectDeviceImage from './images/uploader-oneTouchUltra2-1.png';
@@ -15,7 +19,11 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 
 import './instructions.css';
 
-function InstructionsUploaderOneTouchUltra2() {
+function InstructionsUploaderOneTouchUltra2(props) {
+
+  const isPrinting = useDetectPrinting();
+  document.body.style.background = (isPrinting) ? "white" : null;
+  
   return (
     <Fragment>
       <header>
@@ -25,13 +33,14 @@ function InstructionsUploaderOneTouchUltra2() {
       <main id="instructions">
        
       <section>
-          <p className="smiley-helper">
-            <span className="smiley-helper-face">🤗</span>
+          <p class="smiley-helper">
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet OneTouch Ultra 2 verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
           </p>
         </section>
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
@@ -42,8 +51,8 @@ function InstructionsUploaderOneTouchUltra2() {
               {
                 "Miten saan Sensotrend Uploaderin käyntiin?" :
                   <Fragment>
-                    <span>
-                      😊 Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                    <span className="answers">
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
                     </span>
                     <figure>
                       <img src={uploaderSearchWin} alt="Hakutoiminto" />
@@ -59,6 +68,7 @@ function InstructionsUploaderOneTouchUltra2() {
 
         <section>
          <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
@@ -69,8 +79,8 @@ function InstructionsUploaderOneTouchUltra2() {
               {
                 "OneTouch Ultra 2 ei löydy luettelosta" :
                   <Fragment>
-                    <span>
-                      😊 Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                    <span className="answers">
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
                     </span>
                     <figure>
                       <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
@@ -86,6 +96,7 @@ function InstructionsUploaderOneTouchUltra2() {
         
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
@@ -96,8 +107,8 @@ function InstructionsUploaderOneTouchUltra2() {
               {
                 "OneTouch Ultra 2 ei näy Sensotrend Uploader -sovellusikkunassa." :
                   <Fragment>
-                    <span>
-                      😊 Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta OneTouch Ultra 2 (2) ja painamalla “Valmis”-painiketta (3).
+                    <span className="answers">
+                      <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta OneTouch Ultra 2 (2) ja painamalla “Valmis”-painiketta (3).
                     </span>
                     <figure>
                       <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -105,8 +116,8 @@ function InstructionsUploaderOneTouchUltra2() {
                   </Fragment>,
                 "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
                   <Fragment>
-                    <span>
-                    😊 Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
+                    <span className="answers">
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
                   </span>
                   <figure>
                     <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
@@ -129,6 +140,7 @@ function InstructionsUploaderOneTouchUltra2() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
@@ -137,8 +149,8 @@ function InstructionsUploaderOneTouchUltra2() {
             questionsAndAnswers = {
               {
                 "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
-                  <span>
-                    😅 Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                  <span className="answers">
+                    <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
 
                   </span>
               }
@@ -151,6 +163,7 @@ function InstructionsUploaderOneTouchUltra2() {
 
         <section>
           <InstructionBlock
+          {...props}
             instructionText = {
               <Fragment>
                 <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
@@ -160,8 +173,8 @@ function InstructionsUploaderOneTouchUltra2() {
             questionsAndAnswers = {
               {
                 "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
-                  <span>
-                    😊 Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                  <span className="answers">
+                    <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
                   </span>
               }
             }
@@ -172,15 +185,15 @@ function InstructionsUploaderOneTouchUltra2() {
         </section>
 
         <section>
-          <p className="smiley-helper">
-            <span className="smiley-helper-face">🤗</span>
+          <p class="smiley-helper">
+            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>
           <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä <Link to="/ohjeet/dashboard">ohjeesta.</Link></h4>
           </p>
           <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" rel="noopener noreferrer" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
           </p>
           <figure>
             <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />

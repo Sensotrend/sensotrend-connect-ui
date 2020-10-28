@@ -5,15 +5,7 @@
 }
 
 main {
-  counter-reset: section-counter;
-}
-
-main.pg2 {
-  counter-reset: section-counter 5;
-}
-
-main.pg3 {
-  counter-reset: section-counter 10;
+  counter-reset: section-counter var(--startCounterPrevValue, 0);
 }
 
 #instructions > section h4 {
@@ -30,8 +22,28 @@ main.pg3 {
   content: counter(section-counter) ". ";
 }
 
+#QAforPrinting {
+  counter-reset: section-counter var(--startCounterPrevValue);
+}
+
+#QAforPrinting > span {
+  font-weight: bold;
+  counter-increment: section-counter;
+}
+
+#QAforPrinting > span::before {
+  padding-right: 0.5em;
+  display: inline-block;
+  content: counter(section-counter) ". ";
+}
+
+figure {
+  text-align: center;
+}
+
 figure img {
   width: 100%;
+  max-width: 80%;
   padding-top: 1.5em;
   padding-bottom: 1em;
 }
@@ -54,9 +66,16 @@ figure img {
 .smiley-helper-face {
   position: absolute;
   font-size: 3em;
+  font-weight: normal;
   left: -2em;
   top: 8px;
   display: inline;
+  text-decoration: none;
+  color: black;
+}
+
+.smiley-helper-face img {
+  width: 1.25em;
 }
 
 section {
@@ -65,6 +84,14 @@ section {
 
 .instructionTextContainer {
   position: relative;
+}
+
+.fillMe::before {
+  content: counter(section-counter) ".";
+}
+
+.answers img {
+  height: 1em;
 }
 
 .question-helper {
@@ -127,4 +154,37 @@ section {
   color: #3344FF;
   font-weight: none;
   margin-left: 1rem;
+}
+
+@media print {
+  body {
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+  /*a:after {
+      content:" (" attr(href) ") ";
+  }*/
+  h1 {
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+
+  h4 {
+    page-break-after: avoid;
+  }
+
+  p, figure {
+    page-break-inside: avoid;
+    overflow: visible;
+  }
+  .question-helper {
+    visibility: hidden;
+  }
+}
+
+@page {
+  margin-top: 2cm;
+  margin-bottom: 2cm;
+  margin-left: 2cm;
+  margin-right: 2cm;
 }
