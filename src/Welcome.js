@@ -22,7 +22,7 @@ function Welcome() {
           <CallToAction action="/kanta">
             Aloitetaan!
           </CallToAction>
-          <a className="button" target="instructions" rel="noopener noreferrer" href="/ohjeet">
+          <a className="button" target="instructions" rel="noopener noreferrer" href="/ohjeet/sensotrend-connect">
             YKsityiskohtaiset ohjeet
           </a>
         </section>
