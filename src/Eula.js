@@ -36,7 +36,7 @@ function Eula() {
           <ul>
             <li>
               <strong>Sensotrend Uploader</strong> on tietokoneelle asennettava sovellus, joka
-              auttaa pukamaan tietoja käyttämistäsi laitteista ja siirtämään niitä Sensotrend
+              auttaa purkamaan tietoja käyttämistäsi laitteista ja siirtämään niitä Sensotrend
               Connect -pilvipalveluun.
             </li>
             <li>
@@ -92,7 +92,7 @@ function Eula() {
         </p>
         <p>
           Emme tallenna omaan palveluumme terveys- eikä hyvinvointitietojasi. Tallennamme
-          ainoastaan käyttöavaimia (access token), joiden avulla tietoa voimme lukea tietoja aina
+          ainoastaan käyttöavaimia (access token), joiden avulla voimme lukea tietoja aina
           tarvittaessa eri tietolähteistä ja tallentaa niitä Omatietovarantoon.
         </p>
         <p>
