@@ -430,7 +430,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/ohjeet/uploader-insuletOmnipodDASH">Insulet OmniPod DASH {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipodDASH" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-medtronic" : null}</Link>
+                <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (Contour Next Link -mittaria käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-medtronic" : null}</Link>
               </li>
               <li>
                 <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-medtronic6xG" : null}</Link>
