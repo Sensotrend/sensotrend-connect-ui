@@ -180,6 +180,31 @@ section {
   .question-helper {
     visibility: hidden;
   }
+
+}
+
+/* TABLE OF CONTENTS */
+.toc {
+  margin: 0;
+  padding: 0;
+}
+.toc li {
+  display: flex;
+}
+
+.toc li span:first-child {
+  order: 1;
+}
+
+.toc li span:last-child {
+  order: 3;
+}
+
+.toc li::after {
+  content: "";
+  /* border-bottom: 1px dotted; Leading dots or line. Don't work when two row line */
+  flex-grow: 1;
+  order: 2;
 }
 
 @page {
