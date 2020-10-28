@@ -120,7 +120,7 @@ function Eula() {
         <p>
           Voit halutessasi milloin tahansa lopettaa palveluidemme käytön. Voit poistaa
           käyttäjätilisi palveluistamme, jolloin tietosi poistetaan välittömästi. Katso tarkempi
-          kuvaus <Link to="/privacy#oikeutesipalvelunkayttajana">tietosuojalausekkeesta</Link>.
+          kuvaus <Link to="/privacy#tietojenpoistaminen">tietosuojalausekkeesta</Link>.
         </p>
         <p>
           Mikäli havaitsemme käyttäjätiliäsi käytettävän vastoin lakia tai asetuksia, voimme myös

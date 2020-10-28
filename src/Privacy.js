@@ -102,9 +102,17 @@ function Privacy() {
         <p>
           Sinulla on kaikki EU:n yleisen tietosuoja-asetuksen mukaiset oikeudet, kuten oikeus
           tietojesi tarkastamiseen ja mahdollisten virheiden oikaisuun sekä tietojesi
-          poistamiseen. Tietojen poistaminen tapahtuu lopettamalla palvelun käyttö palvelun
-          käyttöliittymän kautta. Tässä tilanteessa Sinusta tallennetut tiedot poistetaan
-          teknisiä lokeja lukuun ottamatta automaattisesti ja välittömästi.
+          poistamiseen.
+        </p>
+        <p>
+          Oikeuksiasi koskevat pyynnöt pyydämme lähettämään tietosuojavastaavallemme, jonka
+          yhteystiedot löydät alta.
+        </p>
+        <h2 id="tietojenpoistaminen">Tietojen poistaminen</h2>
+        <p>
+          Tietojen poistaminen tapahtuu lopettamalla palvelun käyttö palvelun käyttöliittymän
+          kautta. Tässä tilanteessa Sinusta tallennetut tiedot poistetaan teknisiä lokeja lukuun
+          ottamatta automaattisesti ja välittömästi.
         </p>
         <p>
           Oikeuksiasi koskevat pyynnöt pyydämme lähettämään tietosuojavastaavallemme, jonka
