@@ -97,7 +97,7 @@ function InstructionsLanding() {
               </li>
             </ul>
           <p>
-            Kunkin sivun aloituskappalessa olevasta linkistä on ladattavissa (printattavat) pdf-ohjeet, jos sellainen on saatavilla.
+            Kunkin sivun aloituskappaleessa olevasta linkistä on ladattavissa (printattavat) pdf-ohjeet, jos sellainen on saatavilla.
           </p>
         </section>
       </main>
