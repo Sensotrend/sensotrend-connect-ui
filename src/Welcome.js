@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import { Link } from 'react-router-dom';
 
 import CallToAction from './CallToAction';
 
@@ -22,9 +23,9 @@ function Welcome() {
           <CallToAction action="/kanta">
             Aloitetaan!
           </CallToAction>
-          <a className="button" target="instructions" rel="noopener noreferrer" href="/ohjeet">
+          <Link className="button" target="instructions" rel="noopener noreferrer" to="/ohjeet/sensotrend-connect">
             Yksityiskohtaiset ohjeet
-          </a>
+          </Link>
         </section>
       </main>
     </Fragment>

@@ -15,8 +15,8 @@ import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png'
 import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
 import connectedImage from './images/sensotrend_connect_liitetty_fi.png';
+import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
-import pdf from './insructions/Sensotrend_kayttoon-otto.pdf'
 
 export function Header() {
   return (
@@ -31,7 +31,10 @@ export function Intro() {
   return (
     <section>
       <p>
-        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={pdf} rel="noopener noreferrer" target="_blank">täältä!</a>
+        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
+        ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={
+          navigator.userAgent != "ReactSnap" ? pdf : `https://www.sensotrend.fi.connect${pdf}`
+        } rel="noopener noreferrer" target="_blank">täältä</a>.
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>

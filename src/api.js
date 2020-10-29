@@ -5,8 +5,9 @@ import { isLocalhost } from './serviceWorker';
 const { origin } = document.location;
 
 export const API = isLocalhost
-  ? `${origin.substring(0, origin.indexOf(':', 7))}${origin.startsWith('https:') ? ':8443' : ':8080'}/api`
+  ? `https${origin.substring(origin.indexOf(':'), origin.indexOf(':', 7))}:8443/api`
   : '/api';
+
 
 export const defaultRequestConfig = {
   method: 'GET',
