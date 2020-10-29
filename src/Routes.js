@@ -9,8 +9,10 @@ import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
+import InstructionsPrint from './InstructionsPrint';
 import InstructionsUploader from './InstructionsUploader';
 import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
 import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
@@ -34,7 +36,6 @@ import InstructionsUploaderRoche from './InstructionsUploaderRoche';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
-import InstructionsDashboard from './InstructionsDashboard';
 import Privacy from './Privacy';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
@@ -123,7 +124,7 @@ function Routes() {
         passwordVerificationToken,
       });
     }
-  }, [setUserSettings, userSettings, passwordVerificationToken]);
+  }, [passwordVerificationToken, setUserSettings, userSettings]);
 
   useEffect(() => {
     if (user === undefined) {
@@ -142,10 +143,9 @@ function Routes() {
         setUser(noUser);
       });
     }
-  }, [user, setUser, setUserSettings]);
+  }, [user, setUser, setUserSettings, userSettings]);
 
   function ProtectedRoute({ children, ...rest }) {
-    console.log('Rendering protected route', { user, children });
     return (
       <Route
         {...rest}
@@ -167,8 +167,6 @@ function Routes() {
     // Still initializing
     return <div>...</div>
   }
-
-  console.log('Rendering routes', { user });
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
@@ -223,6 +221,7 @@ function Routes() {
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
           <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
+          <Route path="/ohjeet/print" component={InstructionsPrint} />
           <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
           <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/ohjeet/linkit" component={InstructionsLinks} />

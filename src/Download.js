@@ -18,7 +18,7 @@ function Download() {
     if (!dev) {
       window.location = downloadFile;
     }
-  }, []);
+  }, [downloadFile]);
 
   if (!os) {
     return (
