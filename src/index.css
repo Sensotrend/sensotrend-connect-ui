@@ -162,6 +162,10 @@ input[type="submit"]:disabled {
   box-shadow: -1px 1px 3px darkgray;
 }
 
+address {
+  font-style: normal;
+}
+
 @keyframes animatedgradient {
 	0% {
 		background-position: 0% 75%;
