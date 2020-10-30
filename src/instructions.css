@@ -131,7 +131,8 @@ section {
   box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 12px 0 rgba(0, 0, 0, 0.19);
   padding: 1em;
 }
-.question-helper-details summary {
+.question-helper-details summary,
+.question-helper-details .polyfill-summary {
   font-weight: bold;
   margin: 0;
   padding: 1em;
@@ -140,7 +141,8 @@ section {
   border-top: 5px solid #ffffff;
 }
 
-.question-helper-details details {
+.question-helper-details details,
+.question-helper-details .polyfill-details  {
   background-color: white;
 }
 
