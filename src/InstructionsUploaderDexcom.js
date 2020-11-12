@@ -221,16 +221,6 @@ function InstructionsUploaderDexcom(props) {
         <h3>Sensotrend Uploader - Dexcom</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
-        <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-dexcom.9525b372.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-dexcom.9525b372.pdf</a></span>}
-          </p>
-        </section>
-
       <section>
         <figure>
           <img src={dexcomImage} alt="Dexcom vastaanottimet" />

@@ -219,16 +219,6 @@ function InstructionsUploaderAscensiaContour(props) {
         <h3>Sensotrend Uploader - Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
-        <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContour.fa56ae98.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContour.fa56ae98.pdf</a></span>}
-          </p>
-        </section>
-        
       <section>
         <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContourNextMeter">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContourNextMeter" }</Link>.</p>
           <p class="smiley-helper">

@@ -226,16 +226,6 @@ function InstructionsUploaderInsuletOmnipod(props) {
         <h3>Sensotrend Uploader - Insulet OmniPod</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
-        <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-insuletOmnipod.a6a4c6c1.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-insuletOmnipod.a6a4c6c1.pdf</a></span>}
-          </p>
-        </section>
-
       <section>
         <p>Jos käytössäsi on  <b>Insulet OmniPod DASH -järjestelmä</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-insuletOmnipodDash">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipodDash" }</Link>.</p>  
           <p class="smiley-helper">

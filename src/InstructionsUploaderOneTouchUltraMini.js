@@ -219,16 +219,6 @@ function InstructionsUploaderOneTouchUltraMini(props) {
         <h3>Sensotrend Uploader - OneTouch Ultra Mini</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
-        <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-oneTouchUltraMini.bb736b31.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-oneTouchUltraMini.bb736b31.pdf</a></span>}
-          </p>
-        </section>
-       
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>

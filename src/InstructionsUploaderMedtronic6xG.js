@@ -300,16 +300,6 @@ function InstructionsUploaderMedtronic6xG(props) {
         <h3>Sensotrend Uploader - Medtronic 630G, 640G ja 670G (Contour Next Link 2.4 -mittaria käyttäen)</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
-        <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-medtronic6xG.f1702189.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-medtronic6xG.f1702189.pdf</a></span>}
-          </p>
-        </section>
-        
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
