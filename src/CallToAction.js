@@ -6,7 +6,9 @@ function CallToAction(props) {
   const ref = useRef(undefined);
 
   useEffect(() => {
-    ref.current.focus();
+    if (autoFocus) {
+      ref.current.focus();
+    }
   }, [autoFocus, ref]);
 
   return (
