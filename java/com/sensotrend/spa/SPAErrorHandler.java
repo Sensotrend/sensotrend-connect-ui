@@ -23,6 +23,10 @@ public class SPAErrorHandler extends HttpServlet {
 
 	Logger logger = Logger.getGlobal();
 	
+	static {
+		Logger.getGlobal().info("Logger found!");
+	}
+	
 	@Override
 	public void init() throws ServletException {
 		ServletConfig config = getServletConfig();
