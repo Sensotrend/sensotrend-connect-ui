@@ -135,7 +135,7 @@ function Routes() {
             children
           ) : (
             <RedirectExternal
-              to={`/signin?redirect=${
+              to={`/signin/?redirect=${
                 encodeURIComponent(document.location.href)
               }${
                 userSettings.preselectedDevices
