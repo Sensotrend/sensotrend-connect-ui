@@ -81,52 +81,24 @@ function Routes() {
   const [user, setUser] = useState(undefined);
 
   const search = document.location.search || '';
+
   const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
   const token = tokenMatch[2];
-  useEffect(() => {
-    if (token) {
-      setUserSettings({
-        ...userSettings,
-        token,
-      });
-    }
-  }, [setUserSettings, token, userSettings]);
 
   const devicesMatch = search.match(/(\?d=|&d=)([^&]+)/) || [];
   const preselectedDevices = devicesMatch[2];
 
   useEffect(() => {
-    if (preselectedDevices !== userSettings.preselectedDevices) {
+    if (preselectedDevices !== userSettings.preselectedDevices
+      || token != userSettings.token) {
       setUserSettings({
         ...userSettings,
         preselectedDevices,
+        token,
       });
     }
-  }, [preselectedDevices, setUserSettings, userSettings]);
+  }, [preselectedDevices, setUserSettings, token, userSettings]);
 
-  const emailVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
-  const emailVerificationToken = emailVerificationTokenMatch[2];
-
-  useEffect(() => {
-    if (emailVerificationToken !== userSettings.emailVerificationToken) {
-      setUserSettings({
-        ...userSettings,
-        emailVerificationToken,
-      });
-    }
-  }, [setUserSettings, userSettings, emailVerificationToken]);
-
-  const passwordVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
-  const passwordVerificationToken = passwordVerificationTokenMatch[2];
-
-  useEffect(() => {
-    if (passwordVerificationToken !== userSettings.passwordVerificationToken) {
-      setUserSettings({
-        ...userSettings,
-        passwordVerificationToken,
-      });
-    }
-  }, [passwordVerificationToken, setUserSettings, userSettings]);
 
   useEffect(() => {
     if (user === undefined) {
@@ -151,13 +123,23 @@ function Routes() {
     return (
       <Route
         {...rest}
-        render={({ location }) =>
+        render={() =>
           ((user !== noUser) || dev)
            ? (
             children
           ) : (
             <RedirectExternal
-              to={`/signin?redirect=${encodeURIComponent(document.location.href)}`}
+              to={`/signin?redirect=${
+                encodeURIComponent(document.location.href)
+              }${
+                userSettings.preselectedDevices
+                ? `?d=${userSettings.preselectedDevices}`
+                : ''
+              }${
+                userSettings.token
+                ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
+                : ''
+              }`}
             />
           )
         }
@@ -180,7 +162,9 @@ function Routes() {
                 encodeURIComponent(
                   `${
                     document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                  }/registered`
+                  }/registered${
+                    document.location.search
+                  }`
                 )
               }`}
           />
