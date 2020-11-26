@@ -8,7 +8,7 @@ function ScrollToTop() {
     if (hash) {
       document.getElementById(hash.substring(1)).scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo && window.scrollTo(0, 0);
     }
   }, [hash, pathname]);
 

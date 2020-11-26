@@ -101,6 +101,7 @@ function Routes() {
 
 
   useEffect(() => {
+    let active = true;
     if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
       .then(handleError)
@@ -114,9 +115,14 @@ function Routes() {
       })
       .catch(() => {
         // no user
-        setUser(noUser);
+        if (active) {
+          setUser(noUser);
+        }
       });
     }
+    return (() => {
+      active = false;
+    });
   }, [user, setUser, setUserSettings, userSettings]);
 
   function ProtectedRoute({ children, ...rest }) {

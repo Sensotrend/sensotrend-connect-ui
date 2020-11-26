@@ -2,12 +2,11 @@ import 'whatwg-fetch';
 
 import { isLocalhost } from './serviceWorker';
 
-const { origin } = document.location;
+const { host, port } = document.location;
 
 export const API = isLocalhost
-  ? `https${origin.substring(origin.indexOf(':'), origin.indexOf(':', 7))}:8443/api`
+  ? `https://${port ? host.replace(`:${port}`, '') : host }:8443/api`
   : '/api';
-
 
 export const defaultRequestConfig = {
   method: 'GET',
