@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.3.2-alpha",
+  "version": "2.3.3-alpha",
   "private": true,
   "dependencies": {
     "react": "^17.0.1",
