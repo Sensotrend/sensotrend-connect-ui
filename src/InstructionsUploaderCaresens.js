@@ -203,7 +203,7 @@ export function Content(props) {
 
 function InstructionsUploaderCaresens(props) {
 
-  const isPrinting = (window.location.hash.slice(1) === 'print');
+  const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
   
   return (
@@ -219,7 +219,7 @@ function InstructionsUploaderCaresens(props) {
           { !isPrinting ? 
                 <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
                 : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-caresens.84ac5a9b.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-caresens.84ac5a9b.pdf</a></span>}
+                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-caresens.84ac5a9b.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-caresens.84ac5a9b.pdf</a></span>}
           </p>
         </section>
         

@@ -211,7 +211,7 @@ export function Content(props) {
 
 function InstructionsUploaderAscensiaContourNextMeter(props) {
 
-  const isPrinting = (window.location.hash.slice(1) === 'print');
+  const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
   
   return (
@@ -227,7 +227,7 @@ function InstructionsUploaderAscensiaContourNextMeter(props) {
           { !isPrinting ? 
                 <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
                 : 
-                <span>osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf</a></span>}
+                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf</a></span>}
           </p>
         </section>
         
