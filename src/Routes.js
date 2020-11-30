@@ -46,6 +46,7 @@ import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
+import Bye from './Bye';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -250,6 +251,7 @@ function Routes() {
           <Route path="/ohjeet/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
           <Route strict path="/ohjeet" component={InstructionsLanding} />
+          <Route path="/bye" component={Bye} />
           <Route path="/">
             <Redirect to="/welcome" />
           </Route>

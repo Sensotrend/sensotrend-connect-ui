@@ -34,7 +34,7 @@ export function Intro({isPrinting}) {
         Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
         ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={
           (isPrinting || navigator.userAgent === 'ReactSnap')
-          ? `https://www.sensotrend.fi.connect${pdf}`
+          ? `https://www.sensotrend.fi/connect${pdf}`
           : pdf
         } rel="noopener noreferrer" target="_blank">täältä</a>.
       </p>

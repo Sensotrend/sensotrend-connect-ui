@@ -186,7 +186,7 @@ export function DashboardSharingAllow(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Kun klikkaat sinua hoitavan terveydenhuollon yksikön lähettämän luvituspyynnön “Salli”-painiketta (1),</h4> saa kyseinen terveydenhuollon yksikkö luvan katsella tietojasi. 
+            <h4>Kun klikkaat sinua hoitavan terveydenhuollon yksikön lähettämän luvituspyynnön “Salli”-painiketta (1),</h4> saa kyseinen terveydenhuollon yksikkö luvan käyttää tietojasi osana sinulle tarjottavaa hoitoa. 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -195,6 +195,16 @@ export function DashboardSharingAllow(props) {
               <span className="answers">
               <img src={emojiSmilingFace} alt="" /> Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
               </span>
+            ,
+            "Minne tietoni välitetään, jos annan luvan niiden käyttöön?" :
+              <span className="answers">
+                <img src={emojiSmilingFace} alt="" /> Luvan perusteella tietojasi ei siirretä minnekään. Kun annat luvan, on kyseisellä terveydenhuollon yksiköllä oikeus tarkastella tietojasi osana sinulle tarjottavaa hoitoa.
+              </span> 
+            ,
+            "Onko minulla mahdollisuus poistaa tiedot, joita hoidossani on käytetty?" :
+              <span className="answers">
+                <img src={emojiSmilingFace} alt="" /> Sinulla on tietoihisi eurooppalaisen tietosuoja-asetuksen (GDPR) mukaiset oikeudet. Jos haluat käyttää näitä oikeuksia saamasi hoidon yhteydessä tallennettujen tietojesi osalta, voit ottaa yhteyttä siihen terveydenhuollon yksikköön, jossa tietojasi on käsitelty.
+              </span>          
           }
         }
         restContent = {
