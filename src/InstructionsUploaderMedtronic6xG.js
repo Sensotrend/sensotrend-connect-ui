@@ -18,7 +18,6 @@ import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import medtronic6xG from './images/medtronic6xG.png';
 import './instructions.css';
-import pdf from './insructions/uploader-medtronic6xG.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -301,16 +300,6 @@ function InstructionsUploaderMedtronic6xG(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-medtronic6xG.f1702189.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-medtronic6xG.f1702189.pdf</a></span>}
-          </p>
-        </section>
-        
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Medtronic 630G, 640G ja 670G insuliinipumppujen tietojen purkamiseksi Omatietovarantoon! 

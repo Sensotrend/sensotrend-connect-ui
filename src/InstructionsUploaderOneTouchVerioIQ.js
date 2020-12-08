@@ -15,9 +15,7 @@ import uploaderTryAgainImage from './images/uploader-oneTouchVerioIQ-problem-2.p
 import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-oneTouchVerioIQ.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -221,16 +219,6 @@ function InstructionsUploaderOneTouchVerioIQ(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-oneTouchVerioIQ.53e9095d.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-oneTouchVerioIQ.53e9095d.pdf</a></span>}
-          </p>
-        </section>
-       
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet OneTouch Verio IQ verensokerimittarin tietojen purkamiseksi Omatietovarantoon!

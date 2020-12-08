@@ -6,7 +6,6 @@ import emojiGrinningFace from './images/emojiGrinningFace.png';
 import dashboardAGPImage from './images/dashboard-1.png';
 import dashboardDayViewImage from './images/dashboard-2.png';
 import './instructions.css';
-import pdf from './insructions/dashboard.pdf';
 
 function InstructionsDashboard() {
 
@@ -20,18 +19,6 @@ function InstructionsDashboard() {
         <h3>Sensotrend Dashboard</h3>
       </header>
       <main id="instructions">
-
-      <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-              <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-            : 
-              <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/dashboard.aa7337bc.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">{pdf}</a></span>
-          }
-          </p>
-        </section>
-
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>

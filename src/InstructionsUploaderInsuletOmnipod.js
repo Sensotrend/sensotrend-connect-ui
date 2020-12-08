@@ -15,9 +15,7 @@ import uploaderTryAgainImage from './images/uploader-insuletOmnipod-problem-2.pn
 import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-insuletOmnipod.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -227,17 +225,7 @@ function InstructionsUploaderInsuletOmnipod(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-insuletOmnipod.a6a4c6c1.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-insuletOmnipod.a6a4c6c1.pdf</a></span>}
-          </p>
-        </section>
-
-      <section>
-        <p>Jos käytössäsi on  <b>Insulet OmniPod DASH -järjestelmä</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-insuletOmnipodDash">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipodDash" }</Link>.</p>  
+          <p>Jos käytössäsi on  <b>Insulet OmniPod DASH -järjestelmä</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-insuletOmnipodDash">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-insuletOmnipodDash" }</Link>.</p>  
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Insulet OmniPod insuliinipumpun tietojen purkamiseksi Omatietovarantoon!

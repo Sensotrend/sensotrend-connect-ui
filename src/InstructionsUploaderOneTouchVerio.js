@@ -15,9 +15,7 @@ import uploaderTryAgainImage from './images/uploader-oneTouchVerio-problem-2.png
 import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-oneTouchVerio.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -222,16 +220,6 @@ function InstructionsUploaderOneTouchVerio(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-oneTouchVerio.71e55851.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-oneTouchVerio.71e55851.pdf</a></span>}
-          </p>
-        </section>
-       
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet OneTouch Verio, Verio Flex ja Verio Reflect verensokerimittarien tietojen purkamiseksi Omatietovarantoon!

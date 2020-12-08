@@ -17,7 +17,6 @@ import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
-import pdf from './insructions/uploader-triviaGo.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -222,16 +221,6 @@ function InstructionsUploaderTrividiaGo(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-triviaGo.d49d08e4.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-triviaGo.d49d08e4.pdf</a></span>}
-          </p>
-        </section>
-        
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Trividia Health True Metrix Go verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
