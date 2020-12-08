@@ -55,7 +55,7 @@ public class SPAErrorHandler extends HttpServlet {
 			// Let's return the index file, for the client to handle.
 			resource = "/200.html";
 			logger.info("Redirecting request for path " + originalRequest + " to " + resource);
-			response.setHeader("Cache-Control", "no-store, max-age=0");
+			response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
 			response.setStatus(200);
 		}
         request.getRequestDispatcher(resource).forward(request, response);

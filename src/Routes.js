@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
-import { API, defaultRequestConfig, getJson, handleError } from './api';
+import { API, checkForError, defaultRequestConfig, getJson } from './api';
 import Connected from './Connected';
 import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
@@ -103,8 +103,14 @@ function Routes() {
   useEffect(() => {
     let active = true;
     if (user === undefined) {
+      if (navigator.userAgent === 'ReactSnap') {
+        // No user data to snapshots!
+        setUser(noUser);
+        return;
+      }
+
       fetch(`${API}/user`, defaultRequestConfig)
-      .then(handleError)
+      .then(checkForError)
       .then(getJson)
       .then((user) => {
         setUser(user);
