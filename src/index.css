@@ -28,6 +28,9 @@ body {
   margin: 4em;
 }
 
+main > section > p {
+  line-height: 150%;
+}
 
 #root > footer {
   position: absolute;
@@ -68,7 +71,7 @@ h1 {
 }
 
 h2 {
-  margin: 2.8em 0 0.2em;
+  margin: 1.8em 0 0.2em;
 }
 
 p.info {
