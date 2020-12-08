@@ -6,7 +6,8 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      document.getElementById(hash.substring(1)).scrollIntoView();
+      const hashedElement = document.getElementById(hash.substring(1));
+      hashedElement ? hashedElement.scrollIntoView() : window.scrollTo(0, 0);
     } else {
       window.scrollTo && window.scrollTo(0, 0);
     }

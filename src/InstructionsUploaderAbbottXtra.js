@@ -211,7 +211,7 @@ export function Content(props) {
 
 function InstructionsUploaderAbbottXtra(props) {
 
-  const isPrinting = (window.location.hash.slice(1) === 'print');
+  const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
   
   return (
@@ -221,6 +221,16 @@ function InstructionsUploaderAbbottXtra(props) {
         <h3>Sensotrend Uploader - Abbott Precision Xtra</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
+        <section>
+          <p>
+            Lataa ohje tulostettavana pdf -versiona 
+          { !isPrinting ? 
+                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
+                : 
+                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-abottXtra.153260bf.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-abottXtra.153260bf.pdf</a></span>}
+          </p>
+        </section>
+        
       <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>

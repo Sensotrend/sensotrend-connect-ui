@@ -16,6 +16,7 @@ import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
+import pdf from './insructions/uploader-abottLibre.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -209,7 +210,7 @@ export function Content(props) {
 
 function InstructionsUploaderAbbottLibre() {  
 
-  const isPrinting = (window.location.hash.slice(1) === 'print');
+  const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
   
   return (
@@ -219,6 +220,16 @@ function InstructionsUploaderAbbottLibre() {
         <h3>Sensotrend Uploader - Abbott Freestyle Libre</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
+        <section>
+          <p>
+            Lataa ohje tulostettavana pdf -versiona 
+          { !isPrinting ? 
+                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
+                : 
+                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-abottLibre.0963a62b.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-abottLibre.0963a62b.pdf</a></span>}
+          </p>
+        </section>
+        
         <section>
           <p className="smiley-helper">
             <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
