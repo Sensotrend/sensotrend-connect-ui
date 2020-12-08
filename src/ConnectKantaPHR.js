@@ -11,13 +11,10 @@ function ConnectKantaPHR() {
   // TODO: verify that the connection is valid.
   // If not, prompt for a new connection...
   if (user.services && user.services.some(s => s.name === 'omakanta')) {
-    console.log('Redirecting', { user });
     // Already connected!
     return (
       <Redirect to="/devices" />
     );
-  } else {
-    console.log('Not redirecting', { user, userSettings });
   }
 
   return (
