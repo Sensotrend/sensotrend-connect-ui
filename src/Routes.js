@@ -9,6 +9,7 @@ import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import InstructionsLanding from './InstructionsLanding';
 import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
@@ -45,6 +46,7 @@ import UserSettingsContext from './UserSettingsContext';
 import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
+import Bye from './Bye';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -248,9 +250,8 @@ function Routes() {
           <Route path="/ohjeet/uploader-trivia" component={InstructionsUploaderTrividia} />
           <Route path="/ohjeet/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
-          <Route path="/ohjeet">
-            <Redirect to="/ohjeet/sensotrend-connect" />
-          </Route>
+          <Route strict path="/ohjeet" component={InstructionsLanding} />
+          <Route path="/bye" component={Bye} />
           <Route path="/">
             <Redirect to="/welcome" />
           </Route>

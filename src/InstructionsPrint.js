@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Fragment } from 'react';
 
 import useDetectPrinting from './useDetectPrinting';
 import { 
@@ -37,6 +37,22 @@ import { Content as DashboardContent,
 } from './InstructionsDashboardIntro';
 import './instructions.css';
 
+function TableOfContents() {
+  return(
+    <Fragment>
+      <h1>Sensotrend Hoitopolku palvelukokonaisuus</h1>
+      <h3>Sisällysluettelo</h3>
+      <ul className="toc">
+        <li><span><b>Aihe</b></span><span><b>Sivu</b></span></li> <br />
+        <li><span>Sensotrend Connect - Käyttöönotto</span><span>2</span></li>
+        <li><span>Sensotrend Uploader - Käyttöönotto</span><span>10</span></li>
+        <li><span>Sensotrend Uploader - Laitekohtaiset käyttöohjeet</span><span>19</span></li>
+        <li><span>Sensotrend Dashboard - Käyttöönotto</span><span>23</span></li>
+        <li><span>Kysymys & Vastaus -osio</span><span>29</span></li>
+      </ul>
+    </Fragment>
+  )
+}
 
 function InstructionsPrint() {
   
@@ -51,6 +67,7 @@ function InstructionsPrint() {
   
   return (
     <main id="instructions" style={{"--startCounterPrevValue": 0}}>
+      <TableOfContents /> {/* Manually written TOC, always update this to match generated pdf */}
       <ConnectHeader />
       <ConnectContent isPrinting={isPrinting} />
 

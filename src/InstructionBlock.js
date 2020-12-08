@@ -5,6 +5,8 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
 
   const [showHelp,setShowHelp] = useState(questionAnswerOnly);
   const onClick = () => setShowHelp(!showHelp)
+
+  const detailsSummarySupported = (typeof HTMLDetailsElement !== 'undefined');
   return (
     <Fragment>
       { questionAnswerOnly ?  // If only QA, show title text, otherwise null. NOT USED (yet).
@@ -14,7 +16,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
       }
       { !questionAnswerOnly ? // If this is InstructionBlock is not QA-only, show instruction text as well.
         <div className="instructionTextContainer">
-          <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span>
+          { !isPrinting ? <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span> : null}
           {instructionText}
         </div>
       :
@@ -28,12 +30,25 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
           { Object.entries(questionsAndAnswers)
             .map(([key, value]) => {
                 return (
-                  <details key={key} open={questionAnswerOnly} >
-                    <summary>
-                      {key}
-                    </summary>
-                    {value}
-                  </details>
+                  <Fragment>
+                    { detailsSummarySupported ? 
+                      <details key={key} open={questionAnswerOnly} >
+                        <summary>
+                          {key}
+                        </summary>
+                        {value}
+                      </details>
+                      :
+                      <Fragment>
+                        <div className="polyfill-summary">
+                          {key}
+                        </div>
+                        <div className="polyfill-details">
+                          {value}
+                        </div>
+                      </Fragment>
+                    }
+                  </Fragment>
                 )
               })
             }

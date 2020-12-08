@@ -27,17 +27,19 @@ export function Header() {
   )
 }
 
-export function Intro() {
+export function Intro({isPrinting}) {
   return (
     <section>
       <p>
         Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
         ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={
-          navigator.userAgent != "ReactSnap" ? pdf : `https://www.sensotrend.fi.connect${pdf}`
+          (isPrinting || navigator.userAgent === 'ReactSnap')
+          ? `https://www.sensotrend.fi/connect${pdf}`
+          : pdf
         } rel="noopener noreferrer" target="_blank">täältä</a>.
       </p>
       <p className="smiley-helper">
-        <span className="smiley-helper-face"><img src={emojiSmilingFace} /></span>
+        <span className="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
         Nämä ohjeet auttavat sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
       </p>
     </section>
@@ -63,11 +65,11 @@ export function ConnectOmatietovaranto(props) {
         questionsAndAnswers = {
           {
             "Linkki ei aukea." :
-              <span className="answers"><img src={emojiSmilingFace} /> Yritä kopioida tai kirjoittaa osoite internet-selaimen osoitekenttään."</span>,
+              <span className="answers"><img src={emojiSmilingFace} alt="" /> Yritä kopioida tai kirjoittaa osoite internet-selaimen osoitekenttään."</span>,
             "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
-            <span className="answers"><img src={emojiSmilingFace} /> Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.</span>,
+            <span className="answers"><img src={emojiSmilingFace} alt="" /> Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.</span>,
             "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-              <span className="answers"><img src={emojiThinkingFace} /> Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, niin yritämme selvittää ongelmaa.</span>
+              <span className="answers"><img src={emojiThinkingFace} alt="" /> Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, niin yritämme selvittää ongelmaa.</span>
           }
         }
         restContent = {
@@ -99,7 +101,7 @@ export function Signin(props) {
           {
             "Minulla on Sensotrend-käyttäjätunnus, mutta olen unohtanut salasanani." :
               <Fragment>
-                <span className="answers"><img src={emojiSmilingFace} /> Ei hätää. Kirjautumis-sivulta löytyy linkki (1) uuden salasanan asettamista varten.</span>
+                <span className="answers"><img src={emojiSmilingFace} alt="" /> Ei hätää. Kirjautumis-sivulta löytyy linkki (1) uuden salasanan asettamista varten.</span>
                 <figure>
                   <img src={setPwdImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
                 </figure>
@@ -130,7 +132,7 @@ export function Register(props) {
           {
             "En saa sähköpostiviestiä, missä vahvistuskoodi pitäisi olla." :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Oletko katsonut roskaposteja? Joskus palvelumme lähettämät viestit valitettavasti ohjautuvat sinne. 
+                <img src={emojiSmilingFace} alt="" /> Oletko katsonut roskaposteja? Joskus palvelumme lähettämät viestit valitettavasti ohjautuvat sinne. 
                 <br/><br/>
                 Sähköpostien välittämisessä voi myös olla pieni viive. Kannattaa siis odotella hetki, jos viestiä ei heti tule.
               </span>
@@ -170,7 +172,7 @@ export function SigninOmatietovaranto(props) {
           {
             "Miksi minun pitää kirjautua erikseen Omatietovarantoon ja Sensotrend-palveluihin? Miksi yksi kirjautuminen ei riitä?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Omatietovaranto on Kanta-palveluihin kuuluva palvelu, jota ylläpitää Kela. Tämän vuoksi erillinen kirjautuminen Omatietovarantoon on tarpeen. Tunnistautuminen tarvitsee kuitenkin tehdä ainoastaan Sensotrend-palveluiden käyttöönoton yhteydessä. Palveluitamme käyttäessäsi sinun ei enää tarvitse huolehtia Omatietovarantoon kirjautumisesta.
+                <img src={emojiSmilingFace} alt="" /> Omatietovaranto on Kanta-palveluihin kuuluva palvelu, jota ylläpitää Kela. Tämän vuoksi erillinen kirjautuminen Omatietovarantoon on tarpeen. Tunnistautuminen tarvitsee kuitenkin tehdä ainoastaan Sensotrend-palveluiden käyttöönoton yhteydessä. Palveluitamme käyttäessäsi sinun ei enää tarvitse huolehtia Omatietovarantoon kirjautumisesta.
               </span>
           }
         }
@@ -198,7 +200,7 @@ export function ApprovalOmatietovaranto(props) {
           {
             "Mihin tietoni päätyvät, jos annan Sensotrend Connectille luvan käsitellä tietojani?" :
               <span className="answers">
-                <img src={emojiSmilingFace} /> Palvelumme ei luovuta tietojasi eteenpäin ilman lupaasi. Emme myöskään tallenna itse tietojasi tai käytä niitä profilointiin.
+                <img src={emojiSmilingFace} alt="" /> Palvelumme ei luovuta tietojasi eteenpäin ilman lupaasi. Emme myöskään tallenna itse tietojasi tai käytä niitä profilointiin.
                 <br/>
                 <br/>
                 Sensotrend Connect -palvelu tallentaa tietojasi Omatietovarantoon, josta muut palvelut voivat hyödyntää niitä. Tämäkin tapahtuu kuitenkin vain sinun luvallasi. Jokainen palvelu pyytää erikseen lupaa tietojesi käsittelyyn.
@@ -219,7 +221,7 @@ export function DoneSmiley() {
   return(
     <section>
       <p className="smiley-helper">
-        <span className="smiley-helper-face"><img src={emojiGrinningFace} /></span>
+        <span className="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
         Ensimmäinen vaihe on nyt valmis. 
       </p>
       <p>Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.</p>
@@ -241,7 +243,7 @@ export function Continue(props) {
           {
             "Mitä voin tehdä nyt käyttöönotetulla Sensotrend Connect -palvelulla?" :
             <span className="answers">
-                <img src={emojiSmilingFace} /> Sensotrend Connect on tietojen välityspalvelu, joka mahdollistaa tietojesi siirron Omatietovarantoon ja niiden lukemisen muita Sensotrend-palveluita käyttäen. Tämä palvelu ei toimi itsenäisesti, vaan on edellytys tietojesi siirtämiseen Omatietovarantoon ja niiden tehokkaaseen hyödyntämiseen sieltä.
+                <img src={emojiSmilingFace} alt="" /> Sensotrend Connect on tietojen välityspalvelu, joka mahdollistaa tietojesi siirron Omatietovarantoon ja niiden lukemisen muita Sensotrend-palveluita käyttäen. Tämä palvelu ei toimi itsenäisesti, vaan on edellytys tietojesi siirtämiseen Omatietovarantoon ja niiden tehokkaaseen hyödyntämiseen sieltä.
               </span>
           }
         }
@@ -258,7 +260,7 @@ export function Continue(props) {
 export function Content(props) {
   return (
     <Fragment>
-      <Intro />
+      <Intro {...props} />
       <ConnectOmatietovaranto {...props} />
       <Signin {...props} />
       <Register {...props} />
