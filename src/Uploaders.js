@@ -41,7 +41,6 @@ function formatFriendlyFrom(devices) {
       shortName.indexOf(' ') > 0 ? ' ' : ''
     }-`);
   });
-  console.log({ categorized });
   const meters = categorized.glucometers.length
   ? `${
     formatPlural(categorized.glucometers)
@@ -63,12 +62,11 @@ function formatFriendlyFrom(devices) {
     categorized.pumps.length === 1 ? 'pumpusta' : 'pumpuista'
   }`
   : undefined;
-  console.log({ meters, cgms, pumps });
   return formatPlural([meters, cgms, pumps].filter(e => !!e), ' sekä ');
 }
 
-const allUploaderDevices = 'abcdefghijklmnopqrst124567ABCDEFGHIJKLMNOPQRS';
-const currentlySupportedUploaderDevices = 'abcdefghijlmnopqrst124567DEFGHIJKLMNOPQRS';
+const allUploaderDevices                = 'abcdefghijklmnopqrst1234567ABCDEFGHIJKLMNOPQRS';
+const currentlySupportedUploaderDevices = 'abcdefghijlmnopqrst12356DEFGHIJKLMNOPQRS';
 
 function Uploaders() {
   const { userSettings } = useContext(UserSettingsContext);
@@ -196,6 +194,29 @@ function Uploaders() {
                 ) 
                 : undefined
               }
+              {uploaderDevices.some(device => device.id === 4)
+                ? (
+                  <Fragment>
+                    <p className="info">
+                      <strong>
+                        Harkitsemme tuen toteuttamista Eversense-sensorin tietojen siirtämiseen Omatietovarantoon.
+                      </strong>
+                    </p>
+                    <p className="info">
+                      Jos haluat tietää asiasta tarkemmin, <a
+                      href={`mailto:info@sensotrend.com?subject=${
+                        encodeURIComponent('Accu-Chek-pumput')
+                      }&body=${
+                        encodeURIComponent(
+                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Eversense-sensorista.\n\nKiitokset!\n'
+                        )
+                      }`}>kerro meille</a>, niin pidämme sinut ajan tasalla!
+                    </p>
+                  </Fragment>
+                ) 
+                : undefined
+              }
+
               <CallToAction action="/uploader">
                 Lataa Sensotrend Uploader!
               </CallToAction>
@@ -295,12 +316,34 @@ function Uploaders() {
           )
           : undefined
         }
+        {!devices.length || devices.some(device => device.id === 'Z')
+          ? (
+            <section>
+              <p className="future info">
+                Harkitsemme parhaillamme liitynnän toteuttamista Tidepoolin pilvipalveluun, jotta
+                tietojen siirto sieltä Omatietovarantoon onnistuisi automatisoidusti.
+              </p>
+              <p className="future info">
+                Jos olet kiinnostunut tästä mahdollisuudesta, <a
+                href={`mailto:info@sensotrend.com?subject=${
+                  encodeURIComponent('Tidepool-pilvipalvelu')
+                }&body=${
+                  encodeURIComponent(
+                    'Hei Sensotrend,\n\nMinua kiinnostaisi kuulla suunnitelmista Tidepool-palvelun liittämisestä Omatietovarantoon. Kerrotteko lisää asiasta?\n\nKiitokset!\n'
+                  )
+                }`}>otathan yhteyttä</a>, niin keskustellaan aiheesta tarkemmin!
+              </p>
+            </section>
+          )
+          : undefined
+        }
+
         {!devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
           ? (
             <section>
               <p className="future info">
-                Työstämme parhaillaan mobiilisovellusta tietojen siirtämiseksi Medtronicin
-                pumppujärjestelmistä.
+                Työstämme parhaillaan myös <strong>mobiilisovellusta</strong> tietojen
+                siirtämiseksi Medtronicin pumppujärjestelmistä.
               </p>
               <p className="future info">
                 Mikäli sinulla on yhteensopiva Android-puhelin ja USB-OTG-kaapeli, tietojen siirto
