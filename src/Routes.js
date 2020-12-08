@@ -54,23 +54,18 @@ const noUser = {};
 
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
-export const dev = document.location.origin.indexOf(':3000') > 0;
+export const dev = document.location.host.indexOf(':3000') > 0;
 if (dev) {
-  console.log('Running in dev mode, with external links disabled.', document.location.origin.indexOf(':3000'));
+  console.log('Running in dev mode, with external links disabled.');
 }
 
 function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
-    const redirect = decodeURIComponent(redirectMatch[2]);
-    if (redirect) {
-      console.log('Redirecting', { redirect });
-      document.location = redirect;
-      return null;
-    }
-  }
-  if (navigator.userAgent !== 'ReactSnap') {
-    console.log('Redirecting', { to });
+    const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
+    console.log(`In production would redirect to ${to}`);
+    document.location = redirect;
+  } else if (navigator.userAgent !== 'ReactSnap') {
     document.location.replace(to.pathname || to);
   }
   return null;
@@ -90,7 +85,7 @@ function Routes() {
 
   useEffect(() => {
     if (preselectedDevices !== userSettings.preselectedDevices
-      || token != userSettings.token) {
+      || token !== userSettings.token) {
       setUserSettings({
         ...userSettings,
         preselectedDevices,
@@ -102,13 +97,10 @@ function Routes() {
 
   useEffect(() => {
     let active = true;
-    if (user === undefined) {
-      if (navigator.userAgent === 'ReactSnap') {
+    if (navigator.userAgent === 'ReactSnap') {
         // No user data to snapshots!
         setUser(noUser);
-        return;
-      }
-
+    } else if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
       .then(checkForError)
       .then(getJson)
@@ -161,7 +153,9 @@ function Routes() {
 
   if (user === undefined) {
     // Still initializing
-    return <div>...</div>
+    return (
+      <div>...</div>
+    );
   }
 
   return (
