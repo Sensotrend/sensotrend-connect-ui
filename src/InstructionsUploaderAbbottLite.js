@@ -59,12 +59,12 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-            <p>Valitse luettelosta Abbott FreeStyle Lite & Freedom Lite (1) ja paina “Valmis”-painiketta (2).</p>
+            <p>Valitse luettelosta Abbott FreeStyle Lite &nbsp; Freedom Lite (1) ja paina “Valmis”-painiketta (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Abbott FreeStyle Lite & Freedom Lite ei löydy luettelosta" :
+            "Abbott FreeStyle Lite &nbsp; Freedom Lite ei löydy luettelosta" :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
@@ -98,10 +98,10 @@ export function UploaderOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "Abbott FreeStyle Lite & Freedom Lite ei näy Sensotrend Uploader -sovellusikkunassa." :
+            "Abbott FreeStyle Lite &nbsp; Freedom Lite ei näy Sensotrend Uploader -sovellusikkunassa." :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Abbott FreeStyle Lite & Freedom Lite (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Abbott FreeStyle Lite &nbsp; Freedom Lite (2) ja painamalla “Valmis”-painiketta (3).
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -249,7 +249,7 @@ function InstructionsUploaderAbbottLite(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

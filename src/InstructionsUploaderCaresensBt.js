@@ -59,12 +59,12 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-            <p>Valitse luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (1) ja paina “Valmis”-painiketta (2).</p>
+            <p>Valitse luettelosta CareSens N Premier &nbsp; Dual (Bluetoothia käyttäen) (1) ja paina “Valmis”-painiketta (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "CareSens N Premier & Dual (Bluetoothia käyttäen) ei löydy luettelosta" :
+            "CareSens N Premier &nbsp; Dual (Bluetoothia käyttäen) ei löydy luettelosta" :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
@@ -103,10 +103,10 @@ export function UploaderOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "CareSens N Premier & Dual (Bluetoothia käyttäen) ei näy Sensotrend Uploader -sovellusikkunassa." :
+            "CareSens N Premier &nbsp; Dual (Bluetoothia käyttäen) ei näy Sensotrend Uploader -sovellusikkunassa." :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier &nbsp; Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -212,7 +212,7 @@ function InstructionsUploaderCaresensBt(props) {
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - CareSens N Premier & Dual (Bluetoothia käyttääen)</h3>
+        <h3>Sensotrend Uploader - CareSens N Premier &nbsp; Dual (Bluetoothia käyttääen)</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
@@ -247,7 +247,7 @@ function InstructionsUploaderCaresensBt(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

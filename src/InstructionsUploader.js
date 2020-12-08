@@ -397,7 +397,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottLibre" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottLite" : null}</Link>
+                <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite &nbsp; Freedom Lite {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottLite" : null}</Link>
               </li>
               <li>
                 <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-abbottNeo" : null}</Link>
@@ -415,10 +415,10 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContour" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresens" : null}</Link>
+                <Link to="/ohjeet/uploader-caresens">CareSens N Premier &nbsp; Dual {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresens" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresensBt" : null}</Link>
+                <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier &nbsp; Dual (Bletoothia käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-caresensBt" : null}</Link>
               </li>
               <li>
                 <Link to="/ohjeet/uploader-dexcom">Dexcom {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-dexcom" : null}</Link>
@@ -448,7 +448,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2 {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-oneTouchUltra2" : null}</Link>
               </li>
               <li>
-                <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-roche" : null}</Link>
+                <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-roche" : null}</Link>
               </li>
               <li>
                 <Link to="/ohjeet/uploader-tandem">Tandem {isPrinting ? "https://www.sensotrend.fi/connect/ohjeet/uploader-tandem" : null}</Link>
