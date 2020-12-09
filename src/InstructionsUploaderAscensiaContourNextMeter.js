@@ -15,9 +15,7 @@ import uploaderTryAgainImage from './images/uploader-ascensiaContourNextMeter-pr
 import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-ascensiaContourNextMeter.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -222,17 +220,7 @@ function InstructionsUploaderAscensiaContourNextMeter(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContourNextMeter.94c195b9.pdf</a></span>}
-          </p>
-        </section>
-        
-      <section>
-        <p>Jos käytössäsi on vanhempi <b>Contour, Contour Next EZ tai Contour Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContour">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContour" }</Link>.</p>
+          <p>Jos käytössäsi on vanhempi <b>Contour, Contour Next EZ tai Contour Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContour">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContour" }</Link>.</p>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Ascensia (Bayer) Contour Next verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
@@ -264,7 +252,7 @@ function InstructionsUploaderAscensiaContourNextMeter(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

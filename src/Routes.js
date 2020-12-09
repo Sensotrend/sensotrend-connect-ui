@@ -1,7 +1,7 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
-import { API, defaultRequestConfig, getJson, handleError } from './api';
+import { API, checkForError, defaultRequestConfig, getJson } from './api';
 import Connected from './Connected';
 import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
@@ -54,23 +54,18 @@ const noUser = {};
 
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
-export const dev = document.location.origin.indexOf(':3000') > 0;
+export const dev = document.location.host.indexOf(':3000') > 0;
 if (dev) {
-  console.log('Running in dev mode, with external links disabled.', document.location.origin.indexOf(':3000'));
+  console.log('Running in dev mode, with external links disabled.');
 }
 
 function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
-    const redirect = decodeURIComponent(redirectMatch[2]);
-    if (redirect) {
-      console.log('Redirecting', { redirect });
-      document.location = redirect;
-      return null;
-    }
-  }
-  if (navigator.userAgent !== 'ReactSnap') {
-    console.log('Redirecting', { to });
+    const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
+    console.log(`In production would redirect to ${to}`);
+    document.location = redirect;
+  } else if (navigator.userAgent !== 'ReactSnap') {
     document.location.replace(to.pathname || to);
   }
   return null;
@@ -81,57 +76,33 @@ function Routes() {
   const [user, setUser] = useState(undefined);
 
   const search = document.location.search || '';
+
   const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
   const token = tokenMatch[2];
-  useEffect(() => {
-    if (token) {
-      setUserSettings({
-        ...userSettings,
-        token,
-      });
-    }
-  }, [setUserSettings, token, userSettings]);
 
   const devicesMatch = search.match(/(\?d=|&d=)([^&]+)/) || [];
   const preselectedDevices = devicesMatch[2];
 
   useEffect(() => {
-    if (preselectedDevices !== userSettings.preselectedDevices) {
+    if (preselectedDevices !== userSettings.preselectedDevices
+      || token !== userSettings.token) {
       setUserSettings({
         ...userSettings,
         preselectedDevices,
+        token,
       });
     }
-  }, [preselectedDevices, setUserSettings, userSettings]);
+  }, [preselectedDevices, setUserSettings, token, userSettings]);
 
-  const emailVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
-  const emailVerificationToken = emailVerificationTokenMatch[2];
 
   useEffect(() => {
-    if (emailVerificationToken !== userSettings.emailVerificationToken) {
-      setUserSettings({
-        ...userSettings,
-        emailVerificationToken,
-      });
-    }
-  }, [setUserSettings, userSettings, emailVerificationToken]);
-
-  const passwordVerificationTokenMatch = search.match(/(\?e=|&d=)([^&]+)/) || [];
-  const passwordVerificationToken = passwordVerificationTokenMatch[2];
-
-  useEffect(() => {
-    if (passwordVerificationToken !== userSettings.passwordVerificationToken) {
-      setUserSettings({
-        ...userSettings,
-        passwordVerificationToken,
-      });
-    }
-  }, [passwordVerificationToken, setUserSettings, userSettings]);
-
-  useEffect(() => {
-    if (user === undefined) {
+    let active = true;
+    if (navigator.userAgent === 'ReactSnap') {
+        // No user data to snapshots!
+        setUser(noUser);
+    } else if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
-      .then(handleError)
+      .then(checkForError)
       .then(getJson)
       .then((user) => {
         setUser(user);
@@ -142,22 +113,39 @@ function Routes() {
       })
       .catch(() => {
         // no user
-        setUser(noUser);
+        if (active) {
+          setUser(noUser);
+        }
       });
     }
+    return (() => {
+      active = false;
+    });
   }, [user, setUser, setUserSettings, userSettings]);
 
   function ProtectedRoute({ children, ...rest }) {
     return (
       <Route
         {...rest}
-        render={({ location }) =>
+        render={() =>
           ((user !== noUser) || dev)
            ? (
-            children
-          ) : (
+             <Fragment>
+               {children}
+             </Fragment>
+            ) : (
             <RedirectExternal
-              to={`/signin?redirect=${encodeURIComponent(document.location.href)}`}
+              to={`/signin/?redirect=${
+                encodeURIComponent(document.location.href)
+              }${
+                userSettings.preselectedDevices
+                ? `?d=${userSettings.preselectedDevices}`
+                : ''
+              }${
+                userSettings.token
+                ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
+                : ''
+              }`}
             />
           )
         }
@@ -167,7 +155,9 @@ function Routes() {
 
   if (user === undefined) {
     // Still initializing
-    return <div>...</div>
+    return (
+      <div>...</div>
+    );
   }
 
   return (
@@ -180,7 +170,9 @@ function Routes() {
                 encodeURIComponent(
                   `${
                     document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                  }/registered`
+                  }/registered${
+                    document.location.search
+                  }`
                 )
               }`}
           />
@@ -200,7 +192,7 @@ function Routes() {
            </ProtectedRoute>
           <ProtectedRoute path="/omakanta">
             <RedirectExternal
-              to={`${document.location.origin
+              to={`${document.location.protocol}//${document.location.host
                 }/api/authenticate/omakanta?redirect=${
                   encodeURIComponent(
                     `${

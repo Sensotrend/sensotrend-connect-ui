@@ -17,7 +17,6 @@ import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
-import pdf from './insructions/uploader-roche.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -61,12 +60,12 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-            <p>Valitse luettelosta Roche Accu-Chek Aviva Connect, Guide & Guide Me (1) ja paina “Valmis”-painiketta (2).</p>
+            <p>Valitse luettelosta Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me (1) ja paina “Valmis”-painiketta (2).</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Roche Accu-Chek Aviva Connect, Guide & Guide Me ei löydy luettelosta" :
+            "Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me ei löydy luettelosta" :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
@@ -100,10 +99,10 @@ export function UploaderOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "Roche Accu-Chek Aviva Connect, Guide & Guide Me ei näy Sensotrend Uploader -sovellusikkunassa." :
+            "Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me ei näy Sensotrend Uploader -sovellusikkunassa." :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Roche Accu-Chek Aviva Connect, Guide & Guide Me (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me (2) ja painamalla “Valmis”-painiketta (3).
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
@@ -222,16 +221,6 @@ function InstructionsUploaderRoche(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-roche.ef6ac6ab.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-roche.ef6ac6ab.pdf</a></span>}
-          </p>
-        </section>
-        
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Roche Accu-Chek Guide, Guide Me ja Aviva Connect verensokerimittarien tietojen purkamiseksi Omatietovarantoon!
@@ -263,7 +252,7 @@ function InstructionsUploaderRoche(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

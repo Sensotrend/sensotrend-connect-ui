@@ -2,12 +2,11 @@ import 'whatwg-fetch';
 
 import { isLocalhost } from './serviceWorker';
 
-const { origin } = document.location;
+const { host, port } = document.location;
 
 export const API = isLocalhost
-  ? `https${origin.substring(origin.indexOf(':'), origin.indexOf(':', 7))}:8443/api`
+  ? `https://${port ? host.replace(`:${port}`, '') : host }:8443/api`
   : '/api';
-
 
 export const defaultRequestConfig = {
   method: 'GET',
@@ -27,7 +26,7 @@ export const postRequestConfig = {
   method: 'POST',
 };
 
-export const handleError = (response) => {
+export const checkForError = (response) => {
   if (response.status < 200 || response.status >= 300) {
     const error = new Error(response.statusText || response.status);
     error.response = response;
@@ -35,12 +34,20 @@ export const handleError = (response) => {
   }
 
   if (response.status === 205) {
-    // TODO: cache something in localstorage?
-    // console.log('Session information expired, reloading!');
-    // document.location.reload();
-    return Promise.reject({});
+    return Promise.reject(response);
   }
   return response;
+};
+
+export const handleError = (response) => {
+  return checkForError(response)
+  .catch((error = {}) => {
+    if (error.status === 205) {
+      // TODO: cache something in localstorage?
+      // console.log('Session information expired, reloading!');
+      document.location.reload();
+    }
+  });
 };
 
 export const getJson = (response) => {

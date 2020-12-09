@@ -16,9 +16,7 @@ import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import dexcomImage from './images/dexcom.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-dexcom.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -222,22 +220,12 @@ function InstructionsUploaderDexcom(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-dexcom.9525b372.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-dexcom.9525b372.pdf</a></span>}
-          </p>
+          <figure>
+            <img src={dexcomImage} alt="Dexcom vastaanottimet" />
+          </figure>
         </section>
-
-      <section>
-        <figure>
-          <img src={dexcomImage} alt="Dexcom vastaanottimet" />
-        </figure>
-      </section>
         
-      <section>
+        <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Jos sinulla on jokin kuvan mukaisista Dexcom-lukijoista, tietojen purkaminen onnistuu näillä ohjeilla.
@@ -269,7 +257,7 @@ function InstructionsUploaderDexcom(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

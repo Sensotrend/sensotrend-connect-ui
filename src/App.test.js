@@ -1,8 +1,22 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 
 import App from './App';
 
+let container;
+
+beforeEach(() => {
+  container = document.createElement('div');
+  document.body.appendChild(container);
+});
+
+afterEach(() => {
+  document.body.removeChild(container);
+  container = null;
+});
+
 test('renders the app without crashing', () => {
-  render(<App />);
+  act(() => {
+    render(<App />, container);
+  });
 });

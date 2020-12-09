@@ -16,7 +16,6 @@ import uploaderFindDeviceImage from './images/sensotrend_uploader-scroll.png';
 import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import './instructions.css';
-import pdf from './insructions/uploader-ascensiaContour.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -220,17 +219,7 @@ function InstructionsUploaderAscensiaContour(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContour.fa56ae98.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-ascensiaContour.fa56ae98.pdf</a></span>}
-          </p>
-        </section>
-        
-      <section>
-        <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContourNextMeter">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContourNextMeter" }</Link>.</p>
+          <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContourNextMeter">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContourNextMeter" }</Link>.</p>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
@@ -262,7 +251,7 @@ function InstructionsUploaderAscensiaContour(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>

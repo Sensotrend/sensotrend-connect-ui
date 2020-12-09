@@ -23,6 +23,10 @@ public class SPAErrorHandler extends HttpServlet {
 
 	Logger logger = Logger.getGlobal();
 	
+	static {
+		Logger.getGlobal().info("Logger found!");
+	}
+	
 	@Override
 	public void init() throws ServletException {
 		ServletConfig config = getServletConfig();
@@ -45,12 +49,13 @@ public class SPAErrorHandler extends HttpServlet {
 			|| (originalRequest.indexOf("/static/") >= 0))) {
 			// This is a resource we think should exist but does not.
 			// Let's return the 404, to get this logged and handled.
-			logger.info("Returning 404 for asset " + originalRequest + ".");
+			logger.info("Returning status 404 for requested asset " + originalRequest + ".");
 		} else {
 			// This is not an asset, rather a specified route.
 			// Let's return the index file, for the client to handle.
 			resource = "/200.html";
 			logger.info("Redirecting request for path " + originalRequest + " to " + resource);
+			response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
 			response.setStatus(200);
 		}
         request.getRequestDispatcher(resource).forward(request, response);

@@ -10,6 +10,7 @@ function Upload() {
   const [uploaded, setUploaded] = useState(false);
 
   function processForm(event) {
+    event.preventDefault();
     history.push('/view');
   }
 

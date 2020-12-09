@@ -9,7 +9,7 @@ function ScrollToTop() {
       const hashedElement = document.getElementById(hash.substring(1));
       hashedElement ? hashedElement.scrollIntoView() : window.scrollTo(0, 0);
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo && window.scrollTo(0, 0);
     }
   }, [hash, pathname]);
 

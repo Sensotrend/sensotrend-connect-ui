@@ -29,7 +29,7 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite & Freedom Lite</Link>
+                    <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite &nbsp; Freedom Lite</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
@@ -47,10 +47,10 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-caresens">CareSens N Premier & Dual</Link>
+                    <Link to="/ohjeet/uploader-caresens">CareSens N Premier &nbsp; Dual</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier & Dual (Bletoothia käyttäen)</Link>
+                    <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier &nbsp; Dual (Bletoothia käyttäen)</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
@@ -80,7 +80,7 @@ function InstructionsLinks() {
                     <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide & Guide Me</Link>
+                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me</Link>
                   </li>
                   <li>
                     <Link to="/ohjeet/uploader-tandem">Tandem</Link>

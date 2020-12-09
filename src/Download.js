@@ -27,6 +27,7 @@ function Download() {
   }
 
   function processForm(event) {
+    event.preventDefault();
     history.push('/upload');
   }
 

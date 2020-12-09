@@ -18,9 +18,7 @@ import uploaderSearchWin from './images/uploader-search-win.png';
 import omatietovarantoImage from './images/omatietovaranto.png';
 import animasCableImage from './images/animas_cable.png';
 import animasIRImage from './images/animas_IR.png';
-
 import './instructions.css';
-import pdf from './insructions/uploader-animas.pdf';
 
 export function UploaderLogin(props) {
   return(
@@ -242,16 +240,6 @@ function InstructionsUploaderAnimas(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>
-            Lataa ohje tulostettavana pdf -versiona 
-          { !isPrinting ? 
-                <a href={pdf} rel="noopener noreferrer" target="_blank"> täältä.</a> 
-                : 
-                <span> osoitteesta <a href="https://www.sensotrend.fi/connect/static/media/uploader-animas.d99c7a8b.pdf" rel="noopener noreferrer" target="_blank" className="forceWrap">https://www.sensotrend.fi/connect/static/media/uploader-animas.d99c7a8b.pdf</a></span>}
-          </p>
-        </section>
-       
-      <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Animas Ping ja Vibe insuliinipumppujen tietojen purkamiseksi Omatietovarantoon!
@@ -283,7 +271,7 @@ function InstructionsUploaderAnimas(props) {
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys & Vastaus -osio</h1>
+            <h1>Kysymys &nbsp; Vastaus -osio</h1>
             <span>Kohta</span>
             <UploaderLogin questionAnswerOnly isPrinting />
             <span>Kohta</span>
