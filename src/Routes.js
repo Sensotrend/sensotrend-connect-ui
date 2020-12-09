@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
 import { API, checkForError, defaultRequestConfig, getJson } from './api';
@@ -130,8 +130,10 @@ function Routes() {
         render={() =>
           ((user !== noUser) || dev)
            ? (
-            children
-          ) : (
+             <Fragment>
+               {children}
+             </Fragment>
+            ) : (
             <RedirectExternal
               to={`/signin/?redirect=${
                 encodeURIComponent(document.location.href)
@@ -190,7 +192,7 @@ function Routes() {
            </ProtectedRoute>
           <ProtectedRoute path="/omakanta">
             <RedirectExternal
-              to={`${document.location.origin
+              to={`${document.location.protocol}//${document.location.host
                 }/api/authenticate/omakanta?redirect=${
                   encodeURIComponent(
                     `${
