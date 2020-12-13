@@ -4,16 +4,16 @@ import { Link } from 'react-router-dom';
 import CallToAction from './CallToAction';
 import './downloads.css';
 
-const [Windows, Mac, Linux, Unix, unknown] = ['Windows', 'Mac', 'Linux', 'Unix', 'unknown'];
+const [Windows, Mac, Linux, unknown] = ['Windows', 'Mac', 'Linux', 'unknown'];
 
 export const OS =
 (navigator.appVersion.indexOf('Win') >= 0 && Windows) ||
 (navigator.appVersion.indexOf('Mac') >= 0 && Mac) ||
 (navigator.appVersion.indexOf('Linux') >= 0 && Linux) ||
-(navigator.appVersion.indexOf('X11') >= 0 && Unix) ||
+(navigator.appVersion.indexOf('X11') >= 0 && Linux) ||
 unknown;
 
-const others = [Windows, Mac, Linux, Unix].filter(os => os !== OS);
+const others = [Windows, Mac, Linux].filter(os => os !== OS);
 
 function Uploader() {
 
