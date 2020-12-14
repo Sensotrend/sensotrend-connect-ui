@@ -89,8 +89,6 @@ function InstructionsPrint() {
           <Register questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
           <SigninOmatietovaranto questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
-          <Continue questionAnswerOnly isPrinting={isPrinting} />
         {/* Sensotrend Uploader */}
         <span>Kohta</span>
           <UploaderDeviceOptions questionAnswerOnly isPrinting={isPrinting} />
@@ -119,12 +117,6 @@ function InstructionsPrint() {
         {/* Sensotrend Dashboard */}
         <span>Kohta</span>
           <DashboardContinue questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
-          <DashboardSignin questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
-          <DashboardSources questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
-          <OmakantaLogin questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>
           <DashboardSharing questionAnswerOnly isPrinting={isPrinting} />
         <span>Kohta</span>

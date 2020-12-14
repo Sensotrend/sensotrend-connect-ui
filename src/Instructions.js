@@ -9,12 +9,12 @@ import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
 import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
+import goToOmakantaImage from './images/sensotrend_siirry_omakantaan.png';
 import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png'
 import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus_fi.png';
 import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
 import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
-import connectedImage from './images/sensotrend_connect_liitetty_fi.png';
 import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
 
@@ -31,7 +31,7 @@ export function Intro({isPrinting}) {
   return (
     <section>
       <p>
-        Sensotrend Hoitopolku -palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
+        Sensotrendin palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
         ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={
           (isPrinting || navigator.userAgent === 'ReactSnap')
           ? `https://www.sensotrend.fi/connect${pdf}`
@@ -147,9 +147,9 @@ export function Register(props) {
             <figure>
               <img src={checkEmailImage} alt="Tarkista sähköposti" />
             </figure>
-            Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Eteenpäin!" -painiketta (1). 
+            Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Kirjaudu sisään!" -painiketta (1), minkä jälkeen voit syöttää sähköpostiosoitteesi ja salasanasi (2) ja painaa "OK"-painiketta (3). 
             <figure>
-              <img src={loginComplete} style={{maxWidth:"50%"}} alt="Valmista tuli" />
+              <img src={loginComplete} style={{maxWidth:"100%"}} alt="Valmista tuli" />
             </figure>
           </Fragment>
         }
@@ -165,7 +165,7 @@ export function SigninOmatietovaranto(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Seuraavaksi sinut ohjataan Omatietovarannon kirjautumiseen.</h4> Valitse tunnistustapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1).
+            <h4>Seuraavaksi sinut ohjataan Omakannan tunnistautumiseen, jotta voit liittää palvelun Omatietovarantoon.</h4> Paina nyt "Siirry Omakantaan!" -paniketta (1).
           </Fragment>
         }
         questionsAndAnswers = {
@@ -177,9 +177,15 @@ export function SigninOmatietovaranto(props) {
           }
         }
         restContent = {
-          <figure>
-            <img src={omakantaIdentificationImage} style={{maxWidth:"100%"}} alt="Omakanta tunnistautuminen" />
-          </figure>
+          <Fragment>
+            <figure>
+              <img src={goToOmakantaImage} alt="Siirry Omakantaan" />
+            </figure>
+            Valitse tunnistustapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1).
+            <figure>
+              <img src={omakantaIdentificationImage} style={{maxWidth:"100%"}} alt="Omakanta tunnistautuminen" />
+            </figure>
+          </Fragment>
         }
       />
     </section>
@@ -193,7 +199,7 @@ export function ApprovalOmatietovaranto(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Merkitse rasti käyttöehtojen hyväksymisen merkiksi (1) ja paina sen jälkeen “Hyväksyn”-painiketta (2). 
+            <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Paina nyt “Hyväksyn”-painiketta (1). 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -229,33 +235,6 @@ export function DoneSmiley() {
   )
 }
 
-export function Continue(props) {
-  return(
-    <section>
-      <InstructionBlock
-       {...props}
-        instructionText = {
-          <Fragment>
-            <h4>Paina "Jatketaan!" -painiketta (1) jatkaaksesi.</h4> 
-          </Fragment>
-        }
-        questionsAndAnswers = {
-          {
-            "Mitä voin tehdä nyt käyttöönotetulla Sensotrend Connect -palvelulla?" :
-            <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Sensotrend Connect on tietojen välityspalvelu, joka mahdollistaa tietojesi siirron Omatietovarantoon ja niiden lukemisen muita Sensotrend-palveluita käyttäen. Tämä palvelu ei toimi itsenäisesti, vaan on edellytys tietojesi siirtämiseen Omatietovarantoon ja niiden tehokkaaseen hyödyntämiseen sieltä.
-              </span>
-          }
-        }
-        restContent = {
-          <figure>
-            <img src={connectedImage} style={{maxWidth:"50%"}} alt="Sensotrend Connect liitetty" />
-          </figure>
-        }
-        />
-    </section>
-  )
-}
 
 export function Content(props) {
   return (
@@ -267,7 +246,6 @@ export function Content(props) {
       <SigninOmatietovaranto {...props} />
       <ApprovalOmatietovaranto {...props} />
       <DoneSmiley />
-      <Continue {...props} />
     </Fragment>
   )
 }

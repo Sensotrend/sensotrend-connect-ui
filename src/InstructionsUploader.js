@@ -139,14 +139,9 @@ export function UploaderUnzip(props) {
        {...props} 
         instructionText = {
           <Fragment>
-          <h4>Pakattu asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa edetään Windows-käyttöjärjestelmän mukaan.
+          <h4>Asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa edetään Windows-käyttöjärjestelmän mukaan.
           <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
-          <p>1. Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Avaa se "Avaa tiedosto" -linkistä (1).</p>
-          <p>2. Listaus tiedostoista aukeaa näyttöön. Suorita "Sensotrend Uploader.exe" (2) tuplaklikkaamalla sitä.</p>
-          <p>3. Tiedostot on pakattu tiedonsiirron ajaksi. Pura tiedoston painamalla "Pura kaikki" -painiketta (3).</p>
-          <p>4. Paina "Avaa" (4).</p>
-          <p>5. Valitse halutessasi tiedostojen toinen sijainti (5) ja paina sitten "Pura" -painiketta (6).</p>
-          <p>6. Suorita purettu "Sensotrend Uploader.exe" (7) tuplaklikkaamalla sitä.</p>
+          <p>Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Suorita se "Avaa" -toiminnolla (1).</p>
         </Fragment>
         }
         questionsAndAnswers = {
@@ -159,7 +154,7 @@ export function UploaderUnzip(props) {
         }
         restContent = {
           <figure>
-            <img src={downloadImage} style={{maxWidth:"100%"}} alt="Sovelluksen lataus" />
+            <img src={downloadImage} style={{maxWidth:"50%"}} alt="Sovelluksen lataus" />
           </figure>
         }
       />

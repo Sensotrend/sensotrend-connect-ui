@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Link, Redirect, useHistory, useParams } from 'react-router-dom';
 
 import { dev } from './Routes';
-import uploaderImage from './images/sensotrend_uploader.png'
+import uploaderImage from './images/sensotrend_uploader_startup.png'
 import './downloads.css';
 import './form.css';
 
@@ -55,7 +55,7 @@ function Download() {
         <section>
           <figure>
             <img src={uploaderImage} alt="Ruutukaappaus Sensotrend Uploader -sovelluksesta"></img>
-            <figcaption>Asennetun tiedoston piätisi näyttää suunnilleen tällaiselta.</figcaption>
+            <figcaption>Asennetun tiedoston pitäisi näyttää suunnilleen tällaiselta.</figcaption>
           </figure>
         </section>
         <section>
