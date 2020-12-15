@@ -163,7 +163,7 @@ function InstructionsDashboardIntro() {
   return (
     <Fragment>
       <Header />
-      <main id="instructions" style={{"--startCounterPrevValue": 18}}>
+      <main id="instructions" style={{"--startCounterPrevValue": 17}}>
         <Content />
         <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Edellinen</CallToAction>
       </main>
