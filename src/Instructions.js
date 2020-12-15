@@ -199,7 +199,10 @@ export function ApprovalOmatietovaranto(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Lopuksi Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Paina nyt “Hyväksyn”-painiketta (1). 
+            <p>
+              <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Hyväksy käyttöehdot, minkä jälkeen palvelu siirtyy automaattisesti Sensotrendin palveluiden käyttöoikeuksien hyväksymiseen.
+            </p>
+            Nyt Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Paina “Hyväksyn”-painiketta (1). 
           </Fragment>
         }
         questionsAndAnswers = {
