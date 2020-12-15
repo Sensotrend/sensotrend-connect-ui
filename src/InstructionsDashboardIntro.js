@@ -6,9 +6,7 @@ import InstructionBlock from './InstructionBlock';
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
 import dashboardHomepageImage from './images/sensotrend_tarkastele_tietojasi_fi.png';
-import sensotrendConnectLoginImage from './images/sensotrend_connect_kirjaudu_fi.png';
-import dashboardSourcesImage from './images/sensotrend_dashboard_tietolahteet_fi.png';
-import omakantaLoginImage from './images/omakanta_tunnistautuminen_fi.png';
+import dashboardAGPImage from './images/sensotrend_dashboard.png';
 import dashboardSharingLinkImage from './images/sensotrend_dashboard_linkki_tietojen_jakamiseen.png';
 import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakaminen.png';
 import './instructions.css';
@@ -42,111 +40,17 @@ export function Continue(props) {
           }
         }
         restContent = {
-          <figure>
-            <img src={dashboardHomepageImage} alt="Tarkastele tietojasi" />
-          </figure>
-        }
-      />
-    </section>
-  )
-}
-
-export function DashboardSignin(props) {
-  return (
-    <section>
-      <InstructionBlock
-       {...props} 
-        instructionText = {
           <Fragment>
-            <h4>Seuraavaksi sinut ohjataan kirjautumissivulle.</h4> Kirjaudu Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja paina tämän jälkeen “OK”-painiketta (2). 
+            <figure>
+              <img src={dashboardHomepageImage} alt="Tarkastele tietojasi" />
+            </figure>
+            Sinulle pitäisi nyt avautua tämän kaltainen näkymä.
+            <figure>
+              <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt="AGP näkymä" />
+            </figure>
           </Fragment>
         }
-        questionsAndAnswers = {
-          {
-            "Olen jo kirjautunut/rekisteröitynyt käyttöönoton aiemmissa vaiheissa. Miksi minun pitää kirjautua/rekisteröityä uudelleen?" :
-              <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Tämä onkin hyvä kysymys! Tällä hetkellä palvelumme on toteutettu niin, että jokainen sovellus vaatii omaa kirjautumistaan. Kehitämme kuitenkin jatkuvasti palveluitamme entistä käyttäjäystävällisemmiksi ja sisäänkirjautumisen sujuvoittaminen on yksi tulevaisuuden kehitysideoistamme.
-              </span>
-          }
-        }
-        restContent = {
-          <figure>
-            <img src={sensotrendConnectLoginImage} style={{maxWidth:"100%"}} alt="Sensotrend Connect Login" />
-          </figure>
-        }
       />
-    </section>
-  )
-}
-
-export function DashboardSources(props) {
-  return (
-    <section>
-      <InstructionBlock
-       {...props} 
-        instructionText = {
-          <Fragment>
-            <h4>Kirjautumisen jälkeen avautuu tietolähteiden valintaikkuna.</h4> Valitse tietolähteeksi Omatietovaranto (1).
-          </Fragment>
-        }
-        questionsAndAnswers = {
-          {
-            "Mitä näkymässä olevat ensisijaiset ja toissijaiset tietolähteet ovat?" :
-                <span className="answers">
-                  <img src={emojiSmilingFace} alt="" /> Ensisijaisilla tietolähteillä tarkoitamme tietolähteitä, joista varsinaiset terveystiedot tulevat. Tätä tietoa voidaan rikastaa hyvinvointisovellusten ja -laitteiden tuottamalla tiedolla, mikä auttaa sinua oppimaan entistä enemmän hoitotasapainoosi vaikuttavista asioista. Tällaista hyvinvointitietoa välittäviä palveluita ja sovelluksia me nimitämme toissijaisiksi tietolähteiksi.
-                </span>
-                ,
-                "Miten saan liitettyä palveluun muita tietolähteitä, kuten ravintopäiväkirjan tai urheilusovelluksia?" :
-              <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Ohje/vastaus tähän….
-              </span>
-          }
-        }
-        restContent = {
-          <figure>
-            <img src={dashboardSourcesImage} style={{maxWidth:"100%"}} alt="Dashboard tietolähteet" />
-          </figure>
-        }
-      />
-    </section>
-  )
-}
-
-export function OmakantaLogin(props) {
-  return (
-    <section>
-      <InstructionBlock
-       {...props} 
-        instructionText = {
-          <Fragment>
-            <h4>Nyt Kanta-palvelu pyytää sinua tunnistautumaan Omakantaan.</h4> Valitse seuraavaksi tunnistautumistapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1). 
-          </Fragment>
-        }
-        questionsAndAnswers = {
-          {
-            "Miksi taas pitää kirjautua Omatietovarantoon?" :
-              <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Omatietovarannon näkökulmasta tietojasi näyttävä sovellus on eri asia kuin tietoja sinne kirjoittava sovellus. Molemmilla sovelluksilla on oma käyttölupansa, joita sinä voit hallita itsenäisesti. Tämän vuoksi toinen kirjautuminen Omatietovarantoon on tarpeen. Tämä kirjaantuminen on tarpeen vain palvelun käyttöönottovaiheessa. Palvelua käyttäessäsi sinun ei tarvitse kirjautua Omatietovarantoon enää uudelleen.
-              </span>
-          }
-        }
-        restContent = {
-          <figure>
-            <img src={omakantaLoginImage} style={{maxWidth:"100%"}} alt="Omakanta login" />
-          </figure>
-        }
-      />
-    </section> 
-  )
- }
-
-export function SmileyOneMore() {
-  return (
-    <section>
-      <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
-        Enää yksi asetus ja sitten on valmista! 
-      </p>
     </section>
   )
 }
@@ -158,7 +62,7 @@ export function DashboardSharing(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Käyttöönotto on nyt valmis ja voit alkaa hyödyntämään laitteidesi keräämiä tietoja.</h4> Tätä ennen on kuitenkin hyvä käydä antamassa sinua hoitaville ammattilaisille lupa tietojesi katseluun. Tätä varten sinua hoitava terveydenhuollon yksikkö on lähettänyt sinulle pyynnön saada katsella tietojasi. Pyynnöt pääset näkemään klikkaamalla näkymän oikeassa yläkulmassa olevaa nimeäsi (1) ja valitsemalla “Tietojen jakaminen” (2).
+            <h4>Tässä vaiheessa on hyvä käydä antamassa sinua hoitaville ammattilaisille lupa tietojesi katseluun.</h4> Tätä varten sinua hoitava terveydenhuollon yksikkö on lähettänyt sinulle pyynnön saada katsella tietojasi. Pyynnöt pääset näkemään klikkaamalla näkymän oikeassa yläkulmassa olevaa nimeäsi (1) ja valitsemalla “Tietojen jakaminen” (2).
           </Fragment>
         }
         questionsAndAnswers = {
@@ -246,10 +150,6 @@ export function Content(props) {
   return (
     <Fragment>
       <Continue  {...props} />
-      <DashboardSignin  {...props} />
-      <DashboardSources  {...props} />
-      <OmakantaLogin  {...props} />
-      <SmileyOneMore />
       <DashboardSharing  {...props} />
       <DashboardSharingAllow  {...props} />
       <SmileyDone />
@@ -263,7 +163,7 @@ function InstructionsDashboardIntro() {
   return (
     <Fragment>
       <Header />
-      <main id="instructions" style={{"--startCounterPrevValue": 18}}>
+      <main id="instructions" style={{"--startCounterPrevValue": 17}}>
         <Content />
         <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Edellinen</CallToAction>
       </main>
