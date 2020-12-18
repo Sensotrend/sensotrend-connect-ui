@@ -37,6 +37,7 @@ import InstructionsUploaderRoche from './InstructionsUploaderRoche';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
+import InstructionsUploaderAbout from './InstructionsUploaderDev';
 import Privacy from './Privacy';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
@@ -242,6 +243,7 @@ function Routes() {
           <Route path="/ohjeet/uploader-trivia" component={InstructionsUploaderTrividia} />
           <Route path="/ohjeet/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
+          <Route path="/ohjeet/uploader-lisatietoja" component={InstructionsUploaderAbout} />
           <Route strict path="/ohjeet" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
           <Route path="/">
