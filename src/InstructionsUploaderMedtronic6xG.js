@@ -314,9 +314,9 @@ function InstructionsUploaderMedtronic6xG(props) {
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>
-          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/ohjeet/dashboard"> ohjeesta.</Link>
+          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/instructions/dashboard"> ohjeesta.</Link>
           :
-          <a href="https://www.sensotrend.fi/connect/ohjeet/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/ohjeet/dashboard</a>
+          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
           </h4>
           </p>

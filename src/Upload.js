@@ -34,7 +34,7 @@ function Upload() {
           */}
           <p>
             Jos tarvitset apua tietojen siirtämisessä, lue <strong><Link
-            to="/ohjeet#upload">laitekohtaiset Latausohjeet</Link></strong>.
+            to="/instructions#upload">laitekohtaiset Latausohjeet</Link></strong>.
           </p>
         </section>
         <section>

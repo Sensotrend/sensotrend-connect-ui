@@ -154,18 +154,18 @@ function Uploaders() {
                       }`}>kerro meille</a>, niin pidämme sinut ajan tasalla!
                     </p>
                     <p className="future info">
-                      Ladataksesi tiedot CareSens N POP -mittarista tarvitset yhteensopivan <Link
-                      to="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
-                      target="_blank" rel="noopener noreferrer">tiedonsiirtokaapelin</Link>, kysy
+                      Ladataksesi tiedot CareSens N POP -mittarista tarvitset yhteensopivan <a
+                      href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
+                      target="_blank" rel="noopener noreferrer">tiedonsiirtokaapelin</a>, kysy
                       sitä hoitopaikastasi.
                     </p>
                     <p className="future info">
                       Vaihtoehtoisesti, mikäli mahdollista, voit myös käyttää
-                      Bluetooth-yhteensopivaa mittaria (<Link
-                      to="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Premier</Link> tai <Link
+                      Bluetooth-yhteensopivaa mittaria (<a
+                      href="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
+                      target="_blank" rel="noopener noreferrer">CareSens Premier</a> tai <a
                       to="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Dual</Link>). Kysy näitä
+                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). Kysy näitä
                       mittareita hoitopaikastasi!
                     </p>
                   </Fragment>

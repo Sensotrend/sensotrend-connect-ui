@@ -26,70 +26,70 @@ function InstructionsLinks() {
                 <b>Laitekohtaiset ohjeet laitteen tietojen purkamiseen Omatietovarantoon</b>
                 <ul>
                   <li>
-                    <Link to="/ohjeet/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
+                    <Link to="/instructions/uploader-abbottLibre">Abbott FreeStyle Libre</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-abbottLite">Abbott FreeStyle Lite tai Freedom Lite</Link>
+                    <Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite tai Freedom Lite</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
+                    <Link to="/instructions/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-abbottXtra">Abbott Precision Xtra</Link>
+                    <Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra</Link>
                   </li>          
                   <li>
-                  <Link to="/ohjeet/uploader-animas">Animas</Link>
+                  <Link to="/instructions/uploader-animas">Animas</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
+                    <Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link</Link>
+                    <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-caresens">CareSens N Premier tai Dual</Link>
+                    <Link to="/instructions/uploader-caresens">CareSens N Premier tai Dual</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-caresensBt">CareSens N Premier tai Dual (Bletoothia käyttäen)</Link>
+                    <Link to="/instructions/uploader-caresensBt">CareSens N Premier tai Dual (Bletoothia käyttäen)</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-dexcom">Dexcom</Link>
+                    <Link to="/instructions/uploader-dexcom">Dexcom</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-insuletOmnipod">Insulet OmniPod</Link>
+                    <Link to="/instructions/uploader-insuletOmnipod">Insulet OmniPod</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-insuletOmnipodDASH">Insulet OmniPod DASH</Link>
+                    <Link to="/instructions/uploader-insuletOmnipodDASH">Insulet OmniPod DASH</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link)</Link>
+                    <Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (using Contour Next Link)</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
+                    <Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen)</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect</Link>
+                    <Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-oneTouchVerioIQ">OneTouch VerioIQ</Link>
+                    <Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-oneTouchUltraMini">OneTouch UltraMini</Link>
+                    <Link to="/instructions/uploader-oneTouchUltraMini">OneTouch UltraMini</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
+                    <Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-roche">Roche Accu-Chek Aviva Connect, Guide tai Guide Me</Link>
+                    <Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide tai Guide Me</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-tandem">Tandem</Link>
+                    <Link to="/instructions/uploader-tandem">Tandem</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-trivia">Trividia Health True Metrix ja True Metrix Air</Link>
+                    <Link to="/instructions/uploader-trivia">Trividia Health True Metrix ja True Metrix Air</Link>
                   </li>
                   <li>
-                    <Link to="/ohjeet/uploader-triviaGo">Trividia Health True Metrix Go</Link>
+                    <Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go</Link>
                   </li>
                 </ul>
               </Fragment>
@@ -110,7 +110,7 @@ function InstructionsLinks() {
           <b>Katso myös ohje Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen</b>
           <ul>          
             <li>
-              <Link to="/ohjeet/dashboard">Sensotrend Dashboardissa.</Link>
+              <Link to="/instructions/dashboard">Sensotrend Dashboardissa.</Link>
             </li>
           </ul>
         </Fragment>

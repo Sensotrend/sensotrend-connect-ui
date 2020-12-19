@@ -19,7 +19,7 @@ function InstructionsLanding() {
         </section>
         <section id="connect">
           <h2>Käyttöönotto (Sensotrend Connect)</h2>
-          <p><Link to="/ohjeet/sensotrend-connect">Käyttöönotto-ohjeet</Link></p>
+          <p><Link to="/instructions/sensotrend-connect">Käyttöönotto-ohjeet</Link></p>
           <small>Sensotrend Connect -palvelu on tarkoitettu siirtämään, ja tarvittaessa muuntamaan, rakenteisessa muodossa tallennettuja diabeteksen tarkkailussa ja hoidossa käytettäviä tietoja palvelusta toiseen käyttäjän antaman luvan perusteella.</small>
           <p></p>
           <table>
@@ -40,7 +40,7 @@ function InstructionsLanding() {
         </section>
         <section id="upload">
           <h2>Tiedonsiirto (Sensotrend Uploader)</h2>
-          <p><Link to="/ohjeet/uploader-lisatietoja">Laitekohtaiset tiedonsiirto-ohjeet</Link></p>
+          <p><Link to="/instructions/uploaders">Laitekohtaiset tiedonsiirto-ohjeet</Link></p>
           <small>Sensotrend Uploader -tietokonesovellus on tarkoitettu siirtämään, ja tarvittaessa muuntamaan, diabeteksen tarkkailussa ja hoidossa käytettäviä tietoja kotihoidossa käytettävistä mittalaitteista tietovarastoihin Sensotrend Connect -palvelun avulla. Sovellus on tarkoitettu diabeetikoiden tukihenkilöille, perheenjäsenille ja aikuisille diabeetikoille, joilla ei ole sovelluksen käyttöä estäviä rajoituksia.</small>
           <p></p>
           <table>
@@ -61,7 +61,7 @@ function InstructionsLanding() {
         </section>
         <section id="dashboard">
           <h2>Tietojen katselu (Sensotrend Dashboard)</h2>
-          <p><Link to="/ohjeet/dashboard">Ohjeet tietojen hyödyntämiseen</Link></p>
+          <p><Link to="/instructions/dashboard">Ohjeet tietojen hyödyntämiseen</Link></p>
           <section>
           <small>Sensotrend Dashboard -web-sovellus on tarkoitettu tarjoamaan työkaluja insuliinilla hoidetun diabeteksen seurantaan ammattilaisille, tukihenkilöille, perheenjäsenille ja aikuisille diabeetikoille, joilla ei ole sovelluksen käyttöä estäviä rajoituksia.</small>
           <p></p>
