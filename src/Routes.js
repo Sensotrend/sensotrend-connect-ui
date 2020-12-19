@@ -244,6 +244,13 @@ function Routes() {
           <Route path="/instructions/dashboard" component={InstructionsDashboard} />
           <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
+          <Route path="/ohjeet" render={({ location}) =>
+            <Redirect to={{
+              ...location,
+              pathname: location.pathname.replace('/ohjeet', '/instructions'),
+            }} />
+          }/>
+
           <Route path="/">
             <Redirect to="/welcome" />
           </Route>
