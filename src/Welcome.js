@@ -27,7 +27,7 @@ function Welcome() {
             className="button"
             target="instructions"
             rel="noopener noreferrer"
-            to="/ohjeet/sensotrend-connect"
+            to="/instructions/sensotrend-connect"
           >
             Yksityiskohtaiset ohjeet
           </Link>

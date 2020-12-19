@@ -214,35 +214,35 @@ function Routes() {
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
-          <Route path="/ohjeet/sensotrend-connect" component={Instructions} />
-          <Route path="/ohjeet/print" component={InstructionsPrint} />
-          <Route path="/ohjeet/sensotrend-uploader" component={InstructionsUploader} />
-          <Route path="/ohjeet/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
-          <Route path="/ohjeet/linkit" component={InstructionsLinks} />
-          <Route path="/ohjeet/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
-          <Route path="/ohjeet/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
-          <Route path="/ohjeet/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
-          <Route path="/ohjeet/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
-          <Route path="/ohjeet/uploader-animas" component={InstructionsUploaderAnimas} />
-          <Route path="/ohjeet/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
-          <Route path="/ohjeet/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
-          <Route path="/ohjeet/uploader-caresens" component={InstructionsUploaderCaresens} />
-          <Route path="/ohjeet/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
-          <Route path="/ohjeet/uploader-dexcom" component={InstructionsUploaderDexcom} />
-          <Route path="/ohjeet/uploader-insuletOmnipod" component={InstructionsUploaderInsuletOmnipod} />
-          <Route path="/ohjeet/uploader-insuletOmnipodDASH" component={InstructionsUploaderInsuletOmnipodDASH} />
-          <Route path="/ohjeet/uploader-medtronic" component={InstructionsUploaderMedtronic} />
-          <Route path="/ohjeet/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
-          <Route path="/ohjeet/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
-          <Route path="/ohjeet/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
-          <Route path="/ohjeet/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
-          <Route path="/ohjeet/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
-          <Route path="/ohjeet/uploader-roche" component={InstructionsUploaderRoche} />
-          <Route path="/ohjeet/uploader-tandem" component={InstructionsUploaderTandem} />
-          <Route path="/ohjeet/uploader-trivia" component={InstructionsUploaderTrividia} />
-          <Route path="/ohjeet/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
-          <Route path="/ohjeet/dashboard" component={InstructionsDashboard} />
-          <Route strict path="/ohjeet" component={InstructionsLanding} />
+          <Route path="/instructions/sensotrend-connect" component={Instructions} />
+          <Route path="/instructions/print" component={InstructionsPrint} />
+          <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
+          <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
+          <Route path="/instructions/linkit" component={InstructionsLinks} />
+          <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
+          <Route path="/instructions/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
+          <Route path="/instructions/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
+          <Route path="/instructions/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
+          <Route path="/instructions/uploader-animas" component={InstructionsUploaderAnimas} />
+          <Route path="/instructions/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
+          <Route path="/instructions/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
+          <Route path="/instructions/uploader-caresens" component={InstructionsUploaderCaresens} />
+          <Route path="/instructions/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
+          <Route path="/instructions/uploader-dexcom" component={InstructionsUploaderDexcom} />
+          <Route path="/instructions/uploader-insuletOmnipod" component={InstructionsUploaderInsuletOmnipod} />
+          <Route path="/instructions/uploader-insuletOmnipodDASH" component={InstructionsUploaderInsuletOmnipodDASH} />
+          <Route path="/instructions/uploader-medtronic" component={InstructionsUploaderMedtronic} />
+          <Route path="/instructions/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
+          <Route path="/instructions/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
+          <Route path="/instructions/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
+          <Route path="/instructions/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
+          <Route path="/instructions/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
+          <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
+          <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
+          <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
+          <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
+          <Route path="/instructions/dashboard" component={InstructionsDashboard} />
+          <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
           <Route path="/">
             <Redirect to="/welcome" />

@@ -219,7 +219,7 @@ function InstructionsUploaderAscensiaContour(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/ohjeet/uploader-ascensiaContourNextMeter">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/ohjeet/uploader-ascensiaContourNextMeter" }</Link>.</p>
+          <p>Jos käytössäsi on uudempi <b>Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari</b>, löydät sen ohjeen <Link to="/instructions/uploader-ascensiaContourNextMeter">{!isPrinting ? "täältä" : "täältä: www.sensotrend.fi/connect/instructions/uploader-ascensiaContourNextMeter" }</Link>.</p>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             Tässä sinulle ohjeet Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link verensokerimittarin tietojen purkamiseksi Omatietovarantoon!
@@ -234,9 +234,9 @@ function InstructionsUploaderAscensiaContour(props) {
             Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
           </p>
           <p>
-          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/ohjeet/dashboard"> ohjeesta.</Link>
+          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/instructions/dashboard"> ohjeesta.</Link>
           :
-          <a href="https://www.sensotrend.fi/connect/ohjeet/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/ohjeet/dashboard</a>
+          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
           </h4>
           </p>
