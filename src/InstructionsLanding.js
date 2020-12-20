@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import manufacturerImage from './images/manufacturer.svg';
 import ceImage from './images/ce.svg';
+import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend Connect_-signed.pdf';
 import './instructions.css';
 import './index.css';
 
@@ -47,10 +48,12 @@ function InstructionsLanding() {
           <h2>Tuotetiedot</h2>
           <img class="labeling" src={ceImage} alt="CE" />
           <p>
-            Sensotrend Connect on luokan I lääkinnällinen laite. Ks. <a href={`${
-              process.env.PUBLIC_URL
-            }/DECO-T5-DC-MDD EU Declaration of Conformity - Sensotrend Connect -signed.pdf`}
-            >vaatimustenmukaisuusvakuutus</a>.
+            Sensotrend Connect on luokan I lääkinnällinen laite. Ks. <a href={
+              navigator.userAgent === 'ReactSnap'
+              ? `https://www.sensotrend.fi/connect${ceDocument}`
+              : ceDocument
+            }
+            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
           </p>
         </section>
         <section id="contact">
