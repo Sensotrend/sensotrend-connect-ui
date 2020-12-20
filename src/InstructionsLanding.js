@@ -49,7 +49,7 @@ function InstructionsLanding() {
           <p>
             Sensotrend Connect on luokan I lääkinnällinen laite. Ks. <a href={`${
               process.env.PUBLIC_URL
-            }/DECO-T5-DC-MDD EU Declaration of Conformity - Sensotrend Connect -signed`}
+            }/DECO-T5-DC-MDD EU Declaration of Conformity - Sensotrend Connect -signed.pdf`}
             >vaatimustenmukaisuusvakuutus</a>.
           </p>
         </section>
