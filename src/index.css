@@ -172,6 +172,10 @@ img.labeling {
   margin-right: 1.2em;
 }
 
+#instructions > section > p {
+  line-height: normal;
+}
+
 address {
   font-style: normal;
 }
