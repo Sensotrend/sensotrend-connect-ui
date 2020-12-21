@@ -136,9 +136,9 @@ export function LinkToDashboardGuide({isPrinting}) {
   return (
     <section>
         <b>Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät 
-          { !isPrinting ? <Link to="/ohjeet/dashboard"> täältä.</Link>
+          { !isPrinting ? <Link to="/instructions/dashboard"> täältä.</Link>
           :
-          <a href="https://www.sensotrend.fi/connect/ohjeet/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/ohjeet/dashboard</a>
+          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
         </b>   
         <p></p>
@@ -165,7 +165,7 @@ function InstructionsDashboardIntro() {
       <Header />
       <main id="instructions" style={{"--startCounterPrevValue": 17}}>
         <Content />
-        <CallToAction action="/ohjeet/sensotrend-uploader">&larr; Edellinen</CallToAction>
+        <CallToAction action="/instructions/sensotrend-uploader">&larr; Edellinen</CallToAction>
       </main>
     </Fragment>
   );

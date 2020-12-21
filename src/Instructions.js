@@ -260,7 +260,7 @@ function Instructions() {
       <Header />
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <Content />
-        <CallToAction action="/ohjeet/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        <CallToAction action="/instructions/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
       </main>
     </Fragment>
   );

@@ -15,7 +15,7 @@ function Footer() {
         &middot;
         <span><Link className="inline" to="/privacy">Tietosuoja</Link></span>
         &middot;
-        <span><Link className="inline" to="/ohjeet">Ohjeet</Link></span>
+        <span><Link className="inline" to="/instructions">Ohjeet</Link></span>
       </div>
     </footer>
   );

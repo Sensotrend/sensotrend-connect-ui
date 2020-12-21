@@ -1,5 +1,5 @@
 import React, { Fragment, useContext } from 'react';
-import { Link, Redirect } from 'react-router-dom';
+import { Redirect } from 'react-router-dom';
 
 import CallToAction from './CallToAction';
 import UserSettingsContext from './UserSettingsContext';
@@ -24,8 +24,8 @@ function ConnectKantaPHR() {
       </header>
       <main>
         <p>
-          Kanta-palveluihin kuuluvaan <Link to="https://www.kanta.fi/web/guest/hyvinvointitiedot"
-          target="_blank" rel="noopener noreferrer">Omatietovarantoon</Link> voit tallentaa omia
+          Kanta-palveluihin kuuluvaan <a href="https://www.kanta.fi/web/guest/hyvinvointitiedot"
+          target="_blank" rel="noopener noreferrer">Omatietovarantoon</a> voit tallentaa omia
           hyvinvointitietojasi.
         </p>
         <p>
