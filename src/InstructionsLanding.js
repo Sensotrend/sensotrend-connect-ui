@@ -1,7 +1,11 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
+import manufacturerImage from './images/manufacturer.svg';
+import ceImage from './images/ce.svg';
+import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend Connect_-signed.pdf';
 import './instructions.css';
+import './index.css';
 
 function InstructionsLanding() {
 
@@ -12,43 +16,58 @@ function InstructionsLanding() {
       </header>
       <main id="instructions">
         <section id="onboarding">
-          <h3>Käyttöönotto</h3>
-          <ul>
-            <li><Link to="/instructions/sensotrend-connect">Käyttöönotto-ohjeet</Link></li>
-          </ul>
+          <p>
+            Sensotrend Connect -palvelu on tarkoitettu siirtämään, ja tarvittaessa muuntamaan,
+            rakenteisessa muodossa tallennettuja diabeteksen tarkkailussa ja hoidossa käytettäviä
+            tietoja palvelusta toiseen käyttäjän antaman luvan perusteella.
+          </p>
+        </section>
+        <section id="connect">
+          <h2>Käyttöönotto</h2>
+          <p>
+            Lue yksityiskohtaiset <Link to="/instructions/sensotrend-connect"
+            >Käyttöönotto-ohjeet</Link> palvelun käyttöönottoon.
+          </p>
         </section>
         <section id="upload">
-          <h3>Tietojen purkaminen</h3>
-          <ul>
-            <li><Link to="/instructions/uploader-abbottLibre">Abbott FreeStyle Libre</Link></li>
-            <li><Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite &amp; Freedom Lite</Link></li>
-            <li><Link to="/instructions/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo </Link></li>
-            <li><Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra </Link></li>
-            <li><Link to="/instructions/uploader-animas">Animas </Link></li>
-            <li><Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next </Link></li>
-            <li><Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link </Link></li>
-            <li><Link to="/instructions/uploader-caresens">CareSens N Premier &amp; Dual </Link></li>
-            <li><Link to="/instructions/uploader-caresensBt">CareSens N Premier &amp; Dual (Bletoothia käyttäen) </Link></li>
-            <li><Link to="/instructions/uploader-dexcom">Dexcom </Link></li>
-            <li><Link to="/instructions/uploader-insuletOmnipod">Insulet OmniPod </Link></li>
-            <li><Link to="/instructions/uploader-insuletOmnipodDASH">Insulet OmniPod DASH </Link></li>
-            <li><Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (Contour Next Link -mittaria käyttäen) </Link></li>
-            <li><Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen) </Link></li>
-            <li><Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect </Link></li>
-            <li><Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ </Link></li>
-            <li><Link to="/instructions/uploader-oneTouchUltraMini">OneTouch UltraMini </Link></li>
-            <li><Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 </Link></li>
-            <li><Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide &amp; Guide Me </Link></li>
-            <li><Link to="/instructions/uploader-tandem">Tandem </Link></li>
-            <li><Link to="/instructions/uploader-trivia">Trividia Health True Metrix ja True Metrix Air </Link></li>
-            <li><Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go </Link></li>
-          </ul>
+          <h2>Tiedonsiirto</h2>
+          <p>
+            Voit siirtää tietoja erillisen Sensotrend Uploader -sovelluksen avulla. Katso <Link
+            to="/instructions/uploaders">laitekohtaiset tiedonsiirto-ohjeet</Link>.
+          </p>
         </section>
         <section id="dashboard">
-          <h3>Tietojen tarkastelu</h3>
-          <ul>
-            <li><Link to="/instructions/dashboard">Sensotrend Dashboard</Link></li>
-          </ul>
+          <h2>Tietojen tarkastelu</h2>
+          <p>
+            Voit tarkastella Omatietovarantoon tallennettuja tietoja esimerkiksi <a
+            href="/dashboard">Sensotrend Dashboard -sovelluksen</a> avulla. Katso <Link
+            to="/instructions/dashboard">ohjeet tietojen tarkasteluun</Link>.
+          </p>
+        </section>
+        <section id="productInfo">
+          <h2>Tuotetiedot</h2>
+          <img class="labeling" src={ceImage} alt="CE" />
+          <p>
+            Sensotrend Connect on luokan I lääkinnällinen laite. Ks. <a href={
+              navigator.userAgent === 'ReactSnap'
+              ? `https://www.sensotrend.fi/connect${ceDocument}`
+              : ceDocument
+            }
+            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
+          </p>
+        </section>
+        <section id="contact">
+          <h2>Yhteystiedot</h2>
+          <img
+            class="labeling"
+            src={manufacturerImage}
+            alt="Valmistaja"
+          />
+          <address>
+            Sensotrend Oy<br />
+            Tampellan esplanadi 19 A 55<br />
+            33180 Tampere<br />
+          </address>
         </section>
       </main>
     </Fragment >

@@ -164,7 +164,7 @@ function Uploaders() {
                       Bluetooth-yhteensopivaa mittaria (<a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
                       target="_blank" rel="noopener noreferrer">CareSens Premier</a> tai <a
-                      to="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
+                      href="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
                       target="_blank" rel="noopener noreferrer">CareSens Dual</a>). Kysy näitä
                       mittareita hoitopaikastasi!
                     </p>

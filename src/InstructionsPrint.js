@@ -8,7 +8,6 @@ import {
   Signin,
   Register,
   SigninOmatietovaranto,
-  Continue
   } from './Instructions';
   import {
     Content as UploaderContent, 
@@ -29,9 +28,6 @@ import {
 import { Content as DashboardContent, 
   Header as DashboardHeader,
   Continue as DashboardContinue,
-  DashboardSignin,
-  DashboardSources,
-  OmakantaLogin,
   DashboardSharing,
   DashboardSharingAllow
 } from './InstructionsDashboardIntro';

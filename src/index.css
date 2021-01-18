@@ -165,8 +165,23 @@ input[type="submit"]:disabled {
   box-shadow: -1px 1px 3px darkgray;
 }
 
+
+img.labeling {
+  width: 2.5em;
+  float: left;
+  margin-right: 1.2em;
+}
+
+#instructions > section > p {
+  line-height: normal;
+}
+
 address {
   font-style: normal;
+}
+
+#productInfo p, address, img.labeling {
+  margin-top: 0.5em;
 }
 
 @keyframes animatedgradient {

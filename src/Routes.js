@@ -37,6 +37,7 @@ import InstructionsUploaderRoche from './InstructionsUploaderRoche';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
+import InstructionsUploaders from './InstructionsUploaderDev';
 import Privacy from './Privacy';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
@@ -249,6 +250,7 @@ function Routes() {
           <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/instructions/dashboard" component={InstructionsDashboard} />
           <Route strict path="/instructions" component={InstructionsLanding} />
+          <Route path="/instructions/uploader" component={InstructionsUploaders} />
           <Route path="/bye" component={Bye} />
           <Route path="/ohjeet" render={({ location}) =>
             <Redirect to={{
@@ -256,7 +258,6 @@ function Routes() {
               pathname: location.pathname.replace('/ohjeet', '/instructions'),
             }} />
           }/>
-
           <Route path="/">
             <Redirect to="/welcome" />
           </Route>
