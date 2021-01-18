@@ -183,6 +183,12 @@ function Routes() {
           <Route path="/sharing">
             <RedirectExternal to="/dashboard/sharing/" />
           </Route>
+          <Route path="/nightscout-direct">
+            <RedirectExternal to="/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp" />
+          </Route>
+          <Route path="/nightscout-connect">
+            <RedirectExternal to="https://connect.nightscout.fi/" />
+          </Route>
           <Route path="/welcome" component={Welcome} />
           <ProtectedRoute path="/registered">
             <Registered />
