@@ -20,7 +20,7 @@ function ConnectKantaPHR() {
   return (
     <Fragment>
       <header>
-        <h1>Omatietovaranto</h1>
+        <h1>Omatieto&shy;varanto</h1>
       </header>
       <main>
         <p>
