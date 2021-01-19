@@ -12,9 +12,9 @@ function Footer() {
       </div>
       <div>
         <span><Link className="inline" to="/eula">Käyttöehdot</Link></span>
-        &middot;
+        <span className="separator">&middot;</span>
         <span><Link className="inline" to="/privacy">Tietosuoja</Link></span>
-        &middot;
+        <span className="separator">&middot;</span>
         <span><Link className="inline" to="/instructions">Ohjeet</Link></span>
       </div>
     </footer>

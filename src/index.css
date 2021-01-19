@@ -108,12 +108,35 @@ input[type="submit"]:enabled {
 }
 
 @media screen and (max-width: 999px) {
+  body {
+    padding-bottom: 9em;
+  }
+  h1 {
+    font-size: 3rem;
+  }
   a.button {
     display: block;
+    min-width: auto;
+    box-sizing: border-box;
+    width: 75vw;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
   }
   a.button + a.button {
     margin-left: 0;
   }
+  #root > footer > div {
+    display: block;
+  }
+  
+  #root > footer span {
+    display: block;
+  }
+  #root > footer span.separator {
+    display: none;
+  }
+
 }
 
 @media screen and (min-width: 1000px) {
@@ -164,7 +187,6 @@ input[type="submit"]:disabled {
   margin-bottom: calc(1em - 2px);
   box-shadow: -1px 1px 3px darkgray;
 }
-
 
 img.labeling {
   width: 2.5em;
