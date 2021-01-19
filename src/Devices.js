@@ -348,7 +348,7 @@ function Downloads() {
   return (
     <Fragment>
       <header>
-        <h1>Siirrä tietosi Omatietovarantoon</h1>
+        <h1>Siirrä tietosi Omatieto&shy;varantoon</h1>
       </header>
       <main>
         <p>Tietojen siirto Omatietovarantoon riippuu siitä, mitä laitteita käytät.</p>

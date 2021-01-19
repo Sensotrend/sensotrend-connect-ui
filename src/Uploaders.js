@@ -92,7 +92,7 @@ function Uploaders() {
   return (
     <Fragment>
       <header>
-        <h1>Lataussovellukset</h1>
+        <h1>Lataus&shy;sovellukset</h1>
       </header>
       <main id="uploaders">
         {devices.length
@@ -101,7 +101,7 @@ function Uploaders() {
           )
           : (
             <Fragment>
-              <h2>Tietojen siirtämiseksi omatietovarantoon on monta vaihtoehtoa</h2>
+              <h2>Tietojen siirtämiseksi omatieto&shy;varantoon on monta vaihtoehtoa</h2>
               <p>
                 Voit selvittää itsellesi parhaiten soveltuvat tavat <Link
                 to="/devices">valitsemalla käyttämäsi laitteet</Link>.

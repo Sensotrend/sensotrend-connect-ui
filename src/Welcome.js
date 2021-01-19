@@ -29,7 +29,7 @@ function Welcome() {
             rel="noopener noreferrer"
             to="/instructions/sensotrend-connect"
           >
-            Yksityiskohtaiset ohjeet
+            Yksityis&shy;kohtaiset ohjeet
           </Link>
         </section>
       </main>

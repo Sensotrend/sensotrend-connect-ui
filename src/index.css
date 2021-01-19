@@ -79,6 +79,11 @@ p.info {
   font-style: italic;
 }
 
+p.skip {
+  margin-top: 3em;
+  text-align: right;
+}
+
 a.button,
 input[type="submit"] {
   margin: 1em 0;
@@ -112,31 +117,34 @@ input[type="submit"]:enabled {
     padding-bottom: 9em;
   }
   h1 {
-    font-size: 3rem;
+    font-size: 2rem;
   }
   a.button {
     display: block;
     min-width: auto;
     box-sizing: border-box;
-    width: 75vw;
-    padding-left: 0;
-    padding-right: 0;
+    max-width: 75vw;
+    padding-left: 10px;
+    padding-right: 10px;
     text-align: center;
   }
   a.button + a.button {
     margin-left: 0;
   }
+  #root {
+    border-radius: 20px;
+    padding: 1em;
+    margin: 4em 1em;
+  }
   #root > footer > div {
     display: block;
   }
-  
   #root > footer span {
     display: block;
   }
   #root > footer span.separator {
     display: none;
   }
-
 }
 
 @media screen and (min-width: 1000px) {

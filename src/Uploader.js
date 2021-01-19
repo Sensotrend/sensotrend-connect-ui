@@ -52,6 +52,7 @@ function Uploader() {
             </Link>
           </div>
         ))}
+        <p className="skip"><small><Link to="/upload">Ohita</Link></small></p>
       </main>
     </Fragment>
   );
