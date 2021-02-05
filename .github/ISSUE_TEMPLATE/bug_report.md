@@ -21,7 +21,11 @@ When creating a report, please fill in parts 1 and 2 with as much information as
 [If applicable, add screenshots to help explain the problem.]
 
 **System information:**
-[Write possible system information here.]
+- **Environment used:** [for example dev.sensotrend.fi, or test.sensotrend.fi, or sensotrend.fi]
+- **Sensotrend Connect version:** [for example v2.3.26-beta]
+- **Operation system and version:** [for example Win10, or MacOS Catalina, or Linux Ubuntu 20.04]
+- **Browser and version:** [for example Google Chrome 86.0.4240.193, or Microsoft Edge 86.0.622.63, or IE11 11.1139.18362.0]
+- **Possible other system information:**
 
 ### 2. Requirements and dependencies 
 **Known requirements for**
@@ -51,10 +55,10 @@ When creating a report, please fill in parts 1 and 2 with as much information as
 
 ### 4. Verification
 **Verification plan:**
-To be verifified by following steps:
+To be verifified by following cases:
 
-1. [Test step 1]
-2. [Test step 2]
+1. [Test case 1]
+2. [Test case 2]
 
 **Verification results:**
 - [ ] 1. Pass/Fail (SW version, date)
