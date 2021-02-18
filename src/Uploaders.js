@@ -52,7 +52,7 @@ function formatFriendlyFrom(devices) {
   ? `${
     formatPlural(categorized.cgms)
   }${
-    categorized.cgms.length === 1 ? 'sensorista' : 'sensoreista'
+    categorized.cgms.length === 1 ? 'sensorin lukijalaitteesta' : 'sensoreiden lukijalaitteista'
   }`
   : undefined;
   const pumps = categorized.pumps.length
