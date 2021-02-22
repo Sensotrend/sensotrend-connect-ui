@@ -249,8 +249,8 @@ function Routes() {
           <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
           <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path="/instructions/dashboard" component={InstructionsDashboard} />
+          <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
-          <Route path="/instructions/uploader" component={InstructionsUploaders} />
           <Route path="/bye" component={Bye} />
           <Route path="/ohjeet" render={({ location}) =>
             <Redirect to={{
