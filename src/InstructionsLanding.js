@@ -59,7 +59,7 @@ function InstructionsLanding() {
         <section id="contact">
           <h2>Yhteystiedot</h2>
           <img
-            class="labeling"
+            className="labeling"
             src={manufacturerImage}
             alt="Valmistaja"
           />
