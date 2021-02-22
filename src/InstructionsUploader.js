@@ -33,7 +33,7 @@ export function Header() {
 
 export function UploaderDeviceOptions(props) {
   return(
-    <section>
+    <section id="DeviceOptions">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -77,7 +77,7 @@ export function UploaderDownload(props) {
   const downloadLinks = (macLinkStyle === "download-link-highlight") ? [macDownload, windowsDownload] : [windowsDownload, macDownload];
   */
   return(
-    <section>
+    <section id="UploaderDownload">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -106,7 +106,7 @@ export function UploaderDownload(props) {
 
 export function UploaderInstallPhase(props) {
   return(
-    <section>
+    <section id="UploasderInstallPhase">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -134,7 +134,7 @@ export function UploaderInstallPhase(props) {
 
 export function UploaderUnzip(props) {
   return(
-    <section>
+    <section id="UploaderUnzip">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -164,7 +164,7 @@ export function UploaderUnzip(props) {
 
 export function UploaderInstall(props) {
   return(
-    <section>
+    <section id="UploaderInstall">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -197,7 +197,7 @@ export function UploaderInstall(props) {
 
 export function UploaderCheckbox(props) {
   return(
-    <section>
+    <section id="UploadeCheckbox">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -225,7 +225,7 @@ export function UploaderCheckbox(props) {
 
 export function TransferDataView(props) {
   return(
-    <section>
+    <section id="TransferDataView">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -253,7 +253,7 @@ export function TransferDataView(props) {
 
 export function UploaderStartUp(props) {
   return(
-    <section>
+    <section id="UploaderStartUp">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -286,7 +286,7 @@ export function UploaderStartUp(props) {
 
 export function UploaderLogin(props) {
   return(
-    <section>
+    <section id="UploaderLogin">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -323,7 +323,7 @@ export function UploaderLogin(props) {
 
 export function UploaderChooseDevices(props) {
   return(
-    <section>
+    <section id="UploaderChooseDevices">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -360,7 +360,7 @@ export function UploaderChooseDevices(props) {
 
 export function SmileyBeginTransfer() {
   return(
-    <section>
+    <section id="SmileyBeginTransfer">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
         Olet nyt valmis purkamaan laitteidesi tallentamat tiedot Omatietovarantoon!
@@ -372,7 +372,7 @@ export function SmileyBeginTransfer() {
 export function DeviceTransferGuidesLinks(props) {
   const { isPrinting } = props;
   return(
-    <section>
+    <section id="DeviceTransferGuidesLinks">
       <InstructionBlock
           {...props} 
           instructionText = {
@@ -463,7 +463,7 @@ export function DeviceTransferGuidesLinks(props) {
 
 export function TransferDoneCheckbox(props) {
   return(
-    <section>
+    <section id="TransferDoneCheckbox">
       <InstructionBlock
        {...props} 
         instructionText = {
@@ -492,7 +492,7 @@ export function TransferDoneCheckbox(props) {
 
 export function SmileyReadyToViewData() {
   return(
-    <section>
+    <section id="SmileyReadyToViewData">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
         Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä. 
@@ -504,20 +504,20 @@ export function SmileyReadyToViewData() {
 export function Content(props) {
   return (
     <Fragment>
-      <UploaderDeviceOptions  {...props} />
-      <UploaderDownload  {...props} />
-      <UploaderInstallPhase  {...props} />
-      <UploaderUnzip  {...props} />
-      <UploaderInstall  {...props} />
-      <UploaderCheckbox  {...props} />
-      <TransferDataView  {...props} />
-      <UploaderStartUp  {...props} />
-      <UploaderLogin  {...props} />
-      <UploaderChooseDevices  {...props} />
-      <SmileyBeginTransfer  {...props} />
-      <DeviceTransferGuidesLinks  {...props} />
-      <TransferDoneCheckbox  {...props} />
-      <SmileyReadyToViewData  {...props} />
+      <UploaderDeviceOptions {...props} />
+      <UploaderDownload {...props} />
+      <UploaderInstallPhase {...props} />
+      <UploaderUnzip {...props} />
+      <UploaderInstall {...props} />
+      <UploaderCheckbox {...props} />
+      <TransferDataView {...props} />
+      <UploaderStartUp {...props} />
+      <UploaderLogin {...props} />
+      <UploaderChooseDevices {...props} />
+      <SmileyBeginTransfer {...props} />
+      <DeviceTransferGuidesLinks {...props} />
+      <TransferDoneCheckbox {...props} />
+      <SmileyReadyToViewData {...props} />
     </Fragment>
   )
 }
