@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 import manufacturerImage from './images/manufacturer.svg';
 import ceImage from './images/ce.svg';
-import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend Connect_-signed.pdf';
+import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf';
 import './instructions.css';
 import './index.css';
 
