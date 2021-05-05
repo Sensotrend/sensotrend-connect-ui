@@ -56,7 +56,7 @@ function InstructionsLanding() {
           </p>
           <p>
             Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
-            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaa terveydenhuollon 
+            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaan terveydenhuollon 
             yksikköön.
           </p>
           <p>

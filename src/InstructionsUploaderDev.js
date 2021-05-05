@@ -1,15 +1,73 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
+import manufacturerImage from './images/manufacturer.svg';
+import ceImage from './images/ce.svg';
+import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend Connect_-signed.pdf';
+import './instructions.css';
+import './index.css';
+
 function Privacy() {
   return (
     <Fragment>
       <header>
         <h1 id="SensotrendUploader">Sensotrend Uploader</h1>
       </header>
-      <main id="eula">
+      <small>Päivitetty 5.5.2021.</small>
+      <main id="instructions">
+        <section id="intendeduse">
+          {/* This section includes the "intended target groups with clear indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet 
+          */}
+          <h2>Tärkeitä turvallisuustietoja</h2>
+          <h3>Sovelluksen käyttötarkoitus</h3>
+          <p>
+            Sensotrend Uploader on tietokoneelle asennettava sovellus, joka tukee diabeteksen hoitoa 
+            siirtämällä tietoja verensokerimittareista ja -sensoreista sekä insuliinipumpuista ja vastaavista 
+            laitteista pilvipalveluihin.
+          </p>
+          <p>
+            Sensotrend Uploader on suunniteltu aikuiselle diabeetikolle, jolla on kyky käyttää sovellusta. 
+            Emme kuitenkaan halua rajoittaa sovelluksen käyttöä pelkästään tähän käyttäjäryhmään. Muilla 
+            käyttäjäryhmillä katsomme hoidosta vastuussa olevan tahon olevan vastuussa myös Sensotrend 
+            Uploaderin käytöstä.
+          </p>
+        </section>
+        <section id="contraindications">
+          {/* This section includes the "contra-indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet 
+          */}
+          <h3>Rajoituksia</h3>
+          <p>
+            Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
+            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaan terveydenhuollon 
+            yksikköön.
+          </p>
+          <p>
+              Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Uploaderin siirtämien tietojen perusteella. 
+              Ennen hoitopäätöstä tulee Sensotrend Uploaderin siirtämiä tietoja verrata alkuperäisen tietolähteen 
+              tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+          </p>
+          <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
+          <p>
+            Sensotrend Uploader on suunniteltu toimimaan nykyaikaisilla Windows-, Mac- ja Linux-tietokoneilla. 
+            Toimintaa kaikilla markkinoilla olevilla kokoonpanoilla ei kuitenkaan pystytä erikseen varmistamaan. 
+            Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, joka saattaa johtua käyttämistäsi 
+            laitteista tai ohjelmistoista, pyydämme sinua ottamaan yhteyttä 
+            asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jotta voimme selvittää 
+            ja mahdollisuuksiemme mukaan korjata ongelman.
+          </p>
+          <p>
+            Jos sovellus vaikuttaa toimivan virheellisesti, tulee sinun lopettaa välittömästi sen käyttö terveytesi 
+            ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen.
+          </p>
+        </section>
         <section>
-          <p>Laitekohtaiset tiedonsiirto-ohjeet:</p>
+          <h2>Laitekohtaiset tiedonsiirto-ohjeet</h2>
           <ul>
             <li><Link to="/instructions/uploader-abbottLibre">Abbott FreeStyle Libre</Link></li>
             <li><Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite &amp; Freedom Lite</Link></li>
@@ -34,6 +92,32 @@ function Privacy() {
             <li><Link to="/instructions/uploader-trivia">Trividia Health True Metrix ja True Metrix Air </Link></li>
             <li><Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go </Link></li>
           </ul>
+        </section>
+        <section id="productInfo">
+          <h2>Tuotetiedot</h2>
+          <img class="labeling" src={ceImage} alt="CE" />
+          <p>
+            Sensotrend Uploader on luokan I lääkinnällinen laite. Ks. <a href={
+              navigator.userAgent === 'ReactSnap'
+              ? `https://www.sensotrend.fi/connect${ceDocument}`
+              : ceDocument
+            }
+            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
+          </p>
+        </section>
+        <section id="contact">
+          <h2>Yhteystiedot</h2>
+          <img
+            className="labeling"
+            src={manufacturerImage}
+            alt="Valmistaja"
+          />
+          <address>
+            Sensotrend Oy<br />
+            Tampellan esplanadi 19 A 55<br />
+            33180 Tampere<br />
+            <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
+          </address>
         </section>
       </main>
     </Fragment>
