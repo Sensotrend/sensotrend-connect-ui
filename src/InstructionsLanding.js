@@ -14,12 +14,71 @@ function InstructionsLanding() {
       <header>
         <h1>Ohjeet</h1>
       </header>
+      <small>Päivitetty 5.5.2021.</small>
       <main id="instructions">
-        <section id="onboarding">
+        <section id="intendeduse">
+          {/* This section includes the "intended target groups with clear indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet 
+          */}
+          <h2>Tärkeitä turvallisuustietoja</h2>
+          <h3>Sovelluksen käyttötarkoitus</h3>
           <p>
-            Sensotrend Connect -palvelu on tarkoitettu siirtämään, ja tarvittaessa muuntamaan,
-            rakenteisessa muodossa tallennettuja diabeteksen tarkkailussa ja hoidossa käytettäviä
-            tietoja palvelusta toiseen käyttäjän antaman luvan perusteella.
+            Sensotrend Connect on palvelinsovellus, joka tukee diabeteksen hoitoa siirtämällä  
+            verensokerimittareiden, glukoosisensoreiden ja insuliinipumppujen sekä vastaavien laitteiden 
+            keräämiä tietoja muista sovelluksista ja pilvipalveluista terveydenhuollon tietojärjestelmiin.
+          </p>
+          <p>
+            Sovellus on tarkoitettu kaikille käyttäjäryhmille, joiden tietojen siirron Sensotrend 
+            Connectin tukemat tietolähteet ja terveydenhuollon tietojärjestelmät sallivat ja mahdollistavat.
+          </p>
+        </section>
+        <section id="contraindications">
+          {/* This section includes the "contra-indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet 
+          */}
+          <h3>Rajoituksia</h3>
+          <p>
+            {/* This clause included the risk control action for R15.
+                Ref. Risk Management File - Medical issues (RISK-T5-MF)
+            */}
+            Sovellus ei ole tarkoitettu terveydentilan reaaliaikaiseen seurantaan käytettävien tietojen siirtämiseen.
+          </p>
+          <p>
+            {/* This clause included the risk control action for R5.
+                Ref. Risk Management File - Medical issues (RISK-T5-MF)
+            */}
+            Sovelluksen välittämät mittaustiedot soveltuvat terveydentilasi seurantaan vain kun mittalaitteesi
+            on kalibroitu mittalaitevalmistajan ohjeiden mukaisesti.
+          </p>
+          <p>
+            Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
+            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaa terveydenhuollon 
+            yksikköön.
+          </p>
+          <p>
+            {/* This clause included the risk control action for R1, R11, R16, R19 and R22.
+                Ref. Risk Management File - Medical issues (RISK-T5-MF)
+            */}
+            Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Connectin siirtämien tietojen perusteella. 
+            Ennen hoitopäätöstä tulee Sensotrend Connectin siirtämiä tietoja verrata alkuperäisen tietolähteen 
+            tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+          </p>
+          <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
+          <p>
+            Sensotrend Connect on palvelinsovellus, jolla ei ole erityisiä käyttäjän laitteisiin liittyviä 
+            järjestelmävaatimuksia. Sovelluksen käyttöliittymä on suunniteltu toimimaan käytetyimmillä 
+            Internet-selaimilla. Toimintaa kaikilla markkinoilla olevilla selaimilla ei kuitenkaan pystytä erikseen 
+            varmistamaan. Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, pyydämme sinua ottamaan 
+            yhteyttä asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jotta voimme selvittää 
+            ja mahdollisuuksiemme mukaan korjata ongelman.
+          </p>
+          <p>
+            Jos sovellus vaikuttaa toimivan virheellisesti, tulee sinun lopettaa välittömästi sen 
+            käyttö terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen.
           </p>
         </section>
         <section id="connect">
@@ -67,6 +126,7 @@ function InstructionsLanding() {
             Sensotrend Oy<br />
             Tampellan esplanadi 19 A 55<br />
             33180 Tampere<br />
+            <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
           </address>
         </section>
       </main>
