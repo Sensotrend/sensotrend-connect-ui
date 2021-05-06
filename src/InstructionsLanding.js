@@ -78,7 +78,7 @@ function InstructionsLanding() {
           <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4, subclause ab).*/}
-            Sensotrend Connect on palvelinsovellus, jolla ei ole erityisiä käyttäjän laitteisiin liittyviä 
+            Sensotrend Connect on palvelu, jolla ei ole erityisiä käyttäjän laitteisiin liittyviä 
             järjestelmävaatimuksia. Sovelluksen käyttöliittymä on suunniteltu toimimaan käytetyimmillä 
             Internet-selaimilla. Toimintaa kaikilla markkinoilla olevilla selaimilla ei kuitenkaan pystytä erikseen 
             varmistamaan. Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, pyydämme sinua ottamaan 
