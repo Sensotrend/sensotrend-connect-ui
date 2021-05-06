@@ -13,13 +13,14 @@ function Privacy() {
       <header>
         <h1 id="SensotrendUploader">Sensotrend Uploader</h1>
       </header>
+      {/* The date is for MDR, annex I, clause 23.4, subclause y).*/}
       <small>Päivitetty 5.5.2021.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
               Ref. 
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
-                - MDR annex XIV, clause 1, 3rd bullet 
+                - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
           <h2>Tärkeitä turvallisuustietoja</h2>
           <h3>Sovelluksen käyttötarkoitus</h3>
@@ -39,21 +40,29 @@ function Privacy() {
           {/* This section includes the "contra-indications". 
               Ref. 
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
-                - MDR annex XIV, clause 1, 3rd bullet 
+                - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
           <h3>Rajoituksia</h3>
           <p>
+            {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
             Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
             Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaan terveydenhuollon 
             yksikköön.
           </p>
           <p>
-              Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Uploaderin siirtämien tietojen perusteella. 
-              Ennen hoitopäätöstä tulee Sensotrend Uploaderin siirtämiä tietoja verrata alkuperäisen tietolähteen 
-              tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+            Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Uploaderin siirtämien tietojen perusteella. 
+            Ennen hoitopäätöstä tulee Sensotrend Uploaderin siirtämiä tietoja verrata alkuperäisen tietolähteen 
+            tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+          </p>
+          <p>
+            {/* This clause is for MDR, annex I, clause 23.4 subclause z).*/}
+            Jos sovelluksen käytön yhteydessä ilmenee vakavia vaaratilanteita, niistä tulee ilmoittaa 
+            asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a> ja 
+            valvontaviranomaiselle.
           </p>
           <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
           <p>
+            {/* This clause is for MDR, annex I, clause 23.4, subclause ab).*/}
             Sensotrend Uploader on suunniteltu toimimaan nykyaikaisilla Windows-, Mac- ja Linux-tietokoneilla. 
             Toimintaa kaikilla markkinoilla olevilla kokoonpanoilla ei kuitenkaan pystytä erikseen varmistamaan. 
             Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, joka saattaa johtua käyttämistäsi 
