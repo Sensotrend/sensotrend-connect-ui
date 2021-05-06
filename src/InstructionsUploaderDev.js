@@ -22,7 +22,7 @@ function Privacy() {
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
-          <h2>Tärkeitä turvallisuustietoja</h2>
+          <h2>Turvallisuustietoja</h2>
           <h3>Sovelluksen käyttötarkoitus</h3>
           <p>
             Sensotrend Uploader on tietokoneelle asennettava sovellus, joka tukee diabeteksen hoitoa 
