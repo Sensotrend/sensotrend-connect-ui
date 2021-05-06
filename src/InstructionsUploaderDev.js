@@ -30,7 +30,7 @@ function Privacy() {
             laitteista pilvipalveluihin.
           </p>
           <p>
-            Sensotrend Uploader on suunniteltu aikuiselle diabeetikolle, jolla on kyky käyttää sovellusta. 
+            Sensotrend Uploader on suunniteltu hoidostaan vastuussa oleville diabeetikolle. 
             Emme kuitenkaan halua rajoittaa sovelluksen käyttöä pelkästään tähän käyttäjäryhmään. Muilla 
             käyttäjäryhmillä katsomme hoidosta vastuussa olevan tahon olevan vastuussa myös Sensotrend 
             Uploaderin käytöstä.

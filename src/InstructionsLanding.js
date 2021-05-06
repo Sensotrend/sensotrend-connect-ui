@@ -26,7 +26,7 @@ function InstructionsLanding() {
           <h2>Turvallisuustietoja</h2>
           <h3>Sovelluksen käyttötarkoitus</h3>
           <p>
-            Sensotrend Connect on palvelinsovellus, joka tukee diabeteksen hoitoa siirtämällä  
+            Sensotrend Connect on sovellus, joka tukee diabeteksen hoitoa siirtämällä  
             verensokerimittareiden, glukoosisensoreiden ja insuliinipumppujen sekä vastaavien laitteiden 
             keräämiä tietoja muista sovelluksista ja pilvipalveluista terveydenhuollon tietojärjestelmiin.
           </p>
