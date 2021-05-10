@@ -113,7 +113,7 @@ function Privacy() {
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <p><Link className="inline" to="/">Sensotrend Uploader</Link> v?.?.?, yyyy-mm-dd</p>
+          <p>Sensotrend Uploader v?.?.?, yyyy-mm-dd</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
           <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img class="labeling" src={ceImage} alt="CE" />
