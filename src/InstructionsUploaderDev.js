@@ -13,8 +13,10 @@ function Privacy() {
       <header>
         <h1 id="SensotrendUploader">Sensotrend Uploader</h1>
       </header>
-      {/* The date is for MDR, annex I, clause 23.4, subclause y).*/}
-      <small>Päivitetty 5.5.2021.</small>
+      {/* The date is for MDR, annex I, clause 23.4, subclause y).
+          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+      */}
+      <small>Päivitetty 2021-05-07.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -102,9 +104,20 @@ function Privacy() {
             <li><Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go </Link></li>
           </ul>
         </section>
-        <section id="productInfo">
+        <section id="label">
+          {/* This section includes the label. 
+              Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
+          */}
           <h2>Tuotetiedot</h2>
+          {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
+          {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
+              Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+          */}
+          <p><Link className="inline" to="/">Sensotrend Uploader</Link> v?.?.?, yyyy-mm-dd</p>
+          {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
+          <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img class="labeling" src={ceImage} alt="CE" />
+          {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <p>
             Sensotrend Uploader on luokan I lääkinnällinen laite. Ks. <a href={
               navigator.userAgent === 'ReactSnap'
@@ -113,18 +126,19 @@ function Privacy() {
             }
             rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
           </p>
-        </section>
-        <section id="contact">
-          <h2>Yhteystiedot</h2>
+          <h2>Valmistaja</h2>
           <img
             className="labeling"
             src={manufacturerImage}
             alt="Valmistaja"
           />
+          {/* This clause is for MDR, annex I, clause 23.2, subclause c).*/}
           <address>
             Sensotrend Oy<br />
+            {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
             Tampellan esplanadi 19 A 55<br />
             33180 Tampere<br />
+            Finland<br />
             <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
           </address>
         </section>
