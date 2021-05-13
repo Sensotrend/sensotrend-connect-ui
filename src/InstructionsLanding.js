@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import manufacturerImage from './images/manufacturer.svg';
 import ceImage from './images/ce.svg';
+import BuildTime from './BuildTime';
 import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf';
 import './instructions.css';
 import './index.css';
@@ -123,7 +124,7 @@ function InstructionsLanding() {
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, yyyy-mm-dd</p>
+          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
           <p>UDI-DI: D-FIMF000000500S00000015P</p>
           <img class="labeling" src={ceImage} alt="CE" />
