@@ -165,7 +165,6 @@ input[type="submit"]:enabled {
   }
 }
 
-
 a.button:hover,
 a.button:focus,
 input[type="submit"]:enabled:hover,
@@ -208,6 +207,7 @@ img.labeling {
 
 address {
   font-style: normal;
+  font-size: 75%;
 }
 
 #productInfo p, address, img.labeling {

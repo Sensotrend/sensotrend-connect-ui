@@ -150,6 +150,7 @@ function InstructionsLanding() {
             Tampellan esplanadi 19 A 55<br />
             33180 Tampere<br />
             Finland<br />
+            <br />
             <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
           </address>
         </section>
