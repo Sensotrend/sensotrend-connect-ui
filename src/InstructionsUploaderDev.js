@@ -1,9 +1,10 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
-import manufacturerImage from './images/manufacturer.svg';
-import ceImage from './images/ce.svg';
+import BuildTime from './BuildTime';
 import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf';
+import ceImage from './images/ce.svg';
+import manufacturerImage from './images/manufacturer.svg';
 import './instructions.css';
 import './index.css';
 
@@ -113,7 +114,7 @@ function Privacy() {
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <p>Sensotrend Uploader v?.?.?, yyyy-mm-dd</p>
+          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
           <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img class="labeling" src={ceImage} alt="CE" />
@@ -139,6 +140,7 @@ function Privacy() {
             Tampellan esplanadi 19 A 55<br />
             33180 Tampere<br />
             Finland<br />
+            <br />
             <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
           </address>
         </section>
