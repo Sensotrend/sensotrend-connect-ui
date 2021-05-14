@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
-import BuildTime from './BuildTime';
 import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf';
 import ceImage from './images/ce.svg';
 import manufacturerImage from './images/manufacturer.svg';
@@ -17,7 +16,7 @@ function Privacy() {
       {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
       */}
-      <small>Päivitetty 2021-05-07.</small>
+      <small>Päivitetty 2021-05-14.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -74,8 +73,8 @@ function Privacy() {
             ja mahdollisuuksiemme mukaan korjata ongelman.
           </p>
           <p>
-            Jos sovellus vaikuttaa toimivan virheellisesti, tulee sinun lopettaa välittömästi sen käyttö terveytesi 
-            ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen.
+            Älä käytä sovellusta terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen, jos se 
+            vaikuttaa toimivan virheellisesti.
           </p>
         </section>
         <section>
@@ -114,7 +113,7 @@ function Privacy() {
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
+          <p>Sensotrend Uploader v2.34.4, 2021-05-14</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
           <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img class="labeling" src={ceImage} alt="CE" />

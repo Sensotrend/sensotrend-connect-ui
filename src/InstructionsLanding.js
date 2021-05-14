@@ -18,7 +18,7 @@ function InstructionsLanding() {
       {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
       */}
-      <small>Päivitetty 2021-05-07.</small>
+      <small>Päivitetty 2021-05-14.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -89,8 +89,8 @@ function InstructionsLanding() {
             ja mahdollisuuksiemme mukaan korjata ongelman.
           </p>
           <p>
-            Jos sovellus vaikuttaa toimivan virheellisesti, tulee sinun lopettaa välittömästi sen 
-            käyttö terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen.
+            Älä käytä sovellusta terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen, jos se 
+            vaikuttaa toimivan virheellisesti.
           </p>
         </section>
         <section id="connect">
