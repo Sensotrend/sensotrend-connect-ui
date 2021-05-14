@@ -1,15 +1,84 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
+import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf';
+import ceImage from './images/ce.svg';
+import manufacturerImage from './images/manufacturer.svg';
+import './instructions.css';
+import './index.css';
+
 function Privacy() {
   return (
     <Fragment>
       <header>
         <h1 id="SensotrendUploader">Sensotrend Uploader</h1>
       </header>
-      <main id="eula">
+      {/* The date is for MDR, annex I, clause 23.4, subclause y).
+          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+      */}
+      <small>Päivitetty 2021-05-14.</small>
+      <main id="instructions">
+        <section id="intendeduse">
+          {/* This section includes the "intended target groups with clear indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
+          */}
+          <h2>Turvallisuustietoja</h2>
+          <h3>Sovelluksen käyttötarkoitus</h3>
+          <p>
+            Sensotrend Uploader on tietokoneelle asennettava sovellus, joka tukee diabeteksen hoitoa 
+            siirtämällä tietoja verensokerimittareista ja -sensoreista sekä insuliinipumpuista ja vastaavista 
+            laitteista pilvipalveluihin.
+          </p>
+          <p>
+            Sensotrend Uploader on suunniteltu hoidostaan vastuussa oleville diabeetikolle. 
+            Emme kuitenkaan halua rajoittaa sovelluksen käyttöä pelkästään tähän käyttäjäryhmään. Muilla 
+            käyttäjäryhmillä katsomme hoidosta vastuussa olevan tahon olevan vastuussa myös Sensotrend 
+            Uploaderin käytöstä.
+          </p>
+        </section>
+        <section id="contraindications">
+          {/* This section includes the "contra-indications". 
+              Ref. 
+                - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
+                - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
+          */}
+          <h3>Rajoituksia</h3>
+          <p>
+            {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
+            Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
+            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaan terveydenhuollon 
+            yksikköön.
+          </p>
+          <p>
+            Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Uploaderin siirtämien tietojen perusteella. 
+            Ennen hoitopäätöstä tulee Sensotrend Uploaderin siirtämiä tietoja verrata alkuperäisen tietolähteen 
+            tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+          </p>
+          <p>
+            {/* This clause is for MDR, annex I, clause 23.4 subclause z).*/}
+            Jos sovelluksen käytön yhteydessä ilmenee vakavia vaaratilanteita, niistä tulee ilmoittaa 
+            asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a> ja 
+            valvontaviranomaiselle.
+          </p>
+          <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
+          <p>
+            {/* This clause is for MDR, annex I, clause 23.4, subclause ab).*/}
+            Sensotrend Uploader on suunniteltu toimimaan nykyaikaisilla Windows-, Mac- ja Linux-tietokoneilla. 
+            Toimintaa kaikilla markkinoilla olevilla kokoonpanoilla ei kuitenkaan pystytä erikseen varmistamaan. 
+            Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, joka saattaa johtua käyttämistäsi 
+            laitteista tai ohjelmistoista, pyydämme sinua ottamaan yhteyttä 
+            asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jotta voimme selvittää 
+            ja mahdollisuuksiemme mukaan korjata ongelman.
+          </p>
+          <p>
+            Älä käytä sovellusta terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen, jos se 
+            vaikuttaa toimivan virheellisesti.
+          </p>
+        </section>
         <section>
-          <p>Laitekohtaiset tiedonsiirto-ohjeet:</p>
+          <h2>Laitekohtaiset tiedonsiirto-ohjeet</h2>
           <ul>
             <li><Link to="/instructions/uploader-abbottLibre">Abbott FreeStyle Libre</Link></li>
             <li><Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite &amp; Freedom Lite</Link></li>
@@ -34,6 +103,45 @@ function Privacy() {
             <li><Link to="/instructions/uploader-trivia">Trividia Health True Metrix ja True Metrix Air </Link></li>
             <li><Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go </Link></li>
           </ul>
+        </section>
+        <section id="label">
+          {/* This section includes the label. 
+              Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
+          */}
+          <h2>Tuotetiedot</h2>
+          {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
+          {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
+              Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+          */}
+          <p>Sensotrend Uploader v2.34.4, 2021-05-14</p>
+          {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
+          <p>UDI-DI: D-FIMF000000500S00000025R</p>
+          <img class="labeling" src={ceImage} alt="CE" />
+          {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
+          <p>
+            Sensotrend Uploader on luokan I lääkinnällinen laite. Ks. <a href={
+              navigator.userAgent === 'ReactSnap'
+              ? `https://www.sensotrend.fi/connect${ceDocument}`
+              : ceDocument
+            }
+            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
+          </p>
+          <h2>Valmistaja</h2>
+          <img
+            className="labeling"
+            src={manufacturerImage}
+            alt="Valmistaja"
+          />
+          {/* This clause is for MDR, annex I, clause 23.2, subclause c).*/}
+          <address>
+            Sensotrend Oy<br />
+            {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
+            Tampellan esplanadi 19 A 55<br />
+            33180 Tampere<br />
+            Finland<br />
+            <br />
+            <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
+          </address>
         </section>
       </main>
     </Fragment>
