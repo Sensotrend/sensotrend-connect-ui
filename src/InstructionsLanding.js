@@ -27,6 +27,8 @@ function InstructionsLanding() {
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
           <h2>Turvallisuustietoja</h2>
+          {/* Language reguirements are coming from finnish law 629/2010, 12 §*/}
+          <small><Link to="/instructions/sensotrend-connectSE">Säkerhetsinformation på svenska</Link></small>
           <h3>Sovelluksen käyttötarkoitus</h3>
           <p>
             Sensotrend Connect on sovellus, joka tukee diabeteksen hoitoa siirtämällä  
