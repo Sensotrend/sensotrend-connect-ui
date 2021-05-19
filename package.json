@@ -25,7 +25,9 @@
     "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
     "build": "react-scripts build",
     "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
-    "test": "react-scripts test"
+    "test": "react-scripts test",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run"
   },
   "eslintConfig": {
     "extends": "react-app"
