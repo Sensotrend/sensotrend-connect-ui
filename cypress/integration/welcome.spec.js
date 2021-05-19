@@ -40,7 +40,7 @@ describe("Welcome page", () => {
     cy.go("back");
 
     cy.get("[href='/']").click();
-    cy.url().should("eq", "https://www.sensotrend.fi/");
+    cy.url().should("match", /sensotrend\.fi\/$/);
     cy.go("back");
 
     cy.get("[href='/connect/eula']").click();
