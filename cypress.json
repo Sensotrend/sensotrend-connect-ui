@@ -1,3 +1,4 @@
 {
-  "baseUrl": "https://www.sensotrend.fi"
+  "baseUrl": "https://www.sensotrend.fi",
+  "experimentalStudio": true
 }
