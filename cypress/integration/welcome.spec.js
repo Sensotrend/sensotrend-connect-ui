@@ -2,7 +2,7 @@
 
 describe("Welcome page", () => {
   beforeEach(() => {
-    cy.visit("/");
+    cy.visit("/connect");
   });
 
   it("All elements are rendered", () => {
