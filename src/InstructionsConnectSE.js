@@ -10,39 +10,39 @@ import './index.css';
 function InstructionsLanding() {
   return (
     <Fragment>
-      <header>      
-        <h1>Säkerhetsinformation - Sensotrend Connect</h1>       
+      <header>
+        <h1>Säkerhetsinformation - Sensotrend Connect</h1>
       </header>
       <small>Uppdaterad 2021-05-17.</small>
-      <main id="instructions">    
+      <main id="instructions">
         <section>
-          <h2>Avsedda ändamål av applikationen</h2>
+          <h2>Avsedd ändamål av applikationen</h2>
           <p>
-            Sensotrend Connect är en applikation som stöder behandlingen av diabetes genom att överföra data som samlats in av 
-            blodsockermätare, glukossensorer och insulinpumpar och liknande enheter från andra applikationer och molntjänster till 
+            Sensotrend Connect är en applikation som stöder behandlingen av diabetes genom att överföra data som samlats in av
+            blodsockermätare, glukossensorer och insulinpumpar och liknande enheter från andra applikationer och molntjänster till
             vårdinformationssystem.
           </p>
           <p>
-            Applikationen är avsedd för alla användargrupper vars dataöverföring är tillåten och möjliggjort av datakällor och 
+            Applikationen är avsedd för alla användargrupper vars dataöverföring är tillåten och möjliggjort av datakällor och
             vårdinformationssystem som stöds av Sensotrend Connect.
           </p>
         </section>
         <section>
           <h2>Begränsningar</h2>
           <p>
-            Applikationen är inte avsedd för överföring av data som används för övervakning i realtid av hälsotillståndet.
+            Applikationen är inte avsedd för överföring av data som används för övervakning av hälsotillståndet i realtid.
           </p>
           <p>
-            Mätdata som överförs av applikationen är endast lämpliga för att övervaka din hälsa när din mätapparat har kalibrerats 
+            Mätdata som överförs av applikationen är endast lämpliga för att övervaka din hälsa när din mätapparat har kalibrerats
             enligt tillverkarens instruktioner.
           </p>
           <p>
-            Användningen av applikationen ersätter inte vården som tillhandahålls av en vårdpersonal utan kompletterar den. Om det 
+            Användningen av applikationen ersätter inte vården som tillhandahålls av en vårdpersonal utan kompletterar den. Om det
             finns betydande förändringar i din vårdbalans, kontakta din vårdgivare.
           </p>
           <p>
-            Gör inte betydande förändringar i din behandling baserat på data överförad av Sensotrend Connect ensam. Innan du 
-            fattar ett behandlingsbeslut ska data överförad av Sensotrend Connect jämföras med data från den ursprungliga datakällan 
+            Gör inte betydande förändringar i din behandling baserad endast på data överfört av Sensotrend Connect. Innan du
+            fattar ett behandlingsbeslut ska data överfört av Sensotrend Connect jämföras med data från den ursprungliga datakällan
             för att säkerställa att hela dataöverföringskedjan har fungerat tillförlitligt.
           </p>
           <p>
@@ -51,14 +51,14 @@ function InstructionsLanding() {
           </p>
           <h3>Information relaterad till systemkrav</h3>
           <p>
-            Sensotrend Connect är en tjänst som inte har specifika systemkrav för användarutrustning. Applications gränssnitt
+            Sensotrend Connect är en tjänst som inte har specifika systemkrav för användarutrustning. Applications användargränssnitt
             är utformat för att fungera med de mest använda webbläsarna. Det är dock inte möjligt att säkerställa att applikationen
-            fungeres med alla webbläsarna på marknaden. Om du märker någon felaktig, oväntad eller ofullständig aktivitet, 
-            vänligen kontakta vår kundsupport på <a href="mailto:support@sensotrend.com">support@sensotrend.com</a> så att 
+            fungerar med alla webbläsarna på marknaden. Om du märker någon felaktig, oväntad eller ofullständig aktivitet,
+            vänligen kontakta vår kundsupport på <a href="mailto:support@sensotrend.com">support@sensotrend.com</a> så att
             vi kan lösa och, om möjligt, rätta till problemet.
           </p>
           <p>
-            Använd inte applikationen för att övervaka din hälso- och vårdbalans om det verkar fungera felaktigt.
+            Använd inte applikationen för att övervaka din hälso- och vårdbalans om den verkar fungera felaktigt.
           </p>
         </section>
         <section id="label">

@@ -10,33 +10,33 @@ function InstructionsUploaderSE() {
 
   return (
     <Fragment>
-      <header>      
-        <h1>Säkerhetsinformation - Sensotrend Uploader</h1>       
+      <header>
+        <h1>Säkerhetsinformation - Sensotrend Uploader</h1>
       </header>
       <small>Uppdaterad 2021-05-17.</small>
-      <main id="instructions">      
+      <main id="instructions">
         <section>
-          <h2>Avsedda ändamål av applikationen</h2> 
+          <h2>Avsedda ändamål av applikationen</h2>
           <p>
-            Sensotrend Uploader är en datorapplikation som stöder behandlingen av diabetes genom att överföra 
-            data som samlats in av blodsockermätare, glukossensorer och insulinpumpar och liknande enheter till 
+            Sensotrend Uploader är en datorapplikation som stöder behandlingen av diabetes genom att överföra
+            data som samlats in av blodsockermätare, glukossensorer och insulinpumpar och liknande enheter till
             molntjänster.
           </p>
           <p>
-            Sensotrend Uploader är utformad för diabetiker som ansvarar för deras vård. Vi vill dock inte begränsa användningen 
-            av applikationen till endast denna grupp användare. När det gäller andra användargrupper anser vi att den som ansvarar 
+            Sensotrend Uploader är utformad för diabetiker som ansvarar för sin vård. Vi vill dock inte begränsa användningen
+            av applikationen till endast denna grupp användare. När det gäller andra användargrupper anser vi att den som ansvarar
             för vården också är ansvarig för användningen av Sensotrend Uploader.
           </p>
-        </section> 
+        </section>
         <section>
           <h2>Begränsningar</h2>
           <p>
-            Användningen av applikationen ersätter inte vården som tillhandahålls av en vårdpersonal utan kompletterar den. Om det 
+            Användningen av applikationen ersätter inte vården som tillhandahålls av en vårdpersonal utan kompletterar den. Om det
             finns betydande förändringar i din vårdbalans, kontakta din vårdgivare.
           </p>
           <p>
-            Gör inte betydande förändringar i din behandling baserat på data överförad av Sensotrend Uploader ensam. Innan du 
-            fattar ett behandlingsbeslut ska data överförad av Sensotrend Uploader jämföras med data från den ursprungliga datakällan 
+            Gör inte betydande förändringar i din behandling baserad endast på data överfört av Sensotrend Uploader. Innan du
+            fattar ett behandlingsbeslut ska data överfört av Sensotrend Uploader jämföras med data från den ursprungliga datakällan
             för att säkerställa att hela dataöverföringskedjan har fungerat tillförlitligt.
           </p>
           <p>
@@ -45,16 +45,16 @@ function InstructionsUploaderSE() {
           </p>
           <h3>Information relaterad till systemkrav</h3>
           <p>
-            Sensotrend Uploader är utformat för att fungera med moderna Windows-, Mac- och Linux-datorer. Det är dock inte möjligt 
-            att säkerställa att applikationen fungeres med alla konfigurationer på marknaden. Om du märker någon felaktig, 
-            oväntad eller ofullständig aktivitet som kan bero på hårdvaran eller programvaran du använder, vänligen kontakta vår 
-            kundsupport på <a href="mailto:support@sensotrend.com">support@sensotrend.com</a> så att vi kan lösa och, om möjligt, 
+            Sensotrend Uploader är utformat för att fungera med moderna Windows-, Mac- och Linux-datorer. Det är dock inte möjligt
+            att säkerställa att applikationen fungerar med alla konfigurationer på marknaden. Om du märker någon felaktig,
+            oväntad eller ofullständig aktivitet som kan bero på hårdvaran eller programvaran du använder, vänligen kontakta vår
+            kundsupport på <a href="mailto:support@sensotrend.com">support@sensotrend.com</a> så att vi kan lösa och, om möjligt,
             rätta till problemet.
           </p>
           <p>
-            Använd inte applikationen för att övervaka din hälso- och vårdbalans om det verkar fungera felaktigt.
+            Använd inte applikationen för att övervaka din hälso- och vårdbalans om den verkar fungera felaktigt.
           </p>
-        </section> 
+        </section>
         <section id="label">
           <h2>Produktinformation</h2>
           <p>Sensotrend Uploader v2.34.4, 2021-05-14</p>
