@@ -13,11 +13,11 @@ describe("Sign in page", () => {
     cy.get(".primary.button").contains("Kirjaudu sisään");
     cy.get(".primary.button").contains("Rekisteröidy");
 
-    cy.get("footer [href='/signin/']");
-    cy.get("footer [href='/']");
-    cy.get("footer [href='/connect/eula']");
-    cy.get("footer [href='/connect/privacy']");
-    cy.get("footer [href='/connect/instructions']");
+    cy.get("footer a[href='/signin/']");
+    cy.get("footer a[href='/']");
+    cy.get("footer a[href='/connect/eula']");
+    cy.get("footer a[href='/connect/privacy']");
+    cy.get("footer a[href='/connect/instructions']");
   });
 
   it("Buttons work as expected", () => {
@@ -31,23 +31,23 @@ describe("Sign in page", () => {
   });
 
   it("Links work as expected", () => {
-    cy.get("footer [href='/signin/']").click();
+    cy.get("footer a[href='/signin/']").click();
     cy.url().should("contain", "/signin");
     cy.go("back");
 
-    cy.get("footer [href='/']").click();
+    cy.get("footer a[href='/']").click();
     cy.url().should("match", /sensotrend\.fi\/$/);
     cy.go("back");
 
-    cy.get("footer [href='/connect/eula']").click();
+    cy.get("footer a[href='/connect/eula']").click();
     cy.url().should("contain", "eula");
     cy.go("back");
 
-    cy.get("footer [href='/connect/privacy']").click();
+    cy.get("footer a[href='/connect/privacy']").click();
     cy.url().should("contain", "privacy");
     cy.go("back");
 
-    cy.get("footer [href='/connect/instructions']").click();
+    cy.get("footer a[href='/connect/instructions']").click();
     cy.url().should("contain", "instructions");
   });
 });
