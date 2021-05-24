@@ -10,8 +10,8 @@ describe("Sign in page", () => {
     cy.get("main");
     cy.get("footer");
 
-    cy.get(".primary.button").contains("Kirjaudu sisään");
-    cy.get(".primary.button").contains("Rekisteröidy");
+    cy.contains("Kirjaudu sisään");
+    cy.contains("Rekisteröidy");
 
     cy.get("footer a[href='/signin/']");
     cy.get("footer a[href='/']");
@@ -21,11 +21,11 @@ describe("Sign in page", () => {
   });
 
   it("Buttons work as expected", () => {
-    cy.get(".primary.button").contains("Kirjaudu sisään").click();
+    cy.contains("Kirjaudu sisään").click();
     cy.url().should("contain", "/login");
     cy.go("back");
 
-    cy.get(".primary.button").contains("Rekisteröidy").click();
+    cy.contains("Rekisteröidy").click();
     cy.url().should("contain", "/signup");
     cy.go("back");
   });

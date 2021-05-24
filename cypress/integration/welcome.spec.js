@@ -10,8 +10,8 @@ describe("Welcome page", () => {
     cy.get("main");
     cy.get("footer");
 
-    cy.get(".primary.button");
-    cy.get("a[target=instructions]");
+    cy.contains("Aloitetaan");
+    cy.get("[target=instructions]");
 
     cy.get("footer a[href='/connect/']");
     cy.get("footer a[href='/']");
@@ -21,11 +21,11 @@ describe("Welcome page", () => {
   });
 
   it("Buttons work as expected", () => {
-    cy.get(".primary.button").click();
+    cy.contains("Aloitetaan").click();
     cy.url().should("contain", "/signin");
     cy.go("back");
 
-    cy.get("a[target=instructions]")
+    cy.get("[target=instructions]")
       .should("have.attr", "href", "/connect/instructions/sensotrend-connect")
       .should("have.attr", "target", "instructions")
       .should("have.attr", "rel", "noopener noreferrer")

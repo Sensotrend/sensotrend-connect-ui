@@ -37,10 +37,10 @@ describe("Log in page", () => {
 
     cy.get("main");
     cy.get("main").get("form");
-    cy.get("form input[id='email']");
-    cy.get("form input[id='password']");
+    cy.get("#email");
+    cy.get("#password");
     cy.get("form button.input-decoration").contains("Näytä salasana");
-    cy.get("form input[type='submit']");
+    cy.contains("OK");
     cy.get("main a[href='/signin/reset']");
     cy.get("main a[href='/signin/signup']");
 
@@ -81,100 +81,100 @@ describe("Log in page", () => {
     cy.url().should("contain", "instructions");
   });
 
-  it("Invalid email shows errors correctly", () => {
+  it("Invalid email syntax shows errors correctly", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
     emailAddressess.invalid.forEach((email) => {
-      cy.get("form input[id='email']").clear();
-      cy.get("form input[id='email']").type(email).blur();
+      cy.get("#email").clear();
+      cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu");
     });
 
-    cy.get("form input[id='email']").clear();
-    cy.get("form input[id='email']").type("valid@email.com");
+    cy.get("#email").clear();
+    cy.get("#email").type("valid@email.com");
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
   });
 
-  it("Valid email doesn't show errors", () => {
+  it("Valid email syntax doesn't show errors", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
     emailAddressess.valid.forEach((email) => {
-      cy.get("form input[id='email']").clear();
-      cy.get("form input[id='email']").type(email).blur();
+      cy.get("#email").clear();
+      cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
     });
 
-    cy.get("form input[id='email']").clear();
+    cy.get("#email").clear();
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
   });
 
-  it("Password errors show correctly", () => {
+  it("Password length errors show correctly", () => {
     cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
 
-    cy.get("form input[id='password']").focus().blur();
+    cy.get("#password").focus().blur();
     cy.contains("Salasanassasi on vähintään 8 merkkiä");
 
-    cy.get("form input[id='password']").type("1234");
+    cy.get("#password").type("1234");
     cy.contains("Salasanassasi on vähintään 8 merkkiä");
 
-    cy.get("form input[id='password']").clear();
-    cy.get("form input[id='password']").type("12345678");
+    cy.get("#password").clear();
+    cy.get("#password").type("12345678");
     cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
   });
 
   it("Show/hide password -button works correctly", () => {
-    cy.get("form input[id='password']").clear();
-    cy.get("form input[id='password']").type("ShouldBeVisible");
+    cy.get("#password").clear();
+    cy.get("#password").type("ShouldBeVisible");
     cy.get("form button.input-decoration").contains("Näytä salasana");
     cy.get("form button.input-decoration").click();
     cy.get("form button.input-decoration").contains("Piilota salasana");
-    cy.get("form input[id='password']").should("have.value", "ShouldBeVisible");
+    cy.get("#password").should("have.value", "ShouldBeVisible");
     cy.get("form button.input-decoration").click();
     cy.get("form button.input-decoration").contains("Näytä salasana");
     cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
   });
 
   it("Submit button is disabled/enabled correctly", () => {
-    cy.get("form input[type='submit']").should("be.disabled");
+    cy.contains("OK").should("be.disabled");
 
-    cy.get("form input[id='email']").type("invalidEmail").blur();
-    cy.get("form input[type='submit']").should("be.disabled");
-    cy.get("form input[id='password']").type("1234").blur();
-    cy.get("form input[type='submit']").should("be.disabled");
+    cy.get("#email").type("invalidEmail").blur();
+    cy.contains("OK").should("be.disabled");
+    cy.get("#password").type("1234").blur();
+    cy.contains("OK").should("be.disabled");
 
-    cy.get("form input[id='email']").clear();
-    cy.get("form input[type='submit']").should("be.disabled");
-    cy.get("form input[id='password']").type("5678").blur();
-    cy.get("form input[type='submit']").should("be.disabled");
-    cy.get("form input[id='password']").clear();
+    cy.get("#email").clear();
+    cy.contains("OK").should("be.disabled");
+    cy.get("#password").type("5678").blur();
+    cy.contains("OK").should("be.disabled");
+    cy.get("#password").clear();
 
-    cy.get("form input[id='email']").type("valid@email.com").blur();
-    cy.get("form input[type='submit']").should("be.disabled");
-    cy.get("form input[id='password']").type("validPassword").blur();
-    cy.get("form input[type='submit']").should("be.enabled");
+    cy.get("#email").type("valid@email.com").blur();
+    cy.contains("OK").should("be.disabled");
+    cy.get("#password").type("validPassword").blur();
+    cy.contains("OK").should("be.enabled");
 
-    cy.get("form input[id='email']").clear();
-    cy.get("form input[type='submit']").should("be.disabled");
-    cy.get("form input[id='password']").clear();
-    cy.get("form input[type='submit']").should("be.disabled");
+    cy.get("#email").clear();
+    cy.contains("OK").should("be.disabled");
+    cy.get("#password").clear();
+    cy.contains("OK").should("be.disabled");
   });
 
-  it.only("Nonexisting credentials don't allow login and show error", () => {
-    cy.get("form input[id='email']").type("nonexisting@bogusUser.com");
-    cy.get("form input[id='password']").type("12345678");
-    cy.get("form input[type='submit']").click();
+  it("Nonexisting credentials don't allow login and show error", () => {
+    cy.get("#email").type("nonexisting@bogusUser.com");
+    cy.get("#password").type("12345678");
+    cy.contains("OK").click();
     cy.contains("Kirjautuminen ei onnistunut. Tarkista sähköpostiosoite ja salasana.");
 
-    cy.get("form input[id='email']").clear();
-    cy.get("form input[id='email']").type("nonexisting@bogusUser.com");
+    cy.get("#email").clear();
+    cy.get("#email").type("nonexisting@bogusUser.com");
     cy.contains("Kirjautuminen ei onnistunut. Tarkista sähköpostiosoite ja salasana.").should("not.exist");
-    cy.get("form input[type='submit']").click();
+    cy.contains("OK").click();
     cy.contains("Kirjautuminen ei onnistunut. Tarkista sähköpostiosoite ja salasana.");
 
-    cy.get("form input[id='password']").clear();
-    cy.get("form input[id='password']").type("12345678");
+    cy.get("#password").clear();
+    cy.get("#password").type("12345678");
     cy.contains("Kirjautuminen ei onnistunut. Tarkista sähköpostiosoite ja salasana.").should("not.exist");
-    cy.get("form input[type='submit']").click();
+    cy.contains("OK").click();
     cy.contains("Kirjautuminen ei onnistunut. Tarkista sähköpostiosoite ja salasana.");
   });
 });
