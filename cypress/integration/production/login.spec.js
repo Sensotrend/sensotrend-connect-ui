@@ -27,7 +27,7 @@ const emailAddressess = {
   ],
 };
 
-describe("Log in page", () => {
+describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   beforeEach(() => {
     cy.visit("/signin/login");
   });

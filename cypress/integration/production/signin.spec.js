@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-describe("Sign in page", () => {
+describe("Sign in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   beforeEach(() => {
     cy.visit("/signin/signin");
   });
