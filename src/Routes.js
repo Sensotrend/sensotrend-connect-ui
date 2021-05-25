@@ -9,6 +9,7 @@ import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
 import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
@@ -34,6 +35,7 @@ import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchV
 import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
 import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
 import InstructionsUploaderRoche from './InstructionsUploaderRoche';
+import InstructionsUploaderSE from './InstructionsUploaderSE';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
@@ -223,7 +225,9 @@ function Routes() {
           <Route path="/privacy" component={Privacy} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
+          <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
           <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
+          <Route path="/instructions/sensotrend-uploaderSE" component={InstructionsUploaderSE} />
           <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/instructions/linkit" component={InstructionsLinks} />
           <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
