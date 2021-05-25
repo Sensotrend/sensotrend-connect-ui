@@ -126,12 +126,17 @@ describe("Log in page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
     cy.get("#password").clear();
     cy.get("#password").type("ShouldBeVisible");
     cy.get("form button.input-decoration").contains("Näytä salasana");
+    cy.get("#password").should("have.attr", "type", "password");
+
     cy.get("form button.input-decoration").click();
     cy.get("form button.input-decoration").contains("Piilota salasana");
-    cy.get("#password").should("have.value", "ShouldBeVisible");
+    cy.get("#password").should("have.attr", "type", "text");
+
     cy.get("form button.input-decoration").click();
     cy.get("form button.input-decoration").contains("Näytä salasana");
-    cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
+    cy.get("#password").should("have.attr", "type", "password");
+
+    cy.contains("Salasanassa on oltava vähintään 8 merkkiä").should("not.exist");
   });
 
   it("Submit button is disabled/enabled correctly", () => {
