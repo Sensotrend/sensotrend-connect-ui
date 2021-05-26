@@ -164,6 +164,11 @@ describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
     cy.contains("OK").should("be.disabled");
   });
 
+  it("Input fields contain popup guidance texts", () => {
+    cy.get("#email").should("have.attr", "title");
+    cy.get("#password").should("have.attr", "title");
+  });
+
   it("Nonexisting credentials don't allow login and show error", () => {
     cy.get("#email").type("nonexisting@bogusUser.com");
     cy.get("#password").type("12345678");
