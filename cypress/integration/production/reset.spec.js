@@ -1,33 +1,6 @@
 /// <reference types="cypress" />
 
-// import { emailAddresses } from "../utils/emailAddresses.json";
-
-// TODO: make cleaner: load this data from a file
-const emailAddressess = {
-  valid: [
-    "email@example.com",
-    "firstname.lastname@example.com",
-    "email@subdomain.example.com",
-    "1234567890@example.com",
-    "email@example-one.com",
-    "email@example.co.jp",
-    "firstname-lastname@example.com",
-  ],
-  invalid: [
-    "plainaddress",
-    "#@%^%#$@#$@#.com",
-    "@example.com",
-    "email.example.com",
-    "email@example@example.com",
-    // FIXME: these invalid emails are not recognised as invalid:
-    //"email.@example.com",
-    //"email..email@example.com",
-    //"email@example",
-    //"email@example..com",
-  ],
-};
-
-const validEmail = "valid.email@email.com";
+const emailAddresses = require("../../support/emailAddresses.json");
 
 describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   beforeEach(() => {
@@ -73,21 +46,21 @@ describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   it("Invalid email syntax shows errors correctly", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
-    emailAddressess.invalid.forEach((email) => {
+    emailAddresses.invalid.forEach((email) => {
       cy.get("#email").clear();
       cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu");
     });
 
     cy.get("#email").clear();
-    cy.get("#email").type("valid@email.com");
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
   });
 
   it("Valid email syntax doesn't show errors", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
-    emailAddressess.valid.forEach((email) => {
+    emailAddresses.valid.forEach((email) => {
       cy.get("#email").clear();
       cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
@@ -100,13 +73,13 @@ describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   it("Submit button is disabled/enabled correctly", () => {
     cy.contains("OK").should("be.disabled");
 
-    cy.get("#email").type("invalidEmail").blur();
+    cy.get("#email").type(emailAddresses.invalid[0]).blur();
     cy.contains("OK").should("be.disabled");
 
     cy.get("#email").clear();
     cy.contains("OK").should("be.disabled");
 
-    cy.get("#email").type("valid@email.com").blur();
+    cy.get("#email").type(emailAddresses.valid[0]).blur();
     cy.contains("OK").should("be.enabled");
 
     cy.get("#email").clear();
@@ -119,13 +92,13 @@ describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
 
   it("Valid email sends correct request and redirects to verify-page", () => {
     cy.intercept("POST", /\/api\/reset\/password/, (req) => {
-      expect(req.body).to.include(encodeURIComponent(validEmail));
+      expect(req.body).to.include(encodeURIComponent(emailAddresses.valid[0]));
     });
 
-    cy.get("#email").type(validEmail);
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.contains("OK").click();
 
     cy.url().should("contain", "/verify");
-    cy.contains(validEmail);
+    cy.contains(emailAddresses.valid[0]);
   });
 });

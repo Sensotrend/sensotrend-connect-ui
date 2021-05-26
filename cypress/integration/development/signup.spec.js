@@ -1,32 +1,7 @@
 /// <reference types="cypress" />
 
-// TODO: make cleaner: load this data from a file
-const emailAddressess = {
-  valid: [
-    "email@example.com",
-    "firstname.lastname@example.com",
-    "email@subdomain.example.com",
-    "1234567890@example.com",
-    "email@example-one.com",
-    "email@example.co.jp",
-    "firstname-lastname@example.com",
-  ],
-  invalid: [
-    "plainaddress",
-    "#@%^%#$@#$@#.com",
-    "@example.com",
-    "email.example.com",
-    "email@example@example.com",
-    // FIXME: these invalid emails are not recognised as invalid:
-    //"email.@example.com",
-    //"email..email@example.com",
-    //"email@example",
-    //"email@example..com",
-  ],
-};
-
+const emailAddresses = require("../../support/emailAddresses.json");
 const validName = "Valid User";
-const validEmail = "valid.user@users.com";
 const validPassword = "12345678";
 
 describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
@@ -90,21 +65,21 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   it("Invalid email syntax shows errors correctly", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
-    emailAddressess.invalid.forEach((email) => {
+    emailAddresses.invalid.forEach((email) => {
       cy.get("#email").clear();
       cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu");
     });
 
     cy.get("#email").clear();
-    cy.get("#email").type("valid@email.com");
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
   });
 
   it("Valid email syntax doesn't show errors", () => {
     cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
 
-    emailAddressess.valid.forEach((email) => {
+    emailAddresses.valid.forEach((email) => {
       cy.get("#email").clear();
       cy.get("#email").type(email).blur();
       cy.contains("Tarkista sähköpostiosoitteen kirjoitusasu").should("not.exist");
@@ -124,7 +99,7 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
     cy.contains("Salasanassa on oltava vähintään 8 merkkiä");
 
     cy.get("#password").clear();
-    cy.get("#password").type("12345678");
+    cy.get("#password").type(validPassword);
     cy.contains("Salasanassa on oltava vähintään 8 merkkiä").should("not.exist");
   });
 
@@ -150,7 +125,7 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
 
     cy.get("#name").focus().blur();
     cy.contains("OK").should("be.disabled");
-    cy.get("#email").type("invalidEmail").blur();
+    cy.get("#email").type(emailAddresses.invalid[0]).blur();
     cy.contains("OK").should("be.disabled");
     cy.get("#password").type("1234").blur();
     cy.contains("OK").should("be.disabled");
@@ -160,11 +135,11 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
     cy.get("#password").clear();
     cy.contains("OK").should("be.disabled");
 
-    cy.get("#name").type("Valid Name").blur();
+    cy.get("#name").type(validName).blur();
     cy.contains("OK").should("be.disabled");
-    cy.get("#email").type("valid@email.com").blur();
+    cy.get("#email").type(emailAddresses.valid[0]).blur();
     cy.contains("OK").should("be.disabled");
-    cy.get("#password").type("validPassword").blur();
+    cy.get("#password").type(validPassword).blur();
     cy.contains("OK").should("be.enabled");
 
     cy.get("#name").clear();
@@ -192,13 +167,13 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   it("Submitting valid data sends correct request (marketing: false)", () => {
     cy.intercept("POST", /\/api\/signup\/email/, (req) => {
       expect(req.body).to.include(encodeURIComponent(validName));
-      expect(req.body).to.include(encodeURIComponent(validEmail));
+      expect(req.body).to.include(encodeURIComponent(emailAddresses.valid[0]));
       expect(req.body).to.include(validPassword);
       expect(req.body).to.not.include(true);
     });
 
     cy.get("#name").type(validName);
-    cy.get("#email").type(validEmail);
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.get("#password").type(validPassword);
     cy.contains("OK").click();
   });
@@ -206,13 +181,13 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   it("Submitting valid data sends correct request (marketing: true)", () => {
     cy.intercept("POST", /\/api\/signup\/email/, (req) => {
       expect(req.body).to.include(encodeURIComponent(validName));
-      expect(req.body).to.include(encodeURIComponent(validEmail));
+      expect(req.body).to.include(encodeURIComponent(emailAddresses.valid[0]));
       expect(req.body).to.include(validPassword);
       expect(req.body).to.include(true);
     });
 
     cy.get("#name").type(validName);
-    cy.get("#email").type(validEmail);
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.get("#password").type(validPassword);
     cy.get("#marketing").check();
     cy.contains("OK").click();
@@ -221,7 +196,7 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   // FIXME: this test is flaky since it assumes this specific email has been tried 5 times already
   it("Trying to use the same email 5 times before verifying it shows error (flaky!)", () => {
     cy.get("#name").type(validName);
-    cy.get("#email").type(validEmail);
+    cy.get("#email").type(emailAddresses.valid[0]);
     cy.get("#password").type(validPassword);
     cy.contains("OK").click();
 
