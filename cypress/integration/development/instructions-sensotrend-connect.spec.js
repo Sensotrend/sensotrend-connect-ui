@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-describe("Instructions", { baseUrl: "https://www.sensotrend.fi" }, () => {
+describe("Instructions Sensotrend Connect", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   beforeEach(() => {
     cy.visit("/connect/instructions/sensotrend-connect");
   });
