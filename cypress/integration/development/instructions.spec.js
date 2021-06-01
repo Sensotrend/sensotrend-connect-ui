@@ -2,25 +2,16 @@
 
 describe("Instructions", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   beforeEach(() => {
-    cy.visit("/connect/instructions/");
+    cy.visit("/connect/instructions/sensotrend-connect");
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Ohjeet");
+    cy.get("header").contains("ohjeet");
 
-    cy.get("#instructions");
-    cy.get("#intendeduse");
-    cy.get("#contraindications");
-    cy.get("#connect");
-    cy.get("#upload");
-    cy.get("#dashboard");
-    cy.get("#label");
-    cy.get("main a[href='mailto:tuki@sensotrend.com");
-    cy.get("main a[href='/connect/instructions/sensotrend-connect']");
-    cy.get("main a[href='/connect/instructions/uploaders']");
-    cy.get("main a[href='/dashboard']");
-    cy.get("main a[href='/connect/instructions/dashboard']");
-    cy.get("main a").contains("vaatimustenmukaisuusvakuutus");
+    cy.get("main#instructions");
+    cy.get("main a[href='/connect/static/media/Sensotrend_kayttoon-otto.04da47be.pdf']");
+    cy.get("main a[href='https://www.sensotrend.fi/connect']");
+    cy.contains("Seuraava →");
 
     cy.get("footer");
     cy.get("footer a[href='/connect/']");
@@ -31,34 +22,26 @@ describe("Instructions", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("All images are loaded", () => {
-    cy.get("img[alt='CE']");
-    cy.get("img[alt='Valmistaja']");
+    cy.get("img[alt='Tervetuloa-sivu']");
+    cy.get("img[alt='Kirjautuminen Sensotrend Connect palveluun']");
+    cy.get("img[alt='Kirjaudu sisään'");
+    cy.get("img[alt='Rekisteröidy Sensotrend Connect palveluun']");
+    cy.get("img[alt='Tarkista sähköposti']");
+    cy.get("img[alt='Valmista tuli']");
+    cy.get("img[alt='Siirry Omakantaan']");
+    cy.get("img[alt='Omakanta tunnistautuminen']");
+    cy.get("img[alt='Omakanta Sensotrend Connectin oikeuksien hyväksyminen']");
   });
 
-  // TODO: how about mailto-links?
   it("Links work as expected", () => {
-    cy.get("main a[href='/connect/instructions/sensotrend-connect']").click();
-    cy.url().should("contain", "/instructions/sensotrend-connect");
-    cy.contains("Käyttöönotto-ohjeet");
-    cy.go("back");
+    cy.get("main a[href='/connect/static/media/Sensotrend_kayttoon-otto.04da47be.pdf']")
+      .should("have.attr", "target", "_blank")
+      .should("have.attr", "rel", "noopener noreferrer")
+      .then((link) => {
+        cy.request(link.prop("href")).its("status").should("eq", 200);
+      });
 
-    cy.get("main a[href='/connect/instructions/uploaders']").click();
-    cy.url().should("contain", "/instructions/uploaders");
-    cy.contains("Sensotrend Uploader");
-    cy.go("back");
-
-    cy.get("main a[href='/dashboard']").click();
-    cy.url().should("contain", "/dashboard");
-    cy.contains("Sensotrend Dashboard");
-    cy.go("back");
-
-    cy.get("main a[href='/connect/instructions/dashboard']").click();
-    cy.url().should("contain", "/instructions/dashboard");
-    cy.contains("Käyttöohjeet");
-    cy.go("back");
-
-    cy.get("main a")
-      .contains("vaatimustenmukaisuusvakuutus")
+    cy.get("main a[href='https://www.sensotrend.fi/connect']")
       .should("have.attr", "target", "_blank")
       .should("have.attr", "rel", "noopener noreferrer")
       .then((link) => {
@@ -83,5 +66,23 @@ describe("Instructions", { baseUrl: "https://dev.sensotrend.fi" }, () => {
 
     cy.get("footer a[href='/connect/instructions']").click();
     cy.url().should("contain", "instructions");
+  });
+
+  it("Buttons work as expected", () => {
+    cy.contains("Seuraava →").click();
+    cy.url().should("contain", "/instructions/sensotrend-uploader");
+    cy.go("back");
+  });
+
+  // FIXME: this test is really flaky. Implement better selectors.
+  it("Question helpers work as expected", () => {
+    const numberOfHelpers = 5;
+
+    for (let i = 0; i < numberOfHelpers; i++) {
+      cy.get(".question-helper").eq(i).click();
+      cy.get(".question-helper-details");
+      cy.get(".question-helper").eq(i).click();
+      cy.get(".question-helper-details").should("not.exist");
+    }
   });
 });
