@@ -8,18 +8,18 @@ describe("Log in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Aseta uusi salasana");
+    cy.get("header").contains("Aseta uusi salasana").should("be.visible");
 
-    cy.get("main");
-    cy.get("#email");
-    cy.contains("OK");
+    cy.get("main").should("be.visible");
+    cy.get("#email").should("be.visible");
+    cy.contains("OK").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/signin/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/signin/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("Links work as expected", () => {

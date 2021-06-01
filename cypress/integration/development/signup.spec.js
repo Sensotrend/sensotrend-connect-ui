@@ -10,22 +10,22 @@ describe("Sign up page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Luo itsellesi käyttäjätunnus");
-    cy.get("main");
-    cy.get("footer");
+    cy.get("header").contains("Luo itsellesi käyttäjätunnus").should("be.visible");
+    cy.get("main").should("be.visible");
+    cy.get("footer").should("be.visible");
 
-    cy.get("#name");
-    cy.get("#email");
-    cy.get("#password");
-    cy.get(".input-decoration");
-    cy.get("#marketing");
-    cy.contains("OK");
+    cy.get("#name").should("be.visible");
+    cy.get("#email").should("be.visible");
+    cy.get("#password").should("be.visible");
+    cy.get(".input-decoration").should("be.visible");
+    cy.get("#marketing").should("be.visible");
+    cy.contains("OK").should("be.visible");
 
-    cy.get("footer a[href='/signin/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer a[href='/signin/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("Links work as expected", () => {

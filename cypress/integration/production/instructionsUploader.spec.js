@@ -6,47 +6,47 @@ describe("Instructions Sensotrend Uploader", { baseUrl: "https://www.sensotrend.
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Käyttöönotto-ohjeet");
+    cy.get("header").contains("Käyttöönotto-ohjeet").should("be.visible");
 
-    cy.get("#instructions");
-    cy.get("#DeviceOptions");
-    cy.get("#UploasderInstallPhase");
-    cy.get("#UploaderUnzip");
-    cy.get("#UploaderInstall");
-    cy.get("#UploadeCheckbox");
-    cy.get("#TransferDataView");
-    cy.get("#UploaderStartUp");
-    cy.get("#UploaderLogin");
-    cy.get("#UploaderChooseDevices");
-    cy.get("#SmileyBeginTransfer");
-    cy.get("#DeviceTransferGuidesLinks");
-    cy.get("#TransferDoneCheckbox");
-    cy.get("#SmileyReadyToViewData");
-    cy.get("#SmileyBeginTransfer");
+    cy.get("#instructions").should("be.visible");
+    cy.get("#DeviceOptions").should("be.visible");
+    cy.get("#UploasderInstallPhase").should("be.visible");
+    cy.get("#UploaderUnzip").should("be.visible");
+    cy.get("#UploaderInstall").should("be.visible");
+    cy.get("#UploadeCheckbox").should("be.visible");
+    cy.get("#TransferDataView").should("be.visible");
+    cy.get("#UploaderStartUp").should("be.visible");
+    cy.get("#UploaderLogin").should("be.visible");
+    cy.get("#UploaderChooseDevices").should("be.visible");
+    cy.get("#SmileyBeginTransfer").should("be.visible");
+    cy.get("#DeviceTransferGuidesLinks").should("be.visible");
+    cy.get("#TransferDoneCheckbox").should("be.visible");
+    cy.get("#SmileyReadyToViewData").should("be.visible");
+    cy.get("#SmileyBeginTransfer").should("be.visible");
 
-    cy.contains("← Edellinen");
-    cy.contains("Seuraava →");
+    cy.contains("← Edellinen").should("be.visible");
+    cy.contains("Seuraava →").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/connect/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/connect/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("All images are loaded", () => {
-    cy.get("#DeviceOptions img[alt='Sovelluksen asennus']");
-    cy.get("#UploaderDownload img[alt='Sovelluksen asennus']");
-    cy.get("#UploasderInstallPhase img[alt='Asenna sovellus']");
-    cy.get("img[alt='Sovelluksen lataus'");
-    cy.get("#UploaderInstall img[alt='Asenna sovellus']");
-    cy.get("img[alt='Sovellus asennettu']");
-    cy.get("#TransferDataView img[alt='Asenna sovellus']");
-    cy.get("#UploaderStartUp img[alt='Sensotrend Uploader -ohjelma']");
-    cy.get("#UploaderLogin img[alt='Sensotrend Uploader -ohjelma']");
-    cy.get("#UploaderChooseDevices img[alt='Valitse käyttämäsi laitteet vaihtoehdoista']");
-    cy.get("#TransferDoneCheckbox img[alt='Asenna sovellus']");
+    cy.get("#DeviceOptions img[alt='Sovelluksen asennus']").should("be.visible");
+    cy.get("#UploaderDownload img[alt='Sovelluksen asennus']").should("be.visible");
+    cy.get("#UploasderInstallPhase img[alt='Asenna sovellus']").should("be.visible");
+    cy.get("img[alt='Sovelluksen lataus'").should("be.visible");
+    cy.get("#UploaderInstall img[alt='Asenna sovellus']").should("be.visible");
+    cy.get("img[alt='Sovellus asennettu']").should("be.visible");
+    cy.get("#TransferDataView img[alt='Asenna sovellus']").should("be.visible");
+    cy.get("#UploaderStartUp img[alt='Sensotrend Uploader -ohjelma']").should("be.visible");
+    cy.get("#UploaderLogin img[alt='Sensotrend Uploader -ohjelma']").should("be.visible");
+    cy.get("#UploaderChooseDevices img[alt='Valitse käyttämäsi laitteet vaihtoehdoista']").should("be.visible");
+    cy.get("#TransferDoneCheckbox img[alt='Asenna sovellus']").should("be.visible");
   });
 
   it("Links work as expected", () => {

@@ -6,28 +6,28 @@ describe("EULA", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header");
-    cy.get("#kayttoehdot");
+    cy.get("header").should("be.visible");
+    cy.get("#kayttoehdot").should("be.visible");
 
-    cy.get("main");
-    cy.get("#eula");
-    cy.get("#tiivistelmä");
-    cy.get("#palvelunkuvaus");
-    cy.get("#yleisetkayttoehdot");
-    cy.get("#maksut");
-    cy.get("#yllapito");
-    cy.get("#tietojenkasittely");
-    cy.get("#virhetilanteet");
-    cy.get("#lopettaminen");
-    cy.get("main a[href='/connect/privacy']");
-    cy.get("main a[href='/connect/privacy#tietojenpoistaminen']");
+    cy.get("main").should("be.visible");
+    cy.get("#eula").should("be.visible");
+    cy.get("#tiivistelmä").should("be.visible");
+    cy.get("#palvelunkuvaus").should("be.visible");
+    cy.get("#yleisetkayttoehdot").should("be.visible");
+    cy.get("#maksut").should("be.visible");
+    cy.get("#yllapito").should("be.visible");
+    cy.get("#tietojenkasittely").should("be.visible");
+    cy.get("#virhetilanteet").should("be.visible");
+    cy.get("#lopettaminen").should("be.visible");
+    cy.get("main a[href='/connect/privacy']").should("be.visible");
+    cy.get("main a[href='/connect/privacy#tietojenpoistaminen']").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/connect/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/connect/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("Links work as expected", () => {

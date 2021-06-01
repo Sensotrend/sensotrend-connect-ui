@@ -6,33 +6,33 @@ describe("Instructions landing", { baseUrl: "https://dev.sensotrend.fi" }, () =>
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Ohjeet");
+    cy.get("header").contains("Ohjeet").should("be.visible");
 
-    cy.get("#instructions");
-    cy.get("#intendeduse");
-    cy.get("#contraindications");
-    cy.get("#connect");
-    cy.get("#upload");
-    cy.get("#dashboard");
-    cy.get("#label");
-    cy.get("main a[href='mailto:tuki@sensotrend.com");
-    cy.get("main a[href='/connect/instructions/sensotrend-connect']");
-    cy.get("main a[href='/connect/instructions/uploaders']");
-    cy.get("main a[href='/dashboard']");
-    cy.get("main a[href='/connect/instructions/dashboard']");
-    cy.get("main a").contains("vaatimustenmukaisuusvakuutus");
+    cy.get("#instructions").should("be.visible");
+    cy.get("#intendeduse").should("be.visible");
+    cy.get("#contraindications").should("be.visible");
+    cy.get("#connect").should("be.visible");
+    cy.get("#upload").should("be.visible");
+    cy.get("#dashboard").should("be.visible");
+    cy.get("#label").should("be.visible");
+    cy.get("main a[href='mailto:tuki@sensotrend.com").should("be.visible");
+    cy.get("main a[href='/connect/instructions/sensotrend-connect']").should("be.visible");
+    cy.get("main a[href='/connect/instructions/uploaders']").should("be.visible");
+    cy.get("main a[href='/dashboard']").should("be.visible");
+    cy.get("main a[href='/connect/instructions/dashboard']").should("be.visible");
+    cy.get("main a").contains("vaatimustenmukaisuusvakuutus").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/connect/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/connect/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("All images are loaded", () => {
-    cy.get("img[alt='CE']");
-    cy.get("img[alt='Valmistaja']");
+    cy.get("img[alt='CE']").should("be.visible");
+    cy.get("img[alt='Valmistaja']").should("be.visible");
   });
 
   // TODO: how about mailto-links?

@@ -6,31 +6,31 @@ describe("Instructions", { baseUrl: "https://www.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("ohjeet");
+    cy.get("header").contains("ohjeet").should("be.visible");
 
-    cy.get("main#instructions");
-    cy.get("main a[href='/connect/static/media/Sensotrend_kayttoon-otto.04da47be.pdf']");
-    cy.get("main a[href='https://www.sensotrend.fi/connect']");
-    cy.contains("Seuraava →");
+    cy.get("main#instructions").should("be.visible");
+    cy.get("main a[href='/connect/static/media/Sensotrend_kayttoon-otto.04da47be.pdf']").should("be.visible");
+    cy.get("main a[href='https://www.sensotrend.fi/connect']").should("be.visible");
+    cy.contains("Seuraava →").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/connect/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/connect/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("All images are loaded", () => {
-    cy.get("img[alt='Tervetuloa-sivu']");
-    cy.get("img[alt='Kirjautuminen Sensotrend Connect palveluun']");
-    cy.get("img[alt='Kirjaudu sisään'");
-    cy.get("img[alt='Rekisteröidy Sensotrend Connect palveluun']");
-    cy.get("img[alt='Tarkista sähköposti']");
-    cy.get("img[alt='Valmista tuli']");
-    cy.get("img[alt='Siirry Omakantaan']");
-    cy.get("img[alt='Omakanta tunnistautuminen']");
-    cy.get("img[alt='Omakanta Sensotrend Connectin oikeuksien hyväksyminen']");
+    cy.get("img[alt='Tervetuloa-sivu']").should("be.visible");
+    cy.get("img[alt='Kirjautuminen Sensotrend Connect palveluun']").should("be.visible");
+    cy.get("img[alt='Kirjaudu sisään'").should("be.visible");
+    cy.get("img[alt='Rekisteröidy Sensotrend Connect palveluun']").should("be.visible");
+    cy.get("img[alt='Tarkista sähköposti']").should("be.visible");
+    cy.get("img[alt='Valmista tuli']").should("be.visible");
+    cy.get("img[alt='Siirry Omakantaan']").should("be.visible");
+    cy.get("img[alt='Omakanta tunnistautuminen']").should("be.visible");
+    cy.get("img[alt='Omakanta Sensotrend Connectin oikeuksien hyväksyminen']").should("be.visible");
   });
 
   it("Links work as expected", () => {

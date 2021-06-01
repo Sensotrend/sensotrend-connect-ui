@@ -6,18 +6,18 @@ describe("Sign in page", { baseUrl: "https://www.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header").contains("Tervetuloa");
-    cy.get("main");
-    cy.get("footer");
+    cy.get("header").contains("Tervetuloa").should("be.visible");
+    cy.get("main").should("be.visible");
+    cy.get("footer").should("be.visible");
 
-    cy.contains("Kirjaudu sisään");
-    cy.contains("Rekisteröidy");
+    cy.contains("Kirjaudu sisään").should("be.visible");
+    cy.contains("Rekisteröidy").should("be.visible");
 
-    cy.get("footer a[href='/signin/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer a[href='/signin/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("Buttons work as expected", () => {

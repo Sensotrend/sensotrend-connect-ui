@@ -6,28 +6,28 @@ describe("Privacy", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("All elements are rendered", () => {
-    cy.get("header");
-    cy.get("#tietosuoja");
+    cy.get("header").should("be.visible");
+    cy.get("#tietosuoja").should("be.visible");
 
-    cy.get("main");
-    cy.get("#eula");
-    cy.get("#mitatietojakeraamme");
-    cy.get("#miksikeraammetietoja");
-    cy.get("#mitenkeraammejakasittelemmetietoja");
-    cy.get("#automaattinentietojenkeraaminen");
-    cy.get("#mitenvarmistammehenkilotietojentietosuojan");
-    cy.get("#oikeutesipalvelunkayttajana");
-    cy.get("#tietojenpoistaminen");
-    cy.get("#yhteystiedot");
-    cy.get("#muutoksetjapaivitykset");
-    cy.get("main a[href='mailto:privacy@sensotrend.com']");
+    cy.get("main").should("be.visible");
+    cy.get("#eula").should("be.visible");
+    cy.get("#mitatietojakeraamme").should("be.visible");
+    cy.get("#miksikeraammetietoja").should("be.visible");
+    cy.get("#mitenkeraammejakasittelemmetietoja").should("be.visible");
+    cy.get("#automaattinentietojenkeraaminen").should("be.visible");
+    cy.get("#mitenvarmistammehenkilotietojentietosuojan").should("be.visible");
+    cy.get("#oikeutesipalvelunkayttajana").should("be.visible");
+    cy.get("#tietojenpoistaminen").should("be.visible");
+    cy.get("#yhteystiedot").should("be.visible");
+    cy.get("#muutoksetjapaivitykset").should("be.visible");
+    cy.get("main a[href='mailto:privacy@sensotrend.com']").should("be.visible");
 
-    cy.get("footer");
-    cy.get("footer a[href='/connect/']");
-    cy.get("footer a[href='/']");
-    cy.get("footer a[href='/connect/eula']");
-    cy.get("footer a[href='/connect/privacy']");
-    cy.get("footer a[href='/connect/instructions']");
+    cy.get("footer").should("be.visible");
+    cy.get("footer a[href='/connect/']").should("be.visible");
+    cy.get("footer a[href='/']").should("be.visible");
+    cy.get("footer a[href='/connect/eula']").should("be.visible");
+    cy.get("footer a[href='/connect/privacy']").should("be.visible");
+    cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
   it("Links work as expected", () => {
