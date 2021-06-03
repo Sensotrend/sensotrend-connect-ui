@@ -15,8 +15,26 @@
 /**
  * @type {Cypress.PluginConfig}
  */
-// eslint-disable-next-line no-unused-vars
-module.exports = (on, config) => {
-  // `on` is used to hook into various events Cypress emits
-  // `config` is the resolved Cypress config
-}
+
+const makeEmailAccount = require("./email-account");
+const findConfirmationCode = require("./findConfirmationCode");
+
+module.exports = async (on, config) => {
+  const emailAccount = await makeEmailAccount();
+
+  on("task", {
+    getUserEmail() {
+      return emailAccount.email;
+    },
+
+    getLastEmail() {
+      return emailAccount.getLastEmail();
+    },
+    getConfirmationCode(input) {
+      return findConfirmationCode(input);
+    },
+  });
+
+  // important: return the changed config
+  return config;
+};
