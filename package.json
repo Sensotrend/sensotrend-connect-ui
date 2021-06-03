@@ -16,7 +16,11 @@
     "@testing-library/user-event": "^13.1.9",
     "copyfiles": "^2.4.0",
     "cypress": "^7.4.0",
+    "cypress-recurse": "^1.8.1",
     "del-cli": "^3.0.1",
+    "imap-simple": "^5.1.0",
+    "mailparser": "^3.2.0",
+    "nodemailer": "^6.6.1",
     "preval.macro": "^5.0.0",
     "react-snap": "^1.23.0"
   },
