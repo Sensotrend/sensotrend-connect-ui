@@ -114,10 +114,11 @@ function Privacy() {
           {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+              -> 2021-06-04 Version and date moved to the about-label in the app.
           */}
-          <p>Sensotrend Uploader v2.36.3, 2021-06-04</p>
+          <p>Sensotrend Uploader</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
-          <p>UDI-DI: D-FIMF000000500S00000025R</p>
+          <p>UDI-DI: D-FIMF000000500SU000001QT</p>
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <p>

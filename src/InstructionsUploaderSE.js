@@ -57,8 +57,8 @@ function InstructionsUploaderSE() {
         </section>
         <section id="label">
           <h2>Produktinformation</h2>
-          <p>Sensotrend Uploader v2.36.3, 2021-06-04</p>
-          <p>UDI-DI: D-FIMF000000500S00000025R</p>
+          <p>Sensotrend Uploader</p>
+          <p>UDI-DI: D-FIMF000000500SU000001QT</p>
           <img className="labeling" src={ceImage} alt="CE" />
           <p>
             Sensotrend Uploader är en medicinteknisk produkt av klass I. Se <a href={

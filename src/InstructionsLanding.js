@@ -18,7 +18,7 @@ function InstructionsLanding() {
       {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
       */}
-      <small>Päivitetty 2021-05-14.</small>
+      <small>Päivitetty 2021-06-04.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -128,7 +128,7 @@ function InstructionsLanding() {
           */}
           <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
-          <p>UDI-DI: D-FIMF000000500S00000015P</p>
+          <p>UDI-DI: D-FIMF000000500SC000001G9</p>
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <p>
