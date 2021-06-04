@@ -16,7 +16,7 @@ function Privacy() {
       {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
       */}
-      <small>Päivitetty 2021-05-14.</small>
+      <small>Päivitetty 2021-06-04.</small>
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -115,7 +115,7 @@ function Privacy() {
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
               Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <p>Sensotrend Uploader v2.34.4, 2021-05-14</p>
+          <p>Sensotrend Uploader v2.36.3, 2021-06-04</p>
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
           <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img class="labeling" src={ceImage} alt="CE" />

@@ -13,7 +13,7 @@ function InstructionsUploaderSE() {
       <header>
         <h1>Säkerhetsinformation - Sensotrend Uploader</h1>
       </header>
-      <small>Uppdaterad 2021-05-17.</small>
+      <small>Uppdaterad 2021-06-04.</small>
       <main id="instructions">
         <section>
           <h2>Avsedda ändamål av applikationen</h2>
@@ -57,7 +57,7 @@ function InstructionsUploaderSE() {
         </section>
         <section id="label">
           <h2>Produktinformation</h2>
-          <p>Sensotrend Uploader v2.34.4, 2021-05-14</p>
+          <p>Sensotrend Uploader v2.36.3, 2021-06-04</p>
           <p>UDI-DI: D-FIMF000000500S00000025R</p>
           <img className="labeling" src={ceImage} alt="CE" />
           <p>
