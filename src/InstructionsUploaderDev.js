@@ -2,22 +2,21 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
 import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf';
-import ceImage from './images/ce.svg';
-import manufacturerImage from './images/manufacturer.svg';
+import BuildTime from './BuildTime';
+import ce from './images/ce.svg';
+import manufacturer from './images/manufacturer.png';
+import manufacturingDate from './images/manufacturingDate.png';
+import udi from './images/udi.png';
 import './instructions.css';
 import './index.css';
 
-function Privacy() {
+function UploaderInstructions() {
   return (
     <Fragment>
       <header>
         <h1 id="SensotrendUploader">Sensotrend Uploader</h1>
       </header>
-      {/* The date is for MDR, annex I, clause 23.4, subclause y).
-          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
-      */}
-      <small>Päivitetty 2021-06-04.</small>
-      <main id="instructions">
+      <main id="instructions" className="textPage">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
               Ref. 
@@ -106,9 +105,9 @@ function Privacy() {
             <li><Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go </Link></li>
           </ul>
         </section>
-        <section id="label">
+        <aside id="label">
           {/* This section includes the label. 
-              Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
+            Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
           */}
           <h2>Tuotetiedot</h2>
           {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
@@ -117,38 +116,51 @@ function Privacy() {
               -> 2021-06-04 Version and date moved to the about-label in the app.
           */}
           <p>Sensotrend Uploader</p>
-          {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
-          <p>UDI-DI: D-FIMF000000500SU000001QT</p>
-          <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
-          <p>
-            Sensotrend Uploader on luokan I lääkinnällinen laite. Ks. <a href={
-              navigator.userAgent === 'ReactSnap'
+          <section id="ce">
+            <figure>
+              <img alt="CE" src={ce} />
+              {/* ISO 1041:2008 & A1:201, part 15, says CE mark should be acccompanied
+              with the year of first CE marking */}
+              <figcaption>2021</figcaption>
+            </figure>
+            <p>Sensotrend Uploader on luokan I lääkinnällinen laite.</p>
+            <p>Ks. <a href={navigator.userAgent === 'ReactSnap'
               ? `https://www.sensotrend.fi/connect${ceDocument}`
-              : ceDocument
-            }
-            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
-          </p>
-          <h2>Valmistaja</h2>
-          <img
-            className="labeling"
-            src={manufacturerImage}
-            alt="Valmistaja"
-          />
-          {/* This clause is for MDR, annex I, clause 23.2, subclause c).*/}
-          <address>
-            Sensotrend Oy<br />
-            {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
-            Tampellan esplanadi 19 A 55<br />
-            33180 Tampere<br />
-            Finland<br />
-            <br />
-            <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
-          </address>
-        </section>
+              : ceDocument}
+              rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
+            </p>
+          </section>
+          <section id="device">
+              {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
+            <img alt="Laitetunniste" title="Laitetunniste" src={udi} />
+            <p>D-FIMF000000500SU000001QT</p>
+          </section>
+          <section id="date">
+              {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
+                Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+              */}
+            <img alt="Valmistuspäivä" title="Valmistuspäivä" src={manufacturingDate} />
+            {BuildTime}
+          </section>
+          <section id="manufacturer">
+            <img alt="Valmistaja" title="Valmistaja" src={manufacturer} />
+            <address>Sensotrend Oy<br />
+              Tampellan esplanadi 19 A 55<br />
+              33180 Tampere<br />
+              <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>
+            </address>
+          </section>
+        </aside>
+        <footer>
+          {/* The date is for MDR, annex I, clause 23.4, subclause y).
+          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+          */}
+          <small>2021-06-10</small>
+        </footer>
       </main>
     </Fragment>
   );
 }
 
-export default Privacy;
+export default UploaderInstructions;
