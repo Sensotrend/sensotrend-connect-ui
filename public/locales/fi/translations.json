@@ -1,8 +1,9 @@
 {
-  "Welcome!": "Tervetuloa!",
-  "Let's continue!": "Jatketaan!",
-
+  "Bye bye!": "Hei hei!",
   "Connected!": "Liitetty!",
   "Connection to Kanta PHR has been established!": "Liitos Omatietovarantoon onnistui, hienoa!",
-  "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi."
+  "Let's continue!": "Jatketaan!",
+  "Welcome!": "Tervetuloa!",
+  "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi.",
+  "Your account and your saved information has now been deleted from Sensotrend's services.": "Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista."
 }

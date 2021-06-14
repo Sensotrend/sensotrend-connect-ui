@@ -1,8 +1,9 @@
 {
-  "Welcome!": "Welcome!",
-  "Let's continue!": "Let's continue!",
-
-  "Connected!": "Connected!", 
+  "Bye bye!": "Bye bye!",
+  "Connected!": "Connected!",
   "Connection to Kanta PHR has been established!": "Connection to Kanta PHR has been established!",
-  "You can now start transferring data to your account.": "You can now start transferring data to your account."
+  "Let's continue!": "Let's continue!",
+  "Welcome!": "Welcome!",
+  "You can now start transferring data to your account.": "You can now start transferring data to your account.",
+  "Your account and your saved information has now been deleted from Sensotrend's services.": "Your account and your saved information has now been deleted from Sensotrend's services."
 }
