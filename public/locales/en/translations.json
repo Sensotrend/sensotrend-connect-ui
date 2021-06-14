@@ -1,9 +1,17 @@
 {
+  "A part of Kanta-services is": "A part of Kanta-services is",
   "Bye bye!": "Bye bye!",
   "Connected!": "Connected!",
   "Connection to Kanta PHR has been established!": "Connection to Kanta PHR has been established!",
+  "It is an excellent place for all data needed in diabetes care": "It is an excellent place for all data needed in diabetes care.",
+  "Kanta PHR": "Kanta PHR",
   "Let's continue!": "Let's continue!",
+  "Link-KantaPHR": "https://www.kanta.fi/en/wellbeing-data",
+  "Navigate to My Kanta!": "Navigate to My Kanta!",
+  "To Kanta PHR": "Kanta PHR",
   "Welcome!": "Welcome!",
+  "Where you are able to store your wellbeing information": "where you are able to store your wellbeing information.",
   "You can now start transferring data to your account.": "You can now start transferring data to your account.",
+  "You can start using Kanta PHR in My Kanta -service": "You can start using Kanta PHR in My Kanta -service.",
   "Your account and your saved information has now been deleted from Sensotrend's services.": "Your account and your saved information has now been deleted from Sensotrend's services."
 }

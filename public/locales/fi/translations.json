@@ -1,9 +1,17 @@
 {
+  "A part of Kanta-services is": "Kanta-palveluihin kuuluvaan",
   "Bye bye!": "Hei hei!",
   "Connected!": "Liitetty!",
   "Connection to Kanta PHR has been established!": "Liitos Omatietovarantoon onnistui, hienoa!",
+  "It is an excellent place for all data needed in diabetes care": "Se on erinomainen paikka kaikille diabeteksen hoidossa tarvittaville tiedoille.",
+  "Kanta PHR": "Omatietovaranto",
   "Let's continue!": "Jatketaan!",
+  "Link-KantaPHR": "https://www.kanta.fi/web/guest/hyvinvointitiedot",
+  "Navigate to My Kanta!": "Siirry Omakantaan!",
+  "To Kanta PHR": "Omatietovarantoon",
   "Welcome!": "Tervetuloa!",
+  "Where you are able to store your wellbeing information": "voit tallentaa omia hyvinvointitietojasi.",
   "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi.",
+  "You can start using Kanta PHR in My Kanta -service": "Saat Omatietovarannon käyttöösi Omakanta-palvelussa.",
   "Your account and your saved information has now been deleted from Sensotrend's services.": "Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista."
 }
