@@ -1,3 +1,8 @@
 {
-  "Connected!": "Liitetty!" 
+  "Welcome!": "Tervetuloa!",
+  "Let's continue!": "Jatketaan!",
+
+  "Connected!": "Liitetty!",
+  "Connection to Kanta PHR has been established!": "Liitos Omatietovarantoon onnistui, hienoa!",
+  "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi."
 }

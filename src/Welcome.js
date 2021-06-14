@@ -2,12 +2,15 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 
 import CallToAction from './CallToAction';
+import { useTranslation } from 'react-i18next';
 
 function Welcome() {
+  const { t } = useTranslation('translations');
+
   return (
     <Fragment>
       <header>
-        <h1>Tervetuloa!</h1>
+        <h1>{t('Welcome!')}</h1>
       </header>
       <main>
         <section>
@@ -21,7 +24,7 @@ function Welcome() {
             kanssa.
           </p>
           <CallToAction action="/kanta">
-            Aloitetaan!
+            {t('Let\'s continue!')}
           </CallToAction>
           <Link
             className="button"
