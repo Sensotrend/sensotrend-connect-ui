@@ -1,10 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import { Link, useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import './downloads.css';
 import './form.css';
 
 function Upload() {
+  const { t } = useTranslation('translations');
+
   const history = useHistory();
 
   const [uploaded, setUploaded] = useState(false);
@@ -17,13 +20,14 @@ function Upload() {
   return (
     <Fragment>
       <header>
-        <h1>Lataa tietoja!</h1>
+        <h1>{t('Upload data!')}</h1>
       </header>
-      <main id="upload">
+      <main id='upload'>
         <section>
           <p>
-            Kun olet saanut Sensotrend Uploader -sovelluksen asennettua, on aika siirtää tietoja
-            sen avulla Omatietovarantoon.
+            {t(
+              'Once you have installed the Sensotrend Uploader, it is time to use it to transfer data to the Kanta PHR.'
+            )}
           </p>
         </section>
         <section>
@@ -33,8 +37,11 @@ function Upload() {
           </figure>
           */}
           <p>
-            Jos tarvitset apua tietojen siirtämisessä, lue <strong><Link
-            to="/instructions/uploaders">laitekohtaiset Latausohjeet</Link></strong>.
+            {t('If you need help with data transfer, read') + ' '}
+            <strong>
+              <Link to='/instructions/uploaders'>{t('device specific uploading instructions')}</Link>
+            </strong>
+            .
           </p>
         </section>
         <section>
@@ -47,27 +54,25 @@ function Upload() {
         <section>
           <form onSubmit={processForm}>
             <p>
-              <strong>
-                Kun olet saanut tiedot ladattua, voit tarkastella niitä Omatietovarannosta.
-              </strong>
+              <strong>{t('Once you have uploaded the data, you are able to view it in Kanta PHR.')}</strong>
             </p>
             <div>
               <input
-                id="uploaded"
-                type="checkbox"
-                name="uploaded"
-                title="Valitse tämä, kun olet saanut siirrettyä tietoja Omatietovarantoon"
+                id='uploaded'
+                type='checkbox'
+                name='uploaded'
+                title={t('Tick this once you are finished uploading your data to Kanta PHR')}
                 checked={uploaded}
                 onChange={(event) => setUploaded(event.target.checked)}
               />
-              <label htmlFor="uploaded">Olen siirtänyt tietoja Omatietovarantoon</label>
+              <label htmlFor='uploaded'>{t('I have transferred data to Kanta PHR')}</label>
             </div>
-          <input
-            type="submit"
-            title="Siirry Sensotrend Dashboard -sovellukseen"
-            disabled={!uploaded}
-            value="Eteenpäin!"
-          />
+            <input
+              type='submit'
+              title={t('Go to Sensotrend Dashboard application')}
+              disabled={!uploaded}
+              value={t('Onward!')}
+            />
           </form>
         </section>
       </main>
