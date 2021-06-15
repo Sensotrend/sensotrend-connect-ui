@@ -24,6 +24,7 @@ function ConnectKantaPHR() {
         <h1>{t('Kanta PHR')}</h1>
       </header>
       <main>
+        {/* FIXME: handle this paragraphs translation better: whole sentence + inserted link */}
         <p>
           {t('A part of Kanta-services is') + ' '}
           <a href={t('Link-KantaPHR')} target='_blank' rel='noopener noreferrer'>
