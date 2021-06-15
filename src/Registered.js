@@ -1,19 +1,19 @@
 import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 
 function Registered() {
+  const { t } = useTranslation('translations');
 
   return (
     <Fragment>
       <header>
-        <h1>Valmista tuli!</h1>
+        <h1>{t('We are ready!')}</h1>
       </header>
       <main>
-        <p>Käyttäjätunnuksesi on nyt rekisteröity.</p>
-        <CallToAction action="/kanta">
-          Eteenpäin!
-        </CallToAction>
+        <p>{t('Your account has now been registered.')}</p>
+        <CallToAction action='/kanta'>{t('Onward!')}</CallToAction>
       </main>
     </Fragment>
   );

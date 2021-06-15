@@ -22,6 +22,7 @@
   "Link-KantaPHR": "https://www.kanta.fi/web/guest/hyvinvointitiedot",
   "Navigate to My Kanta!": "Siirry Omakantaan!",
   "Once you have installed the application, you are able to transfer your data to Kanta PHR.": "Kun olet saanut sovelluksen asennettua, pääset siirtämään tietojasi Omatietovarantoon.",
+  "Onward!": "Eteenpäin!",
   "Privacy": "Tietosuoja",
   "Screenshot of the Sensotrend Uploader application": "Ruutukaappaus Sensotrend Uploader -sovelluksesta",
   "Search": "Etsi",
@@ -33,9 +34,11 @@
   "To Kanta PHR": "Omatietovarantoon",
   "Transfer data!": "Siirrä tietoja",
   "Transfer your data to Kanta PHR": "Siirrä tietosi Omatietovarantoon",
+  "We are ready!": "Valmista tuli!",
   "Welcome!": "Tervetuloa!",
   "Where you are able to store your wellbeing information": "voit tallentaa omia hyvinvointitietojasi.",
   "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi.",
   "You can start using Kanta PHR in My Kanta -service": "Saat Omatietovarannon käyttöösi Omakanta-palvelussa.",
+  "Your account has now been registered.": "Käyttäjätunnuksesi on nyt rekisteröity.",
   "Your account and your saved information has now been deleted from Sensotrend's services.": "Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista."
 }
