@@ -29,10 +29,9 @@ function Uploader() {
         <p>{t("Select the correct installation file based on your computer's operating system from below.")}</p>
         {OS !== unknown ? (
           <Fragment>
-            <h3>{t('Our best bet for you:')}</h3>
-            {/* FIXME: Something's wrong with my try on this translation with interpolation */}
+            <h3>{t('Our best bet for you')}</h3>
             <CallToAction action={`/download/${OS}`}>{t('Download uploader', { OS: OS })}</CallToAction>
-            <h3>{t('Other operating systems:')}</h3>
+            <h3>{t('Other operating systems')}</h3>
           </Fragment>
         ) : undefined}
         {others.map((os) => (
