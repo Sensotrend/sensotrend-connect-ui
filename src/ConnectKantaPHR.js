@@ -24,16 +24,17 @@ function ConnectKantaPHR() {
         <h1>{t('Kanta PHR')}</h1>
       </header>
       <main>
-        {/* FIXME: handle this paragraphs translation better: whole sentence + inserted link */}
-        <p>
-          {t('A part of Kanta-services is') + ' '}
-          <a href={t('Link-KantaPHR')} target='_blank' rel='noopener noreferrer'>
-            {t('To Kanta PHR')}
-          </a>
-          {' ' + t('Where you are able to store your wellbeing information')}
-        </p>
+        {/* FIXME: is there a better/cleaner way to do this?
+        Atm the link html-element is in the translations.json and dangerouslySetInnerHTML is needed because React also escapes the html syntax */}
+        <p
+          dangerouslySetInnerHTML={{
+            __html: t('A part of Kanta services is Kanta PHR where you are able to store your wellbeing data.', {
+              interpolation: { escapeValue: false },
+            }),
+          }}
+        />
         <p>{t('It is an excellent place for all data needed in diabetes care')}</p>
-        <p>{t('You can start using Kanta PHR in My Kanta -service')}</p>
+        <p>{t('You can start using Kanta PHR in My Kanta service')}</p>
         <CallToAction action='/omakanta'>{t('Navigate to My Kanta!')}</CallToAction>
       </main>
     </Fragment>

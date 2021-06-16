@@ -1,5 +1,5 @@
 {
-  "A part of Kanta-services is": "Kanta-palveluihin kuuluvaan",
+  "A part of Kanta services is Kanta PHR where you are able to store your wellbeing data.": "Kanta-palveluihin kuuluvaan <a href='https://www.kanta.fi/web/guest/hyvinvointitiedot' target='_blank' rel='noopener noreferrer'>Omatietovarantoon</a> voit tallentaa omia hyvinvointitietojasi.",
   "Blood glucose meters": "Verensokerimittarit",
   "Bye bye!": "Hei hei!",
   "Cloud services": "Pilvipalvelut",
@@ -23,7 +23,6 @@
   "It is an excellent place for all data needed in diabetes care": "Se on erinomainen paikka kaikille diabeteksen hoidossa tarvittaville tiedoille.",
   "Kanta PHR": "Omatietovaranto",
   "Let's continue!": "Jatketaan!",
-  "Link-KantaPHR": "https://www.kanta.fi/web/guest/hyvinvointitiedot",
   "Navigate to My Kanta!": "Siirry Omakantaan!",
   "Once you have installed the application, you are able to transfer your data to Kanta PHR.": "Kun olet saanut sovelluksen asennettua, pääset siirtämään tietojasi Omatietovarantoon.",
   "Once you have installed the Sensotrend Uploader, it is time to use it to transfer data to the Kanta PHR.": "Kun olet saanut Sensotrend Uploader -sovelluksen asennettua, on aika siirtää tietoja Omatietovarantoon sen avulla.",
@@ -49,9 +48,8 @@
   "Upload data!": "Lataa tietoja!",
   "We are ready!": "Valmista tuli!",
   "Welcome!": "Tervetuloa!",
-  "Where you are able to store your wellbeing information": "voit tallentaa omia hyvinvointitietojasi.",
   "You can now start transferring data to your account.": "Voit nyt alkaa siirtämään tietoja tilillesi.",
-  "You can start using Kanta PHR in My Kanta -service": "Saat Omatietovarannon käyttöösi Omakanta-palvelussa.",
+  "You can start using Kanta PHR in My Kanta service": "Saat Omatietovarannon käyttöösi Omakanta-palvelussa.",
   "Your account has now been registered.": "Käyttäjätunnuksesi on nyt rekisteröity.",
   "Your account and your saved information has now been deleted from Sensotrend's services.": "Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista."
 }
