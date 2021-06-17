@@ -1,5 +1,6 @@
 import React, { Fragment, useContext, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import UserSettingsContext from './UserSettingsContext';
@@ -69,6 +70,8 @@ const allUploaderDevices                = 'abcdefghijklmnopqrst1234567ABCDEFGHIJ
 const currentlySupportedUploaderDevices = 'abcdefghijlmnopqrst12356DEFGHIJKLMNOPQRS';
 
 function Uploaders() {
+  const { t } = useTranslation('translations');
+
   const { userSettings } = useContext(UserSettingsContext);
   const { preselectedDevices = '', selectedDevices } = userSettings;
   const devices = selectedDevices !== undefined
@@ -92,19 +95,21 @@ function Uploaders() {
   return (
     <Fragment>
       <header>
-        <h1>Lataus&shy;sovellukset</h1>
+        {/*FIXME: implement "Lataus&shy;sovellukset" for finnish translation */}
+        <h1>{t("Uploaders")}</h1>
       </header>
       <main id="uploaders">
         {devices.length
           ? (
-            <h2>Valitsemillesi laitteille sopivat seuraavat sovellukset:</h2>
+            <h2>{t("The following applications are suitable for the devices you have selected")}:</h2>
           )
           : (
             <Fragment>
-              <h2>Tietojen siirtämiseksi omatieto&shy;varantoon on monta vaihtoehtoa</h2>
+              {/* FIXME: implement "omatieto&shy;varantoon" for finnish translation */}
+              <h2>{t("There are many options for transferring data to Kanta PHR")}</h2>
               <p>
-                Voit selvittää itsellesi parhaiten soveltuvat tavat <Link
-                to="/devices">valitsemalla käyttämäsi laitteet</Link>.
+                {t("You can find out the ways that work best for you")} <Link
+                to="/devices">{t("by choosing the devices you use")}</Link>.
               </p>
             </Fragment>
           )
@@ -116,14 +121,15 @@ function Uploaders() {
                ? (supportedUploaderDevices.length < 6
                   ? (
                     <p>
-                      <strong>{formatFriendlyFrom(supportedUploaderDevices)}</strong> tietojen
-                      lataaminen onnistuu tietokoneelle asennettavalla Sensotrend Uploader
-                      -sovelluksella.
+                      <strong>{formatFriendlyFrom(supportedUploaderDevices)}</strong>
+                      {t(
+                        "data can be uploaded by using the Sensotrend Uploader application installed on your computer."
+                      )}
                     </p>
                   )
                   : (
                     <Fragment>
-                      <h4>Sensotrend Uploader tukee tiedonsiirtoa näistä laitteista:</h4>
+                      <h4>{t("Sensotrend Uploader supports data transfer from these devices")}:</h4>
                       <ul>
                         {supportedUploaderDevices.map(device => (
                           <li key={device.name}><strong>{getShortName(device)}</strong></li>
@@ -139,10 +145,10 @@ function Uploaders() {
                   <Fragment>
                     <p className="future info">
                       <strong>
-                        CareSens N POP -mittarille on tulossa tuki Sensotrend Uploader
-                        -sovellukseen.
+                        {t("Support for the CareSens N POP blood glucose meter is coming to the Sensotrend Uploader application.")}
                       </strong>
                     </p>
+                    {/* TODO: this paragraphs translation */}
                     <p className="future info">
                       Jos haluat tietää heti, kun tietojen lataaminen on mahdollista, <a
                       href={`mailto:info@sensotrend.com?subject=${
@@ -153,11 +159,12 @@ function Uploaders() {
                         )
                       }`}>kerro meille</a>, niin pidämme sinut ajan tasalla!
                     </p>
+                    {/* FIXME: different link for english translation? */}
                     <p className="future info">
-                      Ladataksesi tiedot CareSens N POP -mittarista tarvitset yhteensopivan <a
+                      {t("To transfer data from CareSens N POP blood glucose meter you need a compatible")} <a
                       href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
-                      target="_blank" rel="noopener noreferrer">tiedonsiirtokaapelin</a>, kysy
-                      sitä hoitopaikastasi.
+                        target="_blank" rel="noopener noreferrer">{t("data transfer cable")}</a>,
+                      {t("ask for one from your place of care.")}
                     </p>
                     <p className="future info">
                       Vaihtoehtoisesti, mikäli mahdollista, voit myös käyttää
@@ -218,7 +225,7 @@ function Uploaders() {
               }
 
               <CallToAction action="/uploader">
-                Lataa Sensotrend Uploader!
+                {t("Download Sensotrend Uploader!")}
               </CallToAction>
             </section>
           )
@@ -229,8 +236,7 @@ function Uploaders() {
             <Fragment>
               <section>
                 <p>
-                  Nightscout-sovelluksista tiedot voi siirtää Omatietovarantoon Nightscout Connect
-                  -palvelun avulla.
+                  {t("From Nightscout applications, data can be transferred to Kanta PHR using Nightscout Connect.")}
                 </p>
                 <CallToAction action="/nightscout-connect">
                   Ota käyttöön Nightscout Connect!
