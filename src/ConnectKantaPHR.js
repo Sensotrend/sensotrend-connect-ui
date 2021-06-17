@@ -1,9 +1,9 @@
 import React, { Fragment, useContext } from 'react';
 import { Redirect } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import UserSettingsContext from './UserSettingsContext';
-import { useTranslation } from 'react-i18next';
 
 function ConnectKantaPHR() {
   const { t } = useTranslation('translations');
@@ -21,6 +21,7 @@ function ConnectKantaPHR() {
   return (
     <Fragment>
       <header>
+        {/* FIXME: find out a way to have "Omatieto&shy;varanto" in the finnish translation */}
         <h1>{t('Kanta PHR')}</h1>
       </header>
       <main>
