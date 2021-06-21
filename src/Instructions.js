@@ -67,12 +67,13 @@ export function ConnectOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "Linkki ei aukea." :
-              <span className="answers"><img src={emojiSmilingFace} alt="" /> Yritä kopioida tai kirjoittaa osoite internet-selaimen osoitekenttään."</span>,
-            "Minulla on ohje paperilla, enkä tiedä miten pääsen osoitteeseen." :
-            <span className="answers"><img src={emojiSmilingFace} alt="" /> Kyseessä on internet-osoite. Käynnistä tietokoneesi, avaa internet-selain ja kirjoita osoite selaimen osoitekenttään.</span>,
-            "Saan virheilmoituksen 404, vaikka internet-yhteyteni toimii muuten normaalisti. " :
-              <span className="answers"><img src={emojiThinkingFace} alt="" /> Outoa, näin ei pitäisi tapahtua. Olisikohan palvelussamme nyt jotain vialla. Olisitko ystävällinen, ja ottaisit yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, niin yritämme selvittää ongelmaa.</span>
+            [t('The link does not open.')] :
+              <span className="answers"><img src={emojiSmilingFace} alt="" /> {t('Try copying or typing the address into the address field of your Internet browser.')}</span>,
+            [t('I have a paper copy of the instructions and I don’t know how to get to the address.')] :
+              <span className="answers"><img src={emojiSmilingFace} alt="" /> {t('This is an internet address. Turn on your computer, open an Internet browser, and type the address in the address field of the browser.')}</span>,
+            [t('I get an error 404 even though my internet connection is otherwise working normally.')] :
+            // How to handle email sending to the correct address ("mailto:support@sensotrend.com" vs. "mailto:tuki@sensotrend.com")?
+              <span className="answers"><img src={emojiThinkingFace} alt="" /> {t('Strange, this should not happen. I wish something was wrong with us now. Would you be kind and contact our product support by email')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(', so we try to figure out the problem.')}</span>
           }
         }
         restContent = {
@@ -104,11 +105,11 @@ export function Signin(props) {
         }
         questionsAndAnswers = {
           {
-            "Minulla on Sensotrend-käyttäjätunnus, mutta olen unohtanut salasanani." :
+            [t('I have a Sensotrend account, but I forgot my password.')] :
               <Fragment>
-                <span className="answers"><img src={emojiSmilingFace} alt="" /> Ei hätää. Kirjautumis-sivulta löytyy linkki (1) uuden salasanan asettamista varten.</span>
+                <span className="answers"><img src={emojiSmilingFace} alt="" /> {t('No worries. There is a link (1) on the login page to set a new password.')}</span>
                 <figure>
-                  <img src={setPwdImage} alt="Kirjautuminen Sensotrend Connect palveluun" />
+                  <img src={setPwdImage} alt={t('Logging in to Sensotrend Connect')} />
                 </figure>
               </Fragment>
           }
@@ -137,11 +138,11 @@ export function Register(props) {
         }
         questionsAndAnswers = {
           {
-            "En saa sähköpostiviestiä, missä vahvistuskoodi pitäisi olla." :
+            [t('I don\'t receive an email where the confirmation code should be.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Oletko katsonut roskaposteja? Joskus palvelumme lähettämät viestit valitettavasti ohjautuvat sinne. 
+                <img src={emojiSmilingFace} alt="" /> {t('Have you looked at spam messages? Unfortunately, sometimes the messages sent by our service are redirected there.')} 
                 <br/><br/>
-                Sähköpostien välittämisessä voi myös olla pieni viive. Kannattaa siis odotella hetki, jos viestiä ei heti tule.
+                {t('There may also be a slight delay in forwarding emails. So it’s worth waiting a moment if the message doesn’t come right away.')}
               </span>
           }
         }
@@ -179,9 +180,9 @@ export function SigninOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "Miksi minun pitää kirjautua erikseen Omatietovarantoon ja Sensotrend-palveluihin? Miksi yksi kirjautuminen ei riitä?" :
+            [t('Why do I have to log in to Kanta PHR and Sensotrend services separately? Why is one login not enough?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Omatietovaranto on Kanta-palveluihin kuuluva palvelu, jota ylläpitää Kela. Tämän vuoksi erillinen kirjautuminen Omatietovarantoon on tarpeen. Tunnistautuminen tarvitsee kuitenkin tehdä ainoastaan Sensotrend-palveluiden käyttöönoton yhteydessä. Palveluitamme käyttäessäsi sinun ei enää tarvitse huolehtia Omatietovarantoon kirjautumisesta.
+                <img src={emojiSmilingFace} alt="" /> {t('Kanta PHR is a service belonging to the Kanta services and maintained by Kela. Therefore, a separate login to Kanta PHR is required. However, authentication only needs to be done when implementing Sensotrend services. When using our services, you no longer have to worry about logging in to Kanta PHR.')}
               </span>
           }
         }
@@ -218,12 +219,12 @@ export function ApprovalOmatietovaranto(props) {
         }
         questionsAndAnswers = {
           {
-            "Mihin tietoni päätyvät, jos annan Sensotrend Connectille luvan käsitellä tietojani?" :
+            [t('Where will my data end up if I give Sensotrend Connect permission to process my data?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Palvelumme ei luovuta tietojasi eteenpäin ilman lupaasi. Emme myöskään tallenna itse tietojasi tai käytä niitä profilointiin.
+                <img src={emojiSmilingFace} alt="" /> {t('Our service will not pass on your information without your permission. We also do not store your own information or use it for profiling.')}
                 <br/>
                 <br/>
-                Sensotrend Connect -palvelu tallentaa tietojasi Omatietovarantoon, josta muut palvelut voivat hyödyntää niitä. Tämäkin tapahtuu kuitenkin vain sinun luvallasi. Jokainen palvelu pyytää erikseen lupaa tietojesi käsittelyyn.
+                {t('The Sensotrend Connect service stores your data in Kanta PHR, from which other services can use it. However, even this will only happen with your permission. Each service separately requests permission to process your data.')}
               </span>
           }
         }
