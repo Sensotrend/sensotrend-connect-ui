@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -23,40 +24,44 @@ import findAppImage from './images/uploader-search-win.png';
 import './instructions.css';
 
 export function Header() {
+  const { t } = useTranslation('translations');
+
   return(
     <header>
-      <h1>Käyttöönotto-ohjeet</h1>
-      <h3>Tietojen siirtäminen Omatietovarantoon</h3>
+      <h1>{t('Deployment instructions')}</h1>
+      <h3>{t('Transfer of data to the PHR')}</h3>
     </header>
   )
 }
 
 export function UploaderDeviceOptions(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="DeviceOptions">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Sinut ohjataan nyt automaattisesti Sensotrend Uploader -sovelluksen asennukseen.</h4>
-            <p>Valitse käyttämäsi laitteet (1) ja paina sen jälkeen "OK" -painiketta (2). Laitteita voit etsiä "Etsi" -toiminnolla (3).</p>
+            <h4>{t('You will now be automatically directed to the installation of the Sensotrend Uploader.')}</h4>
+            <p>{t('Select the devices you are using (1) and then press the “OK” button (2). You can search for devices with the “Search” function (3).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Miksi luettelo on noin hirveän pitkä?" :
+            [t('Why the list is so long?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> "Kyllä, luettelo on pitkä. Palvelumme tukevat lukuisia diabeetikoiden käyttämiä laitteita, joiden tietoja pystytään välittämään Omatietovarantoon useiden eri sovellusten avulla. Luettelo on pitkä, jotta juuri sinun käyttämäsi laite löytyisi luettelosta."
+                <img src={emojiSmilingFace} alt="" /> {t('Yes, the list is long. Our services support numerous devices used by diabetics, whose data can be transferred to the Personal Data Repository through a number of different applications. The list is long so that the device you are using can be found in the list.')}
               </span>,
-            "En löydä käyttämääni laitetta luettelosta" :
+            [t('I can\'t find the device I\'m using in the list.')] :
               <span className="answers">
-                <img src={emojiThinkingFace} alt="" /> Oletko jo yrittänyt "Etsi" -toimintoa (3)? Jos sinulla on laite, jota ei löydy listalta, ota yhteyttä tuotetukeemme sähköpostilla<a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>. Olemme kiinnostuneita kuulemaan, miltä laitteilta tuki vielä puuttuu.
+                <img src={emojiThinkingFace} alt="" /> {t('Have you already tried the “Search” function (3)? If you have a device that is not listed, please contact our product support via email')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t('. We are interested to hear which devices still lack support.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={selectDevicesImage} style={{maxWidth:"50%"}} alt="Sovelluksen asennus" />
+            <img src={selectDevicesImage} style={{maxWidth:"50%"}} alt={t('Application installation')} />
           </figure>
         }
       />
@@ -65,6 +70,8 @@ export function UploaderDeviceOptions(props) {
 }
 
 export function UploaderDownload(props) {
+  const { t } = useTranslation('translations');
+
   /*
     // Check OS and choose css styles accordingly
   const windowsLinkStyle = (navigator.appVersion.indexOf("Win")!=-1) ? "download-link-highlight" : "download-link";
@@ -82,21 +89,21 @@ export function UploaderDownload(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Seuraavan näytön yksityiskohdat riippuvat tekemistäsi laitevalinnoista.</h4>
-            <p>Paina näytöllä näkyvää "Lataa Sensotrend Uploader!" -painiketta (1). Tämän jälkeen näyttöön avautuu "Sensotrend Uploader" -ikkuna, jossa on vihreällä latauspainike sinulle todennäköisimmin soveltuvaan sovellusversioon. Paina nyt latauspainiketta (2).</p>
+            <h4>{t('The details of the next screen depend on the device selections you make.')}</h4>
+            <p>{t('Press the “Download Sensotrend Uploader!” button (1). The “Sensotrend Uploader” window will then open, with a green upload button for the application version that is most likely to work for you. Now press the charge button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Mitä muut vaihtoehdot ovat? Mikä on Nightscout?" :
+            [t('What are the other options? What is Nightscout?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Nightscout on avoimen lähdekoodin kehittäjäyhteisö, joka tekee tuotteita diabeetikoiden elämän helpottamiseksi. Jos jo käytät Nightscout-sovelluksia, voit siirtää myös näiden sovellusten keräämiä tietoja Omatietovarantoon sovelluksillamme.
+                <img src={emojiSmilingFace} alt="" /> {t('Nightscout is an open source development community that makes products to make life easier for diabetics. If you already use Nightscout applications, you can also transfer the information collected by these applications to the PHR with our applications.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={selectAppsImage} style={{maxWidth:"100%"}} alt="Sovelluksen asennus" />
+            <img src={selectAppsImage} style={{maxWidth:"100%"}} alt={t('Application installation')} />
           </figure>
         }
       />
@@ -105,26 +112,28 @@ export function UploaderDownload(props) {
 }
 
 export function UploaderInstallPhase(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploasderInstallPhase">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Seuraavaksi sinua pyydetään asentamaan Sensotrend Uploader -sovellus.</h4>
+            <h4>{t('Next, you will be prompted to install the Sensotrend Uploader.')}</h4>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Miksi tarvitsen Sensotrend Uploaderia? Mihin sitä voi käyttää?" :
+            [t('Why do I need the Sensotrend Uploader? What can it be used for?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Sensotrend Uploader on tietokonesovellus, jonka avulla pystyt siirtämään tietojasi käyttämistäsi laitteista Omatietovarantoon..
+                <img src={emojiSmilingFace} alt="" /> {t('Sensotrend Uploader is a computer application that allows you to transfer your data from the devices you use to the PHR.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={installImage} alt="Asenna sovellus" />
+            <img src={installImage} alt={t('Application installation')} />
           </figure>
         }
       />
@@ -133,28 +142,30 @@ export function UploaderInstallPhase(props) {
 }
 
 export function UploaderUnzip(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploaderUnzip">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-          <h4>Asennusohjelma latautuu tietokoneellesi.</h4> Asennus riippuu hieman käyttöjärjestelmästäsi. Tässä ohjeessa edetään Windows-käyttöjärjestelmän mukaan.
-          <p>Käynnistä Sensotrend Uploaderin asennus näiden ohjeiden mukaisesti.</p>
-          <p>Kun lataus on valmis, löytyy ladattu tiedosto yleensä selaimesi vasemmasta alakulmasta. Suorita se "Avaa" -toiminnolla (1).</p>
+          <h4>{t('The installer will download to your computer.')}</h4> {t('The installation depends a bit on your operating system. This guide follows the Windows operating system.')}
+          <p>{t('Follow these instructions to start the Sensotrend Uploader installation.')}</p>
+          <p>{t('When the download is complete, the downloaded file is usually found in the lower left corner of your browser. Perform it with the “Open” function (1).')}</p>
         </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Tarvitsenko Windows-tietokoneen?" :
+            [t('Do I need a Windows computer?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Sensotrend Uploader toimii myös Mac- ja Linux-tietokoneilla. Näillä käyttöjärjestelmillä asennustiedoston purkaminen poikkeaa hieman tässä esitetyistä Windows-käyttöjärjestelmän kuvista, mutta toimii kuitenkin saman periaatteen mukaisesti.
+                <img src={emojiSmilingFace} alt="" /> {t('Sensotrend Uploader also works on Mac and Linux computers. On these operating systems, extracting the installation file differs slightly from the Windows operating system illustrations shown here, but works according to the same principle.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={downloadImage} style={{maxWidth:"50%"}} alt="Sovelluksen lataus" />
+            <img src={downloadImage} style={{maxWidth:"50%"}} alt={t('Download the application')} />
           </figure>
         }
       />
@@ -163,31 +174,33 @@ export function UploaderUnzip(props) {
 }
 
 export function UploaderInstall(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploaderInstall">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Asenna Sensotrend Uploader asennusohjelman ohjeiden mukaisesti.</h4>
-            <p>Sovellus käyttää Tidepoolin ajureita, jotka asennetaan asennuksen yhteydessä. Tämän vuoksi asennuksen aikana näkyvät alla olevat ilmoitukset.</p>
+            <h4>{t('Follow the instructions in the installer to install the Sensotrend Uploader.')}</h4>
+            <p>{t('The application uses Tidepool drivers, which are installed during installation. Therefore, the messages below will be displayed during installation.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Asennusohjelma pyytää lupaa tehdä muutoksia tietokoneeseeni." :
+            [t('The installer asks permission to make changes to my computer.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Tämä on aivan normaalia, jos et ole kirjautuneena järjestelmänvalvojan tunnuksilla. Voit antaa luvan huoleti.
+                <img src={emojiSmilingFace} alt="" /> {t('This is perfectly normal if you are not logged in with administrator credentials. You can give permission without worry.')}
               </span>,
-            "Minulla ei ole lupaa asentaa sovelluksia tietokoneelleni." :
+            [t('I do not have permission to install applications on my computer.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Pyydä mikrotukea tai muuta henkilöä, jolla on järjestelmänvalvojan oikeudet tietokoneellesi, asenatamaan ohjelman.
+                <img src={emojiSmilingFace} alt="" /> {t('Ask the computer support or another person with administrator privileges on your computer to install the program.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={tidepoolImage} style={{maxWidth:"100%"}} alt="Asenna sovellus" />
+            <img src={tidepoolImage} style={{maxWidth:"100%"}} alt={t('Install the application')} />
           </figure>
         }
       />
@@ -196,26 +209,28 @@ export function UploaderInstall(props) {
 }
 
 export function UploaderCheckbox(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploadeCheckbox">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Ikkunan loppu, jossa sinua pyydettiin asentamaan Sensotrend Uploader -sovellus, näyttää tältä.</h4> Laita rasti "Olen asentanut Sensotrend Uploader -sovelluksen" -ruutuun (1) ja jatka käyttöönottoa "Siirrä tietoja! -painikkeella (2).
+            <h4>{t('The end of the window where you were asked to install the Sensotrend Uploader looks like this.')}</h4> {t('Check the “I have installed the Sensotrend Uploader” box (1) and continue with the “Upload data!” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "En löydä tätä valintaa." :
+            [t('I can\'t find this selection.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Kohdassa 9 sinua pyydettiin asentamaan Sensotrend Uploader. Tämä näkymä on sen ikkunan alaosasta. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 9 jälkeen.
+                <img src={emojiSmilingFace} alt="" /> {t('In step 9 you were asked to install the Sensotrend Uploader. This view is from the bottom of its window. The window should be open in your internet browser if you have not closed it after step 9.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderInstalledImage} alt="Sovellus asennettu" />
+            <img src={uploaderInstalledImage} alt={t('Application installed')} />
           </figure>
         }
       />
@@ -224,26 +239,28 @@ export function UploaderCheckbox(props) {
 }
 
 export function TransferDataView(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="TransferDataView">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Seuraavaksi näet tällaisen ikkunan.</h4>
+            <h4>{t('Next you will see a window like this.')}</h4>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Mitä tietoja minun pitäisi ladata?" :
+            [t('What data should I upload')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Tällä tarkoitetaan käyttämiesi laitteiden (insuliinipumppu, verensokerimittari, jne.) keräämiä tietoja, joita voit ladata juuri asentamallasi Sensotrend Uploaderilla Omatietovarantoon.
+                <img src={emojiSmilingFace} alt="" /> {t('This refers to data collected by the devices you use (insulin pump, glucometer, etc.) that you can upload to the PHR with the Sensotrend Uploader you just installed.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploadDataImage} alt="Asenna sovellus" />
+            <img src={uploadDataImage} alt={t('Install the application')} />
           </figure>
         }
       />
@@ -252,31 +269,33 @@ export function TransferDataView(props) {
 }
 
 export function UploaderStartUp(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploaderStartUp">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Käynnistä nyt hetki sitten asentamasi Sensotrend Uploader.</h4> Sovellus löytyy suorittamastasi asennuksesta riippuen esimerkiksi Työpöydältä (1) tai sovellusluettelosta (2). 
+            <h4>{t('Now launch the Sensotrend Uploader you just installed.')}</h4> {t('Depending on the installation you have performed, the application can be found, for example, on the Desktop (1) or in the application list (2).')} 
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "En löydä Sensotrend Uploader -sovellusta." :
+            [t('I can\'t find the Sensotrend Uploader.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="" /> Voit yrittää etsiä sovellusta esimerkiksi ruudun vasemmassa alakulmassa olevalla Etsi-toiminnolla (Windows).
+                  <img src={emojiSmilingFace} alt="" /> {t('For example, you can try searching for an application using the Search function (Windows) in the lower-left corner of the screen.')}
                 </span>
                 <figure>
-                  <img src={findAppImage} alt="Etsi sovellusta." />
+                  <img src={findAppImage} alt={t('Find the app.')} />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={connectLocationImage} style={{maxWidth:"40%"}} alt="Sensotrend Uploader -ohjelma" />
+            <img src={connectLocationImage} style={{maxWidth:"40%"}} alt={t('Sensotrend Uploader -application')} />
           </figure>
         }
       />
@@ -285,35 +304,37 @@ export function UploaderStartUp(props) {
 }
 
 export function UploaderLogin(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploaderLogin">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Sovellus kysyy sinulta sähköpostiosoitetta ja salasanaa (1).</h4> Syötä tähän <b>sama sähköpostiosoite ja salasana, jotka annoit aiemmin</b> ja paina sen jälkeen “Kirjaudu”-painiketta (2).
+            <h4>{t('The application will ask you for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Sign In” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "En muista salasanaani Sensotrend-palveluihin." :
+            [t('I don\'t remember my password for Sensotrend services.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="" /> Ei hätää. Sovelluksen kirjautumisikkunassa on linkki (1), jonka avulla voit asettaa uuden salasanan.
+                  <img src={emojiSmilingFace} alt="" /> {t('No worries. There is a link (1) in the application login window that allows you to set a new password.')}
                 </span>
                 <figure>
-                  <img src={uploaderForgottenPassImage} alt="Sensotrend Uploader unohtunut salasana." />
+                  <img src={uploaderForgottenPassImage} alt={t('Sensotrend Uploader, forgotten password.')} />
                 </figure>
               </Fragment>,
-              "En pysty kirjautumaan, vaikka annan sähköpostiosoitteeni ja salasanani." :
+              [t('I can\'t log in even though I enter my email address and password.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Käyttäjätunnuksenasi toimii se sähköpostiosoite, jolla olet rekisteröitynyt Sensotrend-palveluiden käyttäjäksi. Salasana on itse valitsemasi salasana, jonka olet antanut palveluiden käyttäjäksi rekisteröityäksesi. Yritä antaa tämä käyttäjätunnus ja salasanan. Jos et muista salasanaasi, voit palauttaa sen edellisen kohdan ohjeiden mukaisesti.
+                <img src={emojiSmilingFace} alt="" /> {t('Your username is the e-mail address with which you have registered as a user of Sensotrend services. The password is a password of your choice that you have entered to register as a user of the Services. Try entering this username and password. If you do not remember your password, you can reset it as described in the previous section.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderImage} alt="Sensotrend Uploader -ohjelma" />
+            <img src={uploaderImage} alt={t('Sensotrend Uploader -application')} />
           </figure>
         }
       />
@@ -322,35 +343,37 @@ export function UploaderLogin(props) {
 }
 
 export function UploaderChooseDevices(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="UploaderChooseDevices">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Ensimmäisellä käyttökerralla sovellus pyytää sinua valitsemaan käyttämäsi laitteet.</h4> Valitse luettelosta (1) käytössäsi olevat laitteet ja paina sen jälkeen “Valmis”-painiketta (2).
+            <h4>{t('The first time you use it, you will be asked to select the devices you are using.')}</h4> {t('Select the devices you are using from the list (1) and then press the “Done” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Käyttämääni laitetta ei löydy luettelosta." :
+            [t('The device I am using cannot be found in the list.')] :
             <Fragment>
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Kaikki tuetut laitteet eivät mahdu näytölle kerralla. Saat näkyviin lisää laitteita vierittämällä ikkunan oikeassa laidassa olevaa palkkia (1).
+                <img src={emojiSmilingFace} alt="" /> {t('Not all supported devices can fit on the screen at once. To see more devices, scroll to the bar on the right side of the window (1).')}
               </span>
               <figure>
-                <img src={uploaderDevicesScrollImage} alt="Valitse käyttämäsi laitteet vaihtoehdoista" />
+                <img src={uploaderDevicesScrollImage} alt={t('Select the devices you are using from the options')} />
               </figure>
             </Fragment>,
-              "Minulla on käytössäni sekä insuliinipumppu että glukoosisensori. Kuinka toimin?" :
+              [t('I have both an insulin pump and a glucose sensor. How do I work?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Voit valita luettelosta niin monta laitetta kuin haluat. Tällöin ne tulevan näkyviin Sensotrend Uploaderiin allekkain niin, että jokaisella laitteella on oma “Lähetä”-painike. 
+                <img src={emojiSmilingFace} alt="" /> {t('You can select as many devices as you want from the list. In this case, they will appear in the Sensotrend Uploader one below the other so that each device has its own “Upload” button.')} 
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderDevicesImage} alt="Valitse käyttämäsi laitteet vaihtoehdoista" />
+            <img src={uploaderDevicesImage} alt={t('Select the devices you are using from the options')} />
           </figure>
         }
       />
@@ -359,30 +382,34 @@ export function UploaderChooseDevices(props) {
 }
 
 export function SmileyBeginTransfer() {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="SmileyBeginTransfer">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
-        Olet nyt valmis purkamaan laitteidesi tallentamat tiedot Omatietovarantoon!
+        {t('You are now ready to extract the data stored on your devices to the Personal Data Store!')}
       </p>
     </section>
   )
 }
 
 export function DeviceTransferGuidesLinks(props) {
+  const { t } = useTranslation('translations');
+
   const { isPrinting } = props;
   return(
     <section id="DeviceTransferGuidesLinks">
       <InstructionBlock
           {...props} 
           instructionText = {
-              <h4>Laitekohtaiset ohjeet laitteen tietojen purkamiseen Omatietovarantoon</h4>
+              <h4>{t('Device-specific instructions for extracting device data to the Personal Data Store')}</h4>
           }
           questionsAndAnswers = {
             {
-              "Käyttämälleni laitteelle ei löydy ohjetta" :
+              [t('No instructions can be found for the device I am using.')] :
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="" /> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
+                  <img src={emojiSmilingFace} alt="" /> {t('Although there are many supported devices, it is not yet possible to extract data to My Data from all devices. Please contact our product support by email')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(', if you have a device that is missing from this list. We are very interested to hear which devices we still lack support for!')}
                 </span>
             }
           }
@@ -392,7 +419,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-abbottLibre">Abbott FreeStyle Libre {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-abbottLibre" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite tai Freedom Lite {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-abbottLite" : null}</Link>
+                <Link to="/instructions/uploader-abbottLite">Abbott FreeStyle Lite {t('or')} Freedom Lite {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-abbottLite" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-abbottNeo">Abbott FreeStyle Precision/Optium Neo {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-abbottNeo" : null}</Link>
@@ -407,13 +434,13 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContourNextMeter" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
+                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour {t('or')} Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-caresens">CareSens N Premier tai Dual {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresens" : null}</Link>
+                <Link to="/instructions/uploader-caresens">CareSens N Premier {t('or')} Dual {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresens" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-caresensBt">CareSens N Premier tai Dual (Bletoothia käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresensBt" : null}</Link>
+                <Link to="/instructions/uploader-caresensBt">CareSens N Premier {t('or')} Dual ({t('Using Bluetooth')}) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresensBt" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-dexcom">Dexcom {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-dexcom" : null}</Link>
@@ -425,13 +452,13 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-insuletOmnipodDASH">Insulet OmniPod DASH {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-insuletOmnipodDASH" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo tai 530G (Contour Next Link -mittaria käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-medtronic" : null}</Link>
+                <Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo {t('or')} 530G ({t('Using Contour Next Link')}) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-medtronic" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G (Contour Next Link 2.4 -mittaria käyttäen) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-medtronic6xG" : null}</Link>
+                <Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G ({t('Using Contour Next Link 2.4')}) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-medtronic6xG" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex ja Verio Reflect {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchVerio" : null}</Link>
+                <Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex {t('or')} Verio Reflect {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchVerio" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchVerioIQ" : null}</Link>
@@ -443,13 +470,13 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchUltra2" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide tai Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-roche" : null}</Link>
+                <Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide {t('or')} Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-roche" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-tandem">Tandem {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-tandem" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-trivia">Trividia Health True Metrix ja True Metrix Air {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-trivia" : null}</Link>
+                <Link to="/instructions/uploader-trivia">Trividia Health True Metrix {t('or')} True Metrix Air {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-trivia" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-triviaGo">Trividia Health True Metrix Go {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-triviaGo" : null}</Link>
@@ -462,27 +489,29 @@ export function DeviceTransferGuidesLinks(props) {
 }
 
 export function TransferDoneCheckbox(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="TransferDoneCheckbox">
       <InstructionBlock
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>Nyt olet siirtänyt laitteidesi tiedot Omatietovarantoon.</h4>
-            <p>Laita seuraavaksi rasti "Olen siirtänyt tietoja Omatietovarantoon" -ruutuun (1) ja jatka "Eteenpäin!" -painikkeella (2).</p>
+            <h4>{t('You have now transferred the data from your devices to the PHR.')}</h4>
+            <p>{t('Next, check the “I have transferred data to PHR” box (1) and continue with “Forward!” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
             "En löydä tätä valintaa." :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.
+                <img src={emojiSmilingFace} alt="" /> {t('In step 13 you were asked to install to download your data. The window should be open in your internet browser if you have not closed it after step 13.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploadData2Image} alt="Asenna sovellus" />
+            <img src={uploadData2Image} alt={t('Install the application')} />
           </figure>
         }
       />
@@ -491,11 +520,13 @@ export function TransferDoneCheckbox(props) {
 }
 
 export function SmileyReadyToViewData() {
+  const { t } = useTranslation('translations');
+
   return(
     <section id="SmileyReadyToViewData">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
-        Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä. 
+        {t('Your data is now in the PHR and you can start viewing it.')} 
       </p>
     </section>
   )
@@ -523,6 +554,7 @@ export function Content(props) {
 }
 
 function InstructionsUploader() {
+  const { t } = useTranslation('translations');
 
   return (
     <Fragment>
@@ -530,7 +562,7 @@ function InstructionsUploader() {
       <main id="instructions" style={{"--startCounterPrevValue": 5}}>
         <Content />
         <CallToAction action="/instructions/sensotrend-connect">&larr; Edellinen</CallToAction>
-        <CallToAction action="/instructions/sensotrend-dashboard-intro" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        <CallToAction action="/instructions/sensotrend-dashboard-intro" style={{float:'right'}}>{t('Next step')} &rarr;</CallToAction>
       </main>
     </Fragment>
   );
