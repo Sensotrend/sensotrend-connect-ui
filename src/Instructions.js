@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -19,34 +20,39 @@ import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
 
 export function Header() {
+  const { t } = useTranslation('translations');
+
   return (
     <header>
-      <h1>Käyttöönotto-ohjeet</h1>
-      <h3>Palvelun liittäminen Omatietovarantoon</h3>
+      <h1>{t('Deployment instructions')}</h1>
+      <h3>{t('Connecting the service to Kanta PHR')}</h3>
     </header>
   )
 }
 
 export function Intro({isPrinting}) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <p>
-        Sensotrendin palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon
-        ja visualisoidaan omahoitoasi tukevalla tavalla. Ohjeiden pdf-versio löytyy <a href={
+        {t('With the help of Sensotrend\'s service package, your information is stored in Kanta PHR and visualized in a way that supports your self-care.')} {t('A pdf version of the instructions can be found')} <a href={
           (isPrinting || navigator.userAgent === 'ReactSnap')
           ? `https://www.sensotrend.fi/connect${pdf}`
           : pdf
-        } rel="noopener noreferrer" target="_blank">täältä</a>.
+        } rel="noopener noreferrer" target="_blank">{t('here')}</a>.
       </p>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
-        Nämä ohjeet auttavat sinua palvelukokonaisuuden käyttöönotossa, joka sinun pitää tehdä vain tämän yhden kerran.
+        {t('These instructions will help you set up a service package that you only need to do once.')}
       </p>
     </section>
   )
 }
 
 export function ConnectOmatietovaranto(props) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <InstructionBlock
@@ -54,12 +60,9 @@ export function ConnectOmatietovaranto(props) {
        instructionText = {
           <Fragment>
             <p>
-              <h4>Aloita liittämällä Sensotrendin palvelu Omatietovarantoon.</h4>
+              <h4>{t('Start by connecting the Sensotrend service to Kanta PHR.')}</h4>
             </p>
-            Mene osoitteeseen <a href="https://www.sensotrend.fi/connect" rel="noopener noreferrer" target="_blank">https://www.sensotrend.fi/connect</a> (1).
-            Aloita palvelun käyttöönotto "Aloitetaan!" -painikkeella (2), jonka jälkeen sinulle avataan palvelumme kirjautumissivu.
-            Tässä vaiheessa voit kirjautua sisään sinulla jo olevilla Sensotrend-käyttäjätunnuksilla “Kirjaudu sisään!” painikkeella (3)
-            tai rekisteröityä uutena käyttäjänä “Rekisteröidy!”-painikkeella (4).
+            {t('Go to')} <a href={t('https://www.sensotrend.fi/connect')} rel="noopener noreferrer" target="_blank">{t('https://www.sensotrend.fi/connect')}</a> {t('(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Registration!” button (4).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -75,10 +78,10 @@ export function ConnectOmatietovaranto(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img src={welcomeImage} alt="Tervetuloa-sivu" />
+              <img src={welcomeImage} alt={t('Welcome-page')} />
             </figure>
             <figure>
-              <img src={signupImage} style={{maxWidth:"60%"}} alt="Kirjautuminen Sensotrend Connect palveluun" />
+              <img src={signupImage} style={{maxWidth:"60%"}} alt={t('Logging in to Sensotrend Connect')} />
             </figure>
           </Fragment>
         }
@@ -88,13 +91,15 @@ export function ConnectOmatietovaranto(props) {
 }
 
 export function Signin(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <InstructionBlock
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Jos valitsit kohdassa 1 “Kirjaudu sisään!”</h4>, sinut ohjataan kirjautumissivulle. Voit kirjautua Sensotrend-tunnuksillasi antamalla sähköpostiosoitteesi ja salasanasi (1) ja painamalla tämän jälkeen “OK”-painiketta (2).
+            <h4>{t('If you selected “Log in!” in step 1')}</h4>{t(', you will be redirected to the login page. You can log in with your Sensotrend account by entering your email address and password (1) and then pressing the “OK” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -110,7 +115,7 @@ export function Signin(props) {
         }
         restContent = {
           <figure>
-            <img src={loginImage} style={{maxWidth:"100%"}} alt="Kirjaudu sisään" />
+            <img src={loginImage} style={{maxWidth:"100%"}} alt={t('Log in')} />
           </figure>
         }
       />
@@ -119,13 +124,15 @@ export function Signin(props) {
 }
 
 export function Register(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <InstructionBlock
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Jos valitsit kohdassa 1 “Rekisteröidy!”</h4>, sinut ohjataan rekisteröitymissivulle. Anna sivulle nimesi, sähköpostiosoitteesi ja valitse itsellesi salasana (1). Luo uusi salasana tätä käyttäjätunnusta varten. Älä käytä sellaista salasanaa, jota käytät muihin palveluihin kirjautuessasi. Paina tämän jälkeen “OK”-painiketta (2). Saat sähköpostiisi vahvistusviestin. 
+            <h4>{t('If you selected “Registration!” in step 1')}</h4>{t(', you will be redirected to the registration page. Enter your name, e-mail address and choose a password for yourself (1). Create a new password for this username. Do not use a password that you use to log in to other services. Then press the “OK” button (2). You will receive a confirmation email in your email.')} 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -141,15 +148,15 @@ export function Register(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img src={accountCreationImage} style={{maxWidth:"100%"}} alt="Rekisteröidy Sensotrend Connect palveluun" />
+              <img src={accountCreationImage} style={{maxWidth:"100%"}} alt={t('Sign up for Sensotrend Connect')} />
             </figure>
-            Palvelu pyytää sinulta vahvistuskoodia, jonka sait sähköpostiisi. Voit vahvistaa kirjautumisesi sähköpostiviestissä olevalla linkillä tai vaihtoehtoisesti kirjoittaa koodin “Vahvistuskoodi”-kenttään (1) ja painaa “OK”-painiketta (2). 
+            {t('The service will ask you for the verification code you received in your email. You can confirm your login with the link in the email or alternatively enter the code in the “Verification code” field (1) and press the “OK” button (2).')}
             <figure>
-              <img src={checkEmailImage} alt="Tarkista sähköposti" />
+              <img src={checkEmailImage} alt={t('Check your email')} />
             </figure>
-            Kun käyttäjätunnuksesi on rekisteröity onnistuneesta, näkyy onnistuneesta rekisteröitymisestä kertova viesti. Paina nyt "Kirjaudu sisään!" -painiketta (1), minkä jälkeen voit syöttää sähköpostiosoitteesi ja salasanasi (2) ja painaa "OK"-painiketta (3). 
+            {t('Once your username has been successfully registered, a successful registration message will be displayed. Now press “Log in!” button (1), then you can enter your email address and password (2) and press the “OK” button (3).')}
             <figure>
-              <img src={loginComplete} style={{maxWidth:"100%"}} alt="Valmista tuli" />
+              <img src={loginComplete} style={{maxWidth:"100%"}} alt={t('Everything done')} />
             </figure>
           </Fragment>
         }
@@ -159,13 +166,15 @@ export function Register(props) {
 }
 
 export function SigninOmatietovaranto(props) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <InstructionBlock
        {...props}
         instructionText = {
           <Fragment>
-            <h4>Seuraavaksi sinut ohjataan Omakannan tunnistautumiseen, jotta voit liittää palvelun Omatietovarantoon.</h4> Paina nyt "Siirry Omakantaan!" -paniketta (1).
+            <h4>{t('Next, you will be directed to My Kanta -Identification so that you can connect the service to Kanta PHR.')}</h4> {t('Now press “Navigate to My Kanta!” button (1).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -179,11 +188,11 @@ export function SigninOmatietovaranto(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img src={goToOmakantaImage} alt="Siirry Omakantaan" />
+              <img src={goToOmakantaImage} alt={t('Navigate to My Kanta')} />
             </figure>
-            Valitse tunnistustapa, suorita tunnistautuminen ja paina lopuksi tunnistautumisikkunan “Jatka palveluun” -painiketta (1).
+            {t('Select the authentication method, perform the authentication and finally press the “Continue to service” button (1) in the authentication window.')}
             <figure>
-              <img src={omakantaIdentificationImage} style={{maxWidth:"100%"}} alt="Omakanta tunnistautuminen" />
+              <img src={omakantaIdentificationImage} style={{maxWidth:"100%"}} alt="{t('Kanta identification')}" />
             </figure>
           </Fragment>
         }
@@ -193,6 +202,8 @@ export function SigninOmatietovaranto(props) {
 }
 
 export function ApprovalOmatietovaranto(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <InstructionBlock
@@ -200,9 +211,9 @@ export function ApprovalOmatietovaranto(props) {
         instructionText = {
           <Fragment>
             <p>
-              <h4>Jos tämä on ensimmäinen sovellus, jonka otat käyttöön Omatietovarannossa,</h4> pyytää palvelu sinua hyväksymään Omatietovarannon käyttöehdot. Hyväksy käyttöehdot, minkä jälkeen palvelu siirtyy automaattisesti Sensotrendin palveluiden käyttöoikeuksien hyväksymiseen.
+              <h4>{t('If this is the first application you have deployed in Kanta PHR,')}</h4> {t('the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to Sensotrend\'s services.')}
             </p>
-            Nyt Omatietovaranto pyytää sinua hyväksymään Sensotrend Connect -sovelluksen käyttöoikeudet. Paina “Hyväksyn”-painiketta (1). 
+            {t('the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to SensotrendKanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “I Agree” button (1).')} 
           </Fragment>
         }
         questionsAndAnswers = {
@@ -218,7 +229,7 @@ export function ApprovalOmatietovaranto(props) {
         }
         restContent = {
           <figure>
-            <img src={omakantaApprovalImage} style={{maxWidth:"100%"}} alt="Omakanta Sensotrend Connectin oikeuksien hyväksyminen" />
+            <img src={omakantaApprovalImage} style={{maxWidth:"100%"}} alt={t('Access rights for Sensotrend Connect')} />
           </figure>
         }
       />
@@ -227,13 +238,15 @@ export function ApprovalOmatietovaranto(props) {
 }
 
 export function DoneSmiley() {
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <p className="smiley-helper">
         <span className="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
-        Ensimmäinen vaihe on nyt valmis. 
+        {t('The first phase is now complete.')} 
       </p>
-      <p>Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.</p>
+      <p>{t('Next, you need apps for data transfer and viewing.')}</p>
     </section>
   )
 }
@@ -254,13 +267,14 @@ export function Content(props) {
 }
 
 function Instructions() {
+  const { t } = useTranslation('translations');
 
   return (
     <Fragment>
       <Header />
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <Content />
-        <CallToAction action="/instructions/sensotrend-uploader" style={{float:'right'}}>Seuraava &rarr;</CallToAction>
+        <CallToAction action="/instructions/sensotrend-uploader" style={{float:'right'}}>{t('Next step')} &rarr;</CallToAction>
       </main>
     </Fragment>
   );
