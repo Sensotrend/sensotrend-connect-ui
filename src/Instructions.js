@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header>
       <h1>{t('Deployment instructions')}</h1>
-      <h3>{t('Connecting the service to Kanta PHR')}</h3>
+      <h3>{t('Connecting the service to PHR')}</h3>
     </header>
   )
 }
@@ -36,7 +36,7 @@ export function Intro({isPrinting}) {
   return (
     <section>
       <p>
-        {t('With the help of Sensotrend\'s service package, your information is stored in Kanta PHR and visualized in a way that supports your self-care.')} {t('A pdf version of the instructions can be found')} <a href={
+        {t('With the help of Sensotrend\'s service package, your information is stored in PHR and visualized in a way that supports your self-care.')} {t('A pdf version of the instructions can be found')} <a href={
           (isPrinting || navigator.userAgent === 'ReactSnap')
           ? `https://www.sensotrend.fi/connect${pdf}`
           : pdf
@@ -60,9 +60,9 @@ export function ConnectOmatietovaranto(props) {
        instructionText = {
           <Fragment>
             <p>
-              <h4>{t('Start by connecting the Sensotrend service to Kanta PHR.')}</h4>
+              <h4>{t('Start by connecting the Sensotrend service to PHR.')}</h4>
             </p>
-            {t('Go to')} <a href={t('https://www.sensotrend.fi/connect')} rel="noopener noreferrer" target="_blank">{t('https://www.sensotrend.fi/connect')}</a> {t('(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Registration!” button (4).')}
+            {t('Go to')} <a href={t('Link-ConnectWelcomePage')} rel="noopener noreferrer" target="_blank">{t('Link-ConnectWelcomePage')}</a> {t('(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Registration!” button (4).')}
           </Fragment>
         }
         questionsAndAnswers = {

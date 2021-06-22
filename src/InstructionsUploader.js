@@ -561,7 +561,7 @@ function InstructionsUploader() {
       <Header />
       <main id="instructions" style={{"--startCounterPrevValue": 5}}>
         <Content />
-        <CallToAction action="/instructions/sensotrend-connect">&larr; Edellinen</CallToAction>
+        <CallToAction action="/instructions/sensotrend-connect">&larr; {t('Previous step')}</CallToAction>
         <CallToAction action="/instructions/sensotrend-dashboard-intro" style={{float:'right'}}>{t('Next step')} &rarr;</CallToAction>
       </main>
     </Fragment>
