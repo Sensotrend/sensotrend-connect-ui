@@ -388,7 +388,7 @@ export function SmileyBeginTransfer() {
     <section id="SmileyBeginTransfer">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
-        {t('You are now ready to extract the data stored on your devices to the Personal Data Store!')}
+        {t('You are now ready to extract the data stored on your devices to the PHR!')}
       </p>
     </section>
   )
@@ -403,7 +403,7 @@ export function DeviceTransferGuidesLinks(props) {
       <InstructionBlock
           {...props} 
           instructionText = {
-              <h4>{t('Device-specific instructions for extracting device data to the Personal Data Store')}</h4>
+              <h4>{t('Device-specific instructions for extracting device data to the PHR')}</h4>
           }
           questionsAndAnswers = {
             {

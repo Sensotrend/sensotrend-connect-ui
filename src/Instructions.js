@@ -214,7 +214,7 @@ export function ApprovalOmatietovaranto(props) {
             <p>
               <h4>{t('If this is the first application you have deployed in Kanta PHR,')}</h4> {t('the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to Sensotrend\'s services.')}
             </p>
-            {t('the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to SensotrendKanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “I Agree” button (1).')} 
+            {t('Kanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “I Agree” button (1).')} 
           </Fragment>
         }
         questionsAndAnswers = {
