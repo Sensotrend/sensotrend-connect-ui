@@ -105,8 +105,8 @@ function InstructionsLanding() {
           <h2>{t('Viewing the Data')}</h2>
           <p>
           {t('You can view the data stored in the PHR, for example by ')} <a
-            href="/dashboard">{t('Sensotrend Dashboard -application')}</a>{t('. Look at')} <Link
-            to="/instructions/dashboard">{t('instructions for viewing the data')}</Link>.
+            href="/dashboard">{t('Sensotrend Dashboard -application')}</a>{t('. Look at')} <a 
+              href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instructions for viewing the data')}</a>.
           </p>
         </section>
         <section id="label">

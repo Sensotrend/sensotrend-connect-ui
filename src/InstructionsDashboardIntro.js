@@ -149,7 +149,7 @@ export function LinkToDashboardGuide({isPrinting}) {
   return (
     <section>
         <b>{t('Instructions for viewing and utilizing the data stored in the PHR can be found from')} 
-          { !isPrinting ? <Link to="/instructions/dashboard"> {t('here.')}</Link>
+          { !isPrinting ? <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('here.')}</a>
           :
           <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }

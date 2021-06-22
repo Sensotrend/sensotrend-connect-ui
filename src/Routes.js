@@ -11,7 +11,6 @@ import Footer from './Footer';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
-import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
 import InstructionsPrint from './InstructionsPrint';
@@ -252,7 +251,6 @@ function Routes() {
           <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
           <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
           <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
-          <Route path="/instructions/dashboard" component={InstructionsDashboard} />
           <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
