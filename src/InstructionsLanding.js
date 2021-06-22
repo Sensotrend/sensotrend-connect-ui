@@ -1,24 +1,32 @@
 import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
-import manufacturerImage from './images/manufacturer.svg';
 import ceImage from './images/ce.svg';
+import manufacturerImage from './images/manufacturer.svg';
+import manufacturingDate from './images/manufacturingDate.png';
+import udi from './images/udi.png';
+
 import BuildTime from './BuildTime';
 import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf';
 import './instructions.css';
 import './index.css';
 
 function InstructionsLanding() {
+  const { t } = useTranslation('translations');
 
   return (
     <Fragment>
       <header>
-        <h1>Ohjeet</h1>
-      </header>
+        <h1>{t('Instructions')}</h1>
+      </header>          
       {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
       */}
-      <small>Päivitetty 2021-05-14.</small>
+      <small>{t('Updated')} 2021-06-22.</small>
+      {/* The date is for MDR, annex I, clause 23.4, subclause y).
+          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+      */}
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
@@ -26,18 +34,15 @@ function InstructionsLanding() {
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
-          <h2>Turvallisuustietoja</h2>
+          <h2>{t('Safety Information')}</h2>
           {/* Language reguirements are coming from finnish law 629/2010, 12 §*/}
-          <small><Link to="/instructions/sensotrend-connectSE">Säkerhetsinformation på svenska</Link></small>
-          <h3>Sovelluksen käyttötarkoitus</h3>
+          <small><Link to={t('Link-LocalAdditionalSafetyInfoRequired')}>{t('LinkText-LocalAdditionalSafetyInfoRequired')}</Link></small>
+          <h3>{t('Indications for Use')}</h3>
           <p>
-            Sensotrend Connect on sovellus, joka tukee diabeteksen hoitoa siirtämällä  
-            verensokerimittareiden, glukoosisensoreiden ja insuliinipumppujen sekä vastaavien laitteiden 
-            keräämiä tietoja muista sovelluksista ja pilvipalveluista terveydenhuollon tietojärjestelmiin.
+            {t('Sensotrend Connect is an application that supports the treatment of diabetes by transferring data collected by blood glucose meters, glucose sensors and insulin pumps, and similar devices from other applications and cloud services to healthcare information systems.')}
           </p>
           <p>
-            Sovellus on tarkoitettu kaikille käyttäjäryhmille, joiden tietojen siirron Sensotrend 
-            Connectin tukemat tietolähteet ja terveydenhuollon tietojärjestelmät sallivat ja mahdollistavat.
+            {t('The application is intended for all user groups whose data transfer is permitted and enabled by data sources and healthcare information systems supported by Sensotrend Connect.')}
           </p>
         </section>
         <section id="contraindications">
@@ -46,104 +51,107 @@ function InstructionsLanding() {
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
-          <h3>Rajoituksia</h3>
+          <h3>{t('Contraindications')}</h3>
           <p>
             {/* This clause included the risk control action for R15.
                 Ref. Risk Management File - Medical issues (RISK-T5-MF)
             */}
-            Sovellus ei ole tarkoitettu terveydentilan reaaliaikaiseen seurantaan käytettävien tietojen siirtämiseen.
+            {t('The application is not intended for the transfer of data used for real-time monitoring of health status.')}
           </p>
           <p>
             {/* This clause included the risk control action for R5.
                 Ref. Risk Management File - Medical issues (RISK-T5-MF)
             */}
-            Sovelluksen välittämät mittaustiedot soveltuvat terveydentilasi seurantaan vain kun mittalaitteesi
-            on kalibroitu mittalaitevalmistajan ohjeiden mukaisesti.
+            {t('The measurement data transmitted by the application is only suitable for monitoring your health when your measuring device has been calibrated according to the measuring device manufacturer\'s instructions.')}
           </p>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
-            Sovelluksen käyttö ei korvaa terveydenhuollon ammattilaisen antamaa hoitoa, vaan täydentää sitä. 
-            Jos hoitotasapainossasi tapahtuu merkittäviä muutoksia, ota yhteyttä sinua hoitavaan terveydenhuollon 
-            yksikköön.
+            {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your care balance, contact your healthcare provider.')}
           </p>
           <p>
             {/* This clause included the risk control action for R1, R11, R16, R19 and R22.
                 Ref. Risk Management File - Medical issues (RISK-T5-MF)
             */}
-            Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Connectin siirtämien tietojen perusteella. 
-            Ennen hoitopäätöstä tulee Sensotrend Connectin siirtämiä tietoja verrata alkuperäisen tietolähteen 
-            tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.
+            {t('Do not make significant changes to your treatment based on data transferred by Sensotrend Connect alone. Before making a treatment decision, the data transferred by Sensotrend Connect should be compared with the data from the original data source to ensure that the entire data transfer chain has functioned reliably.')}
           </p>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4 subclause z).*/}
-            Jos sovelluksen käytön yhteydessä ilmenee vakavia vaaratilanteita, niistä tulee ilmoittaa 
-            asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a> ja 
-            valvontaviranomaiselle.
+            {t('If you encounter serious incidents while using the application, you should notify our customer support at')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a> {t('and the competent authority.')}
           </p>
-          <h3>Järjestelmävaatimuksiin liittyviä tietoja</h3>
+          <h3>{t('Information related to System Requirements')}</h3>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4, subclause ab).*/}
-            Sensotrend Connect on palvelu, jolla ei ole erityisiä käyttäjän laitteisiin liittyviä 
-            järjestelmävaatimuksia. Sovelluksen käyttöliittymä on suunniteltu toimimaan käytetyimmillä 
-            Internet-selaimilla. Toimintaa kaikilla markkinoilla olevilla selaimilla ei kuitenkaan pystytä erikseen 
-            varmistamaan. Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, pyydämme sinua ottamaan 
-            yhteyttä asiakastukeemme <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jotta voimme selvittää 
-            ja mahdollisuuksiemme mukaan korjata ongelman.
+            {t('Sensotrend Connect is a service that does not have specific system requirements for user equipment. The application\'s user interface is designed to work with the most widely used Internet browsers. However, not all browsers on the market can be verified individually. If you notice incorrect, unexpected or incomplete activity, please contact our customer support by')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(' so that we can resolve and, to the best of our ability, correct the problem.')}
           </p>
           <p>
-            Älä käytä sovellusta terveytesi ja hoitotasapainosi seurantaan käytettyjen tietojen siirtämiseen, jos se 
-            vaikuttaa toimivan virheellisesti.
+            {t('Do not use the application to transfer data used to monitor your health and balance of care if it appears to be malfunctioning.')}
           </p>
         </section>
         <section id="connect">
-          <h2>Käyttöönotto</h2>
+          <h2>{t('Deployment')}</h2>
           <p>
-            Lue yksityiskohtaiset <Link to="/instructions/sensotrend-connect"
-            >Käyttöönotto-ohjeet</Link> palvelun käyttöönottoon.
+            {t('Read the detailed')} <Link to="/instructions/sensotrend-connect"
+            >{t('deployment instructions')}</Link> {t('to deploying the service.')}
           </p>
         </section>
         <section id="upload">
-          <h2>Tiedonsiirto</h2>
+          <h2>{t('Data Transfer')}</h2>
           <p>
-            Voit siirtää tietoja erillisen Sensotrend Uploader -sovelluksen avulla. Katso <Link
-            to="/instructions/uploaders">laitekohtaiset tiedonsiirto-ohjeet</Link>.
+          {t('You can transfer data using Sensotrend Uploader. Look at')} <Link
+            to="/instructions/uploaders">{t('device-specific data transfer instructions')}</Link>.
           </p>
         </section>
         <section id="dashboard">
-          <h2>Tietojen tarkastelu</h2>
+          <h2>{t('Viewing the Data')}</h2>
           <p>
-            Voit tarkastella Omatietovarantoon tallennettuja tietoja esimerkiksi <a
-            href="/dashboard">Sensotrend Dashboard -sovelluksen</a> avulla. Katso <Link
-            to="/instructions/dashboard">ohjeet tietojen tarkasteluun</Link>.
+          {t('You can view the data stored in the PHR, for example by ')} <a
+            href="/dashboard">{t('Sensotrend Dashboard -application')}</a>{t('. Look at')} <Link
+            to="/instructions/dashboard">{t('instructions for viewing the data')}</Link>.
           </p>
         </section>
         <section id="label">
           {/* This section includes the label. 
               Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
           */}
-          <h2>Tuotetiedot</h2>
+          <h2>{t('Product Information')}</h2>
+          
           {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
-          {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
-              Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
-          */}
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
+          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
+
           {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
-          <p>UDI-DI: D-FIMF000000500S00000015P</p>
+          <img
+            className="labeling"
+            src={udi}
+            alt={t('UDI')}
+          />
+          <p>B-FIMF000000500SC000001G9<br /><br /></p>
+
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <p>
-            Sensotrend Connect on luokan I lääkinnällinen laite. Ks. <a href={
+            {t('Sensotrend Connect is a class I medical device. Look at')} <a href={
               navigator.userAgent === 'ReactSnap'
               ? `https://www.sensotrend.fi/connect${ceDocument}`
               : ceDocument
             }
-            rel="noopener noreferrer" target="_blank">vaatimustenmukaisuusvakuutus</a>.
+            rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
           </p>
-          <h2>Valmistaja</h2>
+
+          {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
+            Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
+          */}
+          <img
+            className="labeling"
+            src={manufacturingDate}
+            alt={t('Date of manufacture')}
+          />
+          <p>{BuildTime}</p>
+          <br />
+
           <img
             className="labeling"
             src={manufacturerImage}
-            alt="Valmistaja"
+            alt={t('Manufacturer')}
           />
           {/* This clause is for MDR, annex I, clause 23.2, subclause c).*/}
           <address>
@@ -153,7 +161,8 @@ function InstructionsLanding() {
             33180 Tampere<br />
             Finland<br />
             <br />
-            <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a><br />
+            <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a><br />
+            <br />
           </address>
         </section>
       </main>
