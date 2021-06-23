@@ -107,7 +107,7 @@ export function UploaderConnectUSB(props) {
         }
         questionsAndAnswers = {
           {
-            [t('"Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
+            [t('Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}

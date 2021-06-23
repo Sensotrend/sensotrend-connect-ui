@@ -302,7 +302,6 @@
 
   "User Instructions": "Käyttöohjeet",
   "Here are instructions for you to upload": "Tässä sinulle ohjeet",
-  "Abbott FreeStyle Libre reader": "Abbott FreeStyle Libren lukijan",
   "data to the PHR!": "tietojen purkamiseksi Omatietovarantoon!",
   "When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.": "Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.",
   "Enter the e-mail address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.": "Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.",
@@ -313,14 +312,12 @@
   "On first use, the Sensotrend Uploader will ask you to select the devices you are using.": "Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.",
   "Select": "Valitse",
   "from the list (1) and press the “Done” button (2).": "luettelosta (1) ja paina “Valmis”-painiketta (2).",
-  "I cannot find Abbott FreeStyle Libre on the list.": "Abbott FreeStyle Libre ei löydy luettelosta.",
   "The list is so long that it does not fit on the screen at once. You can scroll through the list in the bar on the right side of the view (1).": "Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).",
   "Searching the right device from the list": "Oikean laitteen haku luettelosta",
   "Device selection view": "Laitteen valintanäkymä",
   "The Sensotrend Uploader application window should look like this.": "Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.",
   "To upload your data to the PHR, connect": "Kun haluat ladata tietosi Omatietovarantoon, kytke", 
   "to your computer with a USB cable and then press the “Upload” button (1).": "tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).",
-  "Abbott FreeStyle Libre does not appear in the Sensotrend Uploader application window.": "Abbott FreeStyle Libre ei näy Sensotrend Uploader -sovellusikkunassa.",
   "To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list": "Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta", 
   "(2) and by pressing the “Done” button (3).": "(2) ja painamalla “Valmis”-painiketta (3).",
   "Select devices": "Valitse laitteet",
@@ -359,12 +356,9 @@
   "LocalPHRInstruction-Alt": "Omatietovarannon hyvinvointitiedot",
   "Questions and answers": "Kysymys & Vastaus -osio",
   
-  "Medtronic 630G, 640G and 670G insulin pumps": "Medtronic 630G, 640G ja 670G insuliinipumppujen",
-  "I cannot find Medtronic 630G, 640G, 670G on the list.": "Medtronic 630G, 640G, 670G ei löydy luettelosta.",
   "glucometer into a USB port on your computer, and then do the following.": "-mittarisi tietokoneesi USB-porttiin ja toimi sen jälkeen seuraavien vaihtoehtojen mukaan.",
   "Option A:": "Vaihtoehto A:",
   "Your insulin pump is NOT CONNECTED to Contour Next Link 2.4 glucometer. Make sure the “Meter and Pump Connected” option is not selected (1), and then enter the serial number on the back of your insulin pump in the “Pump Serial Number” box (2). Select the desired data transfer period (3) and press the “Upload” button (4).": "Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että “Mittari ja pumppu on yhdistetty” -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero “Pumpun sarjanumero” -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina “Lähetä”-painiketta (4).",
-  "Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.": "Medtronic 630G, 640G, 670G ei näy Sensotrend Uploader -sovellusikkunassa.",
   "I can't find the serial number on my insulin pump.": "En löydä insuliinipumpustani sarjanumeroa.",
   "Some insulin pumps have a belt clip on the back with a serial number underneath. Refer to the insulin pump manual for instructions on how to remove the belt clip.": "Joissain insuliinipumpuissa on takana vyöklipsi, jonka alta sarjanumero löytyy. Katso insuliinipumpun käyttöohjeesta, kuinka vyöklipsin saa irrotettua.",
   "your device": "laitteesi",
@@ -375,5 +369,36 @@
   "If your Contour Next Link 2.4 glucometer is not connected to your insulin pump, you must accept the connection request from your insulin pump with the “Yes” button (1).":"Jos Contour Next Link 2.4 -mittarisi ei ole kytketty insuliinipumppuusi, sinun tulee hyväksyä yhteyspyyntö insuliinipumpustasi “Kyllä”-painikkeella (1).",
   "My insulin pump does not receive a connection request.":"Insuliinipumppuuni ei tule yhteyspyyntöä.",
   "The connection is now not working for some reason. You may want to start over from the beginning of this guide and try again.":"Yhteys ei nyt ole jostain syystä kunnossa. Kannattaa aloittaa uudelleen tämän ohjeen alusta ja yrittää vielä kerran.",
-  "Insulin pump":"Insuliinipumppu"
+  "Insulin pump":"Insuliinipumppu",
+
+  "Ascensia (Bayer) Contour Next EZ, Contour and Contour Link glucometer": "Ascensia (Bayer) Contour Next EZ, Contour ja Contour Link verensokerimittarin",
+  "Ascensia (Bayer) Contour Next EZ, Contour or Contour Link glucometer": "Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link verensokerimittarin",
+  "Contour Next, Contour Next One, Contour Next USB, Contour USB and Contour Next Link glucometer": "Contour Next, Contour Next One, Contour Next USB, Contour USB ja Contour Next Link mittari",
+  "Contour Next, Contour Next One, Contour Next USB, Contour USB or Contour Next Link glucometer": "Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari",
+  "Contour, Contour Next EZ or Contour Link glucometer": "Contour, Contour Next EZ tai Contour Link mittari",
+  "Ascensia (Bayer) Contour Next glucometer": "Ascensia (Bayer) Contour Next verensokerimittarin",
+  "If you have a newer": "Jos käytössäsi on uudempi",
+  "If you have an older": "Jos käytössäsi on vanhempi",
+  ", you can find the instruction from": ", löydät sen ohjeen",
+  "your glucometer": "verensokerimittarisi",
+  "the glucometer": "verensokerimittari",
+  "to the computer with a cable and then press the “Upload” button (1).": "tietokoneeseen kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).",
+  "To upload your data to the PHR, connect your glucometer to the computer. If you are using a Contour Next or Contour Next One meter, you will need a USB cable to connect the meter to your computer. If you have Contour USB, Contour Next USB, or Contour Next Link, your meter has a built-in USB port and you can connect it directly to a USB port on your computer. Then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen. Jos käytät Contour Next- tai Contour Next One -mittaria, tarvitset USB-kaapelin mittarin liittämiseksi tietokoneeseen. Jos sinulla on Contour USB, Contour Next USB tai Contour Next Link, on mittarissasi sisäänrakennettu USB-liitäntä, ja voit liittää sen suoraan tietokoneen USB-porttiin. Paina tämän jälkeen “Lähetä”-painiketta (1).",
+
+  "Abbott FreeStyle Libre reader": "Abbott FreeStyle Libren lukijan",
+  "Abbott Freestyle Precision and Optium Neo glucometer": "Abbott Freestyle Precision ja Optium Neo verensokerimittarin",
+  "Medtronic 630G, 640G and 670G insulin pumps": "Medtronic 630G, 640G ja 670G insuliinipumppujen",
+
+  "Abbott FreeStyle Libre does not appear in the Sensotrend Uploader application window.": "Abbott FreeStyle Libre ei näy Sensotrend Uploader -sovellusikkunassa.",
+  "Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.": "Medtronic 630G, 640G, 670G ei näy Sensotrend Uploader -sovellusikkunassa.",
+  "Ascensia (Bayer) Contour Next EZ, Contour or Contour Link does not appear in the Sensotrend Uploader application window.": "Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link ei näy Sensotrend Uploader -sovellusikkunassa.",
+  "Ascensia (Bayer) Contour Next does not appear in the Sensotrend Uploader application window.": "Ascensia (Bayer) Contour Next ei näy Sensotrend Uploader -sovellusikkunassa.",
+  "Freestyle Precision/Optium Neo does not appear in the Sensotrend Uploader application window.": "Ascensia (Bayer) Contour Next ei näy Sensotrend Uploader -sovellusikkunassa.",
+ 
+  "I cannot find Abbott FreeStyle Libre on the list.": "Abbott FreeStyle Libre ei löydy luettelosta.",
+  "I cannot find Medtronic 630G, 640G, 670G on the list.": "Medtronic 630G, 640G, 670G ei löydy luettelosta.",
+  "I cannot find Ascensia (Bayer) Contour Next EZ, Contour or Contour Link on the list.": "Ascensia (Bayer) Contour Next EZ, Contour tai Contour Link ei löydy luettelosta",
+  "I cannot find Ascensia (Bayer) Contour Next on the list.": "Ascensia (Bayer) Contour Next ei löydy luettelosta",
+  "I cannot find Freestyle Precision/Optium Neo on the list.": "Freestyle Precision/Optium Neo ei löydy luettelosta"
+  
 }
