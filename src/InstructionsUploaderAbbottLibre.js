@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
@@ -100,7 +99,7 @@ export function UploaderOmatietovaranto(props) {
         instructionText = {
           <Fragment>
             <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
-            <p>{t('To upload your data to the PHR, connect the')} {t('Abbott FreeStyle Libre reader')} {t('to your computer with a USB cable and then press the “Upload” button (1).')}</p>
+            <p>{t('To upload your data to the PHR, connect')} {t('Abbott FreeStyle Libre reader')} {t('to your computer with a USB cable and then press the “Upload” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -184,7 +183,7 @@ export function UploaderComplete(props) {
       {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('When the download is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
+            <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
             <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
           </Fragment>
         }
