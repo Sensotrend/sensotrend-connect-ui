@@ -251,7 +251,7 @@ function InstructionsUploaderInsuletOmnipod(props) {
           <p>{t('If you have')} <b>Insulet OmniPod DASH {t('system')}</b>{t(', you can find the instruction from')} <Link to="/instructions/uploader-insuletOmnipodDash">{!isPrinting ? [t('here.')] : "here: www.sensotrend.fi/connect/instructions/uploader-insuletOmnipodDash" }</Link>.</p>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload')} {t('Insulet OmniPod insulin pump')} {t('data to the PHR!')}
+            {t('Here are instructions for you to upload the data from Insulet OmniPod insulin pump to the PHR!')}
           </p>
         </section>
 
@@ -272,7 +272,8 @@ function InstructionsUploaderInsuletOmnipod(props) {
             <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
           </figure>
         </section>
-      {isPrinting ?
+        
+        {isPrinting ?
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>

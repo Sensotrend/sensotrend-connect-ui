@@ -244,7 +244,7 @@ function InstructionsUploaderInsuletOmnipodDASH(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload')} {t('Insulet Omnipod DASH system')} {t('data to the PHR!')}
+            {t('Here are instructions for you to upload the data from Insulet Omnipod DASH system to the PHR!')}
           </p>
         </section>
 
@@ -265,7 +265,8 @@ function InstructionsUploaderInsuletOmnipodDASH(props) {
             <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
           </figure>
         </section>
-      {isPrinting ?
+        
+        {isPrinting ?
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>

@@ -235,7 +235,7 @@ function InstructionsUploaderAbbottNeo(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload')} {t('Abbott Freestyle Precision and Optium Neo glucometer')} {t('data to the PHR!')}
+            {t('Here are instructions for you to upload the data from Abbott Freestyle Precision and Optium Neo glucometers to the PHR!')}
           </p>
         </section>
 

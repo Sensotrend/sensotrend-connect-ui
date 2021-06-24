@@ -317,7 +317,7 @@ function InstructionsUploaderMedtronic6xG(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload')} {t('Medtronic 630G, 640G and 670G insulin pumps')} {t('data to the PHR!')} 
+            {t('Here are instructions for you to upload the data from Medtronic 630G, 640G and 670G insulin pumps to the PHR!')} 
           </p>
         </section>
 

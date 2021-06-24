@@ -233,7 +233,7 @@ function InstructionsUploaderAbbottLibre() {
         <section>
           <p className="smiley-helper">
             <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload')} {t('Abbott FreeStyle Libre reader')} {t('data to the PHR!')}
+            {t('Here are instructions for you to upload the data from Abbott FreeStyle Libre reader to the PHR!')}
           </p>
         </section>
 
