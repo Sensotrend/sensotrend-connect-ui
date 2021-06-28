@@ -110,7 +110,7 @@ function UploaderInstructions() {
           <section id="device">
               {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
             <img alt={t('UDI')} title={t('UDI')} src={udi} />
-            <p>D-FIMF000000500SU000001QT</p>
+            <p>B-FIMF000000500SU000001QT</p>
           </section>
           <section id="date">
               {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
@@ -126,7 +126,7 @@ function UploaderInstructions() {
               {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
               Sensotrend Oy<br />
               Tampellan esplanadi 19 A 55<br />
-              33180 Tampere{t('Finland')}<br />
+              33180 Tampere{t(', Finland')}<br />
               <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>
             </address>
           </section>

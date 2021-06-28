@@ -121,12 +121,10 @@ function InstructionsLanding() {
 
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
-          <p>
-            Sensotrend Connect {t('is a class I medical device. Look at')} <a href={
-              navigator.userAgent === 'ReactSnap'
-              ? `https://www.sensotrend.fi/connect${ceDocument}`
-              : ceDocument
-            }
+          <p>{t('Sensotrend Uploader is a class I medical device.')}</p>
+          <p>{t('See ')}<a href={navigator.userAgent === 'ReactSnap'
+            ? `https://www.sensotrend.fi/connect${ceDocument}`
+            : ceDocument}
             rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
           </p>
 
@@ -151,10 +149,9 @@ function InstructionsLanding() {
             Sensotrend Oy<br />
             {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
             Tampellan esplanadi 19 A 55<br />
-            33180 Tampere<br />
-            Finland<br />
+            33180 Tampere{t(', Finland')}<br />
             <br />
-            <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a><br />
+            <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>
             <br />
           </address>
         </section>
