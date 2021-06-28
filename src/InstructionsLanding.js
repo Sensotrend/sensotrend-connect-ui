@@ -20,13 +20,6 @@ function InstructionsLanding() {
       <header>
         <h1>{t('Instructions')}</h1>
       </header>          
-      {/* The date is for MDR, annex I, clause 23.4, subclause y).
-          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
-      */}
-      <small>{t('Updated')} 2021-06-22.</small>
-      {/* The date is for MDR, annex I, clause 23.4, subclause y).
-          Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
-      */}
       <main id="instructions">
         <section id="intendeduse">
           {/* This section includes the "intended target groups with clear indications". 
