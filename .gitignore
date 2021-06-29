@@ -41,6 +41,7 @@ yarn-error.log*
 
 # Package Files #
 *.jar
+!/gradle/wrapper/gradle-wrapper.jar
 *.war
 *.nar
 *.ear
@@ -53,3 +54,7 @@ hs_err_pid*
 
 # vscode
 .vscode/
+
+/.gradle/
+/.idea/
+/build-gradle/
