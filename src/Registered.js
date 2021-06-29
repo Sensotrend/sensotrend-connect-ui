@@ -13,7 +13,7 @@ function Registered() {
       </header>
       <main>
         <p>{t('Your account has now been registered.')}</p>
-        <CallToAction action='/kanta'>{t('Onward!')}</CallToAction>
+        <CallToAction action="/kanta">{t('Onward!')}</CallToAction>
       </main>
     </Fragment>
   );

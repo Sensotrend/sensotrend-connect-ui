@@ -11,7 +11,7 @@ function View() {
       <header>
         <h1>{t('Visualize the data!')}</h1>
       </header>
-      <main id='view'>
+      <main id="view">
         <section>
           <p>
             <strong>
@@ -28,7 +28,7 @@ function View() {
               'So if you want, feel free to take a short break in the meantime and congratulate yourself on the introduction of the service!'
             )}
           </p>
-          <CallToAction action='/dashboard'>{t('Visualize the data!')}</CallToAction>
+          <CallToAction action="/dashboard">{t('Visualize the data!')}</CallToAction>
         </section>
       </main>
     </Fragment>

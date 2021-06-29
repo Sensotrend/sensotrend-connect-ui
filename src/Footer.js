@@ -8,32 +8,32 @@ function Footer() {
   return (
     <footer>
       <div>
-        <Link className='inline' to='/'>
+        <Link className="inline" to="/">
           Sensotrend Connect
         </Link>{' '}
         v{process.env.REACT_APP_VERSION}
       </div>
       <div>
         &copy;2020{' '}
-        <a className='inline' href='/'>
+        <a className="inline" href="/">
           Sensotrend Oy
         </a>
       </div>
       <div>
         <span>
-          <Link className='inline' to='/eula'>
+          <Link className="inline" to="/eula">
             {t('Terms of use') /* FIXME: or is it EULA? */}
           </Link>
         </span>
-        <span className='separator'>&middot;</span>
+        <span className="separator">&middot;</span>
         <span>
-          <Link className='inline' to='/privacy'>
+          <Link className="inline" to="/privacy">
             {t('Privacy')}
           </Link>
         </span>
-        <span className='separator'>&middot;</span>
+        <span className="separator">&middot;</span>
         <span>
-          <Link className='inline' to='/instructions'>
+          <Link className="inline" to="/instructions">
             {t('Instructions')}
           </Link>
         </span>

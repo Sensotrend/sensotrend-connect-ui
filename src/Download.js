@@ -23,7 +23,7 @@ function Download() {
   }, [downloadFile]);
 
   if (!os) {
-    return <Redirect to='/uploader' />;
+    return <Redirect to="/uploader" />;
   }
 
   function processForm(event) {
@@ -36,7 +36,7 @@ function Download() {
       <header>
         <h1>{t('Install Uploader!')}</h1>
       </header>
-      <main id='download'>
+      <main id="download">
         <section>
           <p>
             <strong>{t('The installation file should now be downloading to your computer.')}</strong>
@@ -51,7 +51,7 @@ function Download() {
           <p>
             {t('If you need help with installing the application, read') + ' '}
             <strong>
-              <Link to='/instructions/installation'>{t('detailed installation instructions')}</Link>
+              <Link to="/instructions/installation">{t('detailed installation instructions')}</Link>
             </strong>
             .
           </p>
@@ -71,17 +71,17 @@ function Download() {
             </p>
             <div>
               <input
-                id='installed'
-                type='checkbox'
-                name='installed'
+                id="installed"
+                type="checkbox"
+                name="installed"
                 title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
                 checked={installed}
                 onChange={(event) => setInstalled(event.target.checked)}
               />
-              <label htmlFor='installed'>{t('I have installed the Sensotrend Uploader application')}</label>
+              <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
             </div>
             <input
-              type='submit'
+              type="submit"
               title={t('Go to Sensotrend Dashboard application')}
               disabled={!installed}
               value={t('Transfer data!')}

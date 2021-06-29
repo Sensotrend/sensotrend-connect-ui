@@ -22,7 +22,7 @@ function Upload() {
       <header>
         <h1>{t('Upload data!')}</h1>
       </header>
-      <main id='upload'>
+      <main id="upload">
         <section>
           <p>
             {t(
@@ -39,7 +39,7 @@ function Upload() {
           <p>
             {t('If you need help with data transfer, read') + ' '}
             <strong>
-              <Link to='/instructions/uploaders'>{t('device specific uploading instructions')}</Link>
+              <Link to="/instructions/uploaders">{t('device specific uploading instructions')}</Link>
             </strong>
             .
           </p>
@@ -58,17 +58,17 @@ function Upload() {
             </p>
             <div>
               <input
-                id='uploaded'
-                type='checkbox'
-                name='uploaded'
+                id="uploaded"
+                type="checkbox"
+                name="uploaded"
                 title={t('Tick this once you are finished uploading your data to Kanta PHR')}
                 checked={uploaded}
                 onChange={(event) => setUploaded(event.target.checked)}
               />
-              <label htmlFor='uploaded'>{t('I have transferred data to Kanta PHR')}</label>
+              <label htmlFor="uploaded">{t('I have transferred data to Kanta PHR')}</label>
             </div>
             <input
-              type='submit'
+              type="submit"
               title={t('Go to Sensotrend Dashboard application')}
               disabled={!uploaded}
               value={t('Onward!')}

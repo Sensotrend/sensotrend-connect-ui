@@ -354,16 +354,16 @@ function Downloads() {
       <main>
         <p>{t('Data transfer to Kanta PHR is dependant on which devices you are using.')}</p>
         <h2>{t('Select your devices here.')}</h2>
-        <div className='input'>
+        <div className="input">
           <input
-            id='search'
+            id="search"
             className={search ? 'has-content' : ''}
-            type='search'
+            type="search"
             value={search}
             autoFocus
             onChange={(event) => setSearch(event.target.value.toLowerCase())}
           />
-          <label htmlFor='search'>{t('Search')}</label>
+          <label htmlFor="search">{t('Search')}</label>
         </div>
         <form onSubmit={processForm}>
           {categories.map((category) => (
@@ -376,7 +376,7 @@ function Downloads() {
                   <div key={entry.id}>
                     <input
                       id={entry.name}
-                      type='checkbox'
+                      type="checkbox"
                       name={entry.name}
                       checked={selectedState.indexOf(entry.id) >= 0}
                       onChange={(event) => {
@@ -391,7 +391,7 @@ function Downloads() {
               )}
             </fieldset>
           ))}
-          <input type='submit' value='OK' />
+          <input type="submit" value="OK" />
         </form>
       </main>
     </Fragment>

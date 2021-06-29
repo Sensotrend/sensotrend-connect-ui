@@ -24,7 +24,7 @@ function Uploader() {
       <header>
         <h1>Sensotrend Uploader</h1>
       </header>
-      <main id='uploader'>
+      <main id="uploader">
         <p>{t('Sensotrend Uploader is available for multiple operating systems.')}</p>
         <p>{t("Select the correct installation file based on your computer's operating system from below.")}</p>
         {OS !== unknown ? (
@@ -36,14 +36,14 @@ function Uploader() {
         ) : undefined}
         {others.map((os) => (
           <div key={os}>
-            <Link className='small button' to={`/download/${os}`}>
+            <Link className="small button" to={`/download/${os}`}>
               {t('Download uploader', { OS: os })}
             </Link>
           </div>
         ))}
-        <p className='skip'>
+        <p className="skip">
           <small>
-            <Link to='/upload'>{t('Skip')}</Link>
+            <Link to="/upload">{t('Skip')}</Link>
           </small>
         </p>
       </main>

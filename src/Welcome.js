@@ -24,12 +24,12 @@ function Welcome() {
               'Once the data is in Kanta PHR, you are able to use your preferred applications to visualize and analyze the data. You can also share your data with your doctor and nurse.'
             )}
           </p>
-          <CallToAction action='/kanta'>{t("Let's continue!")}</CallToAction>
+          <CallToAction action="/kanta">{t("Let's continue!")}</CallToAction>
           <Link
-            className='button'
-            target='instructions'
-            rel='noopener noreferrer'
-            to='/instructions/sensotrend-connect'
+            className="button"
+            target="instructions"
+            rel="noopener noreferrer"
+            to="/instructions/sensotrend-connect"
           >
             {/* FIXME: implement "Yksityis&shy;kohtaiset ohjeet" in finnish translation */}
             {t('Detailed instructions')}
