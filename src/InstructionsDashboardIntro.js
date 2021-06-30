@@ -29,7 +29,7 @@ export function Continue(props) {
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('Enable Sensotrend Dashboard to view your data.')}</h4>
@@ -66,7 +66,7 @@ export function DashboardSharing(props) {
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('At this point, it’s a good idea to go and give the practitioner who treat you permission to view your data.')}</h4> {t('To do this, your healthcare provider has sent you a request to view your information. You can see the requests by clicking on your name in the top right corner of the view (1) and selecting “Data Sharing” (2).')}
@@ -89,17 +89,17 @@ export function DashboardSharing(props) {
     </section>
   )
 }
- 
+
 export function DashboardSharingAllow(props) {
   const { t } = useTranslation('translations');
 
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('When you click on the “Allow” button (1) in the data sharing request sent by the healthcare unit that cares for you,')}</h4> {t('that healthcare unit will be given permission to use your data as part of the treatment provided to you.')} 
+            <h4>{t('When you click on the “Allow” button (1) in the data sharing request sent by the healthcare unit that cares for you,')}</h4> {t('that healthcare unit will be given permission to use your data as part of the treatment provided to you.')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -112,12 +112,12 @@ export function DashboardSharingAllow(props) {
             [t('Where will my data be transferred if I give it permission to use it?')] :
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('Under the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
-              </span> 
+              </span>
             ,
             [t('Do I have the option to delete data that has been used in my treatment?')] :
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('You have the rights to your data under the European Data Protection Regulation (GDPR). If you wish to exercise these rights with respect to your information stored in connection with the treatment you have received, you may contact the healthcare department where your information was processed.')}
-              </span>          
+              </span>
           }
         }
         restContent = {
@@ -137,7 +137,7 @@ export function SmileyDone () {
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
-        {t('"We are ready!"')} <br/><br/>{t('The service package has now been successfully deployed!')} 
+        {t('We are ready!')} <br/><br/>{t('The service package has now been successfully deployed!')} 
       </p>
     </section>
   )
@@ -148,12 +148,12 @@ export function LinkToDashboardGuide({isPrinting}) {
 
   return (
     <section>
-        <b>{t('Instructions for viewing and utilizing the data stored in the PHR can be found from')} 
+        <b>{t('Instructions for viewing and utilizing the data stored in the PHR can be found from')}
           { !isPrinting ? <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('here.')}</a>
           :
           <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
-        </b>   
+        </b>
         <p></p>
     </section>
   )
@@ -173,7 +173,7 @@ export function Content(props) {
 
 function InstructionsDashboardIntro() {
   const { t } = useTranslation('translations');
-  
+
   return (
     <Fragment>
       <Header />
