@@ -12,7 +12,7 @@ function Connected() {
         <h1>{t('Connected!')}</h1>
       </header>
       <main>
-        <p>{t('Connection to Kanta PHR has been established!')}</p>
+        <p>{t('Connection to the PHR has been established!')}</p>
         <p>{t('You can now start transferring data to your account.')}</p>
         <CallToAction action="/devices">
           {t('Let\'s continue!')}

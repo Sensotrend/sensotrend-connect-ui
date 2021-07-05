@@ -352,7 +352,7 @@ function Downloads() {
         <h1>{t('Transfer your data to Kanta PHR')}</h1>
       </header>
       <main>
-        <p>{t('Data transfer to Kanta PHR is dependant on which devices you are using.')}</p>
+        <p>{t('Data transfer options to the PHR depend on which devices you are using.')}</p>
         <h2>{t('Select your devices here.')}</h2>
         <div className="input">
           <input

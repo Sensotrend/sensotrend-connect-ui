@@ -157,21 +157,21 @@ function Uploaders() {
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee CareSens N POP -mittaria.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
                     </p>
                     {/* FIXME: different links for english translations? */}
                     <p className="future info">
                       {t("To transfer data from CareSens N POP blood glucose meter you need a compatible")} <a
                       href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
                         target="_blank" rel="noopener noreferrer">{t("data transfer cable")}</a>, 
-                      {' ' + t("ask for one from your place of care.")}
+                      {' ' + t("ask for one from your care team.")}
                     </p>
                     <p className="future info">
                       {t("Alternatively, if available, you can also use a Bluetooth-enabled meter")} (<a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
                       target="_blank" rel="noopener noreferrer">CareSens Premier</a> {t("or")} <a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). {t("Ask for these meters from your place of care!")}
+                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). {t("Ask for these meters from your care team!")}
                     </p>
                   </Fragment>
                 ) 
@@ -194,7 +194,7 @@ function Uploaders() {
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Accu-Chek-pumpuista.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
                     </p>
                   </Fragment>
                 ) 
@@ -218,7 +218,7 @@ function Uploaders() {
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Eversense-sensorista.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
                     </p>
                   </Fragment>
                 ) 
@@ -237,7 +237,7 @@ function Uploaders() {
             <Fragment>
               <section>
                 <p>
-                  {t("From Nightscout applications, data can be transferred to Kanta PHR using Nightscout Connect.")}
+                  {t("From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.")}
                 </p>
                 <CallToAction action="/nightscout-connect">
                   {t("Start using Nightscout Connect!")}
@@ -270,7 +270,7 @@ function Uploaders() {
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Dexcomin Clarity-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
               </p>
             </section>
           )
@@ -294,7 +294,7 @@ function Uploaders() {
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Medtronicin CareLink-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
               </p>
             </section>
           )
@@ -322,7 +322,7 @@ function Uploaders() {
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee LibreView-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
               </p>
             </section>
           )
@@ -372,7 +372,7 @@ function Uploaders() {
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Mobile Medtronic Uploader on ladattavissa.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t("and we'll keep you up to date!")}
+                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
               </p>
             </section>
           )

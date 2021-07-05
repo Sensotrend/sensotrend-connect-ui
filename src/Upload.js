@@ -65,7 +65,7 @@ function Upload() {
                 checked={uploaded}
                 onChange={(event) => setUploaded(event.target.checked)}
               />
-              <label htmlFor="uploaded">{t('I have transferred data to Kanta PHR')}</label>
+              <label htmlFor="uploaded">{t('I have transferred data to the PHR')}</label>
             </div>
             <input
               type="submit"
