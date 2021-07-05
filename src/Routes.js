@@ -56,7 +56,7 @@ const noUser = {};
 
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
-export const dev = document.location.host.indexOf(':3000') > 0;
+export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
   console.log('Running in dev mode, with external links disabled.');
 }
