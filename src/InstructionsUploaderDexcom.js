@@ -1,5 +1,4 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
@@ -130,13 +129,14 @@ export function UploaderOmatietovaranto(props) {
                 <p>3. Irrota vastaanotin USB-kaapelista ja kytke se uudelleen. Odota, että vastaanotin vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                 <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että vastaanotin vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
                 <p>5. Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.</p>
-                <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>                 </span>
+                <p>6. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+              </span>
             </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage} alt="Lähetä laitteet" />
+            <img src={uploaderSendDeviceImage} alt="Lähetä laitteen tiedot" />
           </figure>
         }
       />
@@ -267,15 +267,15 @@ function InstructionsUploaderDexcom(props) {
         <section id="QAforPrinting">
           <Fragment>
             <h1>{t('Questions and answers')}</h1>
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderLogin questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderChooseDevices questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderOmatietovaranto questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderTransfer questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderComplete questionAnswerOnly isPrinting />
           </Fragment>
         </section>

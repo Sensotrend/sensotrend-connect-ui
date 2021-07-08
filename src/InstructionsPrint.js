@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import useDetectPrinting from './useDetectPrinting';
 import { 
@@ -51,6 +52,7 @@ function TableOfContents() {
 }
 
 function InstructionsPrint() {
+  const { t } = useTranslation('translations');
   
   const isPrinting = useDetectPrinting();
 
@@ -77,45 +79,45 @@ function InstructionsPrint() {
       <section id="QAforPrinting">
         <h1>Kysymys &nbsp; Vastaus -osio</h1>
         {/* Sensotrend Connect */}
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <ConnectOmatietovaranto questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <Signin questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <Register questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <SigninOmatietovaranto questionAnswerOnly isPrinting={isPrinting} />
         {/* Sensotrend Uploader */}
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderDeviceOptions questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderDownload questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderInstallPhase questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderUnzip questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderInstall questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderCheckbox questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <TransferDataView questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderStartUp questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderLogin questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <UploaderChooseDevices questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <DeviceTransferGuidesLinks questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <TransferDoneCheckbox questionAnswerOnly isPrinting={isPrinting} />
         {/* Sensotrend Dashboard */}
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <DashboardContinue questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <DashboardSharing questionAnswerOnly isPrinting={isPrinting} />
-        <span>Kohta</span>
+        <span>{t('section')}</span>
           <DashboardSharingAllow questionAnswerOnly isPrinting={isPrinting} />
       </section>
     </main>

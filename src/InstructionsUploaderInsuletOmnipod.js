@@ -278,15 +278,15 @@ function InstructionsUploaderInsuletOmnipod(props) {
         <section id="QAforPrinting">
           <Fragment>
             <h1>{t('Questions and answers')}</h1>
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderLogin questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderChooseDevices questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderOmatietovaranto questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderTransfer questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderComplete questionAnswerOnly isPrinting />
           </Fragment>
         </section>

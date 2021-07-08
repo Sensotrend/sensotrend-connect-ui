@@ -4,7 +4,7 @@ import Backend from 'i18next-http-backend';
 import Cache from 'i18next-localstorage-cache';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-const defaultLocale = 'fi';
+const defaultLocale = 'en';
 
 const debug = process.env.NODE_ENV === 'development';
 

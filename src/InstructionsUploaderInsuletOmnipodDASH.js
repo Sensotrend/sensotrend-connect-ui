@@ -1,10 +1,9 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
-import emojiHuggingFace from './images/emojiHuggingFace.png';
 import emojiGrinningSweat from './images/emojiGrinningSweat.png';
+import emojiHuggingFace from './images/emojiHuggingFace.png';
 import InstructionBlock from './InstructionBlock';
 import uploaderLoginImage from './images/uploader-login.png';
 import uploaderSelectDeviceImage from './images/uploader-insuletOmnipod-1.png';
@@ -163,21 +162,21 @@ export function UploaderTransfer(props) {
       {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
-            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
+            <h4>{t('After starting the data transfer, the “Upload” button will be replaced by a message (1) indicating the progress of the data transfer.')}</h4>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            [t('I uploaded my data to the PHR, but it doesn\'t appear there.')] :
+            [t('Data transmission stops and does not appear to continue at all.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('When there is a lot of data to send, it does not immediately appear in the PHR. You should check back in half an hour. Then they will probably already show up.')}
+                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
+
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt={t('Ready')} />
+            <img src={uploaderUploadingImage} alt={t('Uploading')} />
           </figure>
         }
       />
@@ -194,21 +193,21 @@ export function UploaderComplete(props) {
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
-            <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
+            <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
+            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
+            [t('I uploaded my data to the PHR, but it doesn\'t appear there.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('When there is a lot of data to send, it does not immediately appear in the PHR. You should check back in half an hour. Then they will probably already show up.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt="Valmis" />
+            <img src={uploaderFinishImage} alt={t('Ready')} />
           </figure>
         }
       />
@@ -255,11 +254,11 @@ function InstructionsUploaderInsuletOmnipodDASH(props) {
             <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
-          <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>
+          <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro">{t('instruction')}</a>.</h4>
           <p />
           <h4>{t('LocalPHRInstruction-BoldText')}</h4>
           <p>
-          {t('LocalPHRInstruction-TextPart1')} <a href="{t('LocalPHRInstruction-Link')}" rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a> {t('LocalPHRInstruction-TextPart2')}
+          {t('LocalPHRInstruction-TextPart1')} <a href={t('LocalPHRInstruction-Link')} rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a>{t('LocalPHRInstruction-TextPart2')}
           </p>
           <figure>
             <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
@@ -269,19 +268,17 @@ function InstructionsUploaderInsuletOmnipodDASH(props) {
         {isPrinting ?
         /* Separate QA section here */
         <section id="QAforPrinting">
-          <Fragment>
             <h1>{t('Questions and answers')}</h1>
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderLogin questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderChooseDevices questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderOmatietovaranto questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderTransfer questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderComplete questionAnswerOnly isPrinting />
-          </Fragment>
         </section>
           : null 
         }
