@@ -179,6 +179,10 @@ function Routes() {
                     document.location.href.substring(0, document.location.href.lastIndexOf('/'))
                   }/registered${
                     document.location.search
+                  }${
+                    requestedLanguage
+                    ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
+                    : ''
                   }`
                 )
               }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
