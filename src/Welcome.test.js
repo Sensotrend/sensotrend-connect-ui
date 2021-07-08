@@ -3,6 +3,7 @@ import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 import Welcome from './Welcome';
+import './i18nForTests';
 
 test('renders welcome', () => {
   const { getByText } = render(
@@ -10,6 +11,6 @@ test('renders welcome', () => {
       <Welcome />
     </MemoryRouter>
   );
-  const headingElement = getByText(/Tervetuloa/i);
+  const headingElement = getByText(/Welcome!/i);
   expect(headingElement).toBeInTheDocument();
 });
