@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.3.35",
+  "version": "2.3.36",
   "private": true,
   "dependencies": {
     "i18next": "^20.3.1",
@@ -17,10 +17,10 @@
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^5.14.1",
-    "@testing-library/react": "^11.2.7",
+    "@testing-library/react": "^12.0.0",
     "@testing-library/user-event": "^13.1.9",
     "copyfiles": "^2.4.0",
-    "del-cli": "^3.0.1",
+    "del-cli": "^4.0.0",
     "preval.macro": "^5.0.0",
     "react-snap": "^1.23.0"
   },
