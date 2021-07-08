@@ -4,7 +4,13 @@ import Backend from 'i18next-http-backend';
 import Cache from 'i18next-localstorage-cache';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-const defaultLocale = 'en';
+
+const { hostname, search } = document.location;
+const langParam = search.match(/[?&]l=([^&]+)/); 
+
+const defaultLocale = langParam
+? langParam[1]
+: hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
 
 const debug = process.env.NODE_ENV === 'development';
 
@@ -23,7 +29,7 @@ i18n
       },
       debug,
       lng: defaultLocale,
-      supportedLngs: ['en-GB', 'en-US', 'en', 'fi'],
+      supportedLngs: ['en', 'de', 'es', 'fi', 'fr', 'it', 'no', 'sv'],
       fallbackLng: defaultLocale,
       // have a common namespace used around the full app
       ns: ['translations'],
