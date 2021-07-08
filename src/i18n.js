@@ -6,11 +6,10 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 
 const { hostname, search } = document.location;
-const langParam = search.match(/[?&]l=([^&]+)/); 
+const langParam = search.match(/[?&]l=([^&]+)/);
+export const requestedLanguage = langParam && langParam[1];
 
-const defaultLocale = langParam
-? langParam[1]
-: hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
+const defaultLocale = requestedLanguage || hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
 
 const debug = process.env.NODE_ENV === 'development';
 

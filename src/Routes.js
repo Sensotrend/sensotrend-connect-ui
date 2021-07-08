@@ -2,6 +2,7 @@ import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
 import { API, checkForError, defaultRequestConfig, getJson } from './api';
+import { requestedLanguage } from './i18n';
 import Connected from './Connected';
 import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
@@ -147,6 +148,10 @@ function Routes() {
                 userSettings.token
                 ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
                 : ''
+              }${
+                requestedLanguage
+                ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
+                : ''
               }`}
             />
           )
@@ -176,8 +181,8 @@ function Routes() {
                     document.location.search
                   }`
                 )
-              }`}
-          />
+              }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
+            />
           </Route>
           <Route path="/dashboard">
             <RedirectExternal to="/dashboard/agp" />
@@ -186,7 +191,11 @@ function Routes() {
             <RedirectExternal to="/dashboard/sharing/" />
           </Route>
           <Route path="/nightscout-direct">
-            <RedirectExternal to="/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp" />
+            <RedirectExternal to={
+              `/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp${
+                requestedLanguage ? `&l=${requestedLanguage}` : ''
+              }`}
+            />
           </Route>
           <Route path="/nightscout-connect">
             <RedirectExternal to="https://connect.nightscout.fi/" />
