@@ -23,6 +23,7 @@ dependencies {
 }
 project.buildDir = 'build-gradle'
 war {
+    archiveBaseName = 'connect'
     webAppDirectory = file('WebContent')
 }
 war.dependsOn "yarn_build"
