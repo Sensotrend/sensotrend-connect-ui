@@ -141,7 +141,7 @@ describe("Instructions Sensotrend Uploader", { baseUrl: "https://dev.sensotrend.
 
     cy.get("a[href='/connect/instructions/uploader-oneTouchVerioIQ']").click();
     cy.url().should("contain", "/uploader-oneTouchVerioIQ");
-    cy.contains("OneTouch Verio IQ");
+    cy.contains("OneTouch VerioIQ");
     cy.go("back");
 
     cy.get("a[href='/connect/instructions/uploader-oneTouchUltraMini']").click();

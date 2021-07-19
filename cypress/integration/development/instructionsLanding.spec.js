@@ -19,7 +19,7 @@ describe("Instructions landing", { baseUrl: "https://dev.sensotrend.fi" }, () =>
     cy.get("main a[href='/connect/instructions/sensotrend-connect']").should("be.visible");
     cy.get("main a[href='/connect/instructions/uploaders']").should("be.visible");
     cy.get("main a[href='/dashboard']").should("be.visible");
-    cy.get("main a[href='/connect/instructions/dashboard']").should("be.visible");
+    cy.get("main a[href='https://www.sensotrend.fi/dashboard/helpIntro']").should("be.visible");
     cy.get("main a").contains("vaatimustenmukaisuusvakuutus").should("be.visible");
 
     cy.get("footer").should("be.visible");
@@ -52,9 +52,9 @@ describe("Instructions landing", { baseUrl: "https://dev.sensotrend.fi" }, () =>
     cy.contains("Sensotrend Dashboard");
     cy.go("back");
 
-    cy.get("main a[href='/connect/instructions/dashboard']").click();
-    cy.url().should("contain", "/instructions/dashboard");
-    cy.contains("Käyttöohjeet");
+    cy.get("main a[href='https://www.sensotrend.fi/dashboard/helpIntro']").click();
+    cy.url().should("contain", "/dashboard/helpIntro");
+    cy.contains("Sensotrend Dashboard");
     cy.go("back");
 
     cy.get("main a")

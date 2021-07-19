@@ -9,7 +9,7 @@ describe("Instructions Sensotrend Dashboard Intro", { baseUrl: "https://dev.sens
     cy.get("header").contains("Käyttöönotto-ohjeet").should("be.visible");
 
     cy.get("#instructions").should("be.visible");
-    cy.get("main a[href='/connect/instructions/dashboard']").should("be.visible");
+    cy.get("main a[href='https://www.sensotrend.fi/dashboard/helpIntro']").should("be.visible");
 
     cy.contains("← Edellinen").should("be.visible");
 
@@ -29,7 +29,7 @@ describe("Instructions Sensotrend Dashboard Intro", { baseUrl: "https://dev.sens
   });
 
   it("Links work as expected", () => {
-    cy.get("a[href='/connect/instructions/dashboard']").click();
+    cy.get("a[href='https://www.sensotrend.fi/dashboard/helpIntro']").click();
     cy.url().should("contain", "/dashboard");
     cy.contains("Sensotrend Dashboard");
   });

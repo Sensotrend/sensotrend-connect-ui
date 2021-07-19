@@ -10,7 +10,7 @@ describe("Welcome page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
     cy.get("main").should("be.visible");
     cy.get("footer").should("be.visible");
 
-    cy.contains("Aloitetaan").should("be.visible");
+    cy.contains("Jatketaan").should("be.visible");
     cy.get("[target=instructions]").should("be.visible");
 
     cy.get("footer a[href='/connect/']").should("be.visible");
@@ -21,7 +21,7 @@ describe("Welcome page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("Buttons work as expected", () => {
-    cy.contains("Aloitetaan").click();
+    cy.contains("Jatketaan").click();
     cy.url().should("contain", "/signin");
     cy.go("back");
 

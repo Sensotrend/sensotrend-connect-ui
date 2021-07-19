@@ -21,6 +21,7 @@ describe("Instructions", { baseUrl: "https://dev.sensotrend.fi" }, () => {
     cy.get("footer a[href='/connect/instructions']").should("be.visible");
   });
 
+  // TODO: images need better selectors for this test to be of any use with localization
   it("All images are loaded", () => {
     cy.get("img[alt='Tervetuloa-sivu']").should("be.visible");
     cy.get("img[alt='Kirjautuminen Sensotrend Connect palveluun']").should("be.visible");

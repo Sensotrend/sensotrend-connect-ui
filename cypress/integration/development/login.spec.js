@@ -84,17 +84,17 @@ describe("Log in page", { baseUrl: "https://dev.sensotrend.fi" }, () => {
   });
 
   it("Password length errors show correctly", () => {
-    cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
+    cy.contains("Salasanassa on oltava vähintään 8 merkkiä").should("not.exist");
 
     cy.get("#password").focus().blur();
-    cy.contains("Salasanassasi on vähintään 8 merkkiä");
+    cy.contains("Salasanassa on oltava vähintään 8 merkkiä");
 
     cy.get("#password").type("1234");
-    cy.contains("Salasanassasi on vähintään 8 merkkiä");
+    cy.contains("Salasanassa on oltava vähintään 8 merkkiä");
 
     cy.get("#password").clear();
     cy.get("#password").type("12345678");
-    cy.contains("Salasanassasi on vähintään 8 merkkiä").should("not.exist");
+    cy.contains("Salasanassa on oltava vähintään 8 merkkiä").should("not.exist");
   });
 
   it("Show/hide password -button works correctly", () => {
