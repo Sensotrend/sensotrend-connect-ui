@@ -9,9 +9,13 @@ const { hostname, search } = document.location;
 const langParam = search.match(/[?&]l=([^&]+)/);
 export const requestedLanguage = langParam && langParam[1];
 
-const defaultLocale = requestedLanguage || hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
+const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
 
 const debug = process.env.NODE_ENV === 'development';
+
+if (debug) {
+  console.log('Default locale', defaultLocale, search, langParam, hostname);
+}
 
 i18n
   .use(Backend)

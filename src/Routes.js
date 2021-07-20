@@ -60,6 +60,7 @@ const noUser = {};
 export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
   console.log('Running in dev mode, with external links disabled.');
+  console.log('Requested language', requestedLanguage);
 }
 
 function RedirectExternal({ to }) {
@@ -213,14 +214,17 @@ function Routes() {
            </ProtectedRoute>
           <ProtectedRoute path="/omakanta">
             <RedirectExternal
-              to={`${document.location.protocol}//${document.location.host
-                }/api/authenticate/omakanta?redirect=${
-                  encodeURIComponent(
-                    `${
-                      document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                    }/connected`
-                  )
-                }`}
+              to={`${
+                document.location.protocol
+              }//${
+                document.location.host
+              }/api/authenticate/omakanta?redirect=${
+                encodeURIComponent(`${
+                  document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                }/connected${
+                  requestedLanguage ? `?l=${requestedLanguage}` : ''
+                }`)
+              }`}
             />
           </ProtectedRoute>
           <ProtectedRoute path="/connected">
