@@ -14,10 +14,10 @@ sourceSets {
     main.java.srcDirs = ['java']
     main.resources.srcDirs = ['java']
 }
-compileJava   {
-    sourceCompatibility = '1.8'
-    targetCompatibility = '1.8'
-}
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
 dependencies {
     compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
 }
