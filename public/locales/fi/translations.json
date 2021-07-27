@@ -341,16 +341,22 @@
   "to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.": "uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.",
   "Retry": "Yritä uudelleen",
   "Checklist to diagnose the problem:": "Tarkistuslista ongelman selvittämiseksi:",
-  "Make sure you have installed the latest version of Sensotrend Uploader.": "Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.",
-  "Check that": "Tarkista, että",
+  "Make sure you have installed the latest version of Sensotrend Uploader.": "{t('Make sure you have installed the latest version of Sensotrend Uploader.')}",
+  "Check that": "{t('Check that')}",
   "the reader": "lukijalaite",
   "is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.": "latautuu, kun se on kytketty kaapeliin. Jos se ei lataudu, kaapeli tai USB-portti saattaa olla viallinen.",
   "Disconnect": "Irrota",
+  "from the cable and reconnect it. Wait for": "kaapelista ja kytke se uudelleen. Odota, että",
   "from the USB cable and reconnect it. Wait for": "USB-kaapelista ja kytke se uudelleen. Odota, että", 
+  "from the USB port and reconnect it. Wait for": "USB-portista ja kytke se uudelleen. Odota, että",
+  "from the FTDI cable and reconnect it. Wait for": "FTDI-kaapelista ja kytke se uudelleen. Odota, että",
   "to confirm that it is charging before pressing the “Upload” button again.": "vahvistaa, että se latautuu, ennen kuin painat uudelleen “Lähetä”-painiketta.",
+  "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait a moment before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota hetki ennen kuin painat uudelleen “Lähetä”-painiketta.",
   "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the receiver to confirm the charge before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että vastaanotin vahvistaa latautumisen, ennen kuin painat uudelleen “Lähetä”-painiketta.",
+  "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että verensokerimittari vahvistaa latautumisen, ennen kuin painat uudelleen “Lähetä”-painiketta.",
+  "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the insulin pump to confirm the charge before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että insuliinipumppu vahvistaa latautumisen, ennen kuin painat uudelleen “Lähetä”-painiketta.",
   "Try another USB cable. Some USB cables are designed for charging only.": "Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.",
-  "If you're using a Windows computer, make sure you've installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.": "Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.",
+  "If you're using a Windows computer, make sure you've installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.": "{t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}",
   "Upload": "Lähetä",
   "After starting the data transfer, the “Upload” button will be replaced by a message (1) indicating the progress of the data transfer.": "Aloitettuasi tiedonsiirron, “Lähetä“-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).",
   "Data transmission stops and does not appear to continue at all.": "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan.",
@@ -504,6 +510,9 @@
   "I cannot find OneTouch Ultra 2 on the list.": "OneTouch Ultra 2 ei löydy luettelosta.",
   "I cannot find Roche Accu-Chek Aviva Connect, Guide & Guide Me on the list.": "Roche Accu-Chek Aviva Connect, Guide & Guide Me ei löydy luettelosta.",
   "I cannot find Tandem on the list.": "Tandem ei löydy luettelosta.",
-  "I cannot find Trividia Health True Metrix on the list.": "Trividia Health True Metrix ei löydy luettelosta."
-  
+  "I cannot find Trividia Health True Metrix on the list.": "Trividia Health True Metrix ei löydy luettelosta.",
+
+  "the Dexcom receiver": "Dexcom vastaanotin",
+  "Make sure you are using the correct USB cable. Data transfer only works with the device's own USB cable.": "Varmista, että käytät oikeaa USB-kaapelia. Tiedonsiirto toimii ainoastaan laitteen omalla USB-kaapelilla.",
+  "Disconnect the IR cable from the computer and reconnect it. Please wait a moment before pressing the “Upload” button again.": "Irrota IR-kaapeli tietokoneesta ja kytke se uudelleen. Odota hetki ennen kuin painat uudelleen “Lähetä”-painiketta."
 }

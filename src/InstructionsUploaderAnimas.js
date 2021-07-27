@@ -110,7 +110,7 @@ export function UploaderOmatietovaranto(props) {
             [t('Animas does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Animas (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Animas {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
@@ -134,18 +134,19 @@ export function UploaderOmatietovaranto(props) {
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Animasin insuliinipumppu uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
-              </span>
-              <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
-              </figure>
-              <span>
-                <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
-                <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
-                <p>2. Irrota IR-kaapeli tietokoneesta ja kytke se uudelleen. Odota hetki ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>3. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota hetki ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>4. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>                 </span>
-            </Fragment>
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your insulin pump')} {t('to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.')}
+                </span>
+                <figure>
+                  <img src={uploaderTryAgainImage} alt="Retry" />
+                </figure>
+                <span>
+                  <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                  <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
+                  <p>2. {t('Disconnect the IR cable from the computer and reconnect it. Please wait a moment before pressing the “Upload” button again.')}</p>
+                  <p>3. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait a moment before pressing the “Upload” button again.')}</p>
+                  <p>4. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>                 
+                </span>
+              </Fragment>
           }
         }
         restContent = {

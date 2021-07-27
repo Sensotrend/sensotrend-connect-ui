@@ -107,7 +107,7 @@ export function UploaderOmatietovaranto(props) {
             [t('Medtronic 523, 723, Veo or 530G (using Contour Next Link) does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Medtronic 523, 723, Veo tai 530G (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 523, 723, Veo {t('or')} 530G {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
@@ -122,18 +122,18 @@ export function UploaderOmatietovaranto(props) {
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt="Retry" />
               </figure>
               <span>
-                <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
-                <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
-                <p>2. Tarkista, että Contour Next Link -mittari latautuu, kun se on kytketty USB-porttiin. Jos se ei lataudu, USB-portti saattaa olla viallinen.</p>
-                <p>3. Irrota Contour Next Link -mittari USB-portista ja kytke se uudelleen. Odota, että Contour Next Link -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että Contour Next Link -mittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+                <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
+                <p>2. {t('Check that')} {t('Contour Next Link glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.')}</p>
+                <p>3. {t('Disconnect')} {t('Contour Next Link glucometer')} {t('from the USB port and reconnect it. Wait for')} {t('Contour Next Link glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
+                <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.')}</p>
+                <p>5. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
               </span>
             </Fragment>
           }

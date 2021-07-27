@@ -108,7 +108,7 @@ export function UploaderOmatietovaranto(props) {
             [t('CareSens N Premier & Dual does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier &nbsp; Dual (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} CareSens N Premier &nbsp; Dual {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
@@ -117,10 +117,10 @@ export function UploaderOmatietovaranto(props) {
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your glucometer')} {t('to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt="Retry" />
               </figure>
             </Fragment>
           }

@@ -144,7 +144,7 @@ export function UploaderOmatietovaranto(props) {
                 <p>6. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt="Retry" />
               </figure>
             </Fragment>
           }

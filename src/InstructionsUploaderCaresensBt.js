@@ -124,7 +124,7 @@ export function UploaderOmatietovaranto(props) {
                 <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Make sure your computer\'s Bluetooth connection is turned on. Then reconnect your CareSens blood glucose meter to your computer and press the “Retry” button (1). If this still doesn\'t help, you may want to restart your computer and try again.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt="Retry" />
               </figure>
             </Fragment>
           }
