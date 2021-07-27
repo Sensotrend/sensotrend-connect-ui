@@ -62,7 +62,7 @@ export function ConnectOmatietovaranto(props) {
             <p>
               <h4>{t('Start by connecting the Sensotrend service to PHR.')}</h4>
             </p>
-            {t('Go to')} <a href={t('Link-ConnectWelcomePage')} rel="noopener noreferrer" target="_blank">{t('Link-ConnectWelcomePage')}</a> {t('(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Registration!” button (4).')}
+            {t('Go to')} <a href={t('Link-ConnectWelcomePage')} rel="noopener noreferrer" target="_blank">{t('Link-ConnectWelcomePage')}</a> {t('(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Register!” button (4).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -133,7 +133,7 @@ export function Register(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('If you selected “Registration!” in step 1')}</h4>{t(', you will be redirected to the registration page. Enter your name, e-mail address and choose a password for yourself (1). Create a new password for this username. Do not use a password that you use to log in to other services. Then press the “OK” button (2). You will receive a confirmation email in your email.')} 
+            <h4>{t('If you selected “Register!” in step 1')}</h4>{t(', you will be redirected to the registration page. Enter your name, e-mail address and choose a password for yourself (1). Create a new password for this username. Do not use a password that you use to log in to other services. Then press the “OK” button (2). You will receive a confirmation email in your email.')} 
           </Fragment>
         }
         questionsAndAnswers = {
