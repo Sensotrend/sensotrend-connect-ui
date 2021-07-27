@@ -33,7 +33,6 @@
   "listLastSeparator_plural": " - ja ",
   "listLastSeparator2": " sekä ",
   " data can be uploaded by using the Sensotrend Uploader application installed on your computer.": " tietojen lataaminen onnistuu tietokoneelle asennettavalla Sensotrend Uploader -sovelluksella.",
- 
   "From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.": "Nightscout-sovelluksista tiedot voi siirtää Omatietovarantoon Nightscout Connect -palvelun avulla.",
   "Go to Sensotrend Dashboard application": "Siirry Sensotrend Dashboard -sovellukseen",
   "I have installed the Sensotrend Uploader application": "Olen asentanut Sensotrend Uploader -sovelluksen",
@@ -115,7 +114,6 @@
   "You may also link your Nightscout service directly as a data source for Sensotrend Dashboard application.": "Voit myös liittää oman Nightscout-palvelusi suoraan tietolähteeksi Sensotrend Dashboard -sovellukseen.",
   "Your account has now been registered.": "Käyttäjätunnuksesi on nyt rekisteröity.",
   "Your account and your saved information has now been deleted from Sensotrend's services.": "Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista.",
-
   "Safety Information": "Turvallisuustietoja",
   "Updated": "Päivitetty",
   "Indications for Use": "Sovelluksen käyttötarkoitus",
@@ -154,7 +152,6 @@
   "Date of manufacture": "Valmistuspäivä",
   "Manufacturer": "Valmistaja",
   ", Finland": "",
-
   "Link-LocalAdditionalSafetyInfoRequired-Uploader": "/instructions/sensotrend-uploaderSE",
   "LinkText-LocalAdditionalSafetyInfoRequired-Uploader": "Säkerhetsinformation på svenska",
   "Sensotrend Uploader is a PC-based application that supports the treatment of diabetes by transferring data from blood glucose meters and sensors, as well as insulin pumps and similar devices, to cloud services.": "Sensotrend Uploader on tietokoneelle asennettava sovellus, joka tukee diabeteksen hoitoa siirtämällä tietoja verensokerimittareista ja -sensoreista sekä insuliinipumpuista ja vastaavista laitteista pilvipalveluihin.",
@@ -162,7 +159,6 @@
   "Do not make significant changes to your treatment based solely on the data transferred by the Sensotrend Uploader. Before making a treatment decision, the data transferred by the Sensotrend Uploader should be compared with the data from the original data source to ensure that the entire data transfer chain has operated reliably.": "Älä tee merkittäviä muutoksia hoitoosi pelkkien Sensotrend Uploaderin siirtämien tietojen perusteella. Ennen hoitopäätöstä tulee Sensotrend Uploaderin siirtämiä tietoja verrata alkuperäisen tietolähteen tietoihin sen varmistamiseksi, että koko tiedonsiirtoketju on toiminut luotettavasti.",
   "Sensotrend Uploader is designed to run on modern Windows, Mac and Linux computers. However, it is not possible to ensure the operation of all configurations on the market individually. If you notice any incorrect, unexpected, or incomplete activity that may be due to the hardware or software you are using, please contact our customer support by": "Sensotrend Uploader on suunniteltu toimimaan nykyaikaisilla Windows-, Mac- ja Linux-tietokoneilla. Toimintaa kaikilla markkinoilla olevilla kokoonpanoilla ei kuitenkaan pystytä erikseen varmistamaan. Jos havaitset virheellistä, odottamatonta tai puutteellista toimintaa, joka saattaa johtua käyttämistäsi laitteista tai ohjelmistoista, pyydämme sinua ottamaan yhteyttä asiakastukeemme",
   "Device-specific data transfer instructions": "Laitekohtaiset tiedonsiirto-ohjeet",
-
   "Deployment instructions": "Käyttöönotto-ohjeet",
   "Connecting the service to PHR": "Palvelun liittäminen Omatietovarantoon",
   "With the help of Sensotrend's service package, your information is stored in PHR and visualized in a way that supports your self-care.": "Sensotrendin palvelukokonaisuuden avulla tietosi tallennetaan Omatietovarantoon ja visualisoidaan omahoitoasi tukevalla tavalla.",
@@ -216,7 +212,6 @@
   "Next, you need apps for data transfer and viewing.": "Tarvitset seuraavaksi sovellukset tietojen siirtoon ja katseluun.",
   "Next step": "Seuraava",
   "Previous step": "Edellinen",
-
   "Transfer of data to the PHR": "Tietojen siirtäminen Omatietovarantoon",
   "You will now be automatically directed to the installation of the Sensotrend Uploader.": "Sinut ohjataan nyt automaattisesti Sensotrend Uploader -sovelluksen asennukseen.",
   "Select the devices you are using (1) and then press the “OK” button (2). You can search for devices with the “Search” function (3).": "Valitse käyttämäsi laitteet (1) ja paina sen jälkeen “OK” -painiketta (2). Laitteita voit etsiä “Etsi” -toiminnolla (3).",
@@ -289,7 +284,6 @@
   "Next, check the “I have transferred data to PHR” box (1) and continue with “Forward!” button (2).": "Laita seuraavaksi rasti “Olen siirtänyt tietoja Omatietovarantoon” -ruutuun (1) ja jatka “Eteenpäin!” -painikkeella (2).",
   "In step 13 you were asked to install to download your data. The window should be open in your internet browser if you have not closed it after step 13.": "Kohdassa 13 sinua pyydettiin asentamaan lataamaan tietojasi. Ikkunan pitäisi olla auki internet-selaimessasi, jos et ole sulkenut sitä kohdan 13 jälkeen.",
   "Your data is now in the PHR and you can start viewing it.": "Tietosi ovat nyt Omatietovarannossa ja voit alkaa tarkastelemaan niitä.",
-
   "Viewing the data": "Tietojen tarkastelu",
   "Enable Sensotrend Dashboard to view your data.": "Ota tietojesi tarkastelua varten käyttöön Sensotrend Dashboard -sovellus.",
   "To access the application, press “View data!” button (1).": "Pääset sovellukseen painamalla “Tarkastele tietoja!” -painiketta (1).",
@@ -314,7 +308,6 @@
   "The service package has now been successfully deployed!": "Palvelukokonaisuus on nyt otettu onnistuneesti käyttöösi!",
   "Instructions for viewing and utilizing the data stored in the PHR can be found from": "Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät",
   "here.": "täältä.",
-
   "User Instructions": "Käyttöohjeet",
   "Here are instructions for you to upload": "Tässä sinulle ohjeet",
   "data to the PHR!": "tietojen purkamiseksi Omatietovarantoon!",
@@ -356,7 +349,7 @@
   "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että verensokerimittari vahvistaa latautumisen, ennen kuin painat uudelleen “Lähetä”-painiketta.",
   "If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the insulin pump to confirm the charge before pressing the “Upload” button again.": "Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että insuliinipumppu vahvistaa latautumisen, ennen kuin painat uudelleen “Lähetä”-painiketta.",
   "Try another USB cable. Some USB cables are designed for charging only.": "Kokeile toista USB-kaapelia. Jotkin USB-kaapelit on suunniteltu vain lataamista varten.",
-  "If you're using a Windows computer, make sure you've installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.": "{t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}",
+  "If you're using a Windows computer, make sure you've installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.": "Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.",
   "Upload": "Lähetä",
   "After starting the data transfer, the “Upload” button will be replaced by a message (1) indicating the progress of the data transfer.": "Aloitettuasi tiedonsiirron, “Lähetä“-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).",
   "Data transmission stops and does not appear to continue at all.": "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan.",
@@ -376,11 +369,9 @@
   "LocalPHRInstruction-TextPart2": "ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät “Mittaustuloksissa” ja insuliiniannostelu kohdassa “Otetut lääkkeet”.",
   "LocalPHRInstruction-Alt": "Omatietovarannon hyvinvointitiedot",
   "Questions and answers": "Kysymykset ja vastaukset -osio",
-  
   "Problems? See questions and answers at the end of the instructions ": "Ongelmia? Katso apua ohjeen lopusta ",
   "section ": "kysymykset ja vastaukset -osio, kohta ",
   "section": "Kohta",
-
   "glucometer into a USB port on your computer, and then do the following.": "-mittarisi tietokoneesi USB-porttiin ja toimi sen jälkeen seuraavien vaihtoehtojen mukaan.",
   "Option A:": "Vaihtoehto A:",
   "Your insulin pump is NOT CONNECTED to Contour Next Link 2.4 glucometer. Make sure the “Meter and Pump Connected” option is not selected (1), and then enter the serial number on the back of your insulin pump in the “Pump Serial Number” box (2). Select the desired data transfer period (3) and press the “Upload” button (4).": "Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että “Mittari ja pumppu on yhdistetty” -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero “Pumpun sarjanumero” -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina “Lähetä”-painiketta (4).",
@@ -395,7 +386,6 @@
   "My insulin pump does not receive a connection request.":"Insuliinipumppuuni ei tule yhteyspyyntöä.",
   "The connection is now not working for some reason. You may want to start over from the beginning of this guide and try again.":"Yhteys ei nyt ole jostain syystä kunnossa. Kannattaa aloittaa uudelleen tämän ohjeen alusta ja yrittää vielä kerran.",
   "Insulin pump":"Insuliinipumppu",
-
   "Contour Next, Contour Next One, Contour Next USB, Contour USB and Contour Next Link glucometer": "Contour Next, Contour Next One, Contour Next USB, Contour USB ja Contour Next Link mittari",
   "Contour Next, Contour Next One, Contour Next USB, Contour USB or Contour Next Link glucometer": "Contour Next, Contour Next One, Contour Next USB, Contour USB tai Contour Next Link mittari",
   "Contour, Contour Next EZ or Contour Link glucometer": "Contour, Contour Next EZ tai Contour Link mittari",
@@ -407,7 +397,6 @@
   "the glucometer": "verensokerimittari",
   "to the computer with a cable and then press the “Upload” button (1).": "tietokoneeseen kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).",
   "To upload your data to the PHR, connect your glucometer to the computer. If you are using a Contour Next or Contour Next One meter, you will need a USB cable to connect the meter to your computer. If you have Contour USB, Contour Next USB, or Contour Next Link, your meter has a built-in USB port and you can connect it directly to a USB port on your computer. Then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen. Jos käytät Contour Next- tai Contour Next One -mittaria, tarvitset USB-kaapelin mittarin liittämiseksi tietokoneeseen. Jos sinulla on Contour USB, Contour Next USB tai Contour Next Link, on mittarissasi sisäänrakennettu USB-liitäntä, ja voit liittää sen suoraan tietokoneen USB-porttiin. Paina tämän jälkeen “Lähetä”-painiketta (1).",
-
   "To upload your data to the My Data Pool, connect the Insulet OmniPod PDM to your computer with a USB cable. Wait for the PDM display to read “USB device ready” and then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke Insulet OmniPod PDM tietokoneeseen USB-kaapelilla. Odota, että PDM:n näytöllä lukee “USB device ready” ja paina sen jälkeen “Lähetä”-painiketta (1).",
   "To upload your data to the My Data Pool, unlock the DASH PDM with a PIN code. (If you have forgotten your PIN, you can use the last four digits of the serial number on the back of the DASH PDM.) Connect the DASH PDM to your computer with a USB cable and select “Export” on the DASH PDM screen. When the export is complete, you will receive the message “Your PDM data is ready for export.” On the DASH PDM screen. Then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, avaa DASH PDM:n -lukitus PIN-koodilla. (Jos olet unohtanut PIN-koodin, voit käyttää sarjanumeron neljää viimeistä numeroa DASH PDM:n takana.) Liitä DASH PDM tietokoneeseesi USB-kaapelilla ja valitse DASH PDM:n -näytössä “Export”. Kun vienti on valmis, saat DASH PDM -näyttöön ilmoituksen “Your PDM data is ready for export.” Paina tämän jälkeen “Lähetä”-painiketta (1).",
   "“USB device ready” does not appear on the PMD display.": "PMD:n näytölle ei tule “USB device ready” -tekstiä.",
@@ -418,7 +407,6 @@
   "your insulin pump":"insuliinipumppusi",
   "If you have": "Jos käytössäsi on",
   "system": "-järjestelmä",
-
   "To upload your data to the PHR, connect your glucometer to your computer with your device's own USB cable. Wait until “] - PC” appears on the blood glucose meter display, then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen laitteen omalla USB-kaapelilla. Odota, että verensokerimittarin näyttöön tulee “]--PC” ja paina sen jälkeen “Lähetä”-painiketta (1).",
   "To upload your data to the PHR, connect the IR cable to a USB port on your computer. Then disconnect the insulin pump and switch it to “Suspend” mode. Insert the IR cable and insulin pump as shown so that the infrared connection is established. Finally, press the “Submit” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke IR-kaapeli tietokoneen USB-porttiin. Irrota tämän jälkeen insuliinipumppu ja kytke se “Suspend”-tilaan. Aseta IR-kaapeli ja insuliinipumppu kuvan mukaisesti siten, että infrapunayhteys muodostuu. Paina lopuksi “Lähetä”-painiketta (1).",
   "To upload your data to the PHR, connect your CareSens glucometer to your computer with a USB cable and then press the “Upload” button.": "Kun haluat ladata tietosi Omatietovarantoon, kytke CareSens verensokerimittarisi tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta.",
@@ -430,7 +418,6 @@
   "To upload your data to the PHR, connect your Tandem insulin pump to your computer with a USB cable and then press the “Upload” button.": "Kun haluat ladata tietosi Omatietovarantoon, kytke Tandem insuliinipumppusi tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).",
   "To upload your data to the PHR, connect your glucometer to your computer via a USB cradle and cable, then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke verensokerimittarisi tietokoneeseen USB-telineen ja -kaapelin välityksellä ja paina sen jälkeen “Lähetä”-painiketta (1).",
   "To upload your data to the PHR, connect the True Metrix Go Blood Glucose Monitor to your computer with a USB cable and then press the “Upload” button (1).": "Kun haluat ladata tietosi Omatietovarantoon, kytke True Metrix Go verensokerimittari tietokoneeseen USB-kaapelilla ja paina sen jälkeen “Lähetä”-painiketta (1).",
-
   "Hold down the S button on the glucometer until “SET” appears on the display.": "Pidä verensokerimittarin S-painiketta painettuna, kunnes näytöllä lukee “SET”.",
   "Press the right arrow button to select “YES” and press the S button.": "Paina oikeanpuoleista nuolinäppäintä valitaksesi “YES” ja paina S-painiketta.",
   "Press the right arrow key until bT PAIr appears on the display.": "Paina oikeanpuoleista nuolinäppäintä, kunnes näytöllä lukee bT PAIr.",
@@ -439,14 +426,12 @@
   "Enter the PIN code displayed on the meter and press “OK”.": "Syötä mittarissa näkyvä PIN-koodi ja paina “OK”.",
   "This feature is only supported on a Mac. If you are using a Mac, you can display your device by selecting “Select Devices” (1) from the drop-down menu in the upper right corner, selecting CareSens N Premier from the list & Dual (using Bluetooth) (2) and pressing the “Done” button (3).": "Tämä ominaisuus on tuettu vain Mac-tietokoneella. Jos käytät Mac-tietokonetta, saat laitteesi näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta CareSens N Premier & Dual (Bluetoothia käyttäen) (2) ja painamalla “Valmis”-painiketta (3).",
   "The application cannot connect to your device for some reason. Make sure your computer's Bluetooth connection is turned on. Then reconnect your CareSens blood glucose meter to your computer and press the “Retry” button (1). If this still doesn't help, you may want to restart your computer and try again.": "Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Varmista, että tietokoneesi Bluetooth yhteys on päällä. Yhdistä sen jälkeen CareSens verensokerimittarisi uudelleen tietokoneeseesi ja paina “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.",
-
   "What is an IR cable?": "Mikä on IR-kaapeli?",
   "The required cable is an IR cable for infrared connection, as shown, which is typically supplied with the insulin pump. Without this cable, you will not be able to unload data from your Animas insulin pump.": "Tarvittava kaapeli on kuvan mukainen infrapunayhteyden mahdollistava IR-kaapeli,  joka toimitetaan tyypillisesti insuliinipumpun mukana. Ilman tätä kaapelia tietojen purkaminen Animas insuliinipumpustasi ei onnistu.",
   "Animas cable": "Animas kaapeli",
   "I can't make an infrared connection between my computer and my insulin pump.": "En saa muodostettua infrapuna-yhteyttä tietokoneen ja insuliinipumppuni välillä.",
   "Align the back of the pump with the end of the infrared cable as shown. Ideally, the cable and device are a few inches apart. If the pump and IR adapter do not communicate, try turning the cable end to the side or lifting the IR adapter to get the pump and cable more focused.": "Kohdista pumpun takaosa kuvan mukaisesti infrapunakaapelin päähän. Ihannetapauksessa kaapeli ja laite ovat muutaman sentin päässä toisistaan. Jos pumppu ja IR-sovitin eivät saa yhteyttä toisiinsa, yritä kääntää kaapelin päätä sivulle tai nosta IR-sovitinta saadaksesi pumppu ja kaapeli kohdennettua paremmin.",
   "Animas IR connection": "Animas IR-yhteys",
-
   "Here are instructions for you to upload the data from Abbott FreeStyle Libre reader to the PHR!": "Tässä sinulle ohjeet Abbott FreeStyle Libren lukijan tietojen purkamiseksi Omatietovarantoon!",
   "Here are instructions for you to upload the data from Abbott FreeStyle Lite and Freedom Lite glucometers to the PHR!": "Tässä sinulle ohjeet Abbott FreeStyle Lite ja Freedom Lite verensokerimittarin tietojen purkamiseksi Omatietovarantoon!", 
   "Here are instructions for you to upload the data from Abbott Freestyle Precision and Optium Neo glucometers to the PHR!": "Tässä sinulle ohjeet Abbott Freestyle Precision ja Optium Neo verensokerimittarien tietojen purkamiseksi Omatietovarantoon!",
@@ -469,7 +454,6 @@
   "Here are instructions for you to upload the data from Tandem insulin pump to the PHR!": "Tässä sinulle ohjeet Tandem insuliinipumpun tietojen purkamiseksi Omatietovarantoon!",
   "Here are instructions for you to upload the data from Trividia Health True Metrix ja True Metrix Air glucometers to the PHR!": "Tässä sinulle ohjeet Trividia Health True Metrix ja True Metrix Air verensokerimittarien tietojen purkamiseksi Omatietovarantoon!",
   "Here are instructions for you to upload the data from Trividia Health True Metrix Go glucometer to the PHR!": "Tässä sinulle ohjeet Trividia Health True Metrix Go verensokerimittarin tietojen purkamiseksi Omatietovarantoon!",
-
   "Abbott FreeStyle Libre does not appear in the Sensotrend Uploader application window.": "Abbott FreeStyle Libre ei näy Sensotrend Uploader -sovellusikkunassa.",
   "Abbott FreeStyle Lite & Freedom Lite does not appear in the Sensotrend Uploader application window.": "Abbott FreeStyle Lite & Freedom Lite ei näy Sensotrend Uploader -sovellusikkunassa.",
   "Freestyle Precision/Optium Neo does not appear in the Sensotrend Uploader application window.": "Ascensia (Bayer) Contour Next ei näy Sensotrend Uploader -sovellusikkunassa.",
@@ -490,7 +474,6 @@
   "Roche Accu-Chek Aviva Connect, Guide & Guide Me does not appear in the Sensotrend Uploader application window.": "Roche Accu-Chek Aviva Connect, Guide & Guide Me ei näy Sensotrend Uploader -sovellusikkunassa.",
   "Tandem does not appear in the Sensotrend Uploader application window.": "Tandem ei näy Sensotrend Uploader -sovellusikkunassa.",
   "Trividia Health True Metrix does not appear in the Sensotrend Uploader application window.": "Trividia Health True Metrix ei näy Sensotrend Uploader -sovellusikkunassa.",
-  
   "I cannot find Abbott FreeStyle Libre on the list.": "Abbott FreeStyle Libre ei löydy luettelosta.", 
   "I cannot find Abbott FreeStyle Lite & Freedom Lite on the list.": "Abbott FreeStyle Lite & Freedom Lite ei löydy luettelosta.",
   "I cannot find Freestyle Precision/Optium Neo on the list.": "Freestyle Precision/Optium Neo ei löydy luettelosta",
@@ -511,7 +494,6 @@
   "I cannot find Roche Accu-Chek Aviva Connect, Guide & Guide Me on the list.": "Roche Accu-Chek Aviva Connect, Guide & Guide Me ei löydy luettelosta.",
   "I cannot find Tandem on the list.": "Tandem ei löydy luettelosta.",
   "I cannot find Trividia Health True Metrix on the list.": "Trividia Health True Metrix ei löydy luettelosta.",
-
   "the Dexcom receiver": "Dexcom vastaanotin",
   "Make sure you are using the correct USB cable. Data transfer only works with the device's own USB cable.": "Varmista, että käytät oikeaa USB-kaapelia. Tiedonsiirto toimii ainoastaan laitteen omalla USB-kaapelilla.",
   "Disconnect the IR cable from the computer and reconnect it. Please wait a moment before pressing the “Upload” button again.": "Irrota IR-kaapeli tietokoneesta ja kytke se uudelleen. Odota hetki ennen kuin painat uudelleen “Lähetä”-painiketta."
