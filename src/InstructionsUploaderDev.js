@@ -78,7 +78,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-dexcom">Dexcom </Link></li>
             <li><Link to="/instructions/uploader-insuletOmnipod">Insulet OmniPod </Link></li>
             <li><Link to="/instructions/uploader-insuletOmnipodDASH">Insulet OmniPod DASH </Link></li>
-            <li><Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo tai 530G ({t('Using Contour Next Link')}) </Link></li>
+            <li><Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo {t('or')} 530G ({t('Using Contour Next Link')}) </Link></li>
             <li><Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G ({t('Using Contour Next Link 2.4')}) </Link></li>
             <li><Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex {t('or')} Verio Reflect </Link></li>
             <li><Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ </Link></li>

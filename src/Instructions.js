@@ -6,7 +6,7 @@ import InstructionBlock from './InstructionBlock';
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiThinkingFace from './images/emojiThinkingFace.png';
-import welcomeImage from './images/sensotrend_connect_tervetuloa_fi.png';
+import welcomeImage from './images/en/sensotrend_connect_welcome.png';
 import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
