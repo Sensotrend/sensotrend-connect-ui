@@ -8,6 +8,16 @@ import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiThinkingFace from './images/emojiThinkingFace.png';
 import { wellcomeImage } from './imageLanguageHandler/wellcomeImage.js';
+import { setPwdImage } from './imageLanguageHandler/setPwdImage.js';
+import { signupImage } from './imageLanguageHandler/signupImage.js';
+import { loginImage } from './imageLanguageHandler/loginImage.js';
+import { goToKantaImage } from './imageLanguageHandler/goToKantaImage.js';
+import { loginComplete } from './imageLanguageHandler/loginComplete.js';
+import { accountCreationImage } from './imageLanguageHandler/accountCreationImage.js';
+import { checkEmailImage } from './imageLanguageHandler/checkEmailImage.js';
+import { kantaIdentificationImage } from './imageLanguageHandler/kantaIdentificationImage.js';
+import { kantaApprovalImage } from './imageLanguageHandler/kantaApprovalImage.js';
+/*
 import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
 import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
 import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
@@ -17,6 +27,7 @@ import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus
 import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
 import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
 import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
+*/
 import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
 
@@ -130,8 +141,8 @@ export function ConnectOmatietovaranto(props) {
             </figure>
             <figure>
               <img
-                src={signupImage}
-                style={{ maxWidth: '60%' }}
+                src={signupImage[i18n.language]?.() || signupImage['en']()}
+                style={{ maxWidth: '50%' }}
                 alt={t('Logging in to Sensotrend Connect')}
               />
             </figure>
@@ -165,14 +176,21 @@ export function Signin(props) {
                 {t('No worries. There is a link (1) on the login page to set a new password.')}
               </span>
               <figure>
-                <img src={setPwdImage} alt={t('Logging in to Sensotrend Connect')} />
+                <img
+                  src={setPwdImage[i18n.language]?.() || setPwdImage['en']()}
+                  alt={t('Logging in to Sensotrend Connect')}
+                />
               </figure>
             </Fragment>
           ),
         }}
         restContent={
           <figure>
-            <img src={loginImage} style={{ maxWidth: '100%' }} alt={t('Log in')} />
+            <img
+              src={loginImage[i18n.language]?.() || loginImage['en']()}
+              style={{ maxWidth: '100%' }}
+              alt={t('Log in')}
+            />
           </figure>
         }
       />
@@ -214,7 +232,7 @@ export function Register(props) {
           <Fragment>
             <figure>
               <img
-                src={accountCreationImage}
+                src={accountCreationImage[i18n.language]?.() || accountCreationImage['en']()}
                 style={{ maxWidth: '100%' }}
                 alt={t('Sign up for Sensotrend Connect')}
               />
@@ -223,14 +241,17 @@ export function Register(props) {
               'The service will ask you for the verification code you received in your email. You can confirm your login with the link in the email or alternatively enter the code in the “Verification code” field (1) and press the “OK” button (2).'
             )}
             <figure>
-              <img src={checkEmailImage} alt={t('Check your email')} />
+              <img 
+                src={checkEmailImage[i18n.language]?.() || checkEmailImage['en']()}
+                alt={t('Check your email')} 
+              />
             </figure>
             {t(
               'Once your username has been successfully registered, a successful registration message will be displayed. Now press “Log in!” button (1), then you can enter your email address and password (2) and press the “OK” button (3).'
             )}
             <figure>
               <img
-                src={loginComplete}
+                src={loginComplete[i18n.language]?.() || loginComplete['en']()}
                 style={{ maxWidth: '100%' }}
                 alt={t('Everything done')}
               />
@@ -274,16 +295,19 @@ export function SigninOmatietovaranto(props) {
         restContent={
           <Fragment>
             <figure>
-              <img src={goToOmakantaImage} alt={t('Navigate to My Kanta')} />
+              <img
+                src={goToKantaImage[i18n.language]?.() || goToKantaImage['en']()}
+                alt={t('Navigate to My Kanta')} 
+              />
             </figure>
             {t(
               'Select the authentication method, perform the authentication and finally press the “Continue to service” button (1) in the authentication window.'
             )}
             <figure>
               <img
-                src={omakantaIdentificationImage}
+                src={kantaIdentificationImage[i18n.language]?.() || kantaIdentificationImage['en']()}
                 style={{ maxWidth: '100%' }}
-                alt="{t('Kanta identification')}"
+                alt={t('Kanta identification')}
               />
             </figure>
           </Fragment>
@@ -309,7 +333,7 @@ export function ApprovalOmatietovaranto(props) {
               )}
             </p>
             {t(
-              'Kanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “I Agree” button (1).'
+              'Kanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “Authorize” button (1).'
             )}
           </Fragment>
         }
@@ -333,7 +357,7 @@ export function ApprovalOmatietovaranto(props) {
         restContent={
           <figure>
             <img
-              src={omakantaApprovalImage}
+              src={kantaApprovalImage[i18n.language]?.() || kantaApprovalImage['en']()}
               style={{ maxWidth: '100%' }}
               alt={t('Access rights for Sensotrend Connect')}
             />
