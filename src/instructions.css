@@ -32,7 +32,7 @@ main {
 }
 
 #QAforPrinting > span::before {
-  padding-right: 0.5em;
+  padding-right: 0.2em;
   display: inline-block;
   content: counter(section-counter) ". ";
 }

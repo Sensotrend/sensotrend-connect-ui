@@ -1,109 +1,277 @@
 import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import UserSettingsContext from './UserSettingsContext';
-import './form.css'
+import './form.css';
+
+
+/* Tidepool device names:
+
+
+0: "medtronic600"
+    1: "caresensble"
+    2: "caresens"
+3: "abbottfreestylelibre"
+    4: "bayercontournext"
+    5: "accuchekusb"
+    6: "dexcom"
+    7: "relionpremier"
+8: "medtronic"
+9: "omnipod"
+10: "tandem"
+    11: "abbottfreestyleneo"
+    12: "bayercontour"
+13: "animas"
+    14: "onetouchverio"
+    15: "onetouchverioiq"
+    16: "onetouchultramini"
+    17: "onetouchultra2"
+    18: "truemetrix"
+    19: "glucocardexpression"
+    20: "glucocardshine"
+    21: "glucocardshinehid"
+
+
+*/
+
+
+
 
 const glucometers = [
   {
     id: 'a',
     name: 'accuckekAvivaConnect',
     title: 'Accu-Chek Aviva Connect (Roche)',
+    uploaderDeviceName: 'accuchekusb',
   },
   {
     id: 'b',
     name: 'accuchekGuide',
     title: 'Accu-Chek Guide (Roche)',
+    uploaderDeviceName: 'accuchekusb',
   },
   {
     id: 'c',
     name: 'accuchekGuideMe',
     title: 'Accu-Chek Guide Me (Roche)',
+    uploaderDeviceName: 'accuchekusb',
   },
   {
     id: 'd',
-    name: 'contourNext',
-    title: 'Contour Next (Ascensia / Bayer)',
+    name: 'accuchekInstant',
+    title: 'Accu-Chek Instant (Roche)',
   },
   {
     id: 'e',
-    name: 'contourNextLink',
-    title: 'Contour Next Link (Ascensia / Bayer)',
+    name: 'contour',
+    title: 'Contour (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontour',
   },
   {
     id: 'f',
-    name: 'contourNextLink24',
-    title: 'Contour Next Link 2.4 (Ascensia / Bayer)',
+    name: 'contourLink',
+    title: 'Contour Link (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontour',
   },
   {
     id: 'g',
-    name: 'contourNextOne',
-    title: 'Contour Next One (Ascensia / Bayer)',
+    name: 'contourNext',
+    title: 'Contour Next (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontour',
   },
   {
     id: 'h',
-    name: 'contourNextUsb',
-    title: 'Contour Next USB (Ascensia / Bayer)',
+    name: 'contourNextEZ',
+    title: 'Contour Next EZ (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontour',
   },
   {
     id: 'i',
-    name: 'contourUsb',
-    title: 'Contour USB (Ascensia / Bayer)',
+    name: 'contourNextLink',
+    title: 'Contour Next Link (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontournext',
   },
   {
     id: 'j',
-    name: 'caresensDualBle',
-    title: 'CareSens Dual BLE (iSens)',
+    name: 'contourNextLink24',
+    title: 'Contour Next Link 2.4 (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontournext',
   },
   {
     id: 'k',
-    name: 'caresensNPop',
-    title: 'CareSens N POP (iSens)',
+    name: 'contourNextOne',
+    title: 'Contour Next One (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontournext',
   },
   {
     id: 'l',
-    name: 'caresensNPremierBle',
-    title: 'CareSens N Premier BLE (iSens)',
+    name: 'contourNextUsb',
+    title: 'Contour Next USB (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontournext',
   },
   {
     id: 'm',
-    name: 'freestyleFreedomLite',
-    title: 'Freestyle Freedom Lite (Abbott)',
+    name: 'contourPlus',
+    title: 'Contour Plus (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontour',
   },
   {
     id: 'n',
-    name: 'freestyleLite',
-    title: 'Freestyle Lite (Abbott)',
+    name: 'contourUsb',
+    title: 'Contour USB (Ascensia / Bayer)',
+    uploaderDeviceName: 'bayercontournext',
   },
   {
     id: 'o',
-    name: 'OnetouchUltra2',
-    title: 'OneTouch Ultra 2 (Lifescan)',
+    name: 'caresensDualBle',
+    title: 'CareSens Dual (iSens)',
+    uploaderDeviceName: 'caresens, caresensble',
   },
   {
     id: 'p',
-    name: 'OnetouchUltraMini',
-    title: 'OneTouch UltraMini (Lifescan)',
+    name: 'caresensNPop',
+    title: 'CareSens N POP (iSens)',
+    uploaderDeviceName: 'caresens',
   },
   {
     id: 'q',
-    name: 'OnetouchVerio',
-    title: 'OneTouch Verio (Lifescan)',
+    name: 'caresensNPremierBle',
+    title: 'CareSens N Premier BLE (iSens)',
+    uploaderDeviceName: 'caresens, caresensble',
   },
   {
     id: 'r',
-    name: 'OnetouchVerioFlex',
-    title: 'OneTouch Verio Flex (Lifescan)',
+    name: 'freestyleFreedomLite',
+    title: 'Freestyle Freedom Lite (Abbott)',
+    uploaderDeviceName: 'abbottfreestyleneo',
   },
   {
     id: 's',
-    name: 'OnetouchVerioIq',
-    title: 'OneTouch Verio IQ (Lifescan)',
+    name: 'freestyleLite',
+    title: 'Freestyle Lite (Abbott)',
+    uploaderDeviceName: 'abbottfreestyleneo',
   },
   {
     id: 't',
+    name: 'freestyleOptimumNeo',
+    title: 'Freestyle Optimum Neo (Abbott)',
+    uploaderDeviceName: 'abbottfreestyleneo',
+  },
+  {
+    id: 'u',
+    name: 'freestylePrecisionNeo',
+    title: 'Freestyle Precision Neo (Abbott)',
+    uploaderDeviceName: 'abbottfreestyleneo',
+  },
+  {
+    id: 'v',
+    name: 'GlucocardExpression',
+    title: 'Glucocard Expression (Arkray)',
+    uploaderDeviceName: 'glucocardexpression',
+  },
+  {
+    id: 'w',
+    name: 'GlucocardShine',
+    title: 'Glucocard Shine (Arkray)',
+    uploaderDeviceName: 'glucocardshine',
+  },
+  {
+    id: 'x',
+    name: 'GlucocardShineConnex',
+    title: 'Glucocard Shine Connex (Arkray)',
+    uploaderDeviceName: 'glucocardshinehid',
+  },
+  {
+    id: 'y',
+    name: 'GlucocardShineExpress',
+    title: 'Glucocard Shine Express (Arkray)',
+    uploaderDeviceName: 'glucocardshinehid',
+  },
+  {
+    id: 'z',
+    name: 'GlucocardShineXL',
+    title: 'Glucocard Shine XL (Arkray)',
+    uploaderDeviceName: 'glucocardshine',
+  },
+  {
+    id: 'A',
+    name: 'OnetouchUltra2',
+    title: 'OneTouch Ultra 2 (Lifescan)',
+    uploaderDeviceName: 'onetouchultra2',
+  },
+  {
+    id: 'B',
+    name: 'OnetouchUltraMini',
+    title: 'OneTouch UltraMini (Lifescan)',
+    uploaderDeviceName: 'onetouchultramini',
+  },
+  {
+    id: 'C',
+    name: 'OnetouchVerio',
+    title: 'OneTouch Verio (Lifescan)',
+    uploaderDeviceName: 'onetouchverio',
+  },
+  {
+    id: 'D',
+    name: 'OnetouchVerioFlex',
+    title: 'OneTouch Verio Flex (Lifescan)',
+    uploaderDeviceName: 'onetouchverio',
+  },
+  {
+    id: 'E',
+    name: 'OnetouchVerioIq',
+    title: 'OneTouch Verio IQ (Lifescan)',
+    uploaderDeviceName: 'onetouchverioiq',
+  },
+  {
+    id: 'F',
+    name: 'OnetouchVerioReflect',
+    title: 'OneTouch Verio Reflect (Lifescan)',
+    uploaderDeviceName: 'onetouchverio',
+  },
+  {
+    id: 'G',
     name: 'precisionXtra',
     title: 'Precision Xtra (Abbott)',
+    uploaderDeviceName: 'abbottfreestyleneo',
+  },
+  {
+    id: 'H',
+    name: 'relionPremierBlu',
+    title: 'ReliOn Premier Blu (ReliOn / Walmart)',
+    uploaderDeviceName: 'relionpremier',
+  },
+  {
+    id: 'I',
+    name: 'relionPremierClassic',
+    title: 'ReliOn Premier Classic (ReliOn / Walmart)',
+    uploaderDeviceName: 'relionpremier',
+  },
+  {
+    id: 'J',
+    name: 'relionPremierVoice',
+    title: 'ReliOn Premier Voice (ReliOn / Walmart)',
+    uploaderDeviceName: 'relionpremier',
+  },
+
+  {
+    id: 'K',
+    name: 'trueMetrics',
+    title: 'True Metrics (Trividia Health)',
+    uploaderDeviceName: 'truemetrix',
+  },
+  {
+    id: 'L',
+    name: 'trueMetricsAir',
+    title: 'True Metrics Air (Trividia Health)',
+    uploaderDeviceName: 'truemetrix',
+  },
+  {
+    id: 'M',
+    name: 'trueMetricsGo',
+    title: 'True Metrics Go (Trividia Health)',
+    uploaderDeviceName: 'truemetrix',
   },
 ];
 
@@ -112,16 +280,19 @@ const cgms = [
     id: 1,
     name: 'dexcomG4',
     title: 'Dexcom G4',
+    uploaderDeviceName: 'dexcom',
   },
   {
     id: 2,
     name: 'dexcomG5',
     title: 'Dexcom G5',
+    uploaderDeviceName: 'dexcom',
   },
   {
     id: 3,
     name: 'dexcomG6',
     title: 'Dexcom G6',
+    uploaderDeviceName: 'dexcom',
   },
   {
     id: 4,
@@ -132,11 +303,13 @@ const cgms = [
     id: 5,
     name: 'freestyleLibre',
     title: 'Freestyle Libre (Abbott)',
+    uploaderDeviceName: 'abbottfreestylelibre',
   },
   {
     id: 6,
     name: 'freestyleLibrePro',
     title: 'Freestyle Libre Pro (Abbott)',
+    uploaderDeviceName: 'abbottfreestylelibre',
   },
   {
     id: 7,
@@ -165,46 +338,55 @@ const pumps = [
     id: 'D',
     name: 'animasPing',
     title: 'Animas Ping',
+    uploaderDeviceName: 'animas',
   },
   {
     id: 'E',
     name: 'animasVibe',
     title: 'Animas Vibe',
+    uploaderDeviceName: 'animas',
   },
   {
     id: 'F',
     name: 'minimed523',
     title: 'Minimed 523 (Medtronic)',
+    uploaderDeviceName: 'medtronic',
   },
   {
     id: 'G',
     name: 'minimed530G',
     title: 'Minimed 530G (Medtronic)',
+    uploaderDeviceName: 'medtronic',
   },
   {
     id: 'H',
     name: 'minimed554',
     title: 'Minimed 554 (Medtronic)',
+    uploaderDeviceName: 'medtronic',
   },
   {
     id: 'I',
     name: 'minimed640G',
     title: 'Minimed 640G (Medtronic)',
+    uploaderDeviceName: 'medtronic600',
   },
   {
     id: 'J',
     name: '670g',
     title: 'Minimed 670G (Medtronic)',
+    uploaderDeviceName: 'medtronic600',
   },
   {
     id: 'K',
     name: 'minimed723',
     title: 'Minimed 723 (Medtronic)',
+    uploaderDeviceName: 'medtronic',
   },
   {
     id: 'L',
     name: 'minimed754',
     title: 'Minimed 754 (Medtronic)',
+    uploaderDeviceName: 'medtronic',
   },
   {
     id: 'M',
@@ -215,63 +397,68 @@ const pumps = [
     id: 'N',
     name: 'omnipod',
     title: 'Omnipod (Insulet)',
+    uploaderDeviceName: 'omnipod',
   },
   {
     id: 'O',
     name: 'omnipodDash',
     title: 'Omnipod DASH (Insulet)',
+    uploaderDeviceName: 'omnipod',
   },
   {
     id: 'P',
     name: 'tFlex',
     title: 't:flex (Tandem)',
+    uploaderDeviceName: 'tandem',
   },
   {
     id: 'Q',
     name: 'tSlim',
     title: 't:slim (Tandem)',
+    uploaderDeviceName: 'tandem',
   },
   {
     id: 'R',
     name: 'tSlimG4',
     title: 't:slim G4 (Tandem)',
+    uploaderDeviceName: 'tandem',
   },
   {
     id: 'S',
     name: 'tSlimX2',
     title: 't:slim X2 (Tandem)',
+    uploaderDeviceName: 'tandem',
   },
-  
 ];
 
 const services = [
   {
-    id: 'U',
+    id: '1',
     name: 'carelink',
     title: 'CareLink (Medtronic)',
   },
   {
-    id: 'V',
+    id: '2',
     name: 'clarity',
     title: 'Clarity (Dexcom)',
   },
   {
-    id: 'W',
+    id: '3',
     name: 'libreView',
     title: 'LibreView (Abbott)',
   },
   {
-    id: 'X',
+    id: '4',
     name: 'nightscout',
     title: 'Nightscout',
   },
   {
-    id: 'Y',
+    id: '5',
     name: 'smartLog',
     title: 'SmartLog (iSens)',
   },
   {
-    id: 'Z',
+    id: '6',
     name: 'tidepool',
     title: 'Tidepool',
   },
@@ -280,44 +467,74 @@ const services = [
 export const categories = [
   {
     name: 'glucometers',
-    title: 'Verensokerimittarit',
+    title: 'Blood glucose meters',
     devices: glucometers,
   },
   {
     name: 'cgms',
-    title: 'Glukoosisensorit',
+    title: 'Continuous glucose monitors',
     devices: cgms,
   },
   {
     name: 'pumps',
-    title: 'Insuliinipumput',
+    title: 'Insulin pumps',
     devices: pumps,
   },
   {
     name: 'services',
-    title: 'Pilvipalvelut',
+    title: 'Cloud services',
     devices: services,
   },
 ];
 
-export function populateDevices(devicesString = '') {
-  return categories.reduce((arr, category) => [
-    ...arr,
-    ...category.devices.filter(device => devicesString.indexOf(device.id) >= 0),
-  ], []);
-}
+export const devices = categories.reduce((o, c) => {
+  o[c.name] = c.devices.reduce((o,d) => {
+    o[d.id] = d;
+    return o;
+  }, {});
+  return o;
+}, {});
 
-function Downloads() {
+/*
+export function populateDevices(devicesString = '') {
+  return categories.reduce(
+    (arr, category) => [...arr, ...category.devices.filter((device) => devicesString.indexOf(device.id) >= 0)],
+    []
+  );
+}
+*/
+
+export function populateDevices(devicesString = '') {
+  const categorized = (devicesString.split(',') || []).map(s => s.split(''));
+  return categories.reduce((o, category, i) => {
+    o[category.name] = categorized[i].map(d => devices[category.name][d]);
+    return o;
+  }, {});
+};
+
+export const noDevices = Object.freeze({
+  glucometers: Object.freeze([]),
+  cgms: Object.freeze([]),
+  pumps: Object.freeze([]),
+  services: Object.freeze([]),
+});
+
+export function buildDeviceString(devices = noDevices) {
+  return Object.values(devices).map(arr => arr.map(d => d.id).join('')).join(',');
+};
+  
+function Devices() {
+  const { t } = useTranslation('translations');
+
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
 
-  const { preselectedDevices = '', selectedDevices = [] } = userSettings;
+  const { preselectedDevices = '', selectedDevices = noDevices } = userSettings;
 
-  const selectedDeviceIds = selectedDevices.map(device => device.id).join('');
+  const selectedDeviceIds = buildDeviceString(selectedDevices);
 
   const [selectedState, setSelectedState] = useState(selectedDeviceIds || preselectedDevices);
 
   const [search, setSearch] = useState('');
-
 
   useEffect(() => {
     if (!selectedState && preselectedDevices) {
@@ -336,59 +553,64 @@ function Downloads() {
       return;
     }
     setProcessing(true);
-    const devices = populateDevices(selectedState);
+    const stateDevices = populateDevices(selectedState);
     setUserSettings({
       ...userSettings,
-      selectedDevices: devices,
+      selectedDevices: stateDevices === noDevices ? devices : stateDevices,
     });
     setProcessing(false);
-    history.push(devices ? `/uploaders?d=${selectedState}` : '/coming');
+    history.push(stateDevices ? `/uploaders?d=${selectedState}` : '/coming');
   }
+
+  console.log('Selected state', { selectedState, selectedDevices });
 
   return (
     <Fragment>
       <header>
-        <h1>Siirrä tietosi Omatieto&shy;varantoon</h1>
+        <h1>{t('Transfer your data to Kanta PHR')}</h1>
       </header>
       <main>
-        <p>Tietojen siirto Omatietovarantoon riippuu siitä, mitä laitteita käytät.</p>
-        <h2>Valitse käyttämäsi laitteet tästä.</h2>
+        <p>{t('Data transfer options to the PHR depend on which devices you are using.')}</p>
+        <h2>{t('Select your devices here.')}</h2>
         <div className="input">
           <input
             id="search"
-            className={(search) ? 'has-content' : ''}
+            className={search ? 'has-content' : ''}
             type="search"
             value={search}
             autoFocus
             onChange={(event) => setSearch(event.target.value.toLowerCase())}
           />
-          <label htmlFor="search">Etsi</label>
+          <label htmlFor="search">{t('Search')}</label>
         </div>
         <form onSubmit={processForm}>
-          {categories.map(category => (
+          {categories.map((category, i) => (
             <fieldset key={category.name}>
-              <legend>{category.title}</legend>
-              {category.devices.map(entry => (!search
-                || entry.title.toLowerCase().indexOf(search) >= 0
-                || entry.name.toLowerCase().indexOf(search) >= 0
-                ? (
+              <legend>{t(category.title)}</legend>
+              {category.devices.map((entry) =>
+                !search ||
+                entry.title.toLowerCase().indexOf(search) >= 0 ||
+                entry.name.toLowerCase().indexOf(search) >= 0 ? (
                   <div key={entry.id}>
                     <input
                       id={entry.name}
                       type="checkbox"
                       name={entry.name}
-                      checked={selectedState.indexOf(entry.id) >= 0}
+                      checked={selectedState.split(',')[i].indexOf(entry.id) >= 0}
                       onChange={(event) => {
-                        setSelectedState(event.target.checked
-                          ? `${selectedState}${entry.id}`
-                          : selectedState.replace(entry.id, ''));
+                        const categorized = selectedState.split(',');
+                        if (event.target.checked) {
+                          categorized[i] += entry.id;
+                        } else {
+                          categorized[i].replace(entry.id, '');
+                        }
+                        setSelectedState(categorized.join(','));
                       }}
                     />
                     <label htmlFor={entry.name}>{entry.title}</label>
                   </div>
-                )
-                : undefined
-              ))}
+                ) : undefined
+              )}
             </fieldset>
           ))}
           <input type="submit" value="OK" />
@@ -398,4 +620,4 @@ function Downloads() {
   );
 }
 
-export default Downloads;
+export default Devices;

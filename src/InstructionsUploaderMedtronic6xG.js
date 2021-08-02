@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
@@ -19,33 +19,35 @@ import omatietovarantoImage from './images/omatietovaranto.png';
 import medtronic6xG from './images/medtronic6xG.png';
 import './instructions.css';
 
-export function UploaderLogin(props) {
+export function UploaderLogin(props) { 
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
-            <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
+            <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
+            <p>{t('Enter the e-mail address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Miten saan Sensotrend Uploaderin käyntiin?" :
+            [t('How do I start the Sensotrend Uploader?')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The Sensotrend Uploader is installed on your computer if you have completed the steps in our installation instructions. If the Sensotrend Uploader is not found on your desktop, you can try to search for it using the search function in the lower left corner of the screen (Win).')}
                 </span>
                 <figure>
-                  <img src={uploaderSearchWin} alt="Hakutoiminto" />
+                  <img src={uploaderSearchWin} alt={t('Search function')} />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+            <img src={uploaderLoginImage} alt={t('Sensotrend Uploader, login view')} />
           </figure>
         }
       />
@@ -54,32 +56,34 @@ export function UploaderLogin(props) {
 }
 
 export function UploaderChooseDevices(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-            <p>Valitse luettelosta Medtronic 630G, 640G, 670G (1) ja paina “Valmis”-painiketta (2).</p>
+            <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
+            <p>{t('Select')} Medtronic 630G, 640G, 670G {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Medtronic 630G, 640G, 670G ei löydy luettelosta" :
+            [t('I cannot find Medtronic 630G, 640G, 670G on the list.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The list is so long that it does not fit on the screen at once. You can scroll through the list in the bar on the right side of the view (1).')}
                 </span>
                 <figure>
-                  <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                  <img src={uploaderFindDeviceImage} alt={t('Searching the right device from the list')} />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+            <img src={uploaderSelectDeviceImage} alt={t('Device selection view')} />
           </figure>
         }
       />
@@ -88,56 +92,58 @@ export function UploaderChooseDevices(props) {
 }
 
 export function UploaderConnectUSB(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-            <p>Kun haluat tallentaa insuliinipumppusi sisältämät tiedot Omatietovatantoon, kytke ensin Contour Next Link 2.4 -mittarisi tietokoneesi USB-porttiin ja toimi sen jälkeen seuraavien vaihtoehtojen mukaan.</p>
-            <p><b>Vaihtoehto A:</b> Insuliinipumppusi EI OLE YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta ei ole valittuna (1) ja kirjoita sen jälkeen insuliinipummppusi takaa löytyvä sarjanumero "Pumpun sarjanumero" -ruutuun (2). Valitse vielä haluamasi tiedonsiirtojakso (3) ja paina "Lähetä"-painiketta (4). </p>
+            <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
+            <p>{t('To upload your data to the PHR, connect')} Contour Next Link 2.4 {t('glucometer into a USB port on your computer, and then do the following.')}</p>
+            <p><b>{t('Option A:')}</b> {t('Your insulin pump is NOT CONNECTED to Contour Next Link 2.4 glucometer. Make sure the “Meter and Pump Connected” option is not selected (1), and then enter the serial number on the back of your insulin pump in the “Pump Serial Number” box (2). Select the desired data transfer period (3) and press the “Upload” button (4).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Medtronic 630G, 640G, 670G ei näy Sensotrend Uploader -sovellusikkunassa." :
+            [t('Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Medtronic 630G, 640G, 670G (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
+                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
                 </figure>
               </Fragment>,
-            "En löydä insuliinipumpustani sarjanumeroa." :
+            [t('I can\'t find the serial number on my insulin pump.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Joissain insuliinipumpuissa on takana vyöklipsi, jonka alta sarjanumero löytyy. Katso insuliinipumpun käyttöohjeesta, kuinka vyöklipsin saa irrotettua.
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('Some insulin pumps have a belt clip on the back with a serial number underneath. Refer to the insulin pump manual for instructions on how to remove the belt clip.')}
                 </span>
               </Fragment>,
-            "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
+            [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt={t('Retry')} />
               </figure>
               <span>
-                <p><b>Tarkistuslista ongelman selvittämiseksi:</b></p>
-                <p>1. Varmista, että olet asentanut Sensotrend Uploaderin uusimman version.</p>
-                <p>2. Tarkista, että Contour Next Link 2.4 -mittari latautuu, kun se on kytketty USB-porttiin. Jos se ei lataudu, USB-portti saattaa olla viallinen.</p>
-                <p>3. Irrota Contour Next Link 2.4 -mittari USB-portista ja kytke se uudelleen. Odota, että Contour Next Link 2.4 -mittari vahvistaa, että se latautuu, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>4. Jos käytät USB-hubia, irrota se ja kytke uudelleen tietokoneeseen. Odota, että Contour Next Link 2.4 -mittari vahvistaa latautumisen, ennen kuin painat uudelleen "Lähetä"-painiketta.</p>
-                <p>5. Jos käytät Windows-tietokonetta, varmista, että olet asentanut uusimmat Windows-päivitykset, koska päivitysten puute voi estää tietokonetta tunnistamasta laitetta oikein.</p>
+              <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
+                <p>2. {t('Check that')} {t('Contour Next Link 2.4 glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.')}</p>
+                <p>3. {t('Disconnect')} {t('Contour Next Link 2.4 glucometer')} {t('from the USB cable and reconnect it. Wait for')} {t('Contour Next Link 2.4 glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
+                <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the receiver to confirm the charge before pressing the “Upload” button again.')}</p>
+                <p>5. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
               </span>
             </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage1} alt="Lähetä laitteet" />
+            <img src={uploaderSendDeviceImage1} alt={t('Upload')} />
           </figure>
         }
       />
@@ -146,40 +152,42 @@ export function UploaderConnectUSB(props) {
 }
 
 export function UploaderTransfer(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>                
-            <p><b>Vaihtoehto B:</b> Insuliinipumppusi ON YHDISTETTY Contour Next Link 2.4 -mittariin. Varmista, että "Mittari ja pumppu on yhdistetty" -valinta on valittuna (1), valitse haluamasi tiedonsiirtojakso (2) ja paina "Lähetä"-painiketta (3). </p>
+            <p><b>{t('Option B:')}</b> {t('Your insulin pump is CONNECTED to the Contour Next Link 2.4 glucometer. Make sure the “Meter and pump connected” option is selected (1), select the desired data transfer period (2) and press the “Send” button (3).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Medtronic 630G, 640G ja 670G ei näy Sensotrend Uploader -sovellusikkunassa." :
+            [t('"Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Medtronic 630G, 640G, 670G (2) ja painamalla “Valmis”-painiketta (3).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
+                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
                 </figure>
               </Fragment>,
-            "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
+            [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä laitteesi uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, kannattaa tietokone käynnistää uudelleen ja yrittää vielä kerran.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting your device to your computer and then press the “Retry” button (1). If this doesn\'t help either, you may want to restart your computer and try again.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Yritä uudelleen" />
+                <img src={uploaderTryAgainImage} alt={t('Retry')} />
               </figure>
             </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage2} alt="Lähetä laitteet" />
+            <img src={uploaderSendDeviceImage2} alt={t('Upload')} />
           </figure>
         }
       />
@@ -188,27 +196,29 @@ export function UploaderTransfer(props) {
 }
 
 export function UploaderProgress(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+            <h4>{t('After starting the data transfer, the “Upload” button will be replaced by a message (1) indicating the progress of the data transfer.')}</h4>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
+            [t('Data transmission stops and does not appear to continue at all.')] :
               <span className="answers">
-                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
 
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderUploadingImage} alt="Lataus" />
+            <img src={uploaderUploadingImage} alt={t('Uploading')} />
           </figure>
         }
       />
@@ -217,26 +227,28 @@ export function UploaderProgress(props) {
 }
 
 export function UploaderApprove(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            Jos Contour Next Link 2.4 -mittarisi ei ole kytketty insuliinipumppuusi, sinun tulee hyväksyä yhteyspyyntö insuliinipumpustasi "Kyllä"-painikkeella (1).
+            {t('If your Contour Next Link 2.4 glucometer is not connected to your insulin pump, you must accept the connection request from your insulin pump with the “Yes” button (1).')} 
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Insuliinipumppuuni ei tule yhteyspyyntöä." :
+            [t('My insulin pump does not receive a connection request.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Yhteys ei nyt ole jostain syystä kunnossa. Kannattaa aloittaa uudelleen tämän ohjeen alusta ja yrittää vielä kerran.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The connection is now not working for some reason. You may want to start over from the beginning of this guide and try again.')} 
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={medtronic6xG} alt="Insuliinipumppu" />
+            <img src={medtronic6xG} alt={t('Insulin pump')} />
           </figure>
         }
       />
@@ -245,27 +257,29 @@ export function UploaderApprove(props) {
 }
 
 export function UploaderComplete(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
-            <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
+            <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
+            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
+            [t('I uploaded my data to the PHR, but it doesn\'t appear there.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('When there is a lot of data to send, it does not immediately appear in the PHR. You should check back in half an hour. Then they will probably already show up.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt="Valmis" />
+            <img src={uploaderFinishImage} alt={t('Ready')} />
           </figure>
         }
       />
@@ -287,7 +301,8 @@ export function Content(props) {
   )
 }
 
-function InstructionsUploaderMedtronic6xG(props) {
+function InstructionsUploaderMedtronic6xG(props) { 
+  const { t } = useTranslation('translations');
 
   const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
@@ -295,14 +310,14 @@ function InstructionsUploaderMedtronic6xG(props) {
   return (
     <Fragment>
       <header>
-        <h1>Käyttöohjeet</h1>
-        <h3>Sensotrend Uploader - Medtronic 630G, 640G ja 670G (Contour Next Link 2.4 -mittaria käyttäen)</h3>
+        <h1>{t('User Instructions')}</h1>
+        <h3>Sensotrend Uploader - Medtronic 630G, 640G {t('and')} 670G ({t('Using Contour Next Link 2.4')})</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            Tässä sinulle ohjeet Medtronic 630G, 640G ja 670G insuliinipumppujen tietojen purkamiseksi Omatietovarantoon! 
+            {t('Here are instructions for you to upload the data from Medtronic 630G, 640G and 670G insulin pumps to the PHR!')} 
           </p>
         </section>
 
@@ -311,40 +326,36 @@ function InstructionsUploaderMedtronic6xG(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
+            {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
+          <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>
+          <p />
+          <h4>{t('LocalPHRInstruction-BoldText')}</h4>
           <p>
-          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/instructions/dashboard"> ohjeesta.</Link>
-          :
-          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
-          }
-          </h4>
-          </p>
-          <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" rel="noopener noreferrer" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          {t('LocalPHRInstruction-TextPart1')} <a href="{t('LocalPHRInstruction-Link')}" rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a> {t('LocalPHRInstruction-TextPart2')}
           </p>
           <figure>
-            <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />
+            <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
           </figure>
         </section>
       {isPrinting ?
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys &nbsp; Vastaus -osio</h1>
-            <span>Kohta</span>
+            <h1>{t('Questions and answers')}</h1>
+            <span>{t('section')}</span>
             <UploaderLogin questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderChooseDevices questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderConnectUSB questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderTransfer questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderProgress questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderApprove questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderComplete questionAnswerOnly isPrinting />
           </Fragment>
         </section>

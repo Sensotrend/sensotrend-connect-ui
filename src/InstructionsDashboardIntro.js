@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
@@ -12,41 +12,45 @@ import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakami
 import './instructions.css';
 
 export function Header() {
+  const { t } = useTranslation('translations');
+
   return (
     <header>
-      <h1>Käyttöönotto-ohjeet</h1>
-      <h3>Tietojen tarkastelu</h3>
+      <h1>{t('Deployment instructions')}</h1>
+      <h3>{t('Viewing the data')}</h3>
     </header>
   )
 }
 
 export function Continue(props) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
-            <h4>Ota tietojesi tarkastelua varten käyttöön Sensotrend Dashboard -sovellus.</h4>
-            <p>Pääset sovellukseen painamalla “Tarkastele tietoja!” -painiketta (1).</p>
+            <h4>{t('Enable Sensotrend Dashboard to view your data.')}</h4>
+            <p>{t('To access the application, press “View data!” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Onko minulla muita tapoja nähdä Sensotrend Uploaderilla Omatietovarantoon lataamiani tietoja?" :
+            [t('Do I have other ways to see the data I uploaded to the PHR with the Sensotrend Uploader?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Tietoja pystyy tarkastelemaan myös Omatietovarannon käyttöliittymän kautta kirjautumalla Kanta-palveluihin.
+                <img src={emojiSmilingFace} alt="" /> {t('The PHR you are using is likely to have an interface for viewing data.')}
               </span>
           }
         }
         restContent = {
           <Fragment>
             <figure>
-              <img src={dashboardHomepageImage} alt="Tarkastele tietojasi" />
+              <img src={dashboardHomepageImage} alt={t('View your data')} />
             </figure>
-            Sinulle pitäisi nyt avautua tämän kaltainen näkymä.
+            {t('You should now have a view like this.')}
             <figure>
-              <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt="AGP näkymä" />
+              <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt={t('AGP report')} />
             </figure>
           </Fragment>
         }
@@ -56,64 +60,68 @@ export function Continue(props) {
 }
 
 export function DashboardSharing(props) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
-            <h4>Tässä vaiheessa on hyvä käydä antamassa sinua hoitaville ammattilaisille lupa tietojesi katseluun.</h4> Tätä varten sinua hoitava terveydenhuollon yksikkö on lähettänyt sinulle pyynnön saada katsella tietojasi. Pyynnöt pääset näkemään klikkaamalla näkymän oikeassa yläkulmassa olevaa nimeäsi (1) ja valitsemalla “Tietojen jakaminen” (2).
+            <h4>{t('At this point, it’s a good idea to go and give the practitioner who treat you permission to view your data.')}</h4> {t('To do this, your healthcare provider has sent you a request to view your information. You can see the requests by clicking on your name in the top right corner of the view (1) and selecting “Data Sharing” (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Kenelle tietoni päätyvät, jos annan terveydenhuollon yksikölle luvan katsella niitä?" :
+            [t('To whom will my data end up if I give the health care unit permission to view it?')] :
             <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> Ainoastaan sinua hoitava terveydenhuollon ammattilainen pystyy katselemaan tietojasi hänen käytössään olevan potilastietojärjestelmän avulla. Tähän pätevät aivan samat käytännön kuin muihinkin tietoihisi, joita sinua hoitava ammattilainen joutuu käsittelemään sinua hoitaessaan.
+              <img src={emojiSmilingFace} alt="" /> {t('Only the healthcare professional who cares for you will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
             </span>
           }
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingLinkImage} style={{maxWidth:"100%"}} alt="Tietojen jakaminen" />
+            <img src={dashboardSharingLinkImage} style={{maxWidth:"100%"}} alt={t('Data sharing')} />
           </figure>
         }
       />
     </section>
   )
 }
- 
+
 export function DashboardSharingAllow(props) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
-            <h4>Kun klikkaat sinua hoitavan terveydenhuollon yksikön lähettämän luvituspyynnön “Salli”-painiketta (1),</h4> saa kyseinen terveydenhuollon yksikkö luvan käyttää tietojasi osana sinulle tarjottavaa hoitoa. 
+            <h4>{t('When you click on the “Allow” button (1) in the data sharing request sent by the healthcare unit that cares for you,')}</h4> {t('that healthcare unit will be given permission to use your data as part of the treatment provided to you.')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Onko minulla mahdollisuus perua antamani lupa?" :
+            [t('Do I have the option to revoke my permit?')] :
               <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> Kyllä on. Pystyt hallitsemaan antamiasi lupia tämän käyttöliittymän kautta. Pystyt perumaan luvan ja antamaan sen taas uudelleen aina kun haluat. Sinua hoitava terveydenhuollon ammattilainen ei pysty näkemään tietoja palvelumme kautta jos perut hänelle antamasi luvan. Huomioithan kuitenkin, että palveluidemme kautta välitettävät tiedot eivät ole käytettävissä ammattilaisen hoitaessa sinua, jos lupa ei ole voimassa.
+              <img src={emojiSmilingFace} alt="" /> {t('Yes it is. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
               </span>
             ,
-            "Minne tietoni välitetään, jos annan luvan niiden käyttöön?" :
+            [t('Where will my data be transferred if I give it permission to use it?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Luvan perusteella tietojasi ei siirretä minnekään. Kun annat luvan, on kyseisellä terveydenhuollon yksiköllä oikeus tarkastella tietojasi osana sinulle tarjottavaa hoitoa.
-              </span> 
+                <img src={emojiSmilingFace} alt="" /> {t('Under the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
+              </span>
             ,
-            "Onko minulla mahdollisuus poistaa tiedot, joita hoidossani on käytetty?" :
+            [t('Do I have the option to delete data that has been used in my treatment?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> Sinulla on tietoihisi eurooppalaisen tietosuoja-asetuksen (GDPR) mukaiset oikeudet. Jos haluat käyttää näitä oikeuksia saamasi hoidon yhteydessä tallennettujen tietojesi osalta, voit ottaa yhteyttä siihen terveydenhuollon yksikköön, jossa tietojasi on käsitelty.
-              </span>          
+                <img src={emojiSmilingFace} alt="" /> {t('You have the rights to your data under the European Data Protection Regulation (GDPR). If you wish to exercise these rights with respect to your information stored in connection with the treatment you have received, you may contact the healthcare department where your information was processed.')}
+              </span>
           }
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingImage} style={{maxWidth:"100%"}} alt="Tietojen jakaminen" />
+            <img src={dashboardSharingImage} style={{maxWidth:"100%"}} alt={t('Data sharing')} />
           </figure>
         }
       />
@@ -122,25 +130,29 @@ export function DashboardSharingAllow(props) {
 }
 
 export function SmileyDone () {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
-        Valmista tuli! <br/><br/>Palvelukokonaisuus on nyt otettu onnistuneesti käyttöösi! 
+        {t('We are ready!')} <br/><br/>{t('The service package has now been successfully deployed!')} 
       </p>
     </section>
   )
 }
 
 export function LinkToDashboardGuide({isPrinting}) {
+  const { t } = useTranslation('translations');
+
   return (
     <section>
-        <b>Ohjeita Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen löydät 
-          { !isPrinting ? <Link to="/instructions/dashboard"> täältä.</Link>
+        <b>{t('Instructions for viewing and utilizing the data stored in the PHR can be found from')}
+          { !isPrinting ? <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('here.')}</a>
           :
           <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
-        </b>   
+        </b>
         <p></p>
     </section>
   )
@@ -159,13 +171,14 @@ export function Content(props) {
 }
 
 function InstructionsDashboardIntro() {
-  
+  const { t } = useTranslation('translations');
+
   return (
     <Fragment>
       <Header />
       <main id="instructions" style={{"--startCounterPrevValue": 17}}>
         <Content />
-        <CallToAction action="/instructions/sensotrend-uploader">&larr; Edellinen</CallToAction>
+        <CallToAction action="/instructions/sensotrend-uploader">&larr; {t('Previous step')}</CallToAction>
       </main>
     </Fragment>
   );

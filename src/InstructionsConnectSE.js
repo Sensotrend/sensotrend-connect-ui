@@ -13,7 +13,7 @@ function InstructionsLanding() {
       <header>
         <h1>Säkerhetsinformation - Sensotrend Connect</h1>
       </header>
-      <small>Uppdaterad 2021-05-17.</small>
+      <small>Uppdaterad 2021-06-04.</small>
       <main id="instructions">
         <section>
           <h2>Avsedd ändamål av applikationen</h2>
@@ -64,7 +64,7 @@ function InstructionsLanding() {
         <section id="label">
           <h2>Produktinformation</h2>
           <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
-          <p>UDI-DI: D-FIMF000000500S00000015P</p>
+          <p>UDI-DI: D-FIMF000000500SC000001G9</p>
           <img className="labeling" src={ceImage} alt="CE" />
           <p>
             Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={

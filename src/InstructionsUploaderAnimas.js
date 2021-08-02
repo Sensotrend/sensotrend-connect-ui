@@ -1,5 +1,5 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
+import { useTranslation } from 'react-i18next';
 
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
@@ -21,32 +21,34 @@ import animasIRImage from './images/animas_IR.png';
 import './instructions.css';
 
 export function UploaderLogin(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Sensotrend Uploader -sovellus avaa käynnistyessään sinulle kirjautumissivun, jos et ole vielä kirjautuneena palveluumme.</h4> 
-            <p>Kirjoita tähän käyttäjätunnuksenasi toimiva sähköpostiosoite ja Sensotrend-palveluiden salasanasi (1) ja paina sen jälkeen “Kirjaudu”-painiketta (2). Jos valitset tältä sivulta “Muista minut” (3), tapahtuu kirjautuminen jatkossa automaattisesti.</p>
+            <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
+            <p>{t('Enter the e-mail address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Miten saan Sensotrend Uploaderin käyntiin?" :
+            [t('How do I start the Sensotrend Uploader?')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sensotrend Uploader on asennettuna tietokoneellesi, jos olet suorittanut asennusohjeemme mukaiset toimenpiteet. Jos Sensotrend Uploaderia ei löydy työpöydältä, voit yrittää etsiä sitä ruudun vasemmassa alakulmassa olevalla hakutoiminnolla (Win).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The Sensotrend Uploader is installed on your computer if you have completed the steps in our installation instructions. If the Sensotrend Uploader is not found on your desktop, you can try to search for it using the search function in the lower left corner of the screen (Win).')}
                 </span>
                 <figure>
-                  <img src={uploaderSearchWin} alt="Hakutoiminto" />
+                  <img src={uploaderSearchWin} alt={t('Search function')} />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderLoginImage} alt="Uploader kirjautumisnäkymä" />
+            <img src={uploaderLoginImage} alt={t('Sensotrend Uploader, login view')} />
           </figure>
         }
       />
@@ -55,32 +57,34 @@ export function UploaderLogin(props) {
 }
 
 export function UploaderChooseDevices(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Ensimmäisellä käyttökerralla Sensotrend Uploader pyytää sinua valitsemaan käyttämäsi laitteet.</h4> 
-            <p>Valitse luettelosta Animas (1) ja paina “Valmis”-painiketta (2).</p>
+            <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
+            <p>{t('Select')} Animas {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Animast ei löydy luettelosta" :
+            [t('I cannot find Animas on the list.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Luettelo on sen verran pitkä, että se ei mahdu näytölle kerralla. Voit selata luetteloa näkymän oikeassa laidassa olevasta palkista (1).
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The list is so long that it does not fit on the screen at once. You can scroll through the list in the bar on the right side of the view (1).')}
                 </span>
                 <figure>
-                  <img src={uploaderFindDeviceImage} alt="HakutoimintoOikean laitteen haku luettelosta" />
+                  <img src={uploaderFindDeviceImage} alt={t('Searching the right device from the list')} />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSelectDeviceImage} alt="Laitteen valintanäkymä" />
+            <img src={uploaderSelectDeviceImage} alt={t('Device selection view')} />
           </figure>
         }
       />
@@ -89,43 +93,45 @@ export function UploaderChooseDevices(props) {
 }
 
 export function UploaderOmatietovaranto(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Sensotrend Uploaderin sovellusikkunan pitäisi näyttää tältä.</h4> 
-            <p>Kun haluat ladata tietosi Omatietovarantoon, kytke IR-kaapeli tietokoneen USB-porttiin. Irrota tämän jälkeen insuliinipumppu ja kytke se "Suspend"-tilaan. Aseta IR-kaapeli ja insuliinipumppu kuvan mukaisesti siten, että infrapunayhteys muodostuu. Paina lopuksi “Lähetä”-painiketta (1).</p>
+            <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
+            <p>{t('To upload your data to the PHR, connect the IR cable to a USB port on your computer. Then disconnect the insulin pump and switch it to “Suspend” mode. Insert the IR cable and insulin pump as shown so that the infrared connection is established. Finally, press the “Submit” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Animas ei näy Sensotrend Uploader -sovellusikkunassa." :
+            [t('Animas does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Saat sen näkyviin valitsemalla oikean yläkulman alasvetovalikosta “Valitse laitteet” (1), valitsemalla luettelosta Animas (2) ja painamalla “Valmis”-painiketta (3).
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt="Valitse laitteet" />
+                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
                 </figure>
               </Fragment>,
-            "Mikä on IR-kaapeli?" :
+            [t('What is an IR cable?')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Tarvittava kaapeli on kuvan mukainen infrapunayhteyden mahdollistava IR-kaapeli,  joka toimitetaan tyypillisesti insuliinipumpun mukana. Ilman tätä kaapelia tietojen purkaminen Animas insuliinipumpustasi ei onnistu.
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The required cable is an IR cable for infrared connection, as shown, which is typically supplied with the insulin pump. Without this cable, you will not be able to unload data from your Animas insulin pump.')}
                 </span>
                 <figure>
-                  <img src={animasCableImage} alt="Animas kaapeli" />
+                  <img src={animasCableImage} alt={t('Animas cable')} />
                 </figure>              
               </Fragment>,
-            "En saa muodostettua infrapuna-yhteyttä tietokoneen ja insuliinipumppuni välillä." :
+            [t('I can\'t make an infrared connection between my computer and my insulin pump.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kohdista pumpun takaosa kuvan mukaisesti infrapunakaapelin päähän. Ihannetapauksessa kaapeli ja laite ovat muutaman sentin päässä toisistaan. Jos pumppu ja IR-sovitin eivät saa yhteyttä toisiinsa, yritä kääntää kaapelin päätä sivulle tai nosta IR-sovitinta saadaksesi pumppu ja kaapeli kohdennettua paremmin.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('Align the back of the pump with the end of the infrared cable as shown. Ideally, the cable and device are a few inches apart. If the pump and IR adapter do not communicate, try turning the cable end to the side or lifting the IR adapter to get the pump and cable more focused.')}
               </span>             
               </Fragment>,
-            "Tietojen lähetys ei onnistu. Näyttöön tulee virheilmoitus." :
+            [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
                 <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Sovellus ei jostain syystä saa yhteyttä laitteeseesi. Yritä kytkeä Animasin insuliinipumppu uudelleen tietokoneeseesi ja paina sen jälkeen “Yritä uudelleen” -painiketta (1). Jos tämäkään ei auta, käy läpi alla oleva tarkistuslista.
@@ -148,7 +154,7 @@ export function UploaderOmatietovaranto(props) {
               <img src={uploaderSendDeviceImage} alt="Lähetä laitteet" />
             </figure>
             <figure>
-              <img src={animasIRImage} alt="Animas IR-yhteys" />
+              <img src={animasIRImage} alt={t('Animas IR connection')} />
             </figure> 
           </Fragment>
         }
@@ -158,27 +164,29 @@ export function UploaderOmatietovaranto(props) {
 }
 
 export function UploaderTransfer(props) {
+  const { t } = useTranslation('translations');
+
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Aloitettuasi tiedonsiirron, "Lähetä"-painikkeen tilalle tulee näkyviin tiedonsiirron edistymisestä kertova viesti (1).</h4>
+            <h4>{t('After starting the data transfer, the “Upload” button will be replaced by a message (1) indicating the progress of the data transfer.')}</h4>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Tietojen lähettäminen pysähtyy, eikä tunnu jatkuvan ollenkaan." :
+            [t('Data transmission stops and does not appear to continue at all.')] :
               <span className="answers">
-                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> Valitettavasti tietojen siirto kestää hetken. Odota siis vielä hetki. Jos tietojen lähettäminen ei ole 10 minuutin kuluttua valmis, on todennäköisesti jokin oikeasti vialla.
+                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
 
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderUploadingImage} alt="Lataus" />
+            <img src={uploaderUploadingImage} alt={t('Uploading')} />
           </figure>
         }
       />
@@ -187,27 +195,29 @@ export function UploaderTransfer(props) {
 }
 
 export function UploaderComplete(props) {
+  const { t } = useTranslation('translations');
+  
   return(
     <section>
       <InstructionBlock
       {...props}
         instructionText = {
           <Fragment>
-            <h4>Kun lataus on päättynyt, näyttää Sensotrend Uploaderin sovellusikkuna tältä.</h4> 
-            <p>Tiedot on nyt lähetetty onnistuneesti. Suuren tietomäärän siirtäminen Omatietovarantoon kestää hetken, minkä vuoksi sinne lähetetyt tiedot tulevat näkyviin joissain tilanteissa vasta puolen tunnin kuluttua. Kun tiedot ovat siirtyneet Omatietovarantoon, pääset tarkastelemaan niitä klikkaamalla “Katso tietoja” -painikketta (1).</p>
+            <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
+            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
           {
-            "Lähetin tietoni Omatietovarantoon, mutta ne eivät näy siellä." :
+            [t('I uploaded my data to the PHR, but it doesn\'t appear there.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> Kun lähetettäviä tietoja on paljon, ne eivät näy heti Omatietovarannossa. Kannattaa käydä katsomassa puolen tunnin kuluttua uudelleen. Silloin ne jo todennäköisesti näkyvät.
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('When there is a lot of data to send, it does not immediately appear in the PHR. You should check back in half an hour. Then they will probably already show up.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt="Valmis" />
+            <img src={uploaderFinishImage} alt={t('Ready')} />
           </figure>
         }
       />
@@ -228,6 +238,7 @@ export function Content(props) {
 }
 
 function InstructionsUploaderAnimas(props) {
+  const { t } = useTranslation('translations');
 
   const isPrinting = (window.location.search.slice(1) === 'print');
   document.body.style.background = (isPrinting) ? "white" : null;
@@ -235,52 +246,48 @@ function InstructionsUploaderAnimas(props) {
   return (
     <Fragment>
       <header>
-        <h1>Käyttöohjeet</h1>
+        <h1>{t('User Instructions')}</h1>
         <h3>Sensotrend Uploader - Animas</h3>
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            Tässä sinulle ohjeet Animas Ping ja Vibe insuliinipumppujen tietojen purkamiseksi Omatietovarantoon!
+            {t('Here are instructions for you to upload the data from Animas Ping and Vibe insulin pumps to the PHR!')}
           </p>
         </section>
 
         <Content isPrinting={isPrinting} />
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            Tiedot on nyt purettu onnistuneesti Omatietovarantoon! Voit tarkastella niitä Dashboard-sovelluksellamme tai suoraan Omatietovarannon hyvinvointitiedoista.
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+            {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
+          <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>
+          <p />
+          <h4>{t('LocalPHRInstruction-BoldText')}</h4>
           <p>
-          <h4>Ohjeita ja vinkkejä tietojesi tarkasteluun ja hyödyntämiseen Dashboard-sovelluksellamme löydät tästä { !isPrinting ? <Link to="/instructions/dashboard"> ohjeesta.</Link>
-          :
-          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
-          }
-          </h4>
-          </p>
-          <p>
-          <h4>Tietojasi voit katsella myös suoraan Omakannan kautta, jos haluat tarkastella niitä yksittäisinä mittaustuloksina ilman visualisointia.</h4> Tähän näkymään pääset kirjautumalla Omakantaan osoitteessa <a href="https://kanta.fi" rel="noopener noreferrer" target="_blank">https://kanta.fi</a> ja valitsemalla Hyvinvointitiedot. Glukoosimittausten tulokset näkyvät "Mittaustuloksissa" ja insuliiniannostelu kohdassa "Otetut lääkkeet".
+          {t('LocalPHRInstruction-TextPart1')} <a href="{t('LocalPHRInstruction-Link')}" rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a> {t('LocalPHRInstruction-TextPart2')}
           </p>
           <figure>
-            <img src={omatietovarantoImage} alt="Omatietovarannon hyvinvointitiedot" />
+            <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
           </figure>
         </section>
-      {isPrinting ?
+        
+        {isPrinting ?
         /* Separate QA section here */
         <section id="QAforPrinting">
           <Fragment>
-            <h1>Kysymys &nbsp; Vastaus -osio</h1>
-            <span>Kohta</span>
+            <h1>{t('Questions and answers')}</h1>
             <UploaderLogin questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderChooseDevices questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderOmatietovaranto questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderTransfer questionAnswerOnly isPrinting />
-            <span>Kohta</span>
+            <span>{t('section')}</span>
             <UploaderComplete questionAnswerOnly isPrinting />
           </Fragment>
         </section>
