@@ -2,25 +2,43 @@ import React, { Fragment } from 'react';
 import { Link } from "react-router-dom";
 import { useTranslation } from 'react-i18next';
 
+import i18n from './i18n.js';
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiGrinningFace from './images/emojiGrinningFace.png';
 import emojiThinkingFace from './images/emojiThinkingFace.png';
-import selectDevicesImage from './images/sensotrend_valitse_laitteet_fi.png';
-import selectAppsImage from './images/sensotrend_lataussovellukset_fi.png';
-import downloadImage from './images/sensotrend_uploader_lataus_fi.png';
-import installImage from './images/sensotrend_uploader_asenna_fi.png';
-import uploaderInstalledImage from './images/sensotrend_uploader_asenna2_fi.png';
-import uploadDataImage from './images/sensotrend_lataa_tietojasi_fi.png';
+import { selectDevicesImage } from './imageLanguageHandler/selectDevices.js';
+import { selectUploaderImage } from './imageLanguageHandler/selectUploader.js';
+import { openDownloadedImage } from './imageLanguageHandler/openDownloaded.js';
+import { installUploader1Image } from './imageLanguageHandler/installUploader1.js';
+import { installUploader2Image } from './imageLanguageHandler/installUploader2.js';
+import { uploadData1Image } from './imageLanguageHandler/uploadData1.js';
+import { uploadData2Image } from './imageLanguageHandler/uploadData2.js';
+import { tidepoolInstallImage } from './imageLanguageHandler/tidepoolInstall.js';
+import { uploaderLoginImage } from './imageLanguageHandler/uploaderLogin.js';
+import { uploaderForgottenPasswordImage } from './imageLanguageHandler/uploaderForgottenPassword.js';
+import { uploaderSelectDevicesImage } from './imageLanguageHandler/uploaderSelectDevices.js';
+import { uploaderScrollImage } from './imageLanguageHandler/uploaderScroll.js';
+import { uploaderLocationImage } from './imageLanguageHandler/uploaderLocation.js';
+import { uploaderSearchWinImage } from './imageLanguageHandler/uploaderSearchWin.js';
+
+/*
+import selectDevicesImage from './images/en/sensotrend_connect_select_devices.png';
+import selectUploaderImage from './images/sensotrend_lataussovellukset_fi.png';
+import openDownloadedImage from './images/sensotrend_uploader_lataus_fi.png';
+import installUploader1Image from './images/sensotrend_uploader_asenna_fi.png';
+import installUploader2Image from './images/sensotrend_uploader_asenna2_fi.png';
+import uploadData1Image from './images/sensotrend_lataa_tietojasi_fi.png';
 import uploadData2Image from './images/sensotrend_lataa_tietojasi2_fi.png';
-import tidepoolImage from './images/tidepool_install_en.png';
-import uploaderImage from './images/sensotrend_uploader.png';
-import uploaderForgottenPassImage from './images/sensotrend_uploader-forgotten-password.png';
-import uploaderDevicesImage from './images/sensotrend_uploader_devices.png';
-import uploaderDevicesScrollImage from './images/sensotrend_uploader-scroll.png';
-import connectLocationImage from './images/sensotrend_uploader_sijainti.png';
-import findAppImage from './images/uploader-search-win.png';
+import tidepoolInstallImage from './images/tidepool_install_en.png';
+import uploaderLoginImage from './images/sensotrend_uploader.png';
+import uploaderForgottenPasswordImage from './images/sensotrend_uploader-forgotten-password.png';
+import uploaderSelectDevicesImage from './images/sensotrend_uploader_devices.png';
+import uploaderScrollImage from './images/sensotrend_uploader-scroll.png';
+import uploaderLocationImage from './images/sensotrend_uploader_sijainti.png';
+import uploaderSearchWinImage from './images/uploader-search-win.png';
+*/
 import './instructions.css';
 
 export function Header() {
@@ -61,7 +79,11 @@ export function UploaderDeviceOptions(props) {
         }
         restContent = {
           <figure>
-            <img src={selectDevicesImage} style={{maxWidth:"50%"}} alt={t('Application installation')} />
+            <img 
+              src={selectDevicesImage[i18n.language]?.() || selectDevicesImage['en']()}
+              style={{maxWidth:"50%"}} 
+              alt={t('Application installation')} 
+            />
           </figure>
         }
       />
@@ -103,7 +125,11 @@ export function UploaderDownload(props) {
         }
         restContent = {
           <figure>
-            <img src={selectAppsImage} style={{maxWidth:"100%"}} alt={t('Application installation')} />
+            <img 
+              src={selectUploaderImage[i18n.language]?.() || selectUploaderImage['en']()}
+              style={{maxWidth:"100%"}} 
+              alt={t('Application installation')} 
+            />
           </figure>
         }
       />
@@ -133,7 +159,10 @@ export function UploaderInstallPhase(props) {
         }
         restContent = {
           <figure>
-            <img src={installImage} alt={t('Application installation')} />
+            <img 
+              src={installUploader1Image[i18n.language]?.() || installUploader1Image['en']()}
+              alt={t('Application installation')} 
+            />
           </figure>
         }
       />
@@ -165,7 +194,11 @@ export function UploaderUnzip(props) {
         }
         restContent = {
           <figure>
-            <img src={downloadImage} style={{maxWidth:"50%"}} alt={t('Download the application')} />
+            <img 
+              src={openDownloadedImage[i18n.language]?.() || openDownloadedImage['en']()}
+              style={{maxWidth:"50%"}} 
+              alt={t('Download the application')} 
+            />
           </figure>
         }
       />
@@ -200,7 +233,11 @@ export function UploaderInstall(props) {
         }
         restContent = {
           <figure>
-            <img src={tidepoolImage} style={{maxWidth:"100%"}} alt={t('Install the application')} />
+            <img 
+              src={tidepoolInstallImage[i18n.language]?.() || tidepoolInstallImage['en']()}
+              style={{maxWidth:"100%"}} 
+              alt={t('Install the application')} 
+            />
           </figure>
         }
       />
@@ -217,7 +254,7 @@ export function UploaderCheckbox(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>{t('The end of the window where you were asked to install the Sensotrend Uploader looks like this.')}</h4> {t('Check the “I have installed the Sensotrend Uploader” box (1) and continue with the “Upload data!” button (2).')}
+            <h4>{t('The end of the window where you were asked to install the Sensotrend Uploader looks like this.')}</h4> {t('Check the “I have installed the Sensotrend Uploader” box (1) and continue with the “Transfer data!” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -230,7 +267,10 @@ export function UploaderCheckbox(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderInstalledImage} alt={t('Application installed')} />
+            <img 
+              src={installUploader2Image[i18n.language]?.() || installUploader2Image['en']()}
+              alt={t('Application installed')} 
+            />
           </figure>
         }
       />
@@ -260,7 +300,10 @@ export function TransferDataView(props) {
         }
         restContent = {
           <figure>
-            <img src={uploadDataImage} alt={t('Install the application')} />
+            <img 
+              src={uploadData1Image[i18n.language]?.() || uploadData1Image['en']()}
+              alt={t('Install the application')} 
+            />
           </figure>
         }
       />
@@ -288,14 +331,21 @@ export function UploaderStartUp(props) {
                   <img src={emojiSmilingFace} alt="" /> {t('For example, you can try searching for an application using the Search function (Windows) in the lower-left corner of the screen.')}
                 </span>
                 <figure>
-                  <img src={findAppImage} alt={t('Find the app.')} />
+                  <img 
+                    src={uploaderSearchWinImage[i18n.language]?.() || uploaderSearchWinImage['en']()}
+                    alt={t('Find the app.')} 
+                  />
                 </figure>
               </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={connectLocationImage} style={{maxWidth:"40%"}} alt={t('Sensotrend Uploader -application')} />
+            <img 
+              src={uploaderLocationImage[i18n.language]?.() || uploaderLocationImage['en']()}
+              style={{maxWidth:"40%"}} 
+              alt={t('Sensotrend Uploader -application')} 
+            />
           </figure>
         }
       />
@@ -323,7 +373,9 @@ export function UploaderLogin(props) {
                   <img src={emojiSmilingFace} alt="" /> {t('No worries. There is a link (1) in the application login window that allows you to set a new password.')}
                 </span>
                 <figure>
-                  <img src={uploaderForgottenPassImage} alt={t('Sensotrend Uploader, forgotten password.')} />
+                  <img 
+                    src={uploaderForgottenPasswordImage[i18n.language]?.() || uploaderForgottenPasswordImage['en']()}
+                    alt={t('Sensotrend Uploader, forgotten password.')} />
                 </figure>
               </Fragment>,
               [t('I can\'t log in even though I enter my email address and password.')] :
@@ -334,7 +386,10 @@ export function UploaderLogin(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderImage} alt={t('Sensotrend Uploader -application')} />
+            <img 
+              src={uploaderLoginImage[i18n.language]?.() || uploaderLoginImage['en']()}
+              alt={t('Sensotrend Uploader -application')} 
+            />
           </figure>
         }
       />
@@ -362,7 +417,10 @@ export function UploaderChooseDevices(props) {
                 <img src={emojiSmilingFace} alt="" /> {t('Not all supported devices can fit on the screen at once. To see more devices, scroll to the bar on the right side of the window (1).')}
               </span>
               <figure>
-                <img src={uploaderDevicesScrollImage} alt={t('Select the devices you are using from the options')} />
+                <img 
+                  src={uploaderScrollImage[i18n.language]?.() || uploaderScrollImage['en']()}
+                  alt={t('Select the devices you are using from the options')} 
+                />
               </figure>
             </Fragment>,
               [t('I have both an insulin pump and a glucose sensor. How do I work?')] :
@@ -373,7 +431,10 @@ export function UploaderChooseDevices(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderDevicesImage} alt={t('Select the devices you are using from the options')} />
+            <img 
+              src={uploaderSelectDevicesImage[i18n.language]?.() || uploaderSelectDevicesImage['en']()}
+              alt={t('Select the devices you are using from the options')} 
+            />
           </figure>
         }
       />
@@ -503,15 +564,18 @@ export function TransferDoneCheckbox(props) {
         }
         questionsAndAnswers = {
           {
-            "En löydä tätä valintaa." :
+            [t('I cannot see this window.')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> {t('In step 13 you were asked to install to download your data. The window should be open in your internet browser if you have not closed it after step 13.')}
+                <img src={emojiSmilingFace} alt="" /> {t('In step 12 you were asked to upload your data. The window should be open in your internet browser if you have not closed it after step 12.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img src={uploadData2Image} alt={t('Install the application')} />
+            <img 
+              src={uploadData2Image[i18n.language]?.() || uploadData2Image['en']()}
+              alt={t('Install the application')} 
+            />
           </figure>
         }
       />

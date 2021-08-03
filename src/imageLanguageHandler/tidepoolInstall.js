@@ -1,0 +1,35 @@
+import imageDe from '../images/de/tidepool_install.png';
+import imageEn from '../images/en/tidepool_install.png';
+import imageEs from '../images/es/tidepool_install.png';
+import imageFi from '../images/fi/tidepool_install.png';
+import imageFr from '../images/fr/tidepool_install.png';
+import imageIt from '../images/it/tidepool_install.png';
+import imageNo from '../images/no/tidepool_install.png';
+import imageSv from '../images/sv/tidepool_install.png';
+
+export const tidepoolInstallImage = {
+  de: function () {
+    return imageDe;
+  },
+  en: function () {
+    return imageEn;
+  },
+  es: function () {
+    return imageEs;
+  },
+  fi: function () {
+    return imageFi;
+  },
+  fr: function () {
+    return imageFr;
+  },
+  it: function () {
+    return imageIt;
+  },
+  no: function () {
+    return imageNo;
+  },
+  sv: function () {
+    return imageSv;
+  },
+};
