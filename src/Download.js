@@ -42,7 +42,7 @@ function Download() {
             <strong>{t('The installation file should now be downloading to your computer.')}</strong>
           </p>
           <p>
-            {t("If the download didn't start, download the file") + ' '}
+            {t('If the download didn\'t start, download the file') + ' '}
             <a download href={downloadFile}>
               {t('from here')}
             </a>
@@ -76,7 +76,7 @@ function Download() {
                 name="installed"
                 title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
                 checked={installed}
-                onChange={(event) => setInstalled(event.target.checked)}
+                onChange={event => setInstalled(event.target.checked)}
               />
               <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
             </div>
