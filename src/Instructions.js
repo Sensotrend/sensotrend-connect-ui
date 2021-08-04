@@ -17,17 +17,6 @@ import { accountCreationImage } from './imageLanguageHandler/accountCreationImag
 import { checkEmailImage } from './imageLanguageHandler/checkEmailImage.js';
 import { kantaIdentificationImage } from './imageLanguageHandler/kantaIdentificationImage.js';
 import { kantaApprovalImage } from './imageLanguageHandler/kantaApprovalImage.js';
-/*
-import setPwdImage from './images/sensotrend_aseta_salasana_fi.png';
-import signupImage from './images/sensotrend_connect_kirjautuminen_fi.png';
-import loginImage from './images/sensotrend_connect_kirjaudu_fi.png';
-import goToOmakantaImage from './images/sensotrend_siirry_omakantaan.png';
-import loginComplete from './images/sensotrend_connect_valmista_tuli_fi.png';
-import accountCreationImage from './images/sensotrend_connect_luo_kayttajatunnus_fi.png';
-import checkEmailImage from './images/sensotrend_connect_tarkista_sposti_fi.png';
-import omakantaIdentificationImage from './images/omakanta_tunnistautuminen_fi.png';
-import omakantaApprovalImage from './images/omakanta_Sensotrend_Connect_hyvaksyminen_fi.png';
-*/
 import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
 

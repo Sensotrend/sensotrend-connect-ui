@@ -22,23 +22,6 @@ import { uploaderSelectDevicesImage } from './imageLanguageHandler/uploaderSelec
 import { uploaderScrollImage } from './imageLanguageHandler/uploaderScroll.js';
 import { uploaderLocationImage } from './imageLanguageHandler/uploaderLocation.js';
 import { uploaderSearchWinImage } from './imageLanguageHandler/uploaderSearchWin.js';
-
-/*
-import selectDevicesImage from './images/en/sensotrend_connect_select_devices.png';
-import selectUploaderImage from './images/sensotrend_lataussovellukset_fi.png';
-import openDownloadedImage from './images/sensotrend_uploader_lataus_fi.png';
-import installUploader1Image from './images/sensotrend_uploader_asenna_fi.png';
-import installUploader2Image from './images/sensotrend_uploader_asenna2_fi.png';
-import uploadData1Image from './images/sensotrend_lataa_tietojasi_fi.png';
-import uploadData2Image from './images/sensotrend_lataa_tietojasi2_fi.png';
-import tidepoolInstallImage from './images/tidepool_install_en.png';
-import uploaderLoginImage from './images/sensotrend_uploader.png';
-import uploaderForgottenPasswordImage from './images/sensotrend_uploader-forgotten-password.png';
-import uploaderSelectDevicesImage from './images/sensotrend_uploader_devices.png';
-import uploaderScrollImage from './images/sensotrend_uploader-scroll.png';
-import uploaderLocationImage from './images/sensotrend_uploader_sijainti.png';
-import uploaderSearchWinImage from './images/uploader-search-win.png';
-*/
 import './instructions.css';
 
 export function Header() {
@@ -362,7 +345,7 @@ export function UploaderLogin(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>{t('The application will ask you for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Sign In” button (2).')}
+            <h4>{t('The application will ask you for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Log in” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
