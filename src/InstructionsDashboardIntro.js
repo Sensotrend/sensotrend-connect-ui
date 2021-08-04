@@ -10,12 +10,6 @@ import { viewDataImage } from './imageLanguageHandler/viewData.js';
 import { dashboardAGPImage } from './imageLanguageHandler/dashboardAGP.js';
 import { dashboardSharingLinkImage } from './imageLanguageHandler/dashboardSharingLink.js';
 import { dashboardSharingImage } from './imageLanguageHandler/dashboardSharing.js';
-/*
-import viewDataImage from './images/sensotrend_tarkastele_tietojasi_fi.png';
-import dashboardAGPImage from './images/sensotrend_dashboard.png';
-import dashboardSharingLinkImage from './images/sensotrend_dashboard_linkki_tietojen_jakamiseen.png';
-import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakaminen.png';
-*/
 import './instructions.css';
 
 export function Header() {
