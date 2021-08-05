@@ -47,16 +47,16 @@ export function Continue(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img 
+              <img
                 src={viewDataImage[i18n.language]?.() || viewDataImage['en']()}
-                alt={t('View your data')} 
+                alt={t('View your data')}
               />
             </figure>
             {t('You should now have a view like this.')}
             <figure>
-              <img 
+              <img
                 src={dashboardAGPImage[i18n.language]?.() || dashboardAGPImage['en']()}
-                style={{maxWidth:"100%"}} 
+                style={{maxWidth:"100%"}}
                 alt={t('AGP report')}
               />
             </figure>
@@ -83,16 +83,16 @@ export function DashboardSharing(props) {
           {
             [t('To whom will my data end up if I give the health care unit permission to view it?')] :
             <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> {t('Only the healthcare professional who cares for you will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
+              <img src={emojiSmilingFace} alt="" /> {t('Only your care team will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
             </span>
           }
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={dashboardSharingLinkImage[i18n.language]?.() || dashboardSharingLinkImage['en']()}
-              style={{maxWidth:"100%"}} 
-              alt={t('Data sharing')} 
+              style={{maxWidth:"100%"}}
+              alt={t('Data sharing')}
             />
           </figure>
         }
@@ -133,10 +133,10 @@ export function DashboardSharingAllow(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={dashboardSharingImage[i18n.language]?.() || dashboardSharingImage['en']()}
-              style={{maxWidth:"100%"}} 
-              alt={t('Data sharing')} 
+              style={{maxWidth:"100%"}}
+              alt={t('Data sharing')}
             />
           </figure>
         }
@@ -152,7 +152,7 @@ export function SmileyDone () {
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
-        {t('We are ready!')} <br/><br/>{t('The set of services has now been successfully deployed!')} 
+        {t('We are ready!')} <br/><br/>{t('The set of services has now been successfully deployed!')}
       </p>
     </section>
   )

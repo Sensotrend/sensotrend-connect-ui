@@ -41,7 +41,7 @@ export function UploaderDeviceOptions(props) {
   return(
     <section id="DeviceOptions">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('You will now be automatically directed to the installation of the Sensotrend Uploader.')}</h4>
@@ -52,7 +52,7 @@ export function UploaderDeviceOptions(props) {
           {
             [t('Why is the list so long?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> {t('Yes, the list is long. Our services support numerous devices used by diabetics, whose data can be transferred to the Personal Data Repository through a number of different applications. The list is long so that the device you are using can be found in the list.')}
+                <img src={emojiSmilingFace} alt="" /> {t('Yes, the list is long. Our services support numerous devices used by diabetics, whose data can be transferred to the PHR through a number of different applications. The list is long so that the device you are using can be found in the list.')}
               </span>,
             [t('I can\'t find the device I\'m using in the list.')] :
               <span className="answers">
@@ -62,10 +62,10 @@ export function UploaderDeviceOptions(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={selectDevicesImage[i18n.language]?.() || selectDevicesImage['en']()}
-              style={{maxWidth:"50%"}} 
-              alt={t('Application installation')} 
+              style={{maxWidth:"50%"}}
+              alt={t('Application installation')}
             />
           </figure>
         }
@@ -84,14 +84,14 @@ export function UploaderDownload(props) {
 
   const windowsDownload = <p className={windowsLinkStyle}>Windows: <a href="http://sensotrend.fi/download/Sensotrend%20Uploader%20Setup%202.33.0.exe"  target="_blank">Lataa</a></p>;
   const macDownload = <p className={macLinkStyle}>Mac: <a href="https://www.sensotrend.fi/download/Sensotrend%20Uploader-2.33.0-mac.zip"  target="_blank">Lataa</a></p>;
-  
+
   // Determine which one to show first (based on chosen css className), combine two JSX parts into one
   const downloadLinks = (macLinkStyle === "download-link-highlight") ? [macDownload, windowsDownload] : [windowsDownload, macDownload];
   */
   return(
     <section id="UploaderDownload">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('The details of the next screen depend on the device selections you make.')}</h4>
@@ -108,10 +108,10 @@ export function UploaderDownload(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={selectUploaderImage[i18n.language]?.() || selectUploaderImage['en']()}
-              style={{maxWidth:"100%"}} 
-              alt={t('Application installation')} 
+              style={{maxWidth:"100%"}}
+              alt={t('Application installation')}
             />
           </figure>
         }
@@ -126,7 +126,7 @@ export function UploaderInstallPhase(props) {
   return(
     <section id="UploasderInstallPhase">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('Next, you will be prompted to install the Sensotrend Uploader.')}</h4>
@@ -142,9 +142,9 @@ export function UploaderInstallPhase(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={installUploader1Image[i18n.language]?.() || installUploader1Image['en']()}
-              alt={t('Application installation')} 
+              alt={t('Application installation')}
             />
           </figure>
         }
@@ -159,7 +159,7 @@ export function UploaderUnzip(props) {
   return(
     <section id="UploaderUnzip">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
           <h4>{t('The installer will download to your computer.')}</h4> {t('The installation depends a bit on your operating system. This guide follows the Windows operating system.')}
@@ -177,10 +177,10 @@ export function UploaderUnzip(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={openDownloadedImage[i18n.language]?.() || openDownloadedImage['en']()}
-              style={{maxWidth:"50%"}} 
-              alt={t('Download the application')} 
+              style={{maxWidth:"50%"}}
+              alt={t('Download the application')}
             />
           </figure>
         }
@@ -195,7 +195,7 @@ export function UploaderInstall(props) {
   return(
     <section id="UploaderInstall">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('Follow the instructions in the installer to install the Sensotrend Uploader.')}</h4>
@@ -216,10 +216,10 @@ export function UploaderInstall(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={tidepoolInstallImage[i18n.language]?.() || tidepoolInstallImage['en']()}
-              style={{maxWidth:"100%"}} 
-              alt={t('Install the application')} 
+              style={{maxWidth:"100%"}}
+              alt={t('Install the application')}
             />
           </figure>
         }
@@ -234,7 +234,7 @@ export function UploaderCheckbox(props) {
   return(
     <section id="UploadeCheckbox">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('The end of the window where you were asked to install the Sensotrend Uploader looks like this.')}</h4> {t('Check the “I have installed the Sensotrend Uploader” box (1) and continue with the “Transfer data!” button (2).')}
@@ -250,9 +250,9 @@ export function UploaderCheckbox(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={installUploader2Image[i18n.language]?.() || installUploader2Image['en']()}
-              alt={t('Application installed')} 
+              alt={t('Application installed')}
             />
           </figure>
         }
@@ -267,7 +267,7 @@ export function TransferDataView(props) {
   return(
     <section id="TransferDataView">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('Next you will see a window like this.')}</h4>
@@ -283,9 +283,9 @@ export function TransferDataView(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={uploadData1Image[i18n.language]?.() || uploadData1Image['en']()}
-              alt={t('Install the application')} 
+              alt={t('Install the application')}
             />
           </figure>
         }
@@ -300,10 +300,10 @@ export function UploaderStartUp(props) {
   return(
     <section id="UploaderStartUp">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('Now launch the Sensotrend Uploader you just installed.')}</h4> {t('Depending on the installation you have performed, the application can be found, for example, on the Desktop (1) or in the application list (2).')} 
+            <h4>{t('Now launch the Sensotrend Uploader you just installed.')}</h4> {t('Depending on the installation you have performed, the application can be found, for example, on the Desktop (1) or in the application list (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -314,9 +314,9 @@ export function UploaderStartUp(props) {
                   <img src={emojiSmilingFace} alt="" /> {t('For example, you can try searching for an application using the Search function (Windows) in the lower-left corner of the screen.')}
                 </span>
                 <figure>
-                  <img 
+                  <img
                     src={uploaderSearchWinImage[i18n.language]?.() || uploaderSearchWinImage['en']()}
-                    alt={t('Find the app.')} 
+                    alt={t('Find the app.')}
                   />
                 </figure>
               </Fragment>
@@ -324,10 +324,10 @@ export function UploaderStartUp(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={uploaderLocationImage[i18n.language]?.() || uploaderLocationImage['en']()}
-              style={{maxWidth:"40%"}} 
-              alt={t('Sensotrend Uploader application')} 
+              style={{maxWidth:"40%"}}
+              alt={t('Sensotrend Uploader application')}
             />
           </figure>
         }
@@ -342,7 +342,7 @@ export function UploaderLogin(props) {
   return(
     <section id="UploaderLogin">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('The application will ask for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Log in” button (2).')}
@@ -356,7 +356,7 @@ export function UploaderLogin(props) {
                   <img src={emojiSmilingFace} alt="" /> {t('No worries. There is a link (1) in the application login window that allows you to set a new password.')}
                 </span>
                 <figure>
-                  <img 
+                  <img
                     src={uploaderForgottenPasswordImage[i18n.language]?.() || uploaderForgottenPasswordImage['en']()}
                     alt={t('Sensotrend Uploader, forgotten password.')} />
                 </figure>
@@ -369,9 +369,9 @@ export function UploaderLogin(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={uploaderLoginImage[i18n.language]?.() || uploaderLoginImage['en']()}
-              alt={t('Sensotrend Uploader application')} 
+              alt={t('Sensotrend Uploader application')}
             />
           </figure>
         }
@@ -386,7 +386,7 @@ export function UploaderChooseDevices(props) {
   return(
     <section id="UploaderChooseDevices">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('The first time you use it, you will be asked to select the devices you are using.')}</h4> {t('Select the devices you are using from the list (1) and then press the “Done” button (2).')}
@@ -400,23 +400,23 @@ export function UploaderChooseDevices(props) {
                 <img src={emojiSmilingFace} alt="" /> {t('Not all supported devices can fit on the screen at once. To see more devices, scroll to the bar on the right side of the window (1).')}
               </span>
               <figure>
-                <img 
+                <img
                   src={uploaderScrollImage[i18n.language]?.() || uploaderScrollImage['en']()}
-                  alt={t('Select the devices you are using from the options')} 
+                  alt={t('Select the devices you are using from the options')}
                 />
               </figure>
             </Fragment>,
               [t('I have both an insulin pump and a glucose sensor. How do I continue?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> {t('You can select as many devices as you want from the list. In this case, they will appear in the Sensotrend Uploader one below the other so that each device has its own “Upload” button.')} 
+                <img src={emojiSmilingFace} alt="" /> {t('You can select as many devices as you want from the list. In this case, they will appear in the Sensotrend Uploader one below another so that each device has its own “Upload” button.')}
               </span>
           }
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={uploaderSelectDevicesImage[i18n.language]?.() || uploaderSelectDevicesImage['en']()}
-              alt={t('Select the devices you are using from the options')} 
+              alt={t('Select the devices you are using from the options')}
             />
           </figure>
         }
@@ -445,7 +445,7 @@ export function DeviceTransferGuidesLinks(props) {
   return(
     <section id="DeviceTransferGuidesLinks">
       <InstructionBlock
-          {...props} 
+          {...props}
           instructionText = {
               <h4>{t('Device-specific instructions for extracting device data to the PHR')}</h4>
           }
@@ -453,7 +453,7 @@ export function DeviceTransferGuidesLinks(props) {
             {
               [t('No instructions can be found for the device I am using.')] :
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="" /> {t('Although there are many supported devices, it is not yet possible to extract data to My Data from all devices. Please contact our product support by email')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(', if you have a device that is missing from this list. We are very interested to hear which devices we still lack support for!')}
+                  <img src={emojiSmilingFace} alt="" /> {t('Although there are many supported devices, it is not yet possible to extract data from all devices. Please contact our product support by email')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(', if you have a device that is missing from this list. We are very interested to hear which devices we still lack support for!')}
                 </span>
             }
           }
@@ -470,7 +470,7 @@ export function DeviceTransferGuidesLinks(props) {
               </li>
               <li>
                 <Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-abbottXtra" : null}</Link>
-              </li>          
+              </li>
               <li>
                 <Link to="/instructions/uploader-animas">Animas {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-animas" : null}</Link>
               </li>
@@ -538,7 +538,7 @@ export function TransferDoneCheckbox(props) {
   return(
     <section id="TransferDoneCheckbox">
       <InstructionBlock
-       {...props} 
+       {...props}
         instructionText = {
           <Fragment>
             <h4>{t('You have now transferred the data from your devices to the PHR.')}</h4>
@@ -555,9 +555,9 @@ export function TransferDoneCheckbox(props) {
         }
         restContent = {
           <figure>
-            <img 
+            <img
               src={uploadData2Image[i18n.language]?.() || uploadData2Image['en']()}
-              alt={t('Install the application')} 
+              alt={t('Install the application')}
             />
           </figure>
         }
@@ -573,7 +573,7 @@ export function SmileyReadyToViewData() {
     <section id="SmileyReadyToViewData">
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
-        {t('Your data is now in the PHR and you can start viewing it.')} 
+        {t('Your data is now in the PHR and you can start viewing it.')}
       </p>
     </section>
   )
