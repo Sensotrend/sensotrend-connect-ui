@@ -28,7 +28,7 @@ export function UploaderLogin(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
-            <p>{t('Enter the e-mail address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
+            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -167,7 +167,7 @@ export function UploaderTransfer(props) {
           {
             [t('Data transmission stops and does not appear to continue at all.')] :
               <span className="answers">
-                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
+                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait for a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
 
               </span>
           }

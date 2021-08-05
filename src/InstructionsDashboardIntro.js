@@ -117,12 +117,12 @@ export function DashboardSharingAllow(props) {
           {
             [t('Do I have the option to revoke my permit?')] :
               <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> {t('Yes it is. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
+              <img src={emojiSmilingFace} alt="" /> {t('Yes you do. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
               </span>
             ,
-            [t('Where will my data be transferred if I give it permission to use it?')] :
+            [t('Where will my data be transferred if I give permission to use it?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> {t('Under the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
+                <img src={emojiSmilingFace} alt="" /> {t('With the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
               </span>
             ,
             [t('Do I have the option to delete data that has been used in my treatment?')] :
@@ -152,7 +152,7 @@ export function SmileyDone () {
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
-        {t('We are ready!')} <br/><br/>{t('The service package has now been successfully deployed!')} 
+        {t('We are ready!')} <br/><br/>{t('The set of services has now been successfully deployed!')} 
       </p>
     </section>
   )

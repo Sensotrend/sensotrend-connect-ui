@@ -29,7 +29,7 @@ export function UploaderLogin(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
-            <p>{t('Enter the e-mail address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
+            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -127,7 +127,7 @@ export function UploaderOmatietovaranto(props) {
             [t('“USB device ready” does not appear on the PMD display.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The USB connection is now not working for some reason. Go through the checklist below to diagnose the problem.')}
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The USB connection is not working at the moment for some reason. Go through the checklist below to diagnose the problem.')}
               </span>
               <span>
                 <p><b>{t('Checklist to diagnose the problem:')}</b></p>
@@ -185,7 +185,7 @@ export function UploaderTransfer(props) {
           {
             [t('Data transmission stops and does not appear to continue at all.')] :
               <span className="answers">
-                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
+                <img src={emojiGrinningSweat} alt="Emoji Grinning Face with Sweat" /> {t('Unfortunately, the data transfer takes a while. So wait for a moment. If the data is not sent in 10 minutes, there is probably something really wrong.')}
 
               </span>
           }

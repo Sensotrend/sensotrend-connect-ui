@@ -113,7 +113,7 @@ export function ConnectOmatietovaranto(props) {
             <span className="answers">
               <img src={emojiThinkingFace} alt="" />{' '}
               {t(
-                'Strange, this should not happen. I wish something was wrong with us now. Would you be kind and contact our product support by email'
+                'Strange, this should not happen. I wonder if our service is having some problems at this moment. Would you be kind and contact our product support by email'
               )}{' '}
               <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>
               {t(', so we try to figure out the problem.')}
@@ -158,7 +158,7 @@ export function Signin(props) {
           </Fragment>
         }
         questionsAndAnswers={{
-          [t('I have a Sensotrend account, but I forgot my password.')]: (
+          [t('I have a Sensotrend account, but I have forgotten my password.')]: (
             <Fragment>
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" />{' '}
@@ -203,7 +203,7 @@ export function Register(props) {
           </Fragment>
         }
         questionsAndAnswers={{
-          [t("I don't receive an email where the confirmation code should be.")]: (
+          [t("I didn't receive an email where the confirmation code should be.")]: (
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
@@ -212,7 +212,7 @@ export function Register(props) {
               <br />
               <br />
               {t(
-                'There may also be a slight delay in forwarding emails. So it’s worth waiting a moment if the message doesn’t come right away.'
+                'There may also be a slight delay in forwarding the emails. It\'s worth waiting for a moment if the message is not delivered right away.'
               )}
             </span>
           ),
@@ -242,7 +242,7 @@ export function Register(props) {
               <img
                 src={loginComplete[i18n.language]?.() || loginComplete['en']()}
                 style={{ maxWidth: '100%' }}
-                alt={t('Everything done')}
+                alt={t('Everything is ready')}
               />
             </figure>
           </Fragment>
@@ -263,7 +263,7 @@ export function SigninOmatietovaranto(props) {
           <Fragment>
             <h4>
               {t(
-                'Next, you will be directed to My Kanta -Identification so that you can connect the service to Kanta PHR.'
+                'Next, you will be directed to My Kanta identification so that you can connect the service to Kanta PHR.'
               )}
             </h4>{' '}
             {t('Now press “Navigate to My Kanta!” button (1).')}

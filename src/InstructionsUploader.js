@@ -50,7 +50,7 @@ export function UploaderDeviceOptions(props) {
         }
         questionsAndAnswers = {
           {
-            [t('Why the list is so long?')] :
+            [t('Why is the list so long?')] :
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('Yes, the list is long. Our services support numerous devices used by diabetics, whose data can be transferred to the Personal Data Repository through a number of different applications. The list is long so that the device you are using can be found in the list.')}
               </span>,
@@ -204,7 +204,7 @@ export function UploaderInstall(props) {
         }
         questionsAndAnswers = {
           {
-            [t('The installer asks permission to make changes to my computer.')] :
+            [t('The installer asks for permission to make changes to my computer.')] :
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('This is perfectly normal if you are not logged in with administrator credentials. You can give permission without worry.')}
               </span>,
@@ -327,7 +327,7 @@ export function UploaderStartUp(props) {
             <img 
               src={uploaderLocationImage[i18n.language]?.() || uploaderLocationImage['en']()}
               style={{maxWidth:"40%"}} 
-              alt={t('Sensotrend Uploader -application')} 
+              alt={t('Sensotrend Uploader application')} 
             />
           </figure>
         }
@@ -345,7 +345,7 @@ export function UploaderLogin(props) {
        {...props} 
         instructionText = {
           <Fragment>
-            <h4>{t('The application will ask you for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Log in” button (2).')}
+            <h4>{t('The application will ask for your email address and password (1).')}</h4> {t('Enter')} <b>{t('the same email address and password you entered earlier')}</b> {t(', then press the “Log in” button (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
@@ -371,7 +371,7 @@ export function UploaderLogin(props) {
           <figure>
             <img 
               src={uploaderLoginImage[i18n.language]?.() || uploaderLoginImage['en']()}
-              alt={t('Sensotrend Uploader -application')} 
+              alt={t('Sensotrend Uploader application')} 
             />
           </figure>
         }
@@ -406,7 +406,7 @@ export function UploaderChooseDevices(props) {
                 />
               </figure>
             </Fragment>,
-              [t('I have both an insulin pump and a glucose sensor. How do I work?')] :
+              [t('I have both an insulin pump and a glucose sensor. How do I continue?')] :
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('You can select as many devices as you want from the list. In this case, they will appear in the Sensotrend Uploader one below the other so that each device has its own “Upload” button.')} 
               </span>
