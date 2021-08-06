@@ -57,6 +57,9 @@ h1{
     letter-spacing: 4px;
 }
 
+button a {
+    color: var( --color-font);
+}
 
 
 /** INTEROPT END **/
@@ -143,6 +146,12 @@ h1{
     letter-spacing: 1px;
     font-weight: 400;
     font-size: 16px;
+}
+
+.dd-button__disabled {
+    border: 2px solid rgb(200, 200, 200) !important;
+    color: rgb(200, 200, 200) !important;
+    cursor: not-allowed !important;
 }
 
 .dd-button__primary {
@@ -256,6 +265,14 @@ h1{
     justify-content: center;
     justify-items: center;
     padding-bottom: 24px;
+}
+
+.dd-flex-center {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
 }
 
 

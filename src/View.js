@@ -1,7 +1,6 @@
-import React, { Fragment } from 'react';
-import { useTranslation } from 'react-i18next';
-
-import CallToAction from './CallToAction';
+import React, {Fragment} from 'react';
+import {useTranslation} from 'react-i18next';
+import {Link} from "react-router-dom";
 
 function View() {
   const { t } = useTranslation('translations');
@@ -28,7 +27,13 @@ function View() {
               'So if you want, feel free to take a short break in the meantime and congratulate yourself on the introduction of the service!'
             )}
           </p>
-          <CallToAction action="/dashboard">{t('Visualize the data!')}</CallToAction>
+            <button type="button"
+                    style={{float: 'right'}}
+                    className="dd-button dd-button__primary">
+                <Link to="/dashboard">
+                    {t('Visualize the data!')}
+                </Link>
+            </button>
         </section>
       </main>
     </Fragment>

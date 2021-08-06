@@ -64,28 +64,27 @@ function Download() {
         </section>
         <section>
           <form onSubmit={processForm}>
-            <p>
-              <strong>
-                {t('Once you have installed the application, you are able to transfer your data to Kanta PHR.')}
-              </strong>
-            </p>
-            <div>
-              <input
-                id="installed"
-                type="checkbox"
-                name="installed"
-                title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
-                checked={installed}
-                onChange={(event) => setInstalled(event.target.checked)}
-              />
-              <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
-            </div>
-            <input
-              type="submit"
-              title={t('Go to Sensotrend Dashboard application')}
-              disabled={!installed}
-              value={t('Transfer data!')}
-            />
+              <p>
+                  {t('Once you have installed the application, you are able to transfer your data to Kanta PHR.')}
+              </p>
+              <p>
+                <input
+                    id="installed"
+                    type="checkbox"
+                    name="installed"
+                    title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
+                    checked={installed}
+                    onChange={(event) => setInstalled(event.target.checked)}
+                />
+                <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
+              </p>
+              <button type="submit"
+                      style={{float: 'right'}}
+                      disabled={!installed}
+                      title={t('Go to Sensotrend Dashboard application')}
+                      className={"dd-button dd-button__primary " + (!installed ? 'dd-button__disabled' : '') }>
+                {t('Transfer data!')}
+              </button>
           </form>
         </section>
       </main>
