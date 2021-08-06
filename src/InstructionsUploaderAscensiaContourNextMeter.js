@@ -233,8 +233,8 @@ function InstructionsUploaderAscensiaContourNextMeter(props) {
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
           <p>{t('If you have a older')} <b>{t('Contour, Contour Next EZ or Contour Link glucometer')}</b>{t(', you can find the instruction from')}  <Link to="/instructions/uploader-ascensiaContour">{!isPrinting ? [t('here.')] : "here: www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" }</Link></p>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('Here are instructions for you to upload the data from Ascensia (Bayer) Contour Next EZ, Contour and Contour Link glucometers to the PHR!')}
           </p>
         </section>

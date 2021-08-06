@@ -315,8 +315,8 @@ function InstructionsUploaderMedtronic6xG(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('Here are instructions for you to upload the data from Medtronic 630G, 640G and 670G insulin pumps to the PHR!')} 
           </p>
         </section>
@@ -324,8 +324,8 @@ function InstructionsUploaderMedtronic6xG(props) {
         <Content isPrinting={isPrinting} />
 
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
           <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>

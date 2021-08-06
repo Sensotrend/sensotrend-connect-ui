@@ -386,8 +386,8 @@ export function SmileyBeginTransfer() {
 
   return(
     <section id="SmileyBeginTransfer">
-      <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
+      <p className="smiley-helper">
+        <span className="smiley-helper-face"><img src={emojiSmilingFace} alt="" /></span>
         {t('You are now ready to extract the data stored on your devices to the PHR!')}
       </p>
     </section>
@@ -524,8 +524,8 @@ export function SmileyReadyToViewData() {
 
   return(
     <section id="SmileyReadyToViewData">
-      <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
+      <p className="smiley-helper">
+        <span className="smiley-helper-face"><img src={emojiGrinningFace} alt="" /></span>
         {t('Your data is now in the PHR and you can start viewing it.')} 
       </p>
     </section>

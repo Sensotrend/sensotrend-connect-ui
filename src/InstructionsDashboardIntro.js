@@ -134,8 +134,8 @@ export function SmileyDone () {
 
   return (
     <section>
-      <p class="smiley-helper">
-        <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
+      <p className="smiley-helper">
+        <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
         {t('We are ready!')} <br/><br/>{t('The service package has now been successfully deployed!')} 
       </p>
     </section>

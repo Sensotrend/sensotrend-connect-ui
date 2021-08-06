@@ -232,8 +232,8 @@ function InstructionsUploaderAscensiaContour(props) {
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
           <p>{t('If you have a newer')} <b>{t('Contour Next, Contour Next One, Contour Next USB, Contour USB or Contour Next Link glucometer')}</b>{t(', you can find the instruction from')} <Link to="/instructions/uploader-ascensiaContourNextMeter">{!isPrinting ? [t('here.')] : "here: www.sensotrend.fi/connect/instructions/uploader-ascensiaContourNextMeter" }</Link></p>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('Here are instructions for you to upload the data from Ascensia (Bayer) Contour Next to the PHR!')}
           </p>
         </section>

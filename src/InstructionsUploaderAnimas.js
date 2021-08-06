@@ -251,8 +251,8 @@ function InstructionsUploaderAnimas(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('Here are instructions for you to upload the data from Animas Ping and Vibe insulin pumps to the PHR!')}
           </p>
         </section>

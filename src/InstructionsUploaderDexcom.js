@@ -238,8 +238,8 @@ function InstructionsUploaderDexcom(props) {
         </section>
         
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('If you have one of the Dexcom readers shown in the picture, these instructions will help you upload the data to the PHR.')}
           </p>
         </section>
