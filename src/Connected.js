@@ -1,18 +1,21 @@
 import React, { Fragment } from 'react';
 
 import CallToAction from './CallToAction';
+import { useTranslation } from 'react-i18next';
 
 function Connected() {
+  const { t } = useTranslation('translations');
+
   return (
     <Fragment>
       <header>
-        <h1>Liitetty!</h1>
+        <h1>{t('Connected!')}</h1>
       </header>
       <main>
-        <p>Liitos Omatietovarantoon onnistui, hienoa!</p>
-        <p>Voit nyt alkaa siirtämään tietoja tilillesi.</p>
+        <p>{t('Connection to the PHR has been established!')}</p>
+        <p>{t('You can now start transferring data to your account.')}</p>
         <CallToAction action="/devices">
-          Jatketaan!
+          {t('Let\'s continue!')}
         </CallToAction>
       </main>
     </Fragment>

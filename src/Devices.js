@@ -1,8 +1,9 @@
 import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import UserSettingsContext from './UserSettingsContext';
-import './form.css'
+import './form.css';
 
 const glucometers = [
   {
@@ -241,7 +242,6 @@ const pumps = [
     name: 'tSlimX2',
     title: 't:slim X2 (Tandem)',
   },
-  
 ];
 
 const services = [
@@ -280,44 +280,45 @@ const services = [
 export const categories = [
   {
     name: 'glucometers',
-    title: 'Verensokerimittarit',
+    title: 'Blood glucose meters',
     devices: glucometers,
   },
   {
     name: 'cgms',
-    title: 'Glukoosisensorit',
+    title: 'Continuous glucose monitors',
     devices: cgms,
   },
   {
     name: 'pumps',
-    title: 'Insuliinipumput',
+    title: 'Insulin pumps',
     devices: pumps,
   },
   {
     name: 'services',
-    title: 'Pilvipalvelut',
+    title: 'Cloud services',
     devices: services,
   },
 ];
 
 export function populateDevices(devicesString = '') {
-  return categories.reduce((arr, category) => [
-    ...arr,
-    ...category.devices.filter(device => devicesString.indexOf(device.id) >= 0),
-  ], []);
+  return categories.reduce(
+    (arr, category) => [...arr, ...category.devices.filter((device) => devicesString.indexOf(device.id) >= 0)],
+    []
+  );
 }
 
 function Downloads() {
+  const { t } = useTranslation('translations');
+
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
 
   const { preselectedDevices = '', selectedDevices = [] } = userSettings;
 
-  const selectedDeviceIds = selectedDevices.map(device => device.id).join('');
+  const selectedDeviceIds = selectedDevices.map((device) => device.id).join('');
 
   const [selectedState, setSelectedState] = useState(selectedDeviceIds || preselectedDevices);
 
   const [search, setSearch] = useState('');
-
 
   useEffect(() => {
     if (!selectedState && preselectedDevices) {
@@ -348,30 +349,30 @@ function Downloads() {
   return (
     <Fragment>
       <header>
-        <h1>Siirrä tietosi Omatieto&shy;varantoon</h1>
+        <h1>{t('Transfer your data to Kanta PHR')}</h1>
       </header>
       <main>
-        <p>Tietojen siirto Omatietovarantoon riippuu siitä, mitä laitteita käytät.</p>
-        <h2>Valitse käyttämäsi laitteet tästä.</h2>
+        <p>{t('Data transfer options to the PHR depend on which devices you are using.')}</p>
+        <h2>{t('Select your devices here.')}</h2>
         <div className="input">
           <input
             id="search"
-            className={(search) ? 'has-content' : ''}
+            className={search ? 'has-content' : ''}
             type="search"
             value={search}
             autoFocus
             onChange={(event) => setSearch(event.target.value.toLowerCase())}
           />
-          <label htmlFor="search">Etsi</label>
+          <label htmlFor="search">{t('Search')}</label>
         </div>
         <form onSubmit={processForm}>
-          {categories.map(category => (
+          {categories.map((category) => (
             <fieldset key={category.name}>
-              <legend>{category.title}</legend>
-              {category.devices.map(entry => (!search
-                || entry.title.toLowerCase().indexOf(search) >= 0
-                || entry.name.toLowerCase().indexOf(search) >= 0
-                ? (
+              <legend>{t(category.title)}</legend>
+              {category.devices.map((entry) =>
+                !search ||
+                entry.title.toLowerCase().indexOf(search) >= 0 ||
+                entry.name.toLowerCase().indexOf(search) >= 0 ? (
                   <div key={entry.id}>
                     <input
                       id={entry.name}
@@ -379,16 +380,15 @@ function Downloads() {
                       name={entry.name}
                       checked={selectedState.indexOf(entry.id) >= 0}
                       onChange={(event) => {
-                        setSelectedState(event.target.checked
-                          ? `${selectedState}${entry.id}`
-                          : selectedState.replace(entry.id, ''));
+                        setSelectedState(
+                          event.target.checked ? `${selectedState}${entry.id}` : selectedState.replace(entry.id, '')
+                        );
                       }}
                     />
                     <label htmlFor={entry.name}>{entry.title}</label>
                   </div>
-                )
-                : undefined
-              ))}
+                ) : undefined
+              )}
             </fieldset>
           ))}
           <input type="submit" value="OK" />

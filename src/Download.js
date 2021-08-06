@@ -1,12 +1,14 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Link, Redirect, useHistory, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import { dev } from './Routes';
-import uploaderImage from './images/sensotrend_uploader_startup.png'
+import uploaderImage from './images/sensotrend_uploader_startup.png';
 import './downloads.css';
 import './form.css';
 
 function Download() {
+  const { t } = useTranslation('translations');
 
   const history = useHistory();
   const { os } = useParams();
@@ -21,9 +23,7 @@ function Download() {
   }, [downloadFile]);
 
   if (!os) {
-    return (
-      <Redirect to="/uploader" />
-    );
+    return <Redirect to="/uploader" />;
   }
 
   function processForm(event) {
@@ -34,36 +34,39 @@ function Download() {
   return (
     <Fragment>
       <header>
-        <h1>Asenna Uploader!</h1>
+        <h1>{t('Install Uploader!')}</h1>
       </header>
       <main id="download">
         <section>
           <p>
+            <strong>{t('The installation file should now be downloading to your computer.')}</strong>
+          </p>
+          <p>
+            {t('If the download didn\'t start, download the file') + ' '}
+            <a download href={downloadFile}>
+              {t('from here')}
+            </a>
+            .
+          </p>
+          <p>
+            {t('If you need help with installing the application, read') + ' '}
             <strong>
-              Asennustiedoston pitäisi nyt latautua koneellesi.
+              <Link to="/instructions/installation">{t('detailed installation instructions')}</Link>
             </strong>
-          </p>
-          <p>
-            Mikäli lataus ei käynnistynyt, lataa tiedosto <a download href={downloadFile}
-            >tästä</a>.
-          </p>
-          <p>
-            Jos tarvitset apua sovelluksen asentamisessa, lue <strong><Link
-            to="/instructions/installation">yksityiskohtaiset asennusohjeet</Link></strong>.
+            .
           </p>
         </section>
         <section>
           <figure>
-            <img src={uploaderImage} alt="Ruutukaappaus Sensotrend Uploader -sovelluksesta"></img>
-            <figcaption>Asennetun tiedoston pitäisi näyttää suunnilleen tällaiselta.</figcaption>
+            <img src={uploaderImage} alt={t('Screenshot of the Sensotrend Uploader application')}></img>
+            <figcaption>{t('The installed file should look something like this.')}</figcaption>
           </figure>
         </section>
         <section>
           <form onSubmit={processForm}>
             <p>
               <strong>
-                Kun olet saanut sovelluksen asennettua, pääset siirtämään tietojasi
-                Omatietovarantoon.
+                {t('Once you have installed the application, you are able to transfer your data to Kanta PHR.')}
               </strong>
             </p>
             <div>
@@ -71,19 +74,18 @@ function Download() {
                 id="installed"
                 type="checkbox"
                 name="installed"
-                title="Valitse tämä, kun olet saanut Sensotrend Uploader -sovelluksen asennettua
-                omalle tietokoneellesi."
+                title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
                 checked={installed}
-                onChange={(event) => setInstalled(event.target.checked)}
+                onChange={event => setInstalled(event.target.checked)}
               />
-              <label htmlFor="installed">Olen asentanut Sensotrend Uploader -sovelluksen</label>
+              <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
             </div>
-          <input
-            type="submit"
-            title="Siirry Sensotrend Dashboard -sovellukseen"
-            disabled={!installed}
-            value="Siirrä tietoja!"
-          />
+            <input
+              type="submit"
+              title={t('Go to Sensotrend Dashboard application')}
+              disabled={!installed}
+              value={t('Transfer data!')}
+            />
           </form>
         </section>
       </main>
