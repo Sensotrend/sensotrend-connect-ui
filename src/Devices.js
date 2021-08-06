@@ -480,11 +480,11 @@ export const categories = [
     title: 'Insulin pumps',
     devices: pumps,
   },
-  {
-    name: 'services',
-    title: 'Cloud services',
-    devices: services,
-  },
+  // { Disabled because DD does not support it
+  //   name: 'services',
+  //   title: 'Cloud services',
+  //   devices: services,
+  // },
 ];
 
 export const devices = categories.reduce((o, c) => {
@@ -616,7 +616,10 @@ function Devices() {
               )}
             </fieldset>
           ))}
-          <input type="submit" value="OK" />
+          <button type="submit"
+                  className="dd-button dd-button__primary">
+            OK
+          </button>
         </form>
       </main>
     </Fragment>

@@ -30,10 +30,10 @@ input[type="text"],
 input[type="email"],
 input[type="search"],
 input#password {
-  color: #333;
+  color: var(--color-font);;
   width: 100%;
   box-sizing: border-box;
-  letter-spacing: 1px;
+  /*letter-spacing: 1px;*/
   outline: none;
 }
 input#password {
@@ -56,7 +56,7 @@ input ~ .focus-border {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #3399ff;
+  background-color: var(--color-highlight-1);;
   transition: 0.4s;
 }
 
@@ -72,7 +72,7 @@ input#password.has-content ~ .focus-border {
 }
 
 input ~ label {
-  color: #aaa;
+  color: var(--color-font);
   transition: 0.3s;
   letter-spacing: 0.5px;
   font-size: 1.25rem;
@@ -96,7 +96,7 @@ input:focus ~ label,
 input.has-content ~ label,
 input:checked ~ label {
   transition: 0.3s;
-  color: black;
+  color: var(--color-font);
 }
 
 input[type="text"]:focus ~ label,
@@ -112,7 +112,7 @@ input[type="email"].has-content ~ label,
 input[type="search"].has-content ~ label,
 input#password.has-content ~ label,
 input:checked ~ label {
-  color: #3399ff;
+  color: var(--color-highlight-1);
   top: -1.2em;
 }
 
@@ -126,7 +126,7 @@ form details {
 }
 
 form details[open] {
-  color: #333;
+  color: var(--color-font);
 }
 
 form details > summary {
@@ -138,7 +138,7 @@ form details > summary {
 
 form details:focus > summary,
 form details > summary:focus {
-    color: #333;
+  color: var(--color-font);
 }
 
 form details > summary::after {
@@ -160,7 +160,7 @@ form details > summary::-webkit-details-marker {
 }
 
 .input-decoration {
-  color: #aaa;
+  color: var(--color-font);
   fill: currentColor;
 }
 
