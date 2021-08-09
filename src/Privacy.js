@@ -7,7 +7,7 @@ function Privacy() {
     <Fragment>
       <header>
         <h1 id="tietosuoja">{t('Privacy')}</h1>
-        <small>{t('Updated')} 26.10.2020</small>
+        <small>{t('Updated')} 9.8.2021</small>
       </header>
       <main id="eula">
         <p>
