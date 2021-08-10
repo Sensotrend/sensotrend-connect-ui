@@ -72,7 +72,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra </Link></li>
             <li><Link to="/instructions/uploader-animas">Animas </Link></li>
             <li><Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next </Link></li>
-            <li><Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour {t('or')} Contour Link </Link></li>
+            <li><Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour, Contour Link {t('or')} Contour Link </Link></li>
             <li><Link to="/instructions/uploader-caresens">CareSens N Premier &amp; Dual </Link></li>
             <li><Link to="/instructions/uploader-caresensBt">CareSens N Premier &amp; Dual ({t('Using Bluetooth')}) </Link></li>
             <li><Link to="/instructions/uploader-dexcom">Dexcom </Link></li>

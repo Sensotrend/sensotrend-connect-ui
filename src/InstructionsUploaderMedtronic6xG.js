@@ -7,13 +7,13 @@ import emojiHuggingFace from './images/emojiHuggingFace.png';
 import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 import InstructionBlock from './InstructionBlock';
 import { uploaderLogin2Image } from './imageLanguageHandler/uploaderLogin2.js';
-import uploaderSelectDeviceImage from './images/uploader-medtronic6xG-1.png';
-import uploaderSendDeviceImage1 from './images/uploader-medtronic6xG-2-1.png';
-import uploaderSendDeviceImage2 from './images/uploader-medtronic6xG-2-2.png';
-import uploaderUploadingImage from './images/uploader-medtronic6xG-3.png';
-import uploaderFinishImage from './images/uploader-medtronic6xG-4.png';
-import uploaderChooseDevicesImage from './images/uploader-medtronic6xG-problem-1.png';
-import uploaderTryAgainImage from './images/uploader-medtronic6xG-problem-2.png';
+import { uploaderSelectDeviceImage } from './imageLanguageHandler/uploaderMedtronic6xG1.js';
+import { uploaderSendDeviceImage } from './imageLanguageHandler/uploaderMedtronic6xG2.js';
+import { uploaderSendDeviceImage2 } from './imageLanguageHandler/uploaderMedtronic6xG22.js';
+import { uploaderUploadingImage } from './imageLanguageHandler/uploaderMedtronic6xG3.js';
+import { uploaderFinishImage } from './imageLanguageHandler/uploaderMedtronic6xG4.js';
+import { uploaderChooseDevicesImage } from './imageLanguageHandler/uploaderMedtronic6xGProblem1.js';
+import { uploaderTryAgainImage } from './imageLanguageHandler/uploaderMedtronic6xGProblem2.js';
 import { uploaderScrollImage } from './imageLanguageHandler/uploaderScroll.js';
 import { uploaderSearchWinImage } from './imageLanguageHandler/uploaderSearchWin.js';
 import omatietovarantoImage from './images/omatietovaranto.png';
@@ -30,7 +30,7 @@ export function UploaderLogin(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
-            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
+            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Log in” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -72,7 +72,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} Medtronic 630G, 640G, 670G {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "Medtronic 630G, 640G, 670G" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -93,7 +93,10 @@ export function UploaderChooseDevices(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderSelectDeviceImage} alt={t('Device selection view')} />
+            <img 
+              src={uploaderSelectDeviceImage[i18n.language]?.() || uploaderSelectDeviceImage['en']()}
+              alt={t('Device selection view')} 
+            />
           </figure>
         }
       />
@@ -111,7 +114,7 @@ export function UploaderConnectUSB(props) {
         instructionText = {
           <Fragment>
             <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
-            <p>{t('To upload your data to the PHR, connect')} Contour Next Link 2.4 {t('glucometer into a USB port on your computer, and then do the following.')}</p>
+            <p>{t('To upload your data, connect')} Contour Next Link 2.4 {t('glucometer into a USB port on your computer, and then do the following.')}</p>
             <p><b>{t('Option A:')}</b> {t('Your insulin pump is NOT CONNECTED to Contour Next Link 2.4 glucometer. Make sure the “Meter and Pump Connected” option is not selected (1), and then enter the serial number on the back of your insulin pump in the “Pump Serial Number” box (2). Select the desired data transfer period (3) and press the “Upload” button (4).')}</p>
           </Fragment>
         }
@@ -120,10 +123,14 @@ export function UploaderConnectUSB(props) {
             [t('Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
+                  <img 
+                    src={uploaderChooseDevicesImage[i18n.language]?.() || uploaderChooseDevicesImage['en']()}
+                    style={{ maxWidth: '100%' }}
+                    alt={t('Select devices')} 
+                  />
                 </figure>
               </Fragment>,
             [t('I can\'t find the serial number on my insulin pump.')] :
@@ -135,10 +142,13 @@ export function UploaderConnectUSB(props) {
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Retry” button (1). If that doesn’t help either, go through the checklist below.')}
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Try again” button (1). If that doesn’t help either, go through the checklist below.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt={t('Retry')} />
+                <img 
+                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
+                  alt={t('Retry')} 
+                />
               </figure>
               <span>
               <p><b>{t('Checklist to diagnose the problem:')}</b></p>
@@ -153,7 +163,10 @@ export function UploaderConnectUSB(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage1} alt={t('Upload')} />
+            <img 
+              src={uploaderSendDeviceImage[i18n.language]?.() || uploaderSendDeviceImage['en']()}
+              alt={t('Upload')} 
+            />
           </figure>
         }
       />
@@ -178,26 +191,36 @@ export function UploaderTransfer(props) {
             [t('"Medtronic 630G, 640G, 670G does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Select Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Medtronic 630G, 640G, 670G {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
+                  <img 
+                    src={uploaderChooseDevicesImage[i18n.language]?.() || uploaderChooseDevicesImage['en']()}
+                    style={{ maxWidth: '100%' }}
+                    alt={t('Select devices')} 
+                  />
                 </figure>
               </Fragment>,
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting your device to your computer and then press the “Retry” button (1). If this doesn\'t help either, you may want to restart your computer and try again.')}
+                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting your device to your computer and then press the “Try again” button (1). If this doesn\'t help either, you may want to restart your computer and try again.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt={t('Retry')} />
+                <img 
+                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
+                  alt={t('Retry')} 
+                />
               </figure>
             </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage2} alt={t('Upload')} />
+            <img 
+              src={uploaderSendDeviceImage2[i18n.language]?.() || uploaderSendDeviceImage2['en']()}
+              alt={t('Upload')} 
+            />
           </figure>
         }
       />
@@ -228,7 +251,10 @@ export function UploaderProgress(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderUploadingImage} alt={t('Uploading')} />
+            <img 
+              src={uploaderUploadingImage[i18n.language]?.() || uploaderUploadingImage['en']()}
+              alt={t('Uploading')} 
+            />
           </figure>
         }
       />
@@ -276,7 +302,7 @@ export function UploaderComplete(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
-            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
+            <p>{t('The data has now been uploaded successfully. Transferring a large amount of data takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred, you can view it by clicking the “See data” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -289,7 +315,10 @@ export function UploaderComplete(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt={t('Ready')} />
+            <img 
+              src={uploaderFinishImage[i18n.language]?.() || uploaderFinishImage['en']()}
+              alt={t('Ready')} 
+            />
           </figure>
         }
       />
@@ -336,7 +365,7 @@ function InstructionsUploaderMedtronic6xG(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
+            {t('The data has now been successfully uploaded! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
           <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>
           <p />
