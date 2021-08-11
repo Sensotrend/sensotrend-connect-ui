@@ -71,7 +71,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} "CareSens N Premier &nbsp; Dual" {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "CareSens N Premier &amp; Dual" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -113,7 +113,7 @@ export function UploaderOmatietovaranto(props) {
         instructionText = {
           <Fragment>
             <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
-            <p>{t('To upload your data, connect your CareSens glucometer to your computer with a USB cable and then press the “Upload” button.')}</p>
+            <p>{t('To upload your data, connect your CareSens glucometer to your computer with a USB cable and then press the “Upload” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -121,7 +121,7 @@ export function UploaderOmatietovaranto(props) {
             [t('CareSens N Premier & Dual does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} CareSens N Premier &nbsp; Dual {t('(2) and by pressing the “Done” button (3).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} CareSens N Premier &amp; Dual {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img 

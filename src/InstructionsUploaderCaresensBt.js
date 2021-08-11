@@ -70,7 +70,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} "CareSens N Premier &nbsp; Dual ({t('Using Bluetooth')})" {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "CareSens N Premier &amp; Dual ({t('Using Bluetooth')})" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {

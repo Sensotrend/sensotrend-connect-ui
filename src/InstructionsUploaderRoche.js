@@ -70,7 +70,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} "Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me" {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "Roche Accu-Chek Aviva Connect, Guide &amp; Guide Me" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -112,7 +112,7 @@ export function UploaderOmatietovaranto(props) {
         instructionText = {
           <Fragment>
             <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
-            <p>{t('To upload your data, connect connect your glucometer to your computer with an USB cable and then press the “Upload” button.')}</p>
+            <p>{t('To upload your data, connect connect your glucometer to your computer with a USB cable and then press the “Upload” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -120,7 +120,7 @@ export function UploaderOmatietovaranto(props) {
             [t('Roche Accu-Chek Aviva Connect, Guide & Guide Me does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Roche Accu-Chek Aviva Connect, Guide &nbsp; Guide Me {t('(2) and by pressing the “Done” button (3).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Roche Accu-Chek Aviva Connect, Guide &amp; Guide Me {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img 
@@ -144,7 +144,7 @@ export function UploaderOmatietovaranto(props) {
                 <span>
                   <p><b>{t('Checklist to diagnose the problem:')}</b></p>
                   <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
-                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.')}</p>
+                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
                   <p>3. {t('Disconnect')} {t('the glucometer')} {t('from the USB cable and reconnect it. Wait for')} {t('the glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
                   <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.')}</p>
                   <p>5. {t('Try another USB cable. Some USB cables are designed for charging only.')}</p>
@@ -262,7 +262,7 @@ function InstructionsUploaderRoche(props) {
         <section>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload the data from Roche Accu-Chek Guide, Guide Me and Aviva Connect insulin pumps to the PHR!')}
+            {t('Here are instructions for you to upload the data from Roche Accu-Chek Guide, Guide Me and Aviva Connect glucometers to the PHR!')}
           </p>
         </section>
 

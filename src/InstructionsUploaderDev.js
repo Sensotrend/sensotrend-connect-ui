@@ -84,6 +84,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ </Link></li>
             <li><Link to="/instructions/uploader-oneTouchUltraMini">OneTouch UltraMini </Link></li>
             <li><Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 </Link></li>
+            <li><Link to="/instructions/uploader-reliOn">ReliOn Premier (BLU, Voice &amp; Classic) </Link></li>
             <li><Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide &amp; Guide Me </Link></li>
             <li><Link to="/instructions/uploader-tandem">Tandem </Link></li>
             <li><Link to="/instructions/uploader-trivia">Trividia Health True Metrix {t('or')} True Metrix Air </Link></li>

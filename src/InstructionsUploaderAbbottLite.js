@@ -70,7 +70,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} "Abbott FreeStyle Lite &nbsp; Freedom Lite" {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "Abbott FreeStyle Lite &amp; Freedom Lite" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -120,7 +120,7 @@ export function UploaderOmatietovaranto(props) {
             [t('Abbott FreeStyle Lite & Freedom Lite does not appear in the Sensotrend Uploader application window.')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Abbott FreeStyle Lite &nbsp; Freedom Lite {t('(2) and by pressing the “Done” button (3).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('To display it, select “Choose Devices” (1) from the drop-down menu in the upper right corner, then select from the list')} Abbott FreeStyle Lite &amp; Freedom Lite {t('(2) and by pressing the “Done” button (3).')}
                 </span>
                 <figure>
                   <img 
@@ -144,7 +144,7 @@ export function UploaderOmatietovaranto(props) {
                 <span>
                   <p><b>{t('Checklist to diagnose the problem:')}</b></p>
                   <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
-                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.')}</p>
+                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
                   <p>3. {t('Disconnect')} {t('the glucometer')} {t('from the cable and reconnect it. Wait for')} {t('the glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
                   <p>4. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
                 </span>

@@ -514,6 +514,9 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchUltra2" : null}</Link>
               </li>
               <li>
+                <Link to="/instructions/uploader-reliOn">ReliOn Premier (BLU, Voice {t('or')} Classic) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-reliOn" : null}</Link>
+              </li>
+              <li>
                 <Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide {t('or')} Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-roche" : null}</Link>
               </li>
               <li>

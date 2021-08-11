@@ -112,7 +112,7 @@ export function UploaderOmatietovaranto(props) {
         instructionText = {
           <Fragment>
             <h4>{t('The Sensotrend Uploader application window should look like this.')}</h4> 
-            <p>{t('To upload your data, connect connect your glucometer to your computer with an USB cable and then press the “Upload” button.')}</p>
+            <p>{t('To upload your data, connect connect your glucometer to your computer with a USB cable and then press the “Upload” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -144,7 +144,7 @@ export function UploaderOmatietovaranto(props) {
                 <span>
                   <p><b>{t('Checklist to diagnose the problem:')}</b></p>
                   <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
-                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be defective.')}</p>
+                  <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
                   <p>3. {t('Disconnect')} {t('the glucometer')} {t('from the USB cable and reconnect it. Wait for')} {t('the glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
                   <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.')}</p>
                   <p>5. {t('Try another USB cable. Some USB cables are designed for charging only.')}</p>
