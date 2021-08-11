@@ -9,8 +9,8 @@ const { hostname, search } = document.location;
 const langParam = search.match(/[?&]l=([^&]+)/);
 export const requestedLanguage = langParam && langParam[1];
 
-const defaultLocale = 'fi';    // For testing purposes only.
-// const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
+// const defaultLocale = 'fi';    // For testing purposes only.
+const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
 
 const debug = process.env.NODE_ENV === 'development';
 
