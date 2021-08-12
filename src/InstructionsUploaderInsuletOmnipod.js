@@ -151,6 +151,12 @@ export function UploaderOmatietovaranto(props) {
                 <span className="answers">
                 <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your insulin pump')} {t('to your computer and then press the “Try again” button (1). If that doesn’t help either, go through the checklist below.')}
               </span>
+              <figure>
+                <img 
+                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
+                  alt={t('Retry')} 
+                />
+              </figure>
               <span>
                 <p><b>{t('Checklist to diagnose the problem:')}</b></p>
                 <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
@@ -160,12 +166,6 @@ export function UploaderOmatietovaranto(props) {
                 <p>5. {t('Try another USB cable. Some USB cables are designed for charging only.')}</p>
                 <p>6. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
               </span>
-              <figure>
-                <img 
-                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
-                  alt={t('Retry')} 
-                />
-              </figure>
             </Fragment>
           }
         }

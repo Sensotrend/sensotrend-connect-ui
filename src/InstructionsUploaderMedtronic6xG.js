@@ -77,7 +77,7 @@ export function UploaderChooseDevices(props) {
         }
         questionsAndAnswers = {
           {
-            [t('I cannot find Medtronic 630G, 640G, 670G on the list.')] :
+            [t('I cannot find Medtronic 630G, 640G, 670G (using Contour Next Link 2.4) on the list.')] :
               <Fragment>
                 <span className="answers">
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The list is so long that it does not fit on the screen at once. You can scroll through the list in the bar on the right side of the view (1).')}
