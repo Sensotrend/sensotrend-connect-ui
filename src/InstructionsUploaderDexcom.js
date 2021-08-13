@@ -143,7 +143,7 @@ export function UploaderOmatietovaranto(props) {
                 />
               </figure>
               <span>
-                <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                <p><b>{t('Checklist to diagnose the problem')}</b></p>
                 <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
                 <p>2. {t('Check that')} {t('the Dexcom receiver')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
                 <p>3. {t('Disconnect')} {t('the Dexcom receiver')} {t('from the USB cable and reconnect it. Wait for')} {t('the Dexcom receiver')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>

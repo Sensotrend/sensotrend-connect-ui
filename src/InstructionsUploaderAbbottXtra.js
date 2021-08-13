@@ -142,7 +142,7 @@ export function UploaderOmatietovaranto(props) {
                     />
                   </figure>
                   <span>
-                    <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                    <p><b>{t('Checklist to diagnose the problem')}</b></p>
                     <p>1. {t('Make sure you are using the correct USB cable. Data transfer only works with the device\'s own USB cable.')}</p>
                     <p>2. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
                     <p>3. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>

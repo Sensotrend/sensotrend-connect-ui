@@ -139,23 +139,23 @@ export function UploaderOmatietovaranto(props) {
             [t('Unable to upload data. An error message is displayed.')] :
               <Fragment>
                 <span className="answers">
-                <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Try again” button (1). If that doesn’t help either, go through the checklist below.')}
-              </span>
-              <figure>
-                <img 
-                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
-                  alt={t('Retry')} 
-                />
-              </figure>
-              <span>
-                <p><b>{t('Checklist to diagnose the problem:')}</b></p>
-                <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
-                <p>2. {t('Check that')} {t('Contour Next Link glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
-                <p>3. {t('Disconnect')} {t('Contour Next Link glucometer')} {t('from the USB port and reconnect it. Wait for')} {t('Contour Next Link glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
-                <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.')}</p>
-                <p>5. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
-              </span>
-            </Fragment>
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Try reconnecting')} {t('your device')} {t('to your computer and then press the “Try again” button (1). If that doesn’t help either, go through the checklist below.')}
+                </span>
+                <figure>
+                  <img 
+                    src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
+                    alt={t('Retry')} 
+                  />
+                </figure>
+                <span>
+                  <p><b>{t('Checklist to diagnose the problem')}</b></p>
+                  <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
+                  <p>2. {t('Check that')} {t('Contour Next Link glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
+                  <p>3. {t('Disconnect')} {t('Contour Next Link glucometer')} {t('from the USB port and reconnect it. Wait for')} {t('Contour Next Link glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
+                  <p>4. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait for the glucometer to confirm the charge before pressing the “Upload” button again.')}</p>
+                  <p>5. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>
+                </span>
+              </Fragment>
           }
         }
         restContent = {

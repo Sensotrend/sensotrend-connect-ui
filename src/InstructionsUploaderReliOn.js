@@ -142,7 +142,7 @@ export function UploaderOmatietovaranto(props) {
                   />
                 </figure>
                 <span>
-                  <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                  <p><b>{t('Checklist to diagnose the problem')}</b></p>
                   <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
                   <p>2. {t('Check that')} {t('“Pc” text is visible in the screen of the glucometer. If it is not visible, the cable or computer\'s port may be damaged.')}</p>
                   <p>3. {t('If you\'re using a Windows computer, make sure you\'ve installed the latest Windows updates, as a lack of updates can prevent your computer from recognizing your device correctly.')}</p>

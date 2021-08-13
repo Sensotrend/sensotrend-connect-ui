@@ -143,7 +143,7 @@ export function UploaderOmatietovaranto(props) {
                 />
               </figure>
               <span>
-                <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                <p><b>{t('Checklist to diagnose the problem')}</b></p>
                 <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
                 <p>2. {t('Check that')} {t('the glucometer')} {t('is charging when it is connected to the cable. If it does not charge, the cable or USB port may be damaged.')}</p>
                 <p>3. {t('Disconnect')} {t('the glucometer')} {t('from the USB cable and reconnect it. Wait for')} {t('the glucometer')} {t('to confirm that it is charging before pressing the “Upload” button again.')}</p>
@@ -261,10 +261,10 @@ function InstructionsUploaderAscensiaContourNextMeter(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p>{t('If you have a older')} <b>{t('Contour, Contour Next EZ or Contour Link glucometer')}</b>{t(', you can find the instruction from')}  <Link to="/instructions/uploader-ascensiaContour">{!isPrinting ? [t('here.')] : "here: www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" }</Link></p>
+          <p>{t('If you have an older')} <b>{t('Contour, Contour Next EZ or Contour Link glucometer')}</b>{t(', you can find the instruction from')}  <Link to="/instructions/uploader-ascensiaContour">{!isPrinting ? [t('here.')] : "here: www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" }</Link></p>
           <p class="smiley-helper">
             <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('Here are instructions for you to upload the data from Ascensia (Bayer) Contour Next EZ, Contour, Contour Link and Contour Plus glucometers to the PHR!')}
+            {t('Here are instructions for you to upload the data from Ascensia (Bayer) Contour Next to the PHR!')}
           </p>
         </section>
 

@@ -160,7 +160,7 @@ export function UploaderOmatietovaranto(props) {
                   />
                 </figure>
                 <span>
-                  <p><b>{t('Checklist to diagnose the problem:')}</b></p>
+                  <p><b>{t('Checklist to diagnose the problem')}</b></p>
                   <p>1. {t('Make sure you have installed the latest version of Sensotrend Uploader.')}</p>
                   <p>2. {t('Disconnect the IR cable from the computer and reconnect it. Please wait a moment before pressing the “Upload” button again.')}</p>
                   <p>3. {t('If you are using a USB hub, disconnect it and reconnect it to the computer. Wait a moment before pressing the “Upload” button again.')}</p>
