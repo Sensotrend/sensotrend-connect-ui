@@ -72,7 +72,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra </Link></li>
             <li><Link to="/instructions/uploader-animas">Animas </Link></li>
             <li><Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next </Link></li>
-            <li><Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour {t('or')} Contour Link </Link></li>
+            <li><Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour, Contour Link {t('or')} Contour Plus </Link></li>
             <li><Link to="/instructions/uploader-caresens">CareSens N Premier &amp; Dual </Link></li>
             <li><Link to="/instructions/uploader-caresensBt">CareSens N Premier &amp; Dual ({t('Using Bluetooth')}) </Link></li>
             <li><Link to="/instructions/uploader-dexcom">Dexcom </Link></li>
@@ -84,6 +84,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ </Link></li>
             <li><Link to="/instructions/uploader-oneTouchUltraMini">OneTouch UltraMini </Link></li>
             <li><Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 </Link></li>
+            <li><Link to="/instructions/uploader-reliOn">ReliOn Premier (BLU, Voice &amp; Classic) </Link></li>
             <li><Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide &amp; Guide Me </Link></li>
             <li><Link to="/instructions/uploader-tandem">Tandem </Link></li>
             <li><Link to="/instructions/uploader-trivia">Trividia Health True Metrix {t('or')} True Metrix Air </Link></li>

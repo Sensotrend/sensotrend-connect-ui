@@ -45,7 +45,7 @@ function TableOfContents() {
         <li><span>Sensotrend Uploader - Käyttöönotto</span><span>10</span></li>
         <li><span>Sensotrend Uploader - Laitekohtaiset käyttöohjeet</span><span>19</span></li>
         <li><span>Sensotrend Dashboard - Käyttöönotto</span><span>23</span></li>
-        <li><span>Kysymys &nbsp; Vastaus -osio</span><span>29</span></li>
+        <li><span>Kysymys &amp; Vastaus -osio</span><span>29</span></li>
       </ul>
     </Fragment>
   )
@@ -77,7 +77,7 @@ function InstructionsPrint() {
 
       {/* Separate QA section here */}
       <section id="QAforPrinting">
-        <h1>Kysymys &nbsp; Vastaus -osio</h1>
+        <h1>Kysymys &amp; Vastaus -osio</h1>
         {/* Sensotrend Connect */}
         <span>{t('section')}</span>
           <ConnectOmatietovaranto questionAnswerOnly isPrinting={isPrinting} />
