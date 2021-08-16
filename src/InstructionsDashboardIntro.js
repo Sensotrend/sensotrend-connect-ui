@@ -1,14 +1,15 @@
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import i18n from './i18n.js';
 import CallToAction from './CallToAction';
 import InstructionBlock from './InstructionBlock';
 import emojiSmilingFace from './images/emojiSmilingFaceWithSmilingEyes.png';
 import emojiHuggingFace from './images/emojiHuggingFace.png';
-import dashboardHomepageImage from './images/sensotrend_tarkastele_tietojasi_fi.png';
-import dashboardAGPImage from './images/sensotrend_dashboard.png';
-import dashboardSharingLinkImage from './images/sensotrend_dashboard_linkki_tietojen_jakamiseen.png';
-import dashboardSharingImage from './images/sensotrend_dashboard_tietojen_jakaminen.png';
+import { viewDataImage } from './imageLanguageHandler/viewData.js';
+import { dashboardAGPImage } from './imageLanguageHandler/dashboardAGP.js';
+import { dashboardSharingLinkImage } from './imageLanguageHandler/dashboardSharingLink.js';
+import { dashboardSharingImage } from './imageLanguageHandler/dashboardSharing.js';
 import './instructions.css';
 
 export function Header() {
@@ -46,11 +47,18 @@ export function Continue(props) {
         restContent = {
           <Fragment>
             <figure>
-              <img src={dashboardHomepageImage} alt={t('View your data')} />
+              <img
+                src={viewDataImage[i18n.language]?.() || viewDataImage['en']()}
+                alt={t('View your data')}
+              />
             </figure>
             {t('You should now have a view like this.')}
             <figure>
-              <img src={dashboardAGPImage} style={{maxWidth:"100%"}} alt={t('AGP report')} />
+              <img
+                src={dashboardAGPImage[i18n.language]?.() || dashboardAGPImage['en']()}
+                style={{maxWidth:"100%"}}
+                alt={t('AGP report')}
+              />
             </figure>
           </Fragment>
         }
@@ -68,20 +76,24 @@ export function DashboardSharing(props) {
        {...props}
         instructionText = {
           <Fragment>
-            <h4>{t('At this point, it’s a good idea to go and give the practitioner who treat you permission to view your data.')}</h4> {t('To do this, your healthcare provider has sent you a request to view your information. You can see the requests by clicking on your name in the top right corner of the view (1) and selecting “Data Sharing” (2).')}
+            <h4>{t('At this point, it’s a good idea to go and give the practitioner who treat you permission to view your data.')}</h4> {t('To do this, your healthcare provider has sent you a request to view your information. You can see the requests by clicking on your name in the top right corner of the view (1) and selecting “Sharing” (2).')}
           </Fragment>
         }
         questionsAndAnswers = {
           {
             [t('To whom will my data end up if I give the health care unit permission to view it?')] :
             <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> {t('Only the healthcare professional who cares for you will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
+              <img src={emojiSmilingFace} alt="" /> {t('Only your care team will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
             </span>
           }
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingLinkImage} style={{maxWidth:"100%"}} alt={t('Data sharing')} />
+            <img
+              src={dashboardSharingLinkImage[i18n.language]?.() || dashboardSharingLinkImage['en']()}
+              style={{maxWidth:"100%"}}
+              alt={t('Data sharing')}
+            />
           </figure>
         }
       />
@@ -105,12 +117,12 @@ export function DashboardSharingAllow(props) {
           {
             [t('Do I have the option to revoke my permit?')] :
               <span className="answers">
-              <img src={emojiSmilingFace} alt="" /> {t('Yes it is. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
+              <img src={emojiSmilingFace} alt="" /> {t('Yes you do. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
               </span>
             ,
-            [t('Where will my data be transferred if I give it permission to use it?')] :
+            [t('Where will my data be transferred if I give permission to use it?')] :
               <span className="answers">
-                <img src={emojiSmilingFace} alt="" /> {t('Under the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
+                <img src={emojiSmilingFace} alt="" /> {t('With the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
               </span>
             ,
             [t('Do I have the option to delete data that has been used in my treatment?')] :
@@ -121,7 +133,11 @@ export function DashboardSharingAllow(props) {
         }
         restContent = {
           <figure>
-            <img src={dashboardSharingImage} style={{maxWidth:"100%"}} alt={t('Data sharing')} />
+            <img
+              src={dashboardSharingImage[i18n.language]?.() || dashboardSharingImage['en']()}
+              style={{maxWidth:"100%"}}
+              alt={t('Data sharing')}
+            />
           </figure>
         }
       />
@@ -136,7 +152,7 @@ export function SmileyDone () {
     <section>
       <p class="smiley-helper">
         <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="" /></span>
-        {t('We are ready!')} <br/><br/>{t('The service package has now been successfully deployed!')} 
+        {t('We are ready!')} <br/><br/>{t('The set of services has now been successfully deployed!')}
       </p>
     </section>
   )

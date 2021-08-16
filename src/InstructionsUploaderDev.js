@@ -20,8 +20,8 @@ function UploaderInstructions() {
       </header>
       <main id="instructions" className="textPage">
         <section id="intendeduse">
-          {/* This section includes the "intended target groups with clear indications". 
-              Ref. 
+          {/* This section includes the "intended target groups with clear indications".
+              Ref.
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
@@ -37,15 +37,15 @@ function UploaderInstructions() {
           </p>
         </section>
         <section id="contraindications">
-          {/* This section includes the "contra-indications". 
-              Ref. 
+          {/* This section includes the "contra-indications".
+              Ref.
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
           <h3>{t('Contraindications')}</h3>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
-            {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your care balance, contact your healthcare provider.')}
+            {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your glucose balance, contact your healthcare provider.')}
           </p>
           <p>
             {t('Do not make significant changes to your treatment based solely on the data transferred by the Sensotrend Uploader. Before making a treatment decision, the data transferred by the Sensotrend Uploader should be compared with the data from the original data source to ensure that the entire data transfer chain has operated reliably.')}
@@ -78,7 +78,7 @@ function UploaderInstructions() {
             <li><Link to="/instructions/uploader-dexcom">Dexcom </Link></li>
             <li><Link to="/instructions/uploader-insuletOmnipod">Insulet OmniPod </Link></li>
             <li><Link to="/instructions/uploader-insuletOmnipodDASH">Insulet OmniPod DASH </Link></li>
-            <li><Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo tai 530G ({t('Using Contour Next Link')}) </Link></li>
+            <li><Link to="/instructions/uploader-medtronic">Medtronic 523, 723, Veo {t('or')} 530G ({t('Using Contour Next Link')}) </Link></li>
             <li><Link to="/instructions/uploader-medtronic6xG">Medtronic 630G, 640G, 670G ({t('Using Contour Next Link 2.4')}) </Link></li>
             <li><Link to="/instructions/uploader-oneTouchVerio">OneTouch Verio, Verio Flex {t('or')} Verio Reflect </Link></li>
             <li><Link to="/instructions/uploader-oneTouchVerioIQ">OneTouch VerioIQ </Link></li>
@@ -91,7 +91,7 @@ function UploaderInstructions() {
           </ul>
         </section>
         <aside id="label">
-          {/* This section includes the label. 
+          {/* This section includes the label.
             Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
           */}
           <h2>{t('Product Information')}</h2>
