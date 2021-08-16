@@ -478,7 +478,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContourNextMeter" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour {t('or')} Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
+                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour, Contour Link {t('or')} Contour Plus {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-caresens">CareSens N Premier {t('or')} Dual {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresens" : null}</Link>
@@ -512,6 +512,9 @@ export function DeviceTransferGuidesLinks(props) {
               </li>
               <li>
                 <Link to="/instructions/uploader-oneTouchUltra2">OneTouch Ultra 2 {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-oneTouchUltra2" : null}</Link>
+              </li>
+              <li>
+                <Link to="/instructions/uploader-reliOn">ReliOn Premier (BLU, Voice {t('or')} Classic) {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-reliOn" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-roche">Roche Accu-Chek Aviva Connect, Guide {t('or')} Guide Me {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-roche" : null}</Link>

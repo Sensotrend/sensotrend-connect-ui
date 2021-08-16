@@ -7,12 +7,12 @@ import emojiHuggingFace from './images/emojiHuggingFace.png';
 import emojiGrinningSweat from './images/emojiGrinningSweat.png';
 import InstructionBlock from './InstructionBlock';
 import { uploaderLogin2Image } from './imageLanguageHandler/uploaderLogin2.js';
-import uploaderSelectDeviceImage from './images/uploader-caresensBt-1.png';
-import uploaderSendDeviceImage from './images/uploader-caresensBt-2.png';
-import uploaderUploadingImage from './images/uploader-caresensBt-3.png';
-import uploaderFinishImage from './images/uploader-caresensBt-4.png';
-import uploaderChooseDevicesImage from './images/uploader-caresensBt-problem-1.png';
-import uploaderTryAgainImage from './images/uploader-caresensBt-problem-2.png';
+import { uploaderSelectDeviceImage } from './imageLanguageHandler/uploaderCaresensBt1.js';
+import { uploaderSendDeviceImage } from './imageLanguageHandler/uploaderCaresensBt2.js';
+import { uploaderUploadingImage } from './imageLanguageHandler/uploaderCaresensBt3.js';
+import { uploaderFinishImage } from './imageLanguageHandler/uploaderCaresensBt4.js';
+import { uploaderChooseDevicesImage } from './imageLanguageHandler/uploaderCaresensBtProblem1.js';
+import { uploaderTryAgainImage } from './imageLanguageHandler/uploaderCaresensBtProblem2.js';
 import { uploaderScrollImage } from './imageLanguageHandler/uploaderScroll.js';
 import { uploaderSearchWinImage } from './imageLanguageHandler/uploaderSearchWin.js';
 import omatietovarantoImage from './images/omatietovaranto.png';
@@ -28,7 +28,7 @@ export function UploaderLogin(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When launched, the Sensotrend Uploader will open a login page for you if you are not already logged in to our service.')}</h4> 
-            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Login” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
+            <p>{t('Enter the email address that serves as your username and the password for Sensotrend services (1) and then press the “Log in” button (2). If you select “Remember me” (3) on this page, you will be logged in automatically in the future.')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -36,7 +36,7 @@ export function UploaderLogin(props) {
             [t('How do I start the Sensotrend Uploader?')] :
               <Fragment>
                 <span className="answers">
-                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The Sensotrend Uploader is installed on your computer if you have completed the steps in our installation instructions. If the Sensotrend Uploader is not found on your desktop, you can try to search for it using the search function in the lower left corner of the screen (Win).')}
+                  <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The Sensotrend Uploader is installed on your computer if you have completed the steps in our installation instructions. If the Sensotrend Uploader is not found on your desktop, you can try to search for it using the search function in the lower left corner of the screen (Windows).')}
                 </span>
                 <figure>
                   <img 
@@ -70,7 +70,7 @@ export function UploaderChooseDevices(props) {
         instructionText = {
           <Fragment>
             <h4>{t('On first use, the Sensotrend Uploader will ask you to select the devices you are using.')}</h4> 
-            <p>{t('Select')} CareSens N Premier &nbsp; Dual ({t('Using Bluetooth')}) {t('from the list (1) and press the “Done” button (2).')}</p>
+            <p>{t('Select')} "CareSens N Premier &amp; Dual ({t('Using Bluetooth')})" {t('from the list (1) and press the “Done” button (2).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -91,7 +91,10 @@ export function UploaderChooseDevices(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderSelectDeviceImage} alt={t('Device selection view')} />
+            <img 
+              src={uploaderSelectDeviceImage[i18n.language]?.() || uploaderSelectDeviceImage['en']()}
+              alt={t('Device selection view')} 
+            />
           </figure>
         }
       />
@@ -125,7 +128,11 @@ export function UploaderOmatietovaranto(props) {
                   <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('This feature is only supported on a Mac. If you are using a Mac, you can display your device by selecting “Select Devices” (1) from the drop-down menu in the upper right corner, selecting CareSens N Premier from the list & Dual (using Bluetooth) (2) and pressing the “Done” button (3).')}
                 </span>
                 <figure>
-                  <img src={uploaderChooseDevicesImage} alt={t('Select devices')} />
+                  <img 
+                    src={uploaderChooseDevicesImage[i18n.language]?.() || uploaderChooseDevicesImage['en']()}
+                    style={{ maxWidth: '100%' }}
+                    alt={t('Select devices')} 
+                  />
                 </figure>
               </Fragment>,
             [t('Unable to upload data. An error message is displayed.')] :
@@ -134,14 +141,20 @@ export function UploaderOmatietovaranto(props) {
                 <img src={emojiSmilingFace} alt="Emoji Smiling Face" /> {t('The application cannot connect to your device for some reason. Make sure your computer\'s Bluetooth connection is turned on. Then reconnect your CareSens blood glucose meter to your computer and press the “Retry” button (1). If this still doesn\'t help, you may want to restart your computer and try again.')}
               </span>
               <figure>
-                <img src={uploaderTryAgainImage} alt="Retry" />
+                <img 
+                  src={uploaderTryAgainImage[i18n.language]?.() || uploaderTryAgainImage['en']()}
+                  alt={t('Retry')} 
+                />
               </figure>
             </Fragment>
           }
         }
         restContent = {
           <figure>
-            <img src={uploaderSendDeviceImage} alt="Lähetä laitteet" />
+            <img 
+              src={uploaderSendDeviceImage[i18n.language]?.() || uploaderSendDeviceImage['en']()}
+              alt={t('Upload')} 
+            />
           </figure>
         }
       />
@@ -172,7 +185,10 @@ export function UploaderTransfer(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderUploadingImage} alt={t('Uploading')} />
+            <img 
+              src={uploaderUploadingImage[i18n.language]?.() || uploaderUploadingImage['en']()}
+              alt={t('Uploading')} 
+            />
           </figure>
         }
       />
@@ -190,7 +206,7 @@ export function UploaderComplete(props) {
         instructionText = {
           <Fragment>
             <h4>{t('When the upload is complete, the Sensotrend Uploader application window will look like this.')}</h4> 
-            <p>{t('The information has now been sent successfully. Transferring a large amount of data to the PHR takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred to the PHR, you can view it by clicking the “View Data” button (1).')}</p>
+            <p>{t('The data has now been uploaded successfully. Transferring a large amount of data takes a while, so in some cases the data sent to it will not appear for half an hour. Once the data has been transferred, you can view it by clicking the “See data” button (1).')}</p>
           </Fragment>
         }
         questionsAndAnswers = {
@@ -203,7 +219,10 @@ export function UploaderComplete(props) {
         }
         restContent = {
           <figure>
-            <img src={uploaderFinishImage} alt={t('Ready')} />
+            <img 
+              src={uploaderFinishImage[i18n.language]?.() || uploaderFinishImage['en']()}
+              alt={t('Ready')} 
+            />
           </figure>
         }
       />
@@ -248,7 +267,7 @@ function InstructionsUploaderCaresensBt(props) {
         <section>
           <p className="smiley-helper">
             <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
-            {t('The data has now been successfully extracted to the PHR! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
+            {t('The data has now been successfully uploaded! You can view them with Sensotrend Dashboard application or directly from the user interface in the PHR.')}
           </p>
           <h4>{t('Instructions and tips for viewing and utilizing your information with Sensotrend Dashboard application can be found from this')} <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instruction.')}</a></h4>
           <p />
