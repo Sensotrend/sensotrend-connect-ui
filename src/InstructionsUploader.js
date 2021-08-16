@@ -478,7 +478,7 @@ export function DeviceTransferGuidesLinks(props) {
                 <Link to="/instructions/uploader-ascensiaContourNextMeter">Ascensia (Bayer) Contour Next {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContourNextMeter" : null}</Link>
               </li>
               <li>
-                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour, Contour Link {t('or')} Contour Link {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
+                <Link to="/instructions/uploader-ascensiaContour">Ascensia (Bayer) Contour Next EZ, Contour, Contour Link {t('or')} Contour Plus {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-ascensiaContour" : null}</Link>
               </li>
               <li>
                 <Link to="/instructions/uploader-caresens">CareSens N Premier {t('or')} Dual {isPrinting ? "https://www.sensotrend.fi/connect/instructions/uploader-caresens" : null}</Link>
