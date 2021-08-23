@@ -7,6 +7,8 @@ import UserSettingsContext from './UserSettingsContext';
 import { devices as categories, populateDevices } from './Devices';
 import './downloads.css';
 
+const supportFutureInfo = true;
+
 /*
 const categoryLookup = [ ...categories].sort((a, b) => a.devices.length < b.devices.length);
 function getCategory(device) {
@@ -78,7 +80,6 @@ function Uploaders() {
     }`
     : undefined;
     const all = formatPlural([g, c, p].filter(e => !!e), t('listLastSeparator2'));
-    console.log({ all });
     // Let's make sure the first letter is capitalized, we cannot guarantee that from localizations
     return all.length > 0 ? `${all[0].toLocaleUpperCase()}${all.substring(1)}` : all;
   }
@@ -89,8 +90,6 @@ function Uploaders() {
   const devices = selectedDevices !== categories
     ? selectedDevices
     : populateDevices(preselectedDevices);
-
-  console.log('Devices', { categories, devices, selectedDevices, preselectedDevices });
 
   const devicesSelected = !!preselectedDevices.replaceAll(',', '').length;
   /*
@@ -124,8 +123,7 @@ function Uploaders() {
   return (
     <Fragment>
       <header>
-        {/*FIXME: implement "Lataus&shy;sovellukset" for finnish translation */}
-        <h1>{t("Uploaders")}</h1>
+        <h1>{t('Uploaders')}</h1>
       </header>
       <main id="uploaders">
         {devicesSelected
@@ -134,8 +132,7 @@ function Uploaders() {
           )
           : (
             <Fragment>
-              {/* FIXME: implement "omatieto&shy;varantoon" for finnish translation */}
-              <h2>{t("There are many options for transferring data to Kanta PHR")}</h2>
+              <h2>{t('There are many options for transferring data to Kanta PHR')}</h2>
               <p>
                 {t("You can find out the ways that work best for you")} <Link
                 to="/devices">{t("by choosing the devices you use")}</Link>.
@@ -187,7 +184,7 @@ function Uploaders() {
               <CallToAction action="/uploader">
                 {t("Download Sensotrend Uploader!")}
               </CallToAction>
-              {Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop')
+              {supportFutureInfo && Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop')
                 ? (
                   <Fragment>
                     <p className="future info">
@@ -224,7 +221,7 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-              {Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') > 0)
+              {supportFutureInfo && Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') > 0)
                 ? (
                   <Fragment>
                     <p className="info">
@@ -247,7 +244,7 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-              {Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') > 0)
+              {supportFutureInfo && Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') > 0)
                 ? (
                   <Fragment>
                     <p className="info">
@@ -296,7 +293,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') > 0)
+        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') > 0)
           ? (
             <section>
               <p className="future info">
@@ -319,7 +316,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') > 0)
+        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') > 0)
           ? (
             <section>
               <p className="future info">
@@ -342,7 +339,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') > 0)
+        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') > 0)
           ? (
             <section>
               <p className="future info">
@@ -370,7 +367,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') > 0)
+        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') > 0)
           ? (
             <section>
               <p className="future info">
