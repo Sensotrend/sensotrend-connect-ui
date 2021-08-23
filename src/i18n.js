@@ -9,7 +9,7 @@ const { hostname, search } = document.location;
 const langParam = search.match(/[?&]l=([^&]+)/);
 export const requestedLanguage = langParam && langParam[1];
 
-const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
+const defaultLocale = requestedLanguage || 'de';
 
 const debug = process.env.NODE_ENV === 'development';
 
@@ -32,7 +32,7 @@ i18n
       },
       debug,
       lng: defaultLocale,
-      supportedLngs: ['en', 'de', 'es', 'fi', 'fr', 'it', 'no', 'sv'],
+      supportedLngs: ['de', 'en', 'es', 'fi', 'fr', 'it', 'no', 'sv'],
       fallbackLng: defaultLocale,
       // have a common namespace used around the full app
       ns: ['translations'],

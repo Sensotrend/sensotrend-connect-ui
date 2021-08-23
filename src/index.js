@@ -8,6 +8,7 @@ import { hydrate, render } from "react-dom";
 import App from './App';
 import * as serviceWorker from './serviceWorker';
 import './index.css';
+import './ppx/ppx.css';
 
 const rootElement = document.getElementById('root');
 if (rootElement.hasChildNodes()) {
