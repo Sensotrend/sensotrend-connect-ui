@@ -135,7 +135,7 @@ function Routes() {
       <Switch>
         <Route path="/signin">
           <RedirectExternal
-            to={`/api/smart?iss=diabetes-dossier.ch/uat&redirect=${encodeURIComponent(
+            to={`/api/smart?iss=diabetes-dossier.ch&redirect=${encodeURIComponent(
               `${document.location.href.substring(0, document.location.href.lastIndexOf('/'))
               }/registered${document.location.search
               }${requestedLanguage
