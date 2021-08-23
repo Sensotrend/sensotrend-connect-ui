@@ -602,7 +602,7 @@ function Devices() {
                         if (event.target.checked) {
                           categorized[i] += entry.id;
                         } else {
-                          categorized[i].replace(entry.id, '');
+                          categorized[i] = categorized[i].replace(entry.id, '');
                         }
                         setSelectedState(categorized.join(','));
                       }}
