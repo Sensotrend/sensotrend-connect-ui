@@ -158,11 +158,14 @@ a.button {
     border-width: 2px;
 }
 
+input[type="submit"]:enabled:focus,
+input[type="submit"]:active,
+input[type="submit"]:disabled,
 a.button:hover,
 a.button:active,
 a.button:focus {
-    background: transparent;
-    box-shadow: none;
+    background: transparent !important;
+    box-shadow: none !important;
     text-shadow: none;
 }
 
