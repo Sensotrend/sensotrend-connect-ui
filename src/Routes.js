@@ -34,6 +34,7 @@ import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVer
 import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
 import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
 import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
+import InstructionsUploaderReliOn from './InstructionsUploaderReliOn';
 import InstructionsUploaderRoche from './InstructionsUploaderRoche';
 import InstructionsUploaderSE from './InstructionsUploaderSE';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
@@ -264,6 +265,7 @@ function Routes() {
           <Route path="/instructions/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
           <Route path="/instructions/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
           <Route path="/instructions/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
+          <Route path="/instructions/uploader-reliOn" component={InstructionsUploaderReliOn} />
           <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
           <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
           <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />

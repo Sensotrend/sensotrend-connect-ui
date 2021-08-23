@@ -122,20 +122,20 @@ function Uploaders() {
     <Fragment>
       <header>
         {/*FIXME: implement "Lataus&shy;sovellukset" for finnish translation */}
-        <h1>{t("Uploaders")}</h1>
+        <h1>{t('Uploaders')}</h1>
       </header>
       <main id="uploaders">
         {selectedDevices === devices
           ? (
-            <h2>{t("The following applications are suitable for the devices you have selected")}:</h2>
+            <h2>{t('The following applications are suitable for the devices you have selected')}:</h2>
           )
           : (
             <Fragment>
               {/* FIXME: implement "omatieto&shy;varantoon" for finnish translation */}
-              <h2>{t("There are many options for transferring data to Kanta PHR")}</h2>
+              <h2>{t('There are many options for transferring data to Kanta PHR')}</h2>
               <p>
-                {t("You can find out the ways that work best for you")} <Link
-                to="/devices">{t("by choosing the devices you use")}</Link>.
+                {t('You can find out the ways that work best for you')} <Link
+                to="/devices">{t('by choosing the devices you use')}</Link>.
               </p>
             </Fragment>
           )
@@ -189,33 +189,33 @@ function Uploaders() {
                   <Fragment>
                     <p className="future info">
                       <strong>
-                        {t("Support for the CareSens N POP blood glucose meter is coming to the Sensotrend Uploader application.")}
+                        {t('Support for the CareSens N POP blood glucose meter is coming to the Sensotrend Uploader application.')}
                       </strong>
                     </p>
                     {/* TODO: email message translation */}
                     <p className="future info">
-                      {t("If you want to be notified as soon as it is possible to upload the data")}, <a
+                      {t('If you want to be notified as soon as it is possible to upload the data')}, <a
                       href={`mailto:info@sensotrend.com?subject=${
                         encodeURIComponent('CareSens N POP')
                       }&body=${
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee CareSens N POP -mittaria.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                      }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                     {/* FIXME: different links for english translations? */}
                     <p className="future info">
-                      {t("To transfer data from CareSens N POP blood glucose meter you need a compatible")} <a
+                      {t('To transfer data from CareSens N POP blood glucose meter you need a compatible')} <a
                       href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
-                        target="_blank" rel="noopener noreferrer">{t("data transfer cable")}</a>, 
-                      {' ' + t("ask for one from your care team.")}
+                        target="_blank" rel="noopener noreferrer">{t('data transfer cable')}</a>, 
+                      {' ' + t('ask for one from your care team.')}
                     </p>
                     <p className="future info">
-                      {t("Alternatively, if available, you can also use a Bluetooth-enabled meter")} (<a
+                      {t('Alternatively, if available, you can also use a Bluetooth-enabled meter')} (<a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Premier</a> {t("or")} <a
+                      target="_blank" rel="noopener noreferrer">CareSens Premier</a> {t('or')} <a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). {t("Ask for these meters from your care team!")}
+                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). {t('Ask for these meters from your care team!')}
                     </p>
                   </Fragment>
                 ) 
@@ -226,19 +226,19 @@ function Uploaders() {
                   <Fragment>
                     <p className="info">
                       <strong>
-                        {t("Support for Accu-Chek's pumps is coming to the Sensotrend Uploader application.")}
+                        {t('Support for Accu-Chek\'s pumps is coming to the Sensotrend Uploader application.')}
                       </strong>
                     </p>
                     {/* TODO: email message translation */}
                     <p className="info">
-                      {t("If you want to be notified as soon as it is possible to upload the data")}, <a
+                      {t('If you want to be notified as soon as it is possible to upload the data')}, <a
                       href={`mailto:info@sensotrend.com?subject=${
                         encodeURIComponent('Accu-Chek-pumput')
                       }&body=${
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Accu-Chek-pumpuista.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                      }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                   </Fragment>
                 ) 
@@ -250,19 +250,19 @@ function Uploaders() {
                     <p className="info">
                       <strong>
                         {t(
-                          "We are considering implementing support for transferring data from the Eversense sensor to Kanta PHR."
+                          'We are considering implementing support for transferring data from the Eversense sensor to Kanta PHR.'
                         )}
                       </strong>
                     </p>
                     <p className="info">
-                      {t("If you want to know more")}, <a
+                      {t('If you want to know more')}, <a
                       href={`mailto:info@sensotrend.com?subject=${
                         encodeURIComponent('Accu-Chek-pumput')
                       }&body=${
                         encodeURIComponent(
                           'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Eversense-sensorista.\n\nKiitokset!\n'
                         )
-                      }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                      }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                   </Fragment>
                 ) 
@@ -277,16 +277,16 @@ function Uploaders() {
             <Fragment>
               <section>
                 <p>
-                  {t("From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.")}
+                  {t('From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.')}
                 </p>
-                <CallToAction action="/nightscout-connect">
-                  {t("Start using Nightscout Connect!")}
+                <CallToAction action='/nightscout-connect'>
+                  {t('Start using Nightscout Connect!')}
                 </CallToAction>
                 <p>
-                  {t("You may also link your Nightscout service directly as a data source for Sensotrend Dashboard application.")}
+                  {t('You may also link your Nightscout service directly as a data source for Sensotrend Dashboard application.')}
                 </p>
                 <CallToAction action="/nightscout-direct">
-                  {t("Link Nightscout as a data source!")}
+                  {t('Link Nightscout as a data source!')}
                 </CallToAction>
               </section>
             </Fragment>
@@ -298,19 +298,19 @@ function Uploaders() {
             <section>
               <p className="future info">
                 {t(
-                  "We are currently working with a link to Dexcom's Clarity cloud service to enable automatic transfer of data from there to Kanta PHR."
+                  'We are currently working with a link to Dexcom\'s Clarity cloud service to enable automatic transfer of data from there to Kanta PHR.'
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-                {t("If you want to be notified as soon as it is possible to link the nameOfService service", {nameOfService: "Clarity"})}, <a
+                {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'Clarity'})}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Dexcom Clarity')
                 }&body=${
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Dexcomin Clarity-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
             </section>
           )
@@ -321,19 +321,19 @@ function Uploaders() {
             <section>
               <p className="future info">
                 {t(
-                  "We are currently working with a link to Medtronic's CareLink cloud service to enable automatic transfer of data from there to Kanta PHR."
+                  'We are currently working with a link to Medtronic\'s CareLink cloud service to enable automatic transfer of data from there to Kanta PHR.'
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-              {t("If you want to be notified as soon as it is possible to link the nameOfService service", {nameOfService: "CareLink"})}, <a
+              {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'CareLink'})}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Medtronic CareLink -pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Medtronicin CareLink-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
             </section>
           )
@@ -344,24 +344,24 @@ function Uploaders() {
             <section>
               <p className="future info">
                 {t(
-                  "If you use your smartphone to read the Libre sensor, or if you upload reader data to the LibreView cloud service, in the future you are able to transfer the data directly from the cloud service."
+                  'If you use your smartphone to read the Libre sensor, or if you upload reader data to the LibreView cloud service, in the future you are able to transfer the data directly from the cloud service.'
                 )}
               </p>
               <p className="future info">
                 {t(
-                  "We are currently working with a link to Abbott's LibreView cloud service to enable automatic transfer of data from there to Kanta PHR."
+                  'We are currently working with a link to Abbott\'s LibreView cloud service to enable automatic transfer of data from there to Kanta PHR.'
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-              {t("If you want to be notified as soon as it is possible to link the nameOfService service", {nameOfService: "LibreView"})}, <a
+              {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'LibreView'})}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('LibreView-pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee LibreView-pilvipalvelua.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
             </section>
           )
@@ -372,19 +372,19 @@ function Uploaders() {
             <section>
               <p className="future info">
                 {t(
-                  "We are currently considering implementing a link to Tidepool's cloud service to enable automatic transfer of data from there to Kanta PHR."
+                  'We are currently considering implementing a link to Tidepool\'s cloud service to enable automatic transfer of data from there to Kanta PHR.'
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-                {t("If you are interested in this possibility")}, <a
+                {t('If you are interested in this possibility')}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Tidepool-pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nMinua kiinnostaisi kuulla suunnitelmista Tidepool-palvelun liittämisestä Omatietovarantoon. Kerrotteko lisää asiasta?\n\nKiitokset!\n'
                   )
-                }`}>{t("please be in touch")}</a>{t("and we'll discuss the topic in more detail!")}
+                }`}>{t('please be in touch')}</a>{t('and we\'ll discuss the topic in more detail!')}
               </p>
             </section>
           )
@@ -396,23 +396,23 @@ function Uploaders() {
           ? (
             <section>
               <p className="future info">
-                {t("We are currently also working")} <strong>{t("on a mobile application")}</strong> {t("to transfer data from Medtronic's pump systems.")}
+                {t('We are currently also working')} <strong>{t('on a mobile application')}</strong> {t('to transfer data from Medtronic\'s pump systems.')}
               </p>
               <p className="future info">
                 {t(
-                  "If you own a compatible Android smartphone and a USB-OTG cable, data can also be transferred from Medtronic's Minimed pump systems with the Sensotrend Mobile Medtronic Uploader mobile application."
+                  'If you own a compatible Android smartphone and a USB-OTG cable, data can also be transferred from Medtronic\'s Minimed pump systems with the Sensotrend Mobile Medtronic Uploader mobile application.'
                 )}
               </p>
               {/* TODO: email message translation *}
               <p className="future info">
-                {t("If you want to be notified as soon as the Sensotrend Mobile Medtronic Uploader application is available for download")}, <a
+                {t('If you want to be notified as soon as the Sensotrend Mobile Medtronic Uploader application is available for download')}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Sensotrend Mobile Medtronic Uploader')
                 }&body=${
                   encodeURIComponent(
                     'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Mobile Medtronic Uploader on ladattavissa.\n\nKiitokset!\n'
                   )
-                }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
+                }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
             </section>
           )
@@ -420,11 +420,11 @@ function Uploaders() {
         */}
         <p>
           {t(
-            "Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example."
+            'Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example.'
           )}
         </p>
         <Link className="button" to="/dashboard">
-          {t("Visualize the data!")}
+          {t('Visualize the data!')}
         </Link>
       </main>
     </Fragment>
