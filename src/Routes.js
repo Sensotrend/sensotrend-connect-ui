@@ -163,7 +163,7 @@ function Routes() {
         <Route strict path="/instructions" component={InstructionsLanding} />
         <Route path="/bye" component={Bye} />
         <Route path="/">
-          <Redirect to="/registered" />
+          <Redirect to="/devices" />
         </Route>
       </Switch>
       <ScrollToTop />
