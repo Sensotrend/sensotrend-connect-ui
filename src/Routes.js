@@ -8,7 +8,6 @@ import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
 import Devices from './Devices';
 import Eula from './Eula';
-import Footer from './Footer';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
@@ -50,6 +49,7 @@ import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
 import Bye from './Bye';
+import { DiabDossierContent } from "./ppx/DiabDossierContent";
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -102,25 +102,25 @@ function Routes() {
   useEffect(() => {
     let active = true;
     if (navigator.userAgent === 'ReactSnap') {
-        // No user data to snapshots!
-        setUser(noUser);
+      // No user data to snapshots!
+      setUser(noUser);
     } else if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
-      .then(checkForError)
-      .then(getJson)
-      .then((user) => {
-        setUser(user);
-        setUserSettings({
-          ...userSettings,
-          user,
+        .then(checkForError)
+        .then(getJson)
+        .then((user) => {
+          setUser(user);
+          setUserSettings({
+            ...userSettings,
+            user,
+          });
+        })
+        .catch(() => {
+          // no user
+          if (active) {
+            setUser(noUser);
+          }
         });
-      })
-      .catch(() => {
-        // no user
-        if (active) {
-          setUser(noUser);
-        }
-      });
     }
     return (() => {
       active = false;
@@ -133,29 +133,25 @@ function Routes() {
         {...rest}
         render={() =>
           ((user !== noUser) || dev)
-           ? (
-             <Fragment>
-               {children}
-             </Fragment>
+            ? (
+              <Fragment>
+                {children}
+              </Fragment>
             ) : (
-            <RedirectExternal
-              to={`/signin/?redirect=${
-                encodeURIComponent(document.location.href)
-              }${
-                userSettings.preselectedDevices
-                ? `?d=${userSettings.preselectedDevices}`
-                : ''
-              }${
-                userSettings.token
-                ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
-                : ''
-              }${
-                requestedLanguage
-                ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
-                : ''
-              }`}
-            />
-          )
+              <RedirectExternal
+                to={`/signin/?redirect=${encodeURIComponent(document.location.href)
+                  }${userSettings.preselectedDevices
+                    ? `?d=${userSettings.preselectedDevices}`
+                    : ''
+                  }${userSettings.token
+                    ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
+                    : ''
+                  }${requestedLanguage
+                    ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
+                    : ''
+                  }`}
+              />
+            )
         }
       />
     );
@@ -170,121 +166,83 @@ function Routes() {
 
   return (
     <Router basename={base} forceRefresh={!supportsHistory}>
-      <article>
-        <Switch>
-          <Route path="/signin">
-            <RedirectExternal
-              to={`/signin?redirect=${
-                encodeURIComponent(
-                  `${
-                    document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                  }/registered${
-                    document.location.search
-                  }${
-                    requestedLanguage
-                    ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
-                    : ''
-                  }`
-                )
+      <Switch>
+        <Route path="/signin">
+          <RedirectExternal
+            to={`/api/smart?iss=diabetes-dossier.ch/uat&redirect=${encodeURIComponent(
+              `${document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+              }/registered${document.location.search
+              }${requestedLanguage
+                ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
+                : ''
+              }`
+            )
               }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
-            />
-          </Route>
-          <Route path="/dashboard">
-            <RedirectExternal to="/dashboard/agp" />
-          </Route>
-          <Route path="/sharing">
-            <RedirectExternal to="/dashboard/sharing/" />
-          </Route>
-          <Route path="/nightscout-direct">
-            <RedirectExternal to={
-              `/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp${
-                requestedLanguage ? `&l=${requestedLanguage}` : ''
-              }`}
-            />
-          </Route>
-          <Route path="/nightscout-connect">
-            <RedirectExternal to="https://connect.nightscout.fi/" />
-          </Route>
-          <Route path="/welcome" component={Welcome} />
-          <ProtectedRoute path="/registered">
-            <Registered />
-          </ProtectedRoute>
-          <ProtectedRoute path="/kanta">
-              <ConnectKantaPHR />
-           </ProtectedRoute>
-          <ProtectedRoute path="/omakanta">
-            <RedirectExternal
-              to={`${
-                document.location.protocol
-              }//${
-                document.location.host
-              }/api/authenticate/omakanta?redirect=${
-                encodeURIComponent(`${
-                  document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                }/connected${
-                  requestedLanguage ? `?l=${requestedLanguage}` : ''
-                }`)
-              }`}
-            />
-          </ProtectedRoute>
-          <ProtectedRoute path="/connected">
-            <Connected />
-          </ProtectedRoute>
-          <Route path="/devices" component={Devices} />
-          <Route path="/uploaders" component={Uploaders} />
-          <Route path="/uploader" component={Uploader} />
-          <Route path="/download/:os" component={Download} />
-          <Route path="/upload" component={Upload} />
-          <Route path="/view" component={View} />
-          <Route path="/coming" component={Connected} />
-          <Route path="/eula" component={Eula} />
-          <Route path="/privacy" component={Privacy} />
-          <Route path="/instructions/sensotrend-connect" component={Instructions} />
-          <Route path="/instructions/print" component={InstructionsPrint} />
-          <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
-          <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
-          <Route path="/instructions/sensotrend-uploaderSE" component={InstructionsUploaderSE} />
-          <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
-          <Route path="/instructions/linkit" component={InstructionsLinks} />
-          <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
-          <Route path="/instructions/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
-          <Route path="/instructions/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
-          <Route path="/instructions/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
-          <Route path="/instructions/uploader-animas" component={InstructionsUploaderAnimas} />
-          <Route path="/instructions/uploader-ascensiaContour" component={InstructionsUploaderAscensiaContour} />
-          <Route path="/instructions/uploader-ascensiaContourNextMeter" component={InstructionsUploaderAscensiaContourNextMeter} />
-          <Route path="/instructions/uploader-caresens" component={InstructionsUploaderCaresens} />
-          <Route path="/instructions/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
-          <Route path="/instructions/uploader-dexcom" component={InstructionsUploaderDexcom} />
-          <Route path="/instructions/uploader-insuletOmnipod" component={InstructionsUploaderInsuletOmnipod} />
-          <Route path="/instructions/uploader-insuletOmnipodDASH" component={InstructionsUploaderInsuletOmnipodDASH} />
-          <Route path="/instructions/uploader-medtronic" component={InstructionsUploaderMedtronic} />
-          <Route path="/instructions/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
-          <Route path="/instructions/uploader-oneTouchVerio" component={InstructionsUploaderOneTouchVerio} />
-          <Route path="/instructions/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
-          <Route path="/instructions/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
-          <Route path="/instructions/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
-          <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
-          <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
-          <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
-          <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
-          <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
-          <Route strict path="/instructions" component={InstructionsLanding} />
-          <Route path="/bye" component={Bye} />
-          <Route path="/ohjeet" render={({ location}) =>
-            <Redirect to={{
-              ...location,
-              pathname: location.pathname.replace('/ohjeet', '/instructions'),
-            }} />
-          }/>
-          <Route path="/">
-            <Redirect to="/welcome" />
-          </Route>
-        </Switch>
-        <ScrollToTop />
-      </article>
-      <Footer />
-    </Router >
+          />
+        </Route>
+        <Route path="/dashboard">
+          <RedirectExternal to="/dashboard/agp" />
+        </Route>
+        <ProtectedRoute path="/registered">
+          <Registered />
+        </ProtectedRoute>
+        <Route path="/devices" component={Devices} />
+        <Route path="/uploaders" component={Uploaders} />
+        <Route path="/uploader" component={Uploader} />
+        <Route path="/download/:os" component={Download} />
+        <Route path="/upload" component={Upload} />
+        <Route path="/view" component={View} />
+        {/*
+        <Route path="/instructions/sensotrend-connect" component={Instructions} />
+        <Route path="/instructions/print" component={InstructionsPrint} />
+        <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
+        <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
+        <Route path="/instructions/sensotrend-uploaderSE" component={InstructionsUploaderSE} />
+        <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
+        <Route path="/instructions/linkit" component={InstructionsLinks} />
+        <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
+        <Route path="/instructions/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
+        <Route path="/instructions/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
+        <Route path="/instructions/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
+        <Route path="/instructions/uploader-animas" component={InstructionsUploaderAnimas} />
+        <Route path="/instructions/uploader-ascensiaContour"
+          component={InstructionsUploaderAscensiaContour} />
+        <Route path="/instructions/uploader-ascensiaContourNextMeter"
+          component={InstructionsUploaderAscensiaContourNextMeter} />
+        <Route path="/instructions/uploader-caresens" component={InstructionsUploaderCaresens} />
+        <Route path="/instructions/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
+        <Route path="/instructions/uploader-dexcom" component={InstructionsUploaderDexcom} />
+        <Route path="/instructions/uploader-insuletOmnipod"
+          component={InstructionsUploaderInsuletOmnipod} />
+        <Route path="/instructions/uploader-insuletOmnipodDASH"
+          component={InstructionsUploaderInsuletOmnipodDASH} />
+        <Route path="/instructions/uploader-medtronic" component={InstructionsUploaderMedtronic} />
+        <Route path="/instructions/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
+        <Route path="/instructions/uploader-oneTouchVerio"
+          component={InstructionsUploaderOneTouchVerio} />
+        <Route path="/instructions/uploader-oneTouchVerioIQ"
+          component={InstructionsUploaderOneTouchVerioIQ} />
+        <Route path="/instructions/uploader-oneTouchUltraMini"
+          component={InstructionsUploaderOneTouchUltraMini} />
+        <Route path="/instructions/uploader-oneTouchUltra2"
+          component={InstructionsUploaderOneTouchUltra2} />
+        <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
+        <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
+        <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
+        <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
+        <Route path={['/instructions/uploader', '/instructions/uploaders']}
+          component={InstructionsUploaders} />
+        */}
+        <Route path="/eula" component={Eula} />
+        <Route path="/privacy" component={Privacy} />
+        <Route strict path="/instructions" component={InstructionsLanding} />
+        <Route path="/bye" component={Bye} />
+        <Route path="/">
+          <Redirect to="/registered" />
+        </Route>
+      </Switch>
+      <ScrollToTop />
+    </Router>
   );
 }
 
