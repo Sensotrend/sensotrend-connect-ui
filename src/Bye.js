@@ -11,7 +11,7 @@ function Bye() {
       </header>
       <main>
         <section>
-          <p>{t("Your account and your saved information has now been deleted from Sensotrend's services.")}</p>
+          <p>{t('Your account and your saved information has now been deleted from Sensotrend\'s services.')}</p>
         </section>
       </main>
     </Fragment>

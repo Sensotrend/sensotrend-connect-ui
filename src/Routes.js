@@ -3,53 +3,19 @@ import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-d
 
 import { API, checkForError, defaultRequestConfig, getJson } from './api';
 import { requestedLanguage } from './i18n';
-import Connected from './Connected';
 import Download from './Download';
-import ConnectKantaPHR from './ConnectKantaPHR';
 import Devices from './Devices';
 import Eula from './Eula';
-import Instructions from './Instructions';
-import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
-import InstructionsDashboardIntro from './InstructionsDashboardIntro';
-import InstructionsLinks from './InstructionsLinks';
-import InstructionsPrint from './InstructionsPrint';
-import InstructionsUploader from './InstructionsUploader';
-import InstructionsUploaderAbbottLibre from './InstructionsUploaderAbbottLibre';
-import InstructionsUploaderAbbottLite from './InstructionsUploaderAbbottLite';
-import InstructionsUploaderAbbottNeo from './InstructionsUploaderAbbottNeo';
-import InstructionsUploaderAbbottXtra from './InstructionsUploaderAbbottXtra';
-import InstructionsUploaderAnimas from './InstructionsUploaderAnimas';
-import InstructionsUploaderAscensiaContour from './InstructionsUploaderAscensiaContour';
-import InstructionsUploaderAscensiaContourNextMeter from './InstructionsUploaderAscensiaContourNextMeter';
-import InstructionsUploaderCaresens from './InstructionsUploaderCaresens';
-import InstructionsUploaderCaresensBt from './InstructionsUploaderCaresensBt';
-import InstructionsUploaderDexcom from './InstructionsUploaderDexcom';
-import InstructionsUploaderInsuletOmnipod from './InstructionsUploaderInsuletOmnipod';
-import InstructionsUploaderInsuletOmnipodDASH from './InstructionsUploaderInsuletOmnipodDASH';
-import InstructionsUploaderMedtronic from './InstructionsUploaderMedtronic';
-import InstructionsUploaderMedtronic6xG from './InstructionsUploaderMedtronic6xG';
-import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVerio';
-import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
-import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
-import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
-import InstructionsUploaderRoche from './InstructionsUploaderRoche';
-import InstructionsUploaderSE from './InstructionsUploaderSE';
-import InstructionsUploaderTandem from './InstructionsUploaderTandem';
-import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
-import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
-import InstructionsUploaders from './InstructionsUploaderDev';
 import Privacy from './Privacy';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
 import Bye from './Bye';
-import { DiabDossierContent } from "./ppx/DiabDossierContent";
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -192,47 +158,6 @@ function Routes() {
         <Route path="/download/:os" component={Download} />
         <Route path="/upload" component={Upload} />
         <Route path="/view" component={View} />
-        {/*
-        <Route path="/instructions/sensotrend-connect" component={Instructions} />
-        <Route path="/instructions/print" component={InstructionsPrint} />
-        <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
-        <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
-        <Route path="/instructions/sensotrend-uploaderSE" component={InstructionsUploaderSE} />
-        <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
-        <Route path="/instructions/linkit" component={InstructionsLinks} />
-        <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
-        <Route path="/instructions/uploader-abbottLite" component={InstructionsUploaderAbbottLite} />
-        <Route path="/instructions/uploader-abbottNeo" component={InstructionsUploaderAbbottNeo} />
-        <Route path="/instructions/uploader-abbottXtra" component={InstructionsUploaderAbbottXtra} />
-        <Route path="/instructions/uploader-animas" component={InstructionsUploaderAnimas} />
-        <Route path="/instructions/uploader-ascensiaContour"
-          component={InstructionsUploaderAscensiaContour} />
-        <Route path="/instructions/uploader-ascensiaContourNextMeter"
-          component={InstructionsUploaderAscensiaContourNextMeter} />
-        <Route path="/instructions/uploader-caresens" component={InstructionsUploaderCaresens} />
-        <Route path="/instructions/uploader-caresensBt" component={InstructionsUploaderCaresensBt} />
-        <Route path="/instructions/uploader-dexcom" component={InstructionsUploaderDexcom} />
-        <Route path="/instructions/uploader-insuletOmnipod"
-          component={InstructionsUploaderInsuletOmnipod} />
-        <Route path="/instructions/uploader-insuletOmnipodDASH"
-          component={InstructionsUploaderInsuletOmnipodDASH} />
-        <Route path="/instructions/uploader-medtronic" component={InstructionsUploaderMedtronic} />
-        <Route path="/instructions/uploader-medtronic6xG" component={InstructionsUploaderMedtronic6xG} />
-        <Route path="/instructions/uploader-oneTouchVerio"
-          component={InstructionsUploaderOneTouchVerio} />
-        <Route path="/instructions/uploader-oneTouchVerioIQ"
-          component={InstructionsUploaderOneTouchVerioIQ} />
-        <Route path="/instructions/uploader-oneTouchUltraMini"
-          component={InstructionsUploaderOneTouchUltraMini} />
-        <Route path="/instructions/uploader-oneTouchUltra2"
-          component={InstructionsUploaderOneTouchUltra2} />
-        <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
-        <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
-        <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
-        <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
-        <Route path={['/instructions/uploader', '/instructions/uploaders']}
-          component={InstructionsUploaders} />
-        */}
         <Route path="/eula" component={Eula} />
         <Route path="/privacy" component={Privacy} />
         <Route strict path="/instructions" component={InstructionsLanding} />
