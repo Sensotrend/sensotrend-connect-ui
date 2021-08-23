@@ -7,7 +7,7 @@ import UserSettingsContext from './UserSettingsContext';
 import { devices as categories, populateDevices } from './Devices';
 import './downloads.css';
 
-const supportFutureInfo = true;
+const supportFutureInfo = false;
 
 /*
 const categoryLookup = [ ...categories].sort((a, b) => a.devices.length < b.devices.length);
@@ -272,7 +272,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') > 0)
+        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') > 0)
           ? (
             <Fragment>
               <section>
