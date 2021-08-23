@@ -1,12 +1,13 @@
-import React, { Fragment, useContext, useMemo } from 'react';
+import React, { Fragment, useContext, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 import UserSettingsContext from './UserSettingsContext';
-import { categories, populateDevices } from './Devices';
+import { devices as categories, populateDevices } from './Devices';
 import './downloads.css';
 
+/*
 const categoryLookup = [ ...categories].sort((a, b) => a.devices.length < b.devices.length);
 function getCategory(device) {
   let category;
@@ -19,16 +20,14 @@ function getCategory(device) {
   }));
   return category;
 }
-
-function formatPlural(arr, j = ' ja ') {
-  return arr.join(', ').replace(/(, )(?!.*\1)/, j);
-}
+*/
 
 function getShortName(device) {
   return device.title.replace(/ \(.+\)/, '');
 }
 
-function formatFriendlyFrom(devices) {
+/*
+function categorize(devices) {
   const categorized = categories.reduce((o, c) => {
     o[c.name] = [];
     return o;
@@ -36,50 +35,64 @@ function formatFriendlyFrom(devices) {
   devices.forEach((d) => {
     const category = getCategory(d);
     const shortName = getShortName(d);
-    categorized[category].push(`${
-      shortName
-    }${
-      shortName.indexOf(' ') > 0 ? ' ' : ''
-    }-`);
+    categorized[category].push(shortName);
   });
-  const meters = categorized.glucometers.length
-  ? `${
-    formatPlural(categorized.glucometers)
-  }${
-    categorized.glucometers.length === 1 ? 'mittarista' : 'mittareista'
-  }`
-  : undefined;
-  const cgms = categorized.cgms.length
-  ? `${
-    formatPlural(categorized.cgms)
-  }${
-    categorized.cgms.length === 1 ? 'sensorin lukijalaitteesta' : 'sensoreiden lukijalaitteista'
-  }`
-  : undefined;
-  const pumps = categorized.pumps.length
-  ? `${
-    formatPlural(categorized.pumps)
-  }${
-    categorized.pumps.length === 1 ? 'pumpusta' : 'pumpuista'
-  }`
-  : undefined;
-  return formatPlural([meters, cgms, pumps].filter(e => !!e), ' sekä ');
+  return categorized;
 }
 
-const allUploaderDevices                = 'abcdefghijklmnopqrst1234567ABCDEFGHIJKLMNOPQRS';
-const currentlySupportedUploaderDevices = 'abcdefghijlmnopqrst12356DEFGHIJKLMNOPQRS';
+const currentlySupportedUploaderDevices = Object.keys(categories).reduce((o, k) => {
+  o[k] = categories[k].filter(d => d.uploaderDeviceName).map(d => d.id);
+  return o;
+}, {});
+
+*/
+// Let's not advertise future features as of now...
+// const allUploaderDevices = currentlySupportedUploaderDevices;
 
 function Uploaders() {
   const { t } = useTranslation('translations');
 
+  function formatPlural(arr, j = t('listLastSeparator')) {
+    let joined = arr.join(', ');
+    if (arr.length > 1) {
+      joined = joined.replace(/(, )(?!.*\1)/, j);
+    }
+    return joined;
+  }
+
+  function formatFriendlyFrom(glucometers, cgms, pumps) {
+
+    const g = glucometers.length
+    ? `${
+      t('glucometers', { count: glucometers.length, list: formatPlural(glucometers.map(getShortName)) })
+    }`
+    : undefined;
+    const c = cgms.length
+    ? `${
+      t('cgms', { count: cgms.length, list: formatPlural(cgms.map(getShortName)) })
+    }`
+    : undefined;
+    const p = pumps.length
+    ? `${
+      t('pumps', { count: pumps.length, list: formatPlural(pumps.map(getShortName)) })
+    }`
+    : undefined;
+    const all = formatPlural([g, c, p].filter(e => !!e), t('listLastSeparator2'));
+    // Let's make sure the first letter is capitalized, we cannot guarantee that from localizations
+    return `${all[0].toLocaleUpperCase()}${all.substring(1)}`;
+  }
+  
   const { userSettings } = useContext(UserSettingsContext);
-  const { preselectedDevices = '', selectedDevices } = userSettings;
-  const devices = selectedDevices !== undefined
+  const { preselectedDevices = '', selectedDevices = categories } = userSettings;
+
+  const devices = selectedDevices !== categories
     ? selectedDevices
     : populateDevices(preselectedDevices);
 
+  console.log('Devices', { devices, selectedDevices, preselectedDevices });
+  /*
   const uploaderDevices = useMemo(() =>
-    devices.length
+    Object.values(devices).length
       ? devices.filter(device => allUploaderDevices.indexOf(device.id) >= 0)
       : populateDevices(allUploaderDevices),
     [devices],
@@ -91,6 +104,19 @@ function Uploaders() {
       : populateDevices(allUploaderDevices),
     [uploaderDevices],
   );
+  */
+
+  useEffect(() => {
+    // Post selected devices to be part of the user profile
+  });
+
+
+  const uploaderDevices = Object.keys(categories).reduce((o,k) => {
+    o[k] = Object.values(categories[k]).filter(d => !!d.uploaderDeviceName);
+    return o;
+  }, {});
+  
+  const { glucometers, cgms, pumps } = devices;
 
   return (
     <Fragment>
@@ -99,7 +125,7 @@ function Uploaders() {
         <h1>{t('Uploaders')}</h1>
       </header>
       <main id="uploaders">
-        {devices.length
+        {selectedDevices === devices
           ? (
             <h2>{t('The following applications are suitable for the devices you have selected')}:</h2>
           )
@@ -114,33 +140,51 @@ function Uploaders() {
             </Fragment>
           )
         }
-        {uploaderDevices.length
+        {true
           ? (
             <section>
-              {supportedUploaderDevices.length
-               ? (supportedUploaderDevices.length < 6
-                  ? (
-                    <p>
-                      <strong>{formatFriendlyFrom(supportedUploaderDevices)}</strong>
-                      {t(
-                        'data can be uploaded by using the Sensotrend Uploader application installed on your computer.'
-                      )}
-                    </p>
-                  )
-                  : (
-                    <Fragment>
-                      <h4>{t("Sensotrend Uploader supports data transfer from these devices")}:</h4>
+              {((selectedDevices !== categories) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
+                ? (
+                  <p>
+                    {t('From ')}
+                    <strong>{formatFriendlyFrom(glucometers, cgms, pumps)}</strong>
+                    {t(' data can be uploaded by using the Sensotrend Uploader application installed on your computer.')}
+                  </p>
+                )
+                : (
+                  <Fragment>
+                    <h4>{t("Sensotrend Uploader supports data transfer from these devices")}:</h4>
+                    <h5>{t('Blood glucose meters')}:</h5>
+                    {
                       <ul>
-                        {supportedUploaderDevices.map(device => (
+                        {uploaderDevices.glucometers.map(device => (
                           <li key={device.name}><strong>{getShortName(device)}</strong></li>
                         ))}
                       </ul>
-                    </Fragment>
-                  )
-               )
-               : undefined
+                    }
+                    <h5>{t('Continuous glucose monitors')}:</h5>
+                    {
+                      <ul>
+                        {uploaderDevices.cgms.map(device => (
+                          <li key={device.name}><strong>{getShortName(device)}</strong></li>
+                        ))}
+                      </ul>
+                    }
+                    <h5>{t('Insulin pumps')}:</h5>
+                    {
+                      <ul>
+                        {uploaderDevices.pumps.map(device => (
+                          <li key={device.name}><strong>{getShortName(device)}</strong></li>
+                        ))}
+                      </ul>
+                    }
+                  </Fragment>
+                )
               }
-              {uploaderDevices.some(device => device.name === 'caresensNPop')
+              <CallToAction action="/uploader">
+                {t("Download Sensotrend Uploader!")}
+              </CallToAction>
+              {Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop')
                 ? (
                   <Fragment>
                     <p className="future info">
@@ -177,7 +221,7 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-              {uploaderDevices.some(device => (device.id === 'A') || (device.id === 'B') || device.id === 'C')
+              {Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') > 0)
                 ? (
                   <Fragment>
                     <p className="info">
@@ -200,7 +244,7 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-              {uploaderDevices.some(device => device.id === 4)
+              {Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') > 0)
                 ? (
                   <Fragment>
                     <p className="info">
@@ -224,15 +268,11 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-
-              <CallToAction action="/uploader">
-                {t('Download Sensotrend Uploader!')}
-              </CallToAction>
             </section>
           )
           : undefined
         }
-        {!devices.length || devices.some(device => device.id === 'X')
+        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') > 0)
           ? (
             <Fragment>
               <section>
@@ -253,7 +293,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {!devices.length || devices.some(device => device.id === 'V' || device.id <= 3)
+        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') > 0)
           ? (
             <section>
               <p className="future info">
@@ -276,8 +316,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {!devices.length || devices.some(device => device.id === 'U' ||
-          device.id === 'D' || device.id === 'E' || device.id === 'F' || device.id === 7)
+        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') > 0)
           ? (
             <section>
               <p className="future info">
@@ -300,7 +339,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {!devices.length || devices.some(device => device.id === 'W' || device.id === 5)
+        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') > 0)
           ? (
             <section>
               <p className="future info">
@@ -328,7 +367,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {!devices.length || devices.some(device => device.id === 'Z')
+        {Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') > 0)
           ? (
             <section>
               <p className="future info">
@@ -352,7 +391,8 @@ function Uploaders() {
           : undefined
         }
 
-        {!devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
+        
+        {/*!devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
           ? (
             <section>
               <p className="future info">
@@ -363,7 +403,7 @@ function Uploaders() {
                   'If you own a compatible Android smartphone and a USB-OTG cable, data can also be transferred from Medtronic\'s Minimed pump systems with the Sensotrend Mobile Medtronic Uploader mobile application.'
                 )}
               </p>
-              {/* TODO: email message translation */}
+              {/* TODO: email message translation *}
               <p className="future info">
                 {t('If you want to be notified as soon as the Sensotrend Mobile Medtronic Uploader application is available for download')}, <a
                 href={`mailto:info@sensotrend.com?subject=${
@@ -377,7 +417,7 @@ function Uploaders() {
             </section>
           )
           : undefined
-        }
+        */}
         <p>
           {t(
             'Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example.'
