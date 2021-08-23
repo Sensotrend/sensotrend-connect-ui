@@ -507,7 +507,7 @@ export function populateDevices(devicesString = '') {
 export function populateDevices(devicesString = '') {
   const categorized = (devicesString.split(',') || []).map(s => s.split(''));
   return categories.reduce((o, category, i) => {
-    o[category.name] = categorized[i].map(d => devices[category.name][d]);
+    o[category.name] = (categorized[i] || []).map(d => devices[category.name][d]);
     return o;
   }, {});
 };
