@@ -41,7 +41,7 @@ import './form.css';
 const glucometers = [
   {
     id: 'a',
-    name: 'accuckekAvivaConnect',
+    name: 'accuchekAvivaConnect',
     title: 'Accu-Chek Aviva Connect (Roche)',
     uploaderDeviceName: 'accuchekusb',
   },
