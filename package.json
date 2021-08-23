@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.3.38",
+  "version": "2.3.39",
   "private": true,
   "dependencies": {
     "i18next": "^20.3.1",

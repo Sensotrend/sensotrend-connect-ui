@@ -78,8 +78,9 @@ function Uploaders() {
     }`
     : undefined;
     const all = formatPlural([g, c, p].filter(e => !!e), t('listLastSeparator2'));
+    console.log({ all });
     // Let's make sure the first letter is capitalized, we cannot guarantee that from localizations
-    return `${all[0].toLocaleUpperCase()}${all.substring(1)}`;
+    return all.length > 0 ? `${all[0].toLocaleUpperCase()}${all.substring(1)}` : all;
   }
   
   const { userSettings } = useContext(UserSettingsContext);
@@ -89,7 +90,9 @@ function Uploaders() {
     ? selectedDevices
     : populateDevices(preselectedDevices);
 
-  console.log('Devices', { devices, selectedDevices, preselectedDevices });
+  console.log('Devices', { categories, devices, selectedDevices, preselectedDevices });
+
+  const devicesSelected = !!preselectedDevices.replaceAll(',', '').length;
   /*
   const uploaderDevices = useMemo(() =>
     Object.values(devices).length
@@ -125,7 +128,7 @@ function Uploaders() {
         <h1>{t("Uploaders")}</h1>
       </header>
       <main id="uploaders">
-        {selectedDevices === devices
+        {devicesSelected
           ? (
             <h2>{t("The following applications are suitable for the devices you have selected")}:</h2>
           )
@@ -143,7 +146,7 @@ function Uploaders() {
         {true
           ? (
             <section>
-              {((selectedDevices !== categories) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
+              {((devicesSelected) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
                 ? (
                   <p>
                     {t('From ')}
