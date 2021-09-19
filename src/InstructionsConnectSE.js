@@ -3,7 +3,6 @@ import React, { Fragment } from 'react';
 import manufacturerImage from './images/manufacturer.svg';
 import ceImage from './images/ce.svg';
 import BuildTime from './BuildTime';
-import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf';
 import './instructions.css';
 import './index.css';
 
@@ -68,9 +67,7 @@ function InstructionsLanding() {
           <img className="labeling" src={ceImage} alt="CE" />
           <p>
             Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
-              navigator.userAgent === 'ReactSnap'
-              ? `https://www.sensotrend.fi/connect${ceDocument}`
-              : ceDocument
+              `${process.env.PUBLIC_URL}/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
             }
             rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
           </p>
