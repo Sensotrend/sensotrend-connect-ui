@@ -123,7 +123,11 @@ function InstructionsLanding() {
           <p>{t('Sensotrend Uploader is a class I medical device.')}</p>
           <p>{t('See ')}<a
             href={
-              `${process.env.PUBLIC_URL}/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
+              `${
+                navigator.userAgent === 'ReactSnap'
+                ? `https://www.sensotrend.fi/connect`
+                : process.env.PUBLIC_URL
+              }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
             }
             rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
           </p>

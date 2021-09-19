@@ -67,7 +67,11 @@ function InstructionsLanding() {
           <img className="labeling" src={ceImage} alt="CE" />
           <p>
             Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
-              `${process.env.PUBLIC_URL}/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
+              `${
+                navigator.userAgent === 'ReactSnap'
+                ? `https://www.sensotrend.fi/connect`
+                : process.env.PUBLIC_URL
+              }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
             }
             rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
           </p>
