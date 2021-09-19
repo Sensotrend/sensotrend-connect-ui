@@ -1,4 +1,4 @@
-import React, { Fragment, useContext, useEffect } from 'react';
+import React, { Fragment, useContext, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -47,9 +47,13 @@ const currentlySupportedUploaderDevices = Object.keys(categories).reduce((o, k) 
   return o;
 }, {});
 
+const currentlySupportedUploaderDevices = Object.keys(categories).reduce((o, k) => {
+  console.log('Iterating key', k);
+  o[k] = categories[k].filter(d => d.uploaderDeviceName).map(d => d.id);
+  return o;
+}, {});
+
 */
-// Let's not advertise future features as of now...
-// const allUploaderDevices = currentlySupportedUploaderDevices;
 
 function Uploaders() {
   const { t } = useTranslation('translations');
@@ -91,27 +95,15 @@ function Uploaders() {
     ? selectedDevices
     : populateDevices(preselectedDevices);
 
-  const devicesSelected = !!preselectedDevices.replaceAll(',', '').length;
-  /*
-  const uploaderDevices = useMemo(() =>
-    Object.values(devices).length
-      ? devices.filter(device => allUploaderDevices.indexOf(device.id) >= 0)
-      : populateDevices(allUploaderDevices),
-    [devices],
-  );
-
-  const supportedUploaderDevices = useMemo(() =>
-    uploaderDevices.length
-      ? uploaderDevices.filter(device => currentlySupportedUploaderDevices.indexOf(device.id) >= 0)
-      : populateDevices(allUploaderDevices),
-    [uploaderDevices],
-  );
-  */
+  const supportedUploaderDevicesSelected = useMemo(() => {
+    const selectedCategories = Object.values(populateDevices(preselectedDevices));
+    console.log({ selectedCategories });
+    return selectedCategories.reduce((found, arr) => found || arr.some(d => !!d?.uploaderDeviceName), false);
+  }, [preselectedDevices]);
 
   useEffect(() => {
     // Post selected devices to be part of the user profile
   });
-
 
   const uploaderDevices = Object.keys(categories).reduce((o,k) => {
     o[k] = Object.values(categories[k]).filter(d => !!d.uploaderDeviceName);
@@ -126,7 +118,7 @@ function Uploaders() {
         <h1>{t('Uploaders')}</h1>
       </header>
       <main id="uploaders">
-        {devicesSelected
+        {supportedUploaderDevicesSelected
           ? (
             <h2>{t('The following applications are suitable for the devices you have selected')}:</h2>
           )
@@ -143,7 +135,7 @@ function Uploaders() {
         {true
           ? (
             <section>
-              {((devicesSelected) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
+              {((supportedUploaderDevicesSelected) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
                 ? (
                   <p>
                     {t('From ')}
