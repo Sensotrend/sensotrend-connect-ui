@@ -33,7 +33,7 @@
   "listLastSeparator_plural": " - ja ",
   "listLastSeparator2": " sekä ",
   " data can be uploaded by using the Sensotrend Uploader application installed on your computer.": " tietojen lataaminen onnistuu tietokoneelle asennettavalla Sensotrend Uploader -sovelluksella.",
-  "From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.": "Voit käyttää Nightscout-sovelluksia myös suoraan Omatietovarantoon liitetyn Nightscout Connect -palvelun avulla.",
+  "If you're interested in Nightscout apps, you can also use Nightscout Connect service on Kanta PHR.": "Voit käyttää Nightscout-sovelluksia myös suoraan Omatietovarantoon liitetyn Nightscout Connect -palvelun avulla.",
   "Go to Sensotrend Dashboard application": "Siirry Sensotrend Dashboard -sovellukseen",
   "I have installed the Sensotrend Uploader application": "Olen asentanut Sensotrend Uploader -sovelluksen",
   "I have transferred data to the PHR": "Olen siirtänyt tietoja Omatietovarantoon",
