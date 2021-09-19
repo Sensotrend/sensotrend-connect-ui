@@ -1,16 +1,17 @@
 import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
 function Bye() {
+  const { t } = useTranslation('translations');
+
   return (
     <Fragment>
       <header>
-        <h1>Hei hei!</h1>
+        <h1>{t('Bye bye!')}</h1>
       </header>
       <main>
         <section>
-          <p>
-            Käyttäjätilisi ja tallennetut tietosi on nyt poistettu Sensotrendin palveluista.
-          </p>
+          <p>{t('Your account and your saved information has now been deleted from Sensotrend\'s services.')}</p>
         </section>
       </main>
     </Fragment>

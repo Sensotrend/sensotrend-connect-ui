@@ -1,8 +1,10 @@
 import React, { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswerOnly = false, 
   isPrinting = false, restContent = null, QATitle = null} ) {
 
+  const { t } = useTranslation('translations');
   const [showHelp,setShowHelp] = useState(questionAnswerOnly);
   const onClick = () => setShowHelp(!showHelp)
 
@@ -22,9 +24,11 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
       :
         null
       }
-      { !questionAnswerOnly && isPrinting ?  // If printing, refer to the end of the document (pdf or print)
-        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>Ongelmia? Katso apua ohjeen lopusta (Kysymys &nbsp; Vastaus -osio, kohta <span className="fillMe"></span>)</p>  
-        :
+      { !questionAnswerOnly && isPrinting  // If printing, refer to the end of the document (pdf or print)
+      ? (
+        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>{t('Problems? See questions and answers at the end of the instructions ')}({t('section ')}<span className="fillMe" />)</p>  
+      )
+      : (
         showHelp ? // If not printing, and showHelp has been toggled, show help box
         <div  className="question-helper-details">
           { Object.entries(questionsAndAnswers)
@@ -55,6 +59,7 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
         </div>  
         : 
         null // if not printing, and showHelp hasn't been toggled
+      )
       }
       { !questionAnswerOnly ?
         restContent

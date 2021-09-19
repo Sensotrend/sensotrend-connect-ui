@@ -2,6 +2,7 @@ import React, { Fragment, useContext, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
 
 import { API, checkForError, defaultRequestConfig, getJson } from './api';
+import { requestedLanguage } from './i18n';
 import Connected from './Connected';
 import Download from './Download';
 import ConnectKantaPHR from './ConnectKantaPHR';
@@ -9,8 +10,8 @@ import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
 import Instructions from './Instructions';
+import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
-import InstructionsDashboard from './InstructionsDashboard';
 import InstructionsDashboardIntro from './InstructionsDashboardIntro';
 import InstructionsLinks from './InstructionsLinks';
 import InstructionsPrint from './InstructionsPrint';
@@ -33,7 +34,9 @@ import InstructionsUploaderOneTouchVerio from './InstructionsUploaderOneTouchVer
 import InstructionsUploaderOneTouchVerioIQ from './InstructionsUploaderOneTouchVerioIQ';
 import InstructionsUploaderOneTouchUltraMini from './InstructionsUploaderOneTouchUltraMini';
 import InstructionsUploaderOneTouchUltra2 from './InstructionsUploaderOneTouchUltra2';
+import InstructionsUploaderReliOn from './InstructionsUploaderReliOn';
 import InstructionsUploaderRoche from './InstructionsUploaderRoche';
+import InstructionsUploaderSE from './InstructionsUploaderSE';
 import InstructionsUploaderTandem from './InstructionsUploaderTandem';
 import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
@@ -55,9 +58,10 @@ const noUser = {};
 
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
-export const dev = document.location.host.indexOf(':3000') > 0;
+export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
   console.log('Running in dev mode, with external links disabled.');
+  console.log('Requested language', requestedLanguage);
 }
 
 function RedirectExternal({ to }) {
@@ -146,6 +150,10 @@ function Routes() {
                 userSettings.token
                 ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
                 : ''
+              }${
+                requestedLanguage
+                ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
+                : ''
               }`}
             />
           )
@@ -173,10 +181,14 @@ function Routes() {
                     document.location.href.substring(0, document.location.href.lastIndexOf('/'))
                   }/registered${
                     document.location.search
+                  }${
+                    requestedLanguage
+                    ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
+                    : ''
                   }`
                 )
-              }`}
-          />
+              }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
+            />
           </Route>
           <Route path="/dashboard">
             <RedirectExternal to="/dashboard/agp" />
@@ -185,7 +197,11 @@ function Routes() {
             <RedirectExternal to="/dashboard/sharing/" />
           </Route>
           <Route path="/nightscout-direct">
-            <RedirectExternal to="/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp" />
+            <RedirectExternal to={
+              `/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp${
+                requestedLanguage ? `&l=${requestedLanguage}` : ''
+              }`}
+            />
           </Route>
           <Route path="/nightscout-connect">
             <RedirectExternal to="https://connect.nightscout.fi/" />
@@ -199,14 +215,17 @@ function Routes() {
            </ProtectedRoute>
           <ProtectedRoute path="/omakanta">
             <RedirectExternal
-              to={`${document.location.protocol}//${document.location.host
-                }/api/authenticate/omakanta?redirect=${
-                  encodeURIComponent(
-                    `${
-                      document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                    }/connected`
-                  )
-                }`}
+              to={`${
+                document.location.protocol
+              }//${
+                document.location.host
+              }/api/authenticate/omakanta?redirect=${
+                encodeURIComponent(`${
+                  document.location.href.substring(0, document.location.href.lastIndexOf('/'))
+                }/connected${
+                  requestedLanguage ? `?l=${requestedLanguage}` : ''
+                }`)
+              }`}
             />
           </ProtectedRoute>
           <ProtectedRoute path="/connected">
@@ -223,7 +242,9 @@ function Routes() {
           <Route path="/privacy" component={Privacy} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
+          <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
           <Route path="/instructions/sensotrend-uploader" component={InstructionsUploader} />
+          <Route path="/instructions/sensotrend-uploaderSE" component={InstructionsUploaderSE} />
           <Route path="/instructions/sensotrend-dashboard-intro" component={InstructionsDashboardIntro} />
           <Route path="/instructions/linkit" component={InstructionsLinks} />
           <Route path="/instructions/uploader-abbottLibre" component={InstructionsUploaderAbbottLibre} />
@@ -244,11 +265,11 @@ function Routes() {
           <Route path="/instructions/uploader-oneTouchVerioIQ" component={InstructionsUploaderOneTouchVerioIQ} />
           <Route path="/instructions/uploader-oneTouchUltraMini" component={InstructionsUploaderOneTouchUltraMini} />
           <Route path="/instructions/uploader-oneTouchUltra2" component={InstructionsUploaderOneTouchUltra2} />
+          <Route path="/instructions/uploader-reliOn" component={InstructionsUploaderReliOn} />
           <Route path="/instructions/uploader-roche" component={InstructionsUploaderRoche} />
           <Route path="/instructions/uploader-tandem" component={InstructionsUploaderTandem} />
           <Route path="/instructions/uploader-trivia" component={InstructionsUploaderTrividia} />
           <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
-          <Route path="/instructions/dashboard" component={InstructionsDashboard} />
           <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
