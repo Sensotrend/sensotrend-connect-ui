@@ -67,12 +67,12 @@ function Upload() {
               />
               <label htmlFor="uploaded">{t('I have transferred data to the PHR')}</label>
             </div>
-            <button type="submit"
-                    style={{float: "right"}}
+            <input
+              type="submit"
                     title={t('Go to Sensotrend Dashboard application')}
-                    className={"dd-button dd-button__primary " + (!uploaded ? 'dd-button__disabled' : '') }>
-              {t('Onward!')}
-            </button>
+              disabled={!uploaded}
+              value={t('Onward!')}
+            />
           </form>
         </section>
       </main>
