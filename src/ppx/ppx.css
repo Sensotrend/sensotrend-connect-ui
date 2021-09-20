@@ -17,7 +17,9 @@
 Need to ask Mikael how to do this properly
  */
 a {
+    /*
     text-decoration: none !important;
+    */
     color: var( --color-highlight-1);
 }
 
@@ -45,6 +47,7 @@ body {
     margin: 0 !important;
     display: block !important;
     padding-bottom: 0 !important;
+    background: white;
 }
 
 footer {
@@ -136,45 +139,76 @@ button a {
     padding: 0 0 0 8px;
 }
 
-.dd-button {
+input[type="submit"],
+a.button {
     cursor: pointer;
+    /*
     height: 40px;
+    */
     padding-left: 16px;
     padding-right: 16px;
-    background-color: transparent;
     font-family: 'Oswald', sans-serif;
     letter-spacing: 1px;
     font-weight: 400;
     font-size: 16px;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 0;
+    border-width: 2px;
 }
 
-.dd-button__disabled {
+input[type="submit"]:enabled:focus,
+input[type="submit"]:active,
+input[type="submit"]:disabled,
+a.button:hover,
+a.button:active,
+a.button:focus {
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none;
+}
+
+a.button:disabled {
     border: 2px solid rgb(200, 200, 200) !important;
     color: rgb(200, 200, 200) !important;
     cursor: not-allowed !important;
 }
 
-.dd-button__primary {
+input[type="submit"]:enabled,
+a.button.primary {
     border: 2px solid white;
     color: white;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
 }
 
-.dd-button__primary:hover {
+input[type="submit"]:enabled:hover,
+input[type="submit"]:enabled:active,
+input[type="submit"]:enabled:focus,
+a.button.primary:hover,
+a.button.primary:active
+a.button.primary:focus {
     border: 2px solid rgb(200, 200, 200);
     color: rgb(200, 200, 200);
+    background: transparent;
 }
 
 
-.dd-button__secondary {
+a.button.secondary {
     border: 2px solid black;
     color: black;
 }
 
-.dd-button__secondary:hover {
+
+a.button.secondary:hover,
+a.button.secondary:active,
+a.button.secondary:focus {
     border: 2px solid rgb(50, 50, 50);
+    background: transparent;
     color: rgb(50, 50, 50);
 }
-
 
 .dd-button-group {
     display: flex;

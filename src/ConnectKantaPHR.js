@@ -13,7 +13,7 @@ function ConnectKantaPHR() {
 
   // TODO: verify that the connection is valid.
   // If not, prompt for a new connection...
-  if (user.services && user.services.some((s) => s.name === 'omakanta')) {
+  if (user.services && user.services.some(s => s.name === 'omakanta')) {
     // Already connected!
     return <Redirect to="/devices" />;
   }

@@ -41,7 +41,7 @@ import './form.css';
 const glucometers = [
   {
     id: 'a',
-    name: 'accuckekAvivaConnect',
+    name: 'accuchekAvivaConnect',
     title: 'Accu-Chek Aviva Connect (Roche)',
     uploaderDeviceName: 'accuchekusb',
   },
@@ -431,60 +431,62 @@ const pumps = [
   },
 ];
 
-// const services = [
-//   {
-//     id: '1',
-//     name: 'carelink',
-//     title: 'CareLink (Medtronic)',
-//   },
-//   {
-//     id: '2',
-//     name: 'clarity',
-//     title: 'Clarity (Dexcom)',
-//   },
-//   {
-//     id: '3',
-//     name: 'libreView',
-//     title: 'LibreView (Abbott)',
-//   },
-//   {
-//     id: '4',
-//     name: 'nightscout',
-//     title: 'Nightscout',
-//   },
-//   {
-//     id: '5',
-//     name: 'smartLog',
-//     title: 'SmartLog (iSens)',
-//   },
-//   {
-//     id: '6',
-//     name: 'tidepool',
-//     title: 'Tidepool',
-//   },
-// ];
+const services = [
+  {
+    id: '1',
+    name: 'carelink',
+    title: 'CareLink (Medtronic)',
+  },
+  {
+    id: '2',
+    name: 'clarity',
+    title: 'Clarity (Dexcom)',
+  },
+  {
+    id: '3',
+    name: 'libreView',
+    title: 'LibreView (Abbott)',
+  },
+  {
+    id: '4',
+    name: 'nightscout',
+    title: 'Nightscout',
+  },
+  {
+    id: '5',
+    name: 'smartLog',
+    title: 'SmartLog (iSens)',
+  },
+  {
+    id: '6',
+    name: 'tidepool',
+    title: 'Tidepool',
+  },
+];
 
 export const categories = [
   {
     name: 'glucometers',
     title: 'Blood glucose meters',
-    devices: glucometers,
+    devices: glucometers.filter(d => !!d.uploaderDeviceName),
   },
   {
     name: 'cgms',
     title: 'Continuous glucose monitors',
-    devices: cgms,
+    devices: cgms.filter(d => !!d.uploaderDeviceName),
   },
   {
     name: 'pumps',
     title: 'Insulin pumps',
-    devices: pumps,
+    devices: pumps.filter(d => !!d.uploaderDeviceName),
   },
-  // { Disabled because DD does not support it
-  //   name: 'services',
-  //   title: 'Cloud services',
-  //   devices: services,
-  // },
+  /*
+  {
+    name: 'services',
+    title: 'Cloud services',
+    devices: services,
+  },
+  */
 ];
 
 export const devices = categories.reduce((o, c) => {
@@ -507,10 +509,7 @@ export function populateDevices(devicesString = '') {
 export function populateDevices(devicesString = '') {
   const categorized = (devicesString.split(',') || []).map(s => s.split(''));
   return categories.reduce((o, category, i) => {
-    const cat = categorized[i];
-    if (cat) {
-      o[category.name] = categorized[i].map(d => devices[category.name][d]);
-    }
+    o[category.name] = (categorized[i] || []).map(d => devices[category.name][d]);
     return o;
   }, {});
 };
@@ -565,8 +564,6 @@ function Devices() {
     history.push(stateDevices ? `/uploaders?d=${selectedState}` : '/coming');
   }
 
-  console.log('Selected state', { selectedState, selectedDevices });
-
   return (
     <Fragment>
       <header>
@@ -605,7 +602,7 @@ function Devices() {
                         if (event.target.checked) {
                           categorized[i] += entry.id;
                         } else {
-                          categorized[i].replace(entry.id, '');
+                          categorized[i] = categorized[i].replace(entry.id, '');
                         }
                         setSelectedState(categorized.join(','));
                       }}
@@ -616,10 +613,7 @@ function Devices() {
               )}
             </fieldset>
           ))}
-          <button type="submit"
-                  className="dd-button dd-button__primary">
-            OK
-          </button>
+          <input type="submit" value="OK" />
         </form>
       </main>
     </Fragment>

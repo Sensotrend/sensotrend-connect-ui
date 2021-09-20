@@ -19,11 +19,11 @@ function InstructionsLanding() {
     <Fragment>
       <header>
         <h1>{t('Instructions')}</h1>
-      </header>          
+      </header>
       <main id="instructions">
         <section id="intendeduse">
-          {/* This section includes the "intended target groups with clear indications". 
-              Ref. 
+          {/* This section includes the "intended target groups with clear indications".
+              Ref.
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
@@ -39,8 +39,8 @@ function InstructionsLanding() {
           </p>
         </section>
         <section id="contraindications">
-          {/* This section includes the "contra-indications". 
-              Ref. 
+          {/* This section includes the "contra-indications".
+              Ref.
                 - CLIN-T2-PL Clinical Evaluation Plan, clause 4.1, and
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
@@ -59,7 +59,7 @@ function InstructionsLanding() {
           </p>
           <p>
             {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
-            {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your care balance, contact your healthcare provider.')}
+            {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your glucose balance, contact your healthcare provider.')}
           </p>
           <p>
             {/* This clause included the risk control action for R1, R11, R16, R19 and R22.
@@ -98,16 +98,16 @@ function InstructionsLanding() {
           <h2>{t('Viewing the Data')}</h2>
           <p>
           {t('You can view the data stored in the PHR, for example by ')} <a
-            href="/dashboard">{t('Sensotrend Dashboard -application')}</a>{t('. Look at')} <a 
+            href="/dashboard">{t('Sensotrend Dashboard -application')}</a>{t('. Look at')} <a
               href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('instructions for viewing the data')}</a>.
           </p>
         </section>
         <section id="label">
-          {/* This section includes the label. 
+          {/* This section includes the label.
               Ref. MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.2.
           */}
           <h2>{t('Product Information')}</h2>
-          
+
           {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
           <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
 
