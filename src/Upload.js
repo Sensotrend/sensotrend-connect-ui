@@ -69,7 +69,7 @@ function Upload() {
             </div>
             <input
               type="submit"
-                    title={t('Go to Sensotrend Dashboard application')}
+              title={t('Go to Sensotrend Dashboard application')}
               disabled={!uploaded}
               value={t('Onward!')}
             />

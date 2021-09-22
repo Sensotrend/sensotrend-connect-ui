@@ -1,5 +1,5 @@
-import React, {Fragment} from 'react';
-import {useTranslation} from 'react-i18next';
+import React, { Fragment } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import CallToAction from './CallToAction';
 
