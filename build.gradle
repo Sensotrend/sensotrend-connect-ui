@@ -1,0 +1,30 @@
+buildscript {
+    dependencies {
+        classpath "com.github.node-gradle:gradle-node-plugin:3.1.0"
+    }
+}
+plugins {
+    id 'war'
+    id "com.github.node-gradle.node" version "3.1.0"
+}
+repositories {
+    mavenCentral()
+}
+sourceSets {
+    main.java.srcDirs = ['java']
+    main.resources.srcDirs = ['java']
+}
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+dependencies {
+    compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
+}
+project.buildDir = 'build-gradle'
+war {
+    archiveBaseName = 'connect'
+    webAppDirectory = file('WebContent')
+}
+war.dependsOn "yarn_build"
+yarn_build.dependsOn "yarn_install"

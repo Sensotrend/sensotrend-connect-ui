@@ -252,8 +252,8 @@ function InstructionsUploaderCaresens(props) {
       </header>
       <main id="instructions" style={{"--startCounterPrevValue": 0}}>
         <section>
-          <p class="smiley-helper">
-            <span class="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
+          <p className="smiley-helper">
+            <span className="smiley-helper-face"><img src={emojiHuggingFace} alt="Emoji Hugging Face" /></span>
             {t('Here are instructions for you to upload the data from CareSens N Premier and CareSens Dual glucometers to the PHR!')}
           </p>
         </section>

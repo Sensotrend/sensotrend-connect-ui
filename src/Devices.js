@@ -431,38 +431,38 @@ const pumps = [
   },
 ];
 
-const services = [
-  {
-    id: '1',
-    name: 'carelink',
-    title: 'CareLink (Medtronic)',
-  },
-  {
-    id: '2',
-    name: 'clarity',
-    title: 'Clarity (Dexcom)',
-  },
-  {
-    id: '3',
-    name: 'libreView',
-    title: 'LibreView (Abbott)',
-  },
-  {
-    id: '4',
-    name: 'nightscout',
-    title: 'Nightscout',
-  },
-  {
-    id: '5',
-    name: 'smartLog',
-    title: 'SmartLog (iSens)',
-  },
-  {
-    id: '6',
-    name: 'tidepool',
-    title: 'Tidepool',
-  },
-];
+// const services = [
+//   {
+//     id: '1',
+//     name: 'carelink',
+//     title: 'CareLink (Medtronic)',
+//   },
+//   {
+//     id: '2',
+//     name: 'clarity',
+//     title: 'Clarity (Dexcom)',
+//   },
+//   {
+//     id: '3',
+//     name: 'libreView',
+//     title: 'LibreView (Abbott)',
+//   },
+//   {
+//     id: '4',
+//     name: 'nightscout',
+//     title: 'Nightscout',
+//   },
+//   {
+//     id: '5',
+//     name: 'smartLog',
+//     title: 'SmartLog (iSens)',
+//   },
+//   {
+//     id: '6',
+//     name: 'tidepool',
+//     title: 'Tidepool',
+//   },
+// ];
 
 export const categories = [
   {
