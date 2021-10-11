@@ -1,4 +1,4 @@
-import React, { Fragment, useContext, useEffect } from 'react';
+import React, { Fragment, useContext, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -47,9 +47,13 @@ const currentlySupportedUploaderDevices = Object.keys(categories).reduce((o, k) 
   return o;
 }, {});
 
+const currentlySupportedUploaderDevices = Object.keys(categories).reduce((o, k) => {
+  console.log('Iterating key', k);
+  o[k] = categories[k].filter(d => d.uploaderDeviceName).map(d => d.id);
+  return o;
+}, {});
+
 */
-// Let's not advertise future features as of now...
-// const allUploaderDevices = currentlySupportedUploaderDevices;
 
 function Uploaders() {
   const { t } = useTranslation('translations');
@@ -91,27 +95,15 @@ function Uploaders() {
     ? selectedDevices
     : populateDevices(preselectedDevices);
 
-  const devicesSelected = !!preselectedDevices.replaceAll(',', '').length;
-  /*
-  const uploaderDevices = useMemo(() =>
-    Object.values(devices).length
-      ? devices.filter(device => allUploaderDevices.indexOf(device.id) >= 0)
-      : populateDevices(allUploaderDevices),
-    [devices],
-  );
-
-  const supportedUploaderDevices = useMemo(() =>
-    uploaderDevices.length
-      ? uploaderDevices.filter(device => currentlySupportedUploaderDevices.indexOf(device.id) >= 0)
-      : populateDevices(allUploaderDevices),
-    [uploaderDevices],
-  );
-  */
+  const supportedUploaderDevicesSelected = useMemo(() => {
+    const selectedCategories = Object.values(populateDevices(preselectedDevices));
+    console.log({ selectedCategories });
+    return selectedCategories.reduce((found, arr) => found || arr.some(d => !!d?.uploaderDeviceName), false);
+  }, [preselectedDevices]);
 
   useEffect(() => {
     // Post selected devices to be part of the user profile
   });
-
 
   const uploaderDevices = Object.keys(categories).reduce((o,k) => {
     o[k] = Object.values(categories[k]).filter(d => !!d.uploaderDeviceName);
@@ -126,7 +118,7 @@ function Uploaders() {
         <h1>{t('Uploaders')}</h1>
       </header>
       <main id="uploaders">
-        {devicesSelected
+        {supportedUploaderDevicesSelected
           ? (
             <h2>{t("The following applications are suitable for the devices you have selected")}:</h2>
           )
@@ -143,7 +135,7 @@ function Uploaders() {
         {true
           ? (
             <section>
-              {((devicesSelected) && (glucometers.length < 2) && (cgms.length < 2) && (pumps.length < 2)) 
+              {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3) && (pumps.length < 3)) 
                 ? (
                   <p>
                     {t('From ')}
@@ -184,7 +176,7 @@ function Uploaders() {
               <CallToAction action="/uploader">
                 {t("Download Sensotrend Uploader!")}
               </CallToAction>
-              {supportFutureInfo && Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop')
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop'))
                 ? (
                   <Fragment>
                     <p className="future info">
@@ -203,6 +195,13 @@ function Uploaders() {
                         )
                       }`}>{t("let us know")}</a>{t(" and we'll keep you posted!")}
                     </p>
+                  </Fragment>
+                ) 
+                : undefined
+              }
+              {(Object.values(selectedDevices.glucometers).some(device => device.name.toLowerCase().indexOf('caresens') >= 0))
+                ? (
+                  <Fragment>
                     {/* FIXME: different links for english translations? */}
                     <p className="future info">
                       {t("To transfer data from CareSens N POP blood glucose meter you need a compatible")} <a
@@ -215,13 +214,13 @@ function Uploaders() {
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_n_premier_verensokerimittari"
                       target="_blank" rel="noopener noreferrer">CareSens Premier</a> {t("or")} <a
                       href="http://medcase.fi/diabetes/tuotteet/?id=caresens_dual_verensokerimittari_ketoainemittari"
-                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>). {t("Ask for these meters from your care team!")}
+                      target="_blank" rel="noopener noreferrer">CareSens Dual</a>) {t('. Ask for these meters from your care team!')}
                     </p>
                   </Fragment>
                 ) 
                 : undefined
               }
-              {supportFutureInfo && Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') > 0)
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') >= 0))
                 ? (
                   <Fragment>
                     <p className="info">
@@ -244,7 +243,7 @@ function Uploaders() {
                 ) 
                 : undefined
               }
-              {supportFutureInfo && Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') > 0)
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') >= 0))
                 ? (
                   <Fragment>
                     <p className="info">
@@ -272,28 +271,28 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') > 0)
+        {!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') >= 0)
           ? (
             <Fragment>
               <section>
                 <p>
-                  {t("From Nightscout applications, data can be transferred to the PHR using Nightscout Connect.")}
-                </p>
-                <CallToAction action="/nightscout-connect">
-                  {t("Start using Nightscout Connect!")}
-                </CallToAction>
-                <p>
-                  {t("You may also link your Nightscout service directly as a data source for Sensotrend Dashboard application.")}
+                  {t('If you use Nightscout apps, you can link your Nightscout service directly as a data source for Sensotrend Dashboard application.')}
                 </p>
                 <CallToAction action="/nightscout-direct">
-                  {t("Link Nightscout as a data source!")}
+                  {t('Link Nightscout as a data source!')}
+                </CallToAction>
+                <p>
+                  {t('If you\'re interested in Nightscout apps, you can also use Nightscout Connect service on Kanta PHR.')}
+                </p>
+                <CallToAction action='/nightscout-connect'>
+                  {t('Start using Nightscout Connect!')}
                 </CallToAction>
               </section>
             </Fragment>
           )
           : undefined
         }
-        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') > 0)
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') >= 0))
           ? (
             <section>
               <p className="future info">
@@ -316,7 +315,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') > 0)
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') >= 0))
           ? (
             <section>
               <p className="future info">
@@ -339,7 +338,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') > 0)
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') >= 0))
           ? (
             <section>
               <p className="future info">
@@ -367,7 +366,7 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') > 0)
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') >= 0))
           ? (
             <section>
               <p className="future info">

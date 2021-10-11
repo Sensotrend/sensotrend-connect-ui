@@ -8,7 +8,6 @@ import manufacturingDate from './images/manufacturingDate.png';
 import udi from './images/udi.png';
 
 import BuildTime from './BuildTime';
-import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf';
 import './instructions.css';
 import './index.css';
 
@@ -121,11 +120,15 @@ function InstructionsLanding() {
 
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
-          <p>{t('Sensotrend Uploader is a class I medical device.')}</p>
-          <p>{t('See ')}<a href={navigator.userAgent === 'ReactSnap'
-            ? `https://www.sensotrend.fi/connect${ceDocument}`
-            : ceDocument}
-            rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
+          <p>
+            {t('Sensotrend Uploader is a class I medical device.')}<br />
+            {t('See ')}
+            <a
+              href={`${navigator.userAgent === 'ReactSnap'
+                ? `https://www.sensotrend.fi/connect`
+                : process.env.PUBLIC_URL
+              }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`}
+              rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
           </p>
 
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).

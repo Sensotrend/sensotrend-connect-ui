@@ -2,7 +2,6 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import ceDocument from './insructions/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf';
 import BuildTime from './BuildTime';
 import ce from './images/ce.svg';
 import manufacturer from './images/manufacturer.png';
@@ -101,11 +100,15 @@ function UploaderInstructions() {
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <section id="ce">
             <img alt="CE" src={ce} />
-            <p>{t('Sensotrend Uploader is a class I medical device.')}</p>
-            <p>{t('See ')}<a href={navigator.userAgent === 'ReactSnap'
-              ? `https://www.sensotrend.fi/connect${ceDocument}`
-              : ceDocument}
-              rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
+            <p>
+              {t('Sensotrend Uploader is a class I medical device.')}<br />
+              {t('See ')}<a
+                href={`${navigator.userAgent === 'ReactSnap'
+                  ? `https://www.sensotrend.fi/connect`
+                  : process.env.PUBLIC_URL
+                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`}
+                rel="noopener noreferrer" target="_blank"
+              >{t('Declaration of Conformity')}</a>.
             </p>
           </section>
           <section id="device">
