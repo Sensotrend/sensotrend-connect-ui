@@ -43,7 +43,7 @@ function Uploader() {
         ))}
         <p className="skip">
           <small>
-            <Link to="/upload">{t('Skip')}</Link>
+            <Link to="/download">{t('Skip')}</Link>
           </small>
         </p>
       </main>
