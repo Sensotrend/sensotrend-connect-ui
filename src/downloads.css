@@ -2,12 +2,24 @@
 #download section {
   padding: 3em 0;
   margin: 2em 0;
+  border-top: 1px dashed lightgray;
   border-bottom: 1px dashed lightgray;
+  clear: both;
 }
 
-#uploaders section:first-of-type,
-#download section:first-of-type {
-  border-top: 1px dashed lightgray;
+#download article section {
+  border: none;
+  clear: both;
+}
+
+#download article img {
+  float: left;
+  margin-right: 2em;
+  max-width: 326px;
+}
+
+#download article section:last-of-type img {
+  margin-bottom: 3em;
 }
 
 #uploader a.button {
