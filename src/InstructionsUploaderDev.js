@@ -100,16 +100,15 @@ function UploaderInstructions() {
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <section id="ce">
             <img alt="CE" src={ce} />
-            <p>{t('Sensotrend Uploader is a class I medical device.')}</p>
-            <p>{t('See ')}<a
-              href={
-                `${
-                  navigator.userAgent === 'ReactSnap'
+            <p>
+              {t('Sensotrend Uploader is a class I medical device.')}<br />
+              {t('See ')}<a
+                href={`${navigator.userAgent === 'ReactSnap'
                   ? `https://www.sensotrend.fi/connect`
                   : process.env.PUBLIC_URL
-                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`
-              }
-              rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
+                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`}
+                rel="noopener noreferrer" target="_blank"
+              >{t('Declaration of Conformity')}</a>.
             </p>
           </section>
           <section id="device">
