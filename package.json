@@ -30,13 +30,14 @@
     "react-snap": "^1.23.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
     "build": "react-scripts build",
-    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
-    "test": "react-scripts test",
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "lint": "./node_modules/eslint/bin/eslint.js ./src/*.js ./src/**/*.js",
+    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
+    "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
+    "start": "react-scripts start",
+    "test": "react-scripts test"
   },
   "eslintConfig": {
     "extends": "react-app"
