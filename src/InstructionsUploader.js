@@ -124,7 +124,7 @@ export function UploaderInstallPhase(props) {
   const { t } = useTranslation('translations');
 
   return(
-    <section id="UploasderInstallPhase">
+    <section id="UploaderInstallPhase">
       <InstructionBlock
        {...props}
         instructionText = {
