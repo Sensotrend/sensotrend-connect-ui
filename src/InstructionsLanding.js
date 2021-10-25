@@ -116,7 +116,7 @@ function InstructionsLanding() {
             src={udi}
             alt={t('UDI')}
           />
-          <p>B-FIMF000000500SC000001G9<br /><br /></p>
+          <p>D-FIMF000000500SC000001F9<br /><br /></p>
 
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}

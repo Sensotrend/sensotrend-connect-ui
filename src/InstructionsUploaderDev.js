@@ -114,7 +114,7 @@ function UploaderInstructions() {
           <section id="device">
               {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
             <img alt={t('UDI')} title={t('UDI')} src={udi} />
-            <p>B-FIMF000000500SU000001QT</p>
+            <p>D-FIMF000000500SU000001QT</p>
           </section>
           <section id="date">
               {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).
