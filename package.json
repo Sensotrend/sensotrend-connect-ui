@@ -1,18 +1,16 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.3.42",
+  "version": "2.4.2",
   "private": true,
   "dependencies": {
-    "i18next": "^20.3.1",
+    "i18next": "^21.3.2",
     "i18next-browser-languagedetector": "^6.1.1",
     "i18next-http-backend": "^1.2.6",
-    "i18next-localstorage-cache": "^1.1.1",
     "react": "^17.0.2",
     "react-app-polyfill": "^2.0.0",
     "react-dom": "^17.0.2",
     "react-i18next": "^11.10.0",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "4.0.3",
     "whatwg-fetch": "^3.6.2"
   },
   "devDependencies": {
@@ -20,23 +18,25 @@
     "@testing-library/react": "^12.0.0",
     "@testing-library/user-event": "^13.1.9",
     "copyfiles": "^2.4.0",
-    "cypress": "^7.4.0",
+    "cypress": "^8.6.0",
     "cypress-recurse": "^1.8.1",
     "del-cli": "^4.0.0",
     "imap-simple": "^5.1.0",
     "mailparser": "^3.2.0",
     "nodemailer": "^6.6.1",
     "preval.macro": "^5.0.0",
+    "react-scripts": "^4.0.3",
     "react-snap": "^1.23.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
     "build": "react-scripts build",
-    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
-    "test": "react-scripts test",
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "lint": "./node_modules/eslint/bin/eslint.js ./src/*.js ./src/**/*.js",
+    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
+    "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
+    "start": "react-scripts start",
+    "test": "react-scripts test"
   },
   "eslintConfig": {
     "extends": "react-app"

@@ -125,7 +125,7 @@ export function ConnectOmatietovaranto(props) {
             <figure>
               <img
                 src={wellcomeImage[i18n.language]?.() || wellcomeImage['en']()}
-                alt={t('Welcome-page')}
+                alt={t('Welcome page')}
               />
             </figure>
             <figure>

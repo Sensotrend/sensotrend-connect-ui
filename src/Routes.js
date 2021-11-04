@@ -219,7 +219,9 @@ function Routes() {
                 document.location.protocol
               }//${
                 document.location.host
-              }/api/authenticate/omakanta?redirect=${
+              }/api/authenticate/omakanta?${
+                requestedLanguage ? `l=${requestedLanguage}&` : ''
+              }redirect=${
                 encodeURIComponent(`${
                   document.location.href.substring(0, document.location.href.lastIndexOf('/'))
                 }/connected${

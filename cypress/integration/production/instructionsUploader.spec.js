@@ -10,7 +10,7 @@ describe("Instructions Sensotrend Uploader", { baseUrl: "https://www.sensotrend.
 
     cy.get("#instructions").should("be.visible");
     cy.get("#DeviceOptions").should("be.visible");
-    cy.get("#UploasderInstallPhase").should("be.visible");
+    cy.get("#UploaderInstallPhase").should("be.visible");
     cy.get("#UploaderUnzip").should("be.visible");
     cy.get("#UploaderInstall").should("be.visible");
     cy.get("#UploadeCheckbox").should("be.visible");
@@ -38,7 +38,7 @@ describe("Instructions Sensotrend Uploader", { baseUrl: "https://www.sensotrend.
   it("All images are loaded", () => {
     cy.get("#DeviceOptions img[alt='Sovelluksen asennus']").should("be.visible");
     cy.get("#UploaderDownload img[alt='Sovelluksen asennus']").should("be.visible");
-    cy.get("#UploasderInstallPhase img[alt='Asenna sovellus']").should("be.visible");
+    cy.get("#UploaderInstallPhase img[alt='Asenna sovellus']").should("be.visible");
     cy.get("img[alt='Sovelluksen lataus'").should("be.visible");
     cy.get("#UploaderInstall img[alt='Asenna sovellus']").should("be.visible");
     cy.get("img[alt='Sovellus asennettu']").should("be.visible");
