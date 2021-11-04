@@ -1,18 +1,16 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "private": true,
   "dependencies": {
     "i18next": "^21.3.2",
     "i18next-browser-languagedetector": "^6.1.1",
     "i18next-http-backend": "^1.2.6",
-    "i18next-localstorage-cache": "^1.1.1",
     "react": "^17.0.2",
     "react-app-polyfill": "^2.0.0",
     "react-dom": "^17.0.2",
     "react-i18next": "^11.10.0",
     "react-router-dom": "^5.2.0",
-    "react-scripts": "^4.0.3",
     "whatwg-fetch": "^3.6.2"
   },
   "devDependencies": {
@@ -27,6 +25,7 @@
     "mailparser": "^3.2.0",
     "nodemailer": "^6.6.1",
     "preval.macro": "^5.0.0",
+    "react-scripts": "^4.0.3",
     "react-snap": "^1.23.0"
   },
   "scripts": {
