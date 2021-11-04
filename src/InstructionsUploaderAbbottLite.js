@@ -275,7 +275,7 @@ function InstructionsUploaderAbbottLite(props) {
           <p />
           <h4>{t('LocalPHRInstruction-BoldText')}</h4>
           <p>
-          {t('LocalPHRInstruction-TextPart1')} <a href="{t('LocalPHRInstruction-Link')}" rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a> {t('LocalPHRInstruction-TextPart2')}
+          {t('LocalPHRInstruction-TextPart1')} <a href={t('LocalPHRInstruction-Link')} rel="noopener noreferrer" target="_blank">{t('LocalPHRInstruction-Link')}</a> {t('LocalPHRInstruction-TextPart2')}
           </p>
           <figure>
             <img src={omatietovarantoImage} alt={t('LocalPHRInstruction-Alt')} />
