@@ -1,7 +1,10 @@
 import React, { Fragment } from 'react';
 
-import manufacturerImage from './images/manufacturer.svg';
+import manufacturerImage from './images/manufacturer.png';
 import ceImage from './images/ce.svg';
+import eInstruction from './images/e-instruction.png';
+import udi from './images/udi.png';
+import manufacturingDate from './images/manufacturingDate.png';
 import BuildTime from './BuildTime';
 import './instructions.css';
 import './index.css';
@@ -12,7 +15,7 @@ function InstructionsLanding() {
       <header>
         <h1>Säkerhetsinformation - Sensotrend Connect</h1>
       </header>
-      <small>Uppdaterad 2021-06-04.</small>
+      <small>Uppdaterad 2022-02-24.</small>
       <main id="instructions">
         <section>
           <h2>Avsedd ändamål av applikationen</h2>
@@ -60,32 +63,56 @@ function InstructionsLanding() {
             Använd inte applikationen för att övervaka din hälso- och vårdbalans om den verkar fungera felaktigt.
           </p>
         </section>
-        <section id="label">
+        <aside id="label">
           <h2>Produktinformation</h2>
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}, {BuildTime}</p>
-          <p>UDI-DI: D-FIMF000000500SC000001F9</p>
-          <img className="labeling" src={ceImage} alt="CE" />
-          <p>
-            Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
-              `${
-                navigator.userAgent === 'ReactSnap'
-                ? `https://www.sensotrend.fi/connect`
-                : process.env.PUBLIC_URL
-              }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
-            }
-            rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
-          </p>
-          <h2>Kontaktinformation</h2>
-          <img className="labeling" src={manufacturerImage} alt="Tillverkare" />
-          <address>
-            Sensotrend Oy<br />
-            Tampellan esplanadi 19 A 55<br />
-            33180 Tammerfors<br />
-            Finland<br />
-            <br />
-            <a href="mailto:support@sensotrend.com">support@sensotrend.com</a><br />
-          </address>
-        </section>
+          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
+          <section id="ce">
+            <img className="labeling" src={ceImage} alt="CE" />
+            <p>
+              Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
+                `${
+                  navigator.userAgent === 'ReactSnap'
+                  ? `https://www.sensotrend.fi/connect`
+                  : process.env.PUBLIC_URL
+                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
+              }
+              rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
+            </p>
+          </section>
+          <section id="eInstruction">
+          <img alt="Elektronisk instruktion" title="Elektronisk instruktion" src={eInstruction} />
+            <img
+              className="labeling"
+              src={eInstruction}
+              alt="Elektronisk instruktion"
+            />
+            {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d.*/}
+            <p>
+              Denna bruksanvisning tillhandahålls endast i elektronisk form. Du kan begära en pappersversion 
+              från <a href="mailto:support@sensotrend.com">support@sensotrend.com</a>.
+              Pappersversionen kommer att levereras inom 7 kalenderdagar efter mottagandet av begäran.
+            </p>
+          </section>
+          <section id="device">
+            <img className="labeling" src={udi} alt="UDI" />
+            <p>D-FIMF000000500SC000001F9</p>
+          </section>
+          <section id="date">
+          <img alt="Tillverkningsdatum" title="Tillverkningsdatum" src={manufacturingDate} />
+          {BuildTime}
+          </section>
+          <section id="manufacturer">
+            <img className="labeling" src={manufacturerImage} alt="Tillverkare" />
+            <address>
+              Sensotrend Oy<br />
+              Tampellan esplanadi 19 A 55<br />
+              33180 Tammerfors<br />
+              Finland<br />
+              <br />
+              <a href="mailto:support@sensotrend.com">support@sensotrend.com</a><br />
+            </address>
+          </section>
+        </aside>
       </main>
     </Fragment >
   );

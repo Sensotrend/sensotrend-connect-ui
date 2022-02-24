@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import ceImage from './images/ce.svg';
+import eInstruction from './images/e-instruction.png';
 import manufacturerImage from './images/manufacturer.svg';
 import manufacturingDate from './images/manufacturingDate.png';
 import udi from './images/udi.png';
@@ -129,6 +130,18 @@ function InstructionsLanding() {
                 : process.env.PUBLIC_URL
               }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`}
               rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
+          </p>
+
+          <img
+            className="labeling"
+            src={eInstruction}
+            alt={t('Electronic instruction')}
+          />
+          {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d.*/}
+          <p>
+            {t('This instruction for use is supplied in electronic form only. You can request a paper version from ')}
+            <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>
+            {t('. The paper version will be delivered within 7 calendar days of receiving the request.')}
           </p>
 
           {/* Date of manufacture is for MDR, annex I, clause 23.2, subclause j).

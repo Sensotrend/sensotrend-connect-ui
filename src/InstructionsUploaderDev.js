@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import BuildTime from './BuildTime';
 import ce from './images/ce.svg';
+import eInstruction from './images/e-instruction.png';
 import manufacturer from './images/manufacturer.png';
 import manufacturingDate from './images/manufacturingDate.png';
 import udi from './images/udi.png';
@@ -111,6 +112,15 @@ function UploaderInstructions() {
               >{t('Declaration of Conformity')}</a>.
             </p>
           </section>
+          <section id="eInstruction">
+            <img alt={t('Electronic instruction')} title={t('Electronic instruction')} src={eInstruction} />
+            {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d.*/}
+            <p>
+              {t('This instruction for use is supplied in electronic form only. You can request a paper version from ')}
+              <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>
+              {t('. The paper version will be delivered within 7 calendar days of receiving the request.')}
+            </p>
+          </section>
           <section id="device">
               {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
             <img alt={t('UDI')} title={t('UDI')} src={udi} />
@@ -139,7 +149,7 @@ function UploaderInstructions() {
           {/* The date is for MDR, annex I, clause 23.4, subclause y).
           Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
           */}
-          <small>2021-06-10</small>
+          <small>2022-02-24</small>
         </footer>
       </main>
     </Fragment>
