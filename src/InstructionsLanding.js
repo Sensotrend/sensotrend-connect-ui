@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import ceImage from './images/ce.svg';
 import eInstruction from './images/e-instruction.png';
-import manufacturerImage from './images/manufacturer.svg';
+import manufacturerImage from './images/manufacturer.png';
 import manufacturingDate from './images/manufacturingDate.png';
 import udi from './images/udi.png';
 
