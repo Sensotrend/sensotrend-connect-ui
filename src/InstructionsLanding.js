@@ -122,7 +122,7 @@ function InstructionsLanding() {
           <img class="labeling" src={ceImage} alt="CE" />
           {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
           <p>
-            {t('Sensotrend Uploader is a class I medical device.')}<br />
+            {t('Sensotrend Connect is a class I medical device.')}<br />
             {t('See ')}
             <a
               href={`${navigator.userAgent === 'ReactSnap'
