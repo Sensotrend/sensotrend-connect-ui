@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "private": true,
   "dependencies": {
     "i18next": "^21.3.2",
@@ -29,14 +29,15 @@
     "react-snap": "^1.23.0"
   },
   "scripts": {
-    "build": "react-scripts build",
+    "postinstall": "node node_modules/puppeteer/install.js",
+    "start": "react-scripts start",
+    "lint": "./node_modules/eslint/bin/eslint.js ./src/*.js ./src/**/*.js",
+    "test": "react-scripts test",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
-    "lint": "./node_modules/eslint/bin/eslint.js ./src/*.js ./src/**/*.js",
-    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/",
     "prebuild": "del-cli WebContent/* !WebContent/classes !WebContent/WEB-INF !WebContent/META-INF",
-    "start": "react-scripts start",
-    "test": "react-scripts test"
+    "build": "react-scripts build",
+    "postbuild": "react-snap && copyfiles -u 1 -a \"build/**/*.*\" WebContent/"
   },
   "eslintConfig": {
     "extends": "react-app"
