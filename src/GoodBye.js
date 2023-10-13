@@ -1,8 +1,6 @@
 import React, { Fragment } from 'react';
-import { useTranslation } from 'react-i18next';
 
 function GoodBye() {
-  const { t } = useTranslation('translations');
   return (
     <Fragment>
       <main id='privacy' className="textPage">
