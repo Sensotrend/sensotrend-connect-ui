@@ -95,7 +95,7 @@ function Privacy() {
           33180 Tampere.
         </address>
         <p>
-          {t('Data protection officer')} Hannu Hyttinen, <a
+          {t('Data protection officer')} Mikael Rinnetmäki, <a
           href="mailto:privacy@sensotrend.com">privacy@sensotrend.com</a>.
         </p>
         <h2 id="muutoksetjapaivitykset">{t('Changes and updates')}</h2>
