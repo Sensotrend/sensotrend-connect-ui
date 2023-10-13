@@ -284,7 +284,7 @@ function Routes() {
             }} />
           }/>
           <Route path="/">
-            <Redirect to="/welcome" />
+            <Redirect to="/goodbye" />
           </Route>
         </Switch>
         <ScrollToTop />
