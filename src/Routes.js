@@ -51,6 +51,7 @@ import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
 import Bye from './Bye';
+import AcceptToc from './AcceptToc';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -233,6 +234,10 @@ function Routes() {
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
+          {/* <ProtectedRoute path="/connected">
+            <Route path="/accepttoc" component={AcceptToc} />
+          </ProtectedRoute> */}
+          <Route path="/accepttoc" component={AcceptToc} />
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
@@ -282,7 +287,7 @@ function Routes() {
             }} />
           }/>
           <Route path="/">
-            <Redirect to="/welcome" />
+            <Redirect to="/goodbye" />
           </Route>
         </Switch>
         <ScrollToTop />
