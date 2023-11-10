@@ -39,7 +39,7 @@ const AcceptToc = () => {
       </p>
 
       {!clickedAccept && <>
-        <p style={{ 'fontWeight': 'bold' }}>Painamalla tästä hyväksyn päivitetyt käyttöehdot</p>
+        <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
         <a onClick={clickAccept} href="#" className="button primary">
           Hyväksy
         </a>
