@@ -4,16 +4,17 @@ import { useState } from "react";
 const AcceptToc = () => {
   const [clickedAccept, setClickedAccept] = useState(false);
   const [clickedTransfer, setClickedTransfer] = useState(false);
+  const [submitContent, setSubmitContent] = useState('Hyväksy');
   function clickAccept(e) {
-    setClickedAccept(true);
     e.preventDefault();
+    if (clickedAccept) {
+      setClickedTransfer(true);
+    } else {
+      setClickedAccept(true);
+      setSubmitContent('Siirrä');
+    }
     console.log('submit');
   }
-
-  function clickTransfer(event) {
-    event.preventDefault()
-    setClickedTransfer(true);
-      }
 
   return (
     <div>
@@ -38,37 +39,32 @@ const AcceptToc = () => {
         Lisää tietoa muutokseen johtaneista syistä löydät <Link to="/goodbye">täältä</Link>
       </p>
 
-      {!clickedAccept && <>
-        <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
-        <a onClick={clickAccept} href="#" className="button primary">
-          Hyväksy
-        </a>
-        <br />
-        <p>Jos hyväksyt käyttöehdot, voit:
-          <ul>
-            <li>Jatkaa Sensotrendin palveluita aikaisempaan tapaan.</li>
-            <li>Halutessasi ilmoittaa seuraavalla sivulla että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li>
-            {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
-          </ul>
-        </p>
-        <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
-      </>}
-      {
-        clickedAccept && !clickedTransfer &&
-        <>
-          <p style={{ 'fontWeight': 'bold' }}>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</p>
-          <a onClick={clickTransfer} href="#" className="button primary">
-            Siirrä tiedot
-          </a>
-          <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
-        </>
-      }
-      {
-        clickedAccept && clickedTransfer && 
-        <>
+      <form onSubmit={clickAccept}>
+        {!(clickedAccept && clickedTransfer) &&
+          <button type="submit">{submitContent}</button>
+        }
+        {!clickedAccept && <>
+          <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
+          <br />
+          <p>Jos hyväksyt käyttöehdot, voit:
+            <ul>
+              <li>Jatkaa Sensotrendin palveluita aikaisempaan tapaan.</li>
+              <li>Halutessasi ilmoittaa seuraavalla sivulla että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li>
+              {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
+            </ul>
+          </p>
+          <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
+        </>}
+        {clickedAccept && !clickedTransfer &&
+          <>
+            <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
+            <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
+          </>
+        }
+        {clickedAccept && clickedTransfer &&
           <p style={{ 'fontWeight': 'bold' }}>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</p>
-        </>
-      }
+        }
+      </form>
     </div >
   );
 };
