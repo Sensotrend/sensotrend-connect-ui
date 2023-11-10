@@ -13,7 +13,7 @@ const AcceptToc = () => {
   function clickTransfer(event) {
     event.preventDefault()
     setClickedTransfer(true);
-  }
+      }
 
   return (
     <div>
@@ -35,10 +35,7 @@ const AcceptToc = () => {
         kun kyse on tähän mennessä ladatuista omatietovarantoon tallennetuista tiedoista.
       </p>
       <p>
-        Lisää tietoa muutokseen johtaneista syistä löydät
-        <Link style={{ 'marginLeft': '5px' }} to="/goodbye">
-          täältä
-        </Link>
+        Lisää tietoa muutokseen johtaneista syistä löydät <Link to="/goodbye">täältä</Link>
       </p>
 
       {!clickedAccept && <>
