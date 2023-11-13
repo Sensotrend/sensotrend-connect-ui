@@ -234,10 +234,10 @@ function Routes() {
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
-          {/* <ProtectedRoute path="/connected">
+          <ProtectedRoute path="/accepttoc">
             <Route path="/accepttoc" component={AcceptToc} />
-          </ProtectedRoute> */}
-          <Route path="/accepttoc" component={AcceptToc} />
+          </ProtectedRoute>
+          {/* <Route path="/accepttoc" component={AcceptToc} /> */}
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
