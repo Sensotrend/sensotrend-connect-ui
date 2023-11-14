@@ -58,3 +58,30 @@ export const getJson = (response) => {
   }
   return response.json();
 };
+
+export const getExtendedRequestConfig = ({ params }) => {
+  const config = { ...defaultRequestConfig };
+  if (params.method) {
+    config.method = params.method;
+  }
+  if (params.headers) {
+    // Make a copy we can safely edit
+    config.headers = { ...params.headers };
+    Object.keys(params.headers).forEach((key) => {
+      const value = params.headers[key];
+      if (value === null) {
+        delete config.headers[key];
+      } else {
+        config.headers[key] = value;
+      }
+    });
+  }
+  if (config.headers['Content-Type']
+    && config.headers['Content-Type'].indexOf('application/json') >= 0
+    && params.body) {
+    config.body = JSON.stringify(params.body);
+  } else {
+    config.body = params.body;
+  }
+  return config;
+};
