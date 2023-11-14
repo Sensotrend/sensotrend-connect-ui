@@ -109,7 +109,7 @@ const AcceptToc = () => {
 
       <form>
         <section style={clickedAccept ? disabledStyle : {}}>
-          <label><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></label>
+          <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
           <button disabled={clickedAccept} className="primary" onClick={clickAccept}>Hyväksy</button>
           <br />
           <h2>Jos hyväksyt käyttöehdot, voit:</h2>
@@ -123,7 +123,10 @@ const AcceptToc = () => {
         {clickedAccept &&
           <div style={clickedTransfer ? disabledStyle : {}}>
             <p>Kiitos kun hyväksyit käyttöehdot! </p>
-            <div className="happyEmoji">&#128522;</div>
+            <div className="happyWrapper">
+              <div className="happyEmoji">&#128522;</div>
+              {/* <div className="speech-bubble"><p><strong>Jee!</strong></p></div> */}
+            </div>
             <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
             <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
             <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
