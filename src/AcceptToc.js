@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { API, checkForError } from "./api";
+import LoadingSVG from "./Loading";
 
 const AcceptToc = () => {
   const [clickedAccept, setClickedAccept] = useState(false);
   const [clickedTransfer, setClickedTransfer] = useState(false);
-  const [submitContent, setSubmitContent] = useState('Hyväksy');
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const isLocalhost = origin.match(/^https?:\/\/localhost/);
 
@@ -47,49 +48,93 @@ const AcceptToc = () => {
     return config;
   };
 
-
+  function clickTransfer() {
+    setLoading(true);
+    setClickedTransfer(true);
+    fetch(`${API}/user`, getExtendedRequestConfig({
+      params: {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: { 'dataTransferPreferred': true },
+      }
+    }))
+      .then(checkForError)
+      .catch((e) => {
+        console.error(e);
+        setError(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }
   function clickAccept(e) {
     e.preventDefault();
-
-    try {
-      if (clickedAccept) {
-        setClickedTransfer(true);
-        fetch(`${API}/accepttoc`, getExtendedRequestConfig({
-          params: {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: process.env.REACT_APP_VERSION,
-          }
-        }))
-          .then(checkForError)
-          .catch((e) => {
-            console.error(e);
-            setError(true);
-          });
-
-      } else {
-        setClickedAccept(true);
-        setSubmitContent('Siirrä');
-        fetch(`${API}/transferdata`, getExtendedRequestConfig({
-          params: {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: process.env.REACT_APP_VERSION,
-          }
-        }))
-          .then(checkForError);
+    setLoading(true);
+    setClickedAccept(true);
+    fetch(`${API}/user`, getExtendedRequestConfig({
+      params: {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: { 'acceptedTerms': process.env.REACT_APP_VERSION },
       }
-    } catch (error) {
-      console.error(e);
-      setError(true);
-    }
-    console.log('submit');
+    }))
+      .then(checkForError)
+      .catch((e) => {
+        console.error(e);
+        setError(true);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
   }
   const disabledStyle = { 'opacity': 0.5 };
+
+  const AcceptForm = () => {
+    if (error) {
+      return (
+        <strong>Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä: <a href="mailto:info@sensotrend.com">info@sensotrend.com</a></strong>
+      );
+    }
+    if (loading) {
+      return (
+        <LoadingSVG />
+      );
+    }
+    return (
+
+      <form>
+        <section style={clickedAccept ? disabledStyle : {}}>
+          <label><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></label>
+          <button disabled={clickedAccept} className="primary" onClick={clickAccept}>Hyväksy</button>
+          <br />
+          <h2>Jos hyväksyt käyttöehdot, voit:</h2>
+          <ul>
+            <li>Jatkaa Sensotrendin palveluita aikaisempaan tapaan.</li>
+            <li>Halutessasi ilmoittaa seuraavaksi että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li>
+            {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
+          </ul>
+          <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
+        </section>
+        {clickedAccept &&
+          <div style={clickedTransfer ? disabledStyle : {}}>
+            <p>Kiitos kun hyväksyit käyttöehdot! </p>
+            <div className="happyEmoji">&#128522;</div>
+            <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
+            <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
+            <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
+          </div>
+        }
+        {clickedAccept && clickedTransfer &&
+          <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
+        }
+      </form>
+    );
+  };
 
   return (
     <div>
@@ -113,38 +158,7 @@ const AcceptToc = () => {
       <p>
         Lisää tietoa muutokseen johtaneista syistä löydät <Link to="/goodbye">täältä</Link>
       </p>
-
-      {error ?
-        <div>Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä</div>
-        :
-        <form onSubmit={clickAccept}>
-          <section style={clickedAccept ? disabledStyle : {}}>
-            <div><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></div>
-            <button disabled={clickedAccept} className="primary" type="submit">Hyväksy</button>
-            <br />
-            <section>Jos hyväksyt käyttöehdot, voit:
-              <ul>
-                <li>Jatkaa Sensotrendin palveluita aikaisempaan tapaan.</li>
-                <li>Halutessasi ilmoittaa seuraavalla sivulla että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li>
-                {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
-              </ul>
-            </section>
-            <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
-          </section>
-          {clickedAccept &&
-            <div style={clickedTransfer ? disabledStyle : {}}>
-              <p>Kiitos kun hyväksyit käyttöehdot! </p>
-              <div className="happyEmoji">&#128522;</div>
-              <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
-              <button className="primary" type="submit">{submitContent}</button>
-              <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
-            </div>
-          }
-          {clickedAccept && clickedTransfer &&
-            <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
-          }
-        </form>
-      }
+      <AcceptForm />
     </div >
   );
 };
