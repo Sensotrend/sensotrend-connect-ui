@@ -28,6 +28,10 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
+        if(!error){
+          const section = document.getElementById('clickedTransferSection');
+          section.scrollIntoView({behavior: 'smooth'})
+        }
       });
   }
   function clickAccept(e) {
@@ -50,6 +54,10 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
+        if(!error){
+          const section = document.getElementById('clickedAcceptSection');
+          section.scrollIntoView({behavior: 'smooth'})
+        }
       });
 
   }
@@ -67,7 +75,6 @@ const AcceptToc = () => {
       );
     }
     return (
-
       <form>
         <section style={clickedAccept ? disabledStyle : {}}>
           <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
@@ -82,19 +89,22 @@ const AcceptToc = () => {
           <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
         </section>
         {clickedAccept &&
-          <div style={clickedTransfer ? disabledStyle : {}}>
+          <section id="clickedAcceptSection" style={clickedTransfer ? disabledStyle : {}}>
             <p>Kiitos kun hyväksyit käyttöehdot! </p>
             <div className="happyWrapper">
               <div className="happyEmoji">&#128522;</div>
-              {/* <div className="speech-bubble"><p><strong>Jee!</strong></p></div> */}
+              <div className="bubble">
+                <div className="speech-bubble"><p><strong>Jee!</strong></p></div>
+                <div class="triLeft"></div>
+              </div>
             </div>
             <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
             <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
             <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
-          </div>
+          </section>
         }
         {clickedAccept && clickedTransfer &&
-          <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
+          <p id="clickedTransferSection"><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
         }
       </form>
     );
