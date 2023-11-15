@@ -75,20 +75,27 @@ const AcceptToc = () => {
     }
     return (
       <form>
-        <section style={clickedAccept ? disabledStyle : {}}>
+        <section className={clickedAccept ? 'disabled' : ''}>
           <p><strong>Painamalla tästä hyväksyn päivitetyt käyttöehdot</strong></p>
           <button disabled={clickedAccept} className="primary" onClick={clickAccept}>Hyväksy</button>
           <br />
           <h2>Jos hyväksyt käyttöehdot, voit:</h2>
           <ul>
             <li>Jatkaa Sensotrendin palveluita aikaisempaan tapaan.</li>
-            <li>Halutessasi ilmoittaa seuraavaksi että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li>
+            <li>
+              Halutessasi ilmoittaa seuraavaksi että siirrämme olemassaolevat tietosi
+              Omatietovarannosta Sensotrendin palveluun
+            </li>
             {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
           </ul>
-          <p>Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a></p>
+          <p>
+            Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki
+            siihen liitetyt tiedot Sensotrendin palveluista
+            <a href="https://sensotrend.com/dashboard/account">täältä</a>.
+          </p>
         </section>
         {clickedAccept &&
-          <section id="clickedAcceptSection" style={clickedTransfer ? disabledStyle : {}}>
+          <section id="clickedAcceptSection" className={clickedTransfer ? 'disabled' : ''}>
             <p>Kiitos kun hyväksyit käyttöehdot! </p>
             <div className="happyWrapper">
               <div className="happyEmoji">&#128522;</div>
@@ -97,15 +104,25 @@ const AcceptToc = () => {
                 <div class="triLeft"></div>
               </div>
             </div>
-            <p><strong>Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun, paina alla olevasta napista</strong></p>
+            <p><strong>
+              Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun,
+              paina alla olevasta napista
+            </strong></p>
             <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
-            <p>Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat.</p>
+            <p>
+              Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen
+              kuin yhteydet sinne katkeavat.
+            </p>
           </section>
         }
         {clickedAccept && clickedTransfer &&
           <section id="clickedTransferSection">
-            <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
-            <p>Jos haluat ladata kaikki tietosi omatietovarannosta omalle laitteellesi, voit tehdä sen Sensotrendin <a href="https://sensotrend.com/dashboard/sharing">dashboardissa</a></p>
+            <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen
+              kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.
+            </strong></p>
+            <p>Jos haluat ladata kaikki tietosi omatietovarannosta omalle laitteellesi, voit tehdä
+              sen Sensotrendin <a href="https://sensotrend.com/dashboard/sharing">dashboardissa</a>
+            </p>
           </section>
         }
       </form>

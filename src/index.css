@@ -211,7 +211,7 @@ button.primary:disabled {
   margin: 0;
 }
 @keyframes bounce2 {
-	0%, 50%, 100% {transform: translateY(0);}
+  0%, 50%, 100% {transform: translateY(0);}
 	20% {transform: translateY(-30px);}
 	60% {transform: translateY(-30px);}
 }
@@ -255,6 +255,10 @@ button.primary:disabled {
   left: -27px; 
 }
 
+.disabled {
+  opacity: 0.5;
+}
+
 a.button:hover,
 a.button:focus,
 input[type="submit"]:enabled:hover,
@@ -272,7 +276,7 @@ a.primary.button:hover,
 a.primary.button:focus,
 input[type="submit"]:enabled:hover,
 input[type="submit"]:enabled:focus {
-background-image: linear-gradient(182deg, #55CC66 0%, #44BB55 20%, #339944 100%);
+  background-image: linear-gradient(182deg, #55CC66 0%, #44BB55 20%, #339944 100%);
   border: 1px solid #5fc1ff;
 }
 
