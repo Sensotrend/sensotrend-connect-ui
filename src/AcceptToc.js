@@ -28,9 +28,9 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
-        if(!error){
+        if (!error) {
           const section = document.getElementById('clickedTransferSection');
-          section.scrollIntoView({behavior: 'smooth'})
+          section.scrollIntoView({ behavior: 'smooth' });
         }
       });
   }
@@ -54,12 +54,11 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
-        if(!error){
+        if (!error) {
           const section = document.getElementById('clickedAcceptSection');
-          section.scrollIntoView({behavior: 'smooth'})
+          section.scrollIntoView({ behavior: 'smooth' });
         }
       });
-
   }
   const disabledStyle = { 'opacity': 0.5 };
 
@@ -104,7 +103,10 @@ const AcceptToc = () => {
           </section>
         }
         {clickedAccept && clickedTransfer &&
-          <p id="clickedTransferSection"><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
+          <section id="clickedTransferSection">
+            <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.</strong></p>
+            <p>Jos haluat ladata kaikki tietosi omatietovarannosta omalle laitteellesi, voit tehdä sen Sensotrendin <a href="https://sensotrend.com/dashboard/sharing">dashboardissa</a></p>
+          </section>
         }
       </form>
     );
