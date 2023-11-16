@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useContext, useState } from "react";
-import { API, checkForError, getExtendedRequestConfig } from "./api";
+import { API, checkForError, defaultRequestConfig, getExtendedRequestConfig } from "./api";
 import LoadingSVG from "./Loading";
 import UserSettingsContext from './UserSettingsContext';
 
@@ -13,6 +13,19 @@ const AcceptToc = () => {
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [omatietovarantoInServices, setOmatietovarantoInServices] = useState(false);
+  const [omatietovarantoAuthorized, setOmatietovarantoAuthorized] = useState(false);
+
+  function checkOmakantaConnection() {
+    const observationUrl = `${API}/omakanta/Observation?_count=1`;
+    fetch(observationUrl, defaultRequestConfig)
+      .then(checkForError)
+      .then(() => {
+        setOmatietovarantoAuthorized(true);
+      })
+      .catch(() => {
+        setOmatietovarantoAuthorized(false);
+      });
+  }
 
   function clickTransfer() {
     setLoading(true);
@@ -40,6 +53,7 @@ const AcceptToc = () => {
       });
   }
   function clickAccept(e) {
+    checkOmakantaConnection();
     e.preventDefault();
     setLoading(true);
     setClickedAccept(true);
@@ -69,10 +83,42 @@ const AcceptToc = () => {
       });
   }
 
+  const TransferData = () => {
+    if (!omatietovarantoInServices) return (<></>);
+    if (omatietovarantoAuthorized && omatietovarantoInServices) {
+      return (
+        <>
+          <p><strong>
+            Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun,
+            paina alla olevasta napista
+          </strong></p>
+          <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
+          <p>
+            Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen
+            kuin yhteydet sinne katkeavat.
+          </p>
+        </>
+      );
+    } else {
+      return (
+        <>
+          <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
+          <button className="primary"
+          >
+            <a className="buttonLink" href="https://sensotrend.com/dashboard/sources/">Yhdistä</a>
+          </button>
+        </>
+      );
+    }
+  };
+
   const AcceptForm = () => {
     if (error) {
       return (
-        <strong>Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä: <a href="mailto:info@sensotrend.com">info@sensotrend.com</a></strong>
+        <strong>
+          Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä
+          : <a href="mailto:info@sensotrend.com">info@sensotrend.com</a>
+        </strong>
       );
     }
     if (loading) {
@@ -96,8 +142,7 @@ const AcceptToc = () => {
           </ul>
           <p>
             Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki
-            siihen liitetyt tiedot Sensotrendin palveluista
-            <a href="https://sensotrend.com/dashboard/account">täältä</a>.
+            siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a>.
           </p>
         </section>
         {clickedAccept &&
@@ -110,27 +155,15 @@ const AcceptToc = () => {
                 <div class="triLeft"></div>
               </div>
             </div>
-            {omatietovarantoInServices &&
-              <>
-                <p><strong>
-                  Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun,
-                  paina alla olevasta napista
-                </strong></p>
-                <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
-                <p>
-                  Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen
-                  kuin yhteydet sinne katkeavat.
-                </p>
-              </>
-            }
+            <TransferData />
           </section>
         }
-        {clickedAccept && (clickedTransfer || !omatietovarantoInServices) &&
+        {clickedAccept && (clickedTransfer) &&
           <section id="clickedTransferSection">
             <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen
               kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.
             </strong></p>
-            <p>Jos haluat ladata kaikki tietosi omatietovarannosta omalle laitteellesi, voit tehdä
+            <p>Jos haluat ladata kaikki tietosi Omatietovarannosta omalle laitteellesi, voit tehdä
               sen Sensotrendin <a href="https://sensotrend.com/dashboard/sharing">dashboardissa</a>
             </p>
           </section>
