@@ -205,6 +205,11 @@ button.primary:disabled {
   cursor: not-allowed;
 }
 
+.buttonLink {
+  color: white;
+  text-decoration: none;
+}
+
 .happyEmoji{
   animation: bounce2 3s;
   float:left;
