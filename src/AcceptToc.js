@@ -1,13 +1,18 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { API, checkForError, getExtendedRequestConfig } from "./api";
 import LoadingSVG from "./Loading";
+import UserSettingsContext from './UserSettingsContext';
 
 const AcceptToc = () => {
+  const { userSettings } = useContext(UserSettingsContext);
+  const { user = {} } = userSettings;
+
   const [clickedAccept, setClickedAccept] = useState(false);
   const [clickedTransfer, setClickedTransfer] = useState(false);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [omatietovarantoInServices, setOmatietovarantoInServices] = useState(false);
 
   function clickTransfer() {
     setLoading(true);
@@ -58,6 +63,9 @@ const AcceptToc = () => {
         if (!error && section) {
           section.scrollIntoView({ behavior: 'smooth' });
         }
+        if (user.services && user.services.some(s => s.name === 'omakanta')) {
+          setOmatietovarantoInServices(true);
+        }
       });
   }
 
@@ -85,7 +93,6 @@ const AcceptToc = () => {
               Halutessasi ilmoittaa seuraavaksi että siirrämme olemassaolevat tietosi
               Omatietovarannosta Sensotrendin palveluun
             </li>
-            {/* <li>Ilmoittaa meille haluatko että siirrämme olemassaolevat tietosi Omatietovarannosta Sensotrendin palveluun</li> */}
           </ul>
           <p>
             Mikäli et hyväksy uusia käyttöehtoja, voit myös poistaa käyttäjätilisi ja kaikki
@@ -103,18 +110,22 @@ const AcceptToc = () => {
                 <div class="triLeft"></div>
               </div>
             </div>
-            <p><strong>
-              Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun,
-              paina alla olevasta napista
-            </strong></p>
-            <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
-            <p>
-              Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen
-              kuin yhteydet sinne katkeavat.
-            </p>
+            {omatietovarantoInServices &&
+              <>
+                <p><strong>
+                  Jos haluat, että siirrämme nykyiset tietosi Omatietovarannosta uuteen palveluun,
+                  paina alla olevasta napista
+                </strong></p>
+                <button disabled={clickedTransfer} className="primary" onClick={clickTransfer}>Siirrä</button>
+                <p>
+                  Kun olet painanut tästä, pyrimme siirtämään tietosi Omatietovarannosta ennen
+                  kuin yhteydet sinne katkeavat.
+                </p>
+              </>
+            }
           </section>
         }
-        {clickedAccept && clickedTransfer &&
+        {clickedAccept && (clickedTransfer || !omatietovarantoInServices) &&
           <section id="clickedTransferSection">
             <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen
               kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.
