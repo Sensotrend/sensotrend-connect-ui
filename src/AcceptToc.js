@@ -28,8 +28,8 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
-        if (!error) {
-          const section = document.getElementById('clickedTransferSection');
+        const section = document.getElementById('clickedTransferSection');
+        if (!error && section) {
           section.scrollIntoView({ behavior: 'smooth' });
         }
       });
@@ -54,13 +54,12 @@ const AcceptToc = () => {
       })
       .finally(() => {
         setLoading(false);
-        if (!error) {
-          const section = document.getElementById('clickedAcceptSection');
+        const section = document.getElementById('clickedAcceptSection');
+        if (!error && section) {
           section.scrollIntoView({ behavior: 'smooth' });
         }
       });
   }
-  const disabledStyle = { 'opacity': 0.5 };
 
   const AcceptForm = () => {
     if (error) {
