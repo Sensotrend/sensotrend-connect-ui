@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useContext, useState } from "react";
-import { API, checkForError, defaultRequestConfig, getExtendedRequestConfig } from "./api";
+import { API, Api, checkForError, defaultRequestConfig, getExtendedRequestConfig } from "./api";
 import LoadingSVG from "./Loading";
 import UserSettingsContext from './UserSettingsContext';
 import { useTranslation } from "react-i18next";
@@ -27,6 +27,11 @@ const AcceptToc = () => {
       .catch(() => {
         setOmatietovarantoAuthorized(false);
       });
+  }
+
+  function giveOmatietovarantoPermission() {
+    document.location = `${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
+      }`;
   }
 
   function clickTransfer() {
@@ -105,9 +110,9 @@ const AcceptToc = () => {
       return (
         <>
           <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
-          <button className="primary"
+          <button onClick={giveOmatietovarantoPermission} className="primary"
           >
-            <a className="buttonLink" href="https://sensotrend.com/dashboard/sources/">Yhdistä</a>
+            {/* <a className="buttonLink" href="https://sensotrend.com/dashboard/sources/">Yhdistä</a> */}
           </button>
         </>
       );

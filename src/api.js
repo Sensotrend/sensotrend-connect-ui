@@ -85,3 +85,8 @@ export const getExtendedRequestConfig = ({ params }) => {
   }
   return config;
 };
+
+export const server = isLocalhost
+? `${origin.substring(0, origin.indexOf(':', 7))}:${origin.indexOf('https') === 0 ? 8443 : 8080}`
+: origin;
+export const Api = `${server}/api`;
