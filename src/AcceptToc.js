@@ -29,11 +29,6 @@ const AcceptToc = () => {
       });
   }
 
-  function giveOmatietovarantoPermission() {
-    document.location = `${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
-      }`;
-  }
-
   function clickTransfer() {
     setLoading(true);
     setClickedTransfer(true);
@@ -110,10 +105,8 @@ const AcceptToc = () => {
       return (
         <>
           <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
-          <button onClick={giveOmatietovarantoPermission} className="primary"
-          >Yhdistä
-            {/* <a className="buttonLink" href="https://sensotrend.com/dashboard/sources/">Yhdistä</a> */}
-          </button>
+          <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
+      }`}>Yhdistä</a></button>
         </>
       );
     }
