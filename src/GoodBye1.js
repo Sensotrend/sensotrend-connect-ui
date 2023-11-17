@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function GoodBye() {
+function GoodBye1() {
   const { t } = useTranslation('');
   return (
     <Fragment>
@@ -72,4 +72,4 @@ function GoodBye() {
   );
 }
 
-export default GoodBye;
+export default GoodBye1;

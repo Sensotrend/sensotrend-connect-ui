@@ -51,8 +51,9 @@ import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
 import Bye from './Bye';
-import GoodBye from './GoodBye';
+import GoodBye1 from './GoodBye1';
 import AcceptToc from './AcceptToc';
+import GoodBye2 from './GoodBye2';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
@@ -249,7 +250,8 @@ function Routes() {
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
-          <Route path="/goodbye" component={GoodBye} />
+          <Route path="/goodbye-1" component={GoodBye1} />
+          <Route path="/goodbye-2" component={GoodBye2} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
@@ -290,7 +292,7 @@ function Routes() {
             }} />
           }/>
           <Route path="/">
-            <Redirect to="/goodbye" />
+            <Redirect to="/goodbye-2" />
           </Route>
         </Switch>
         <ScrollToTop />
