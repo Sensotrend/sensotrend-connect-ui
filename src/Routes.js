@@ -51,6 +51,7 @@ import Welcome from './Welcome';
 import Upload from './Upload';
 import View from './View';
 import Bye from './Bye';
+import GoodBye from './GoodBye';
 import AcceptToc from './AcceptToc';
 
 const base = process.env.PUBLIC_URL;
@@ -248,6 +249,7 @@ function Routes() {
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
+          <Route path="/goodbye" component={GoodBye} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />

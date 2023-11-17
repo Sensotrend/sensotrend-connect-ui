@@ -313,6 +313,19 @@ address {
   margin-top: 0.5em;
 }
 
+p.signature {
+  margin: 2em 0 4em;
+}
+
+p.signature > i {
+  display: block;
+  margin: 1em 0;
+}
+
+li {
+  margin-bottom: 0.5em;
+}
+
 @keyframes animatedgradient {
 	0% {
 		background-position: 0% 75%;
