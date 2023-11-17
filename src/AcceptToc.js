@@ -111,7 +111,7 @@ const AcceptToc = () => {
         <>
           <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
           <button onClick={giveOmatietovarantoPermission} className="primary"
-          >
+          >Yhdistä
             {/* <a className="buttonLink" href="https://sensotrend.com/dashboard/sources/">Yhdistä</a> */}
           </button>
         </>
