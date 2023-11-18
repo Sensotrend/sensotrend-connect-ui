@@ -86,7 +86,15 @@ const AcceptToc = () => {
   }
 
   const TransferData = () => {
-    if (!omatietovarantoInServices) return (<></>);
+    if (!omatietovarantoInServices) return (
+      <>
+        <p>Omatietovarantoon ei löytynyt linkitystä, jos kuitenkin sinulla on siellä tietoja,
+          joita haluat käyttää Sensotrendin palvelussa, yhdistä se tästä
+        </p>
+        <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
+    }`}>Yhdistä</a></button>
+      </>
+    );
     if (omatietovarantoAuthorized && omatietovarantoInServices) {
       return (
         <>
