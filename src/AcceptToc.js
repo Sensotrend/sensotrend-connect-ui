@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { API, Api, checkForError, defaultRequestConfig, getExtendedRequestConfig } from "./api";
 import LoadingSVG from "./Loading";
 import UserSettingsContext from './UserSettingsContext';
@@ -16,6 +16,17 @@ const AcceptToc = () => {
   const [loading, setLoading] = useState(false);
   const [omatietovarantoInServices, setOmatietovarantoInServices] = useState(false);
   const [omatietovarantoAuthorized, setOmatietovarantoAuthorized] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);    
+    if (user.services && user.services.some(s => s.name === 'omakanta')) {
+      setOmatietovarantoInServices(true);
+    }
+    if (params.has('acceptedtoc')) {
+      setClickedAccept(true);
+      checkOmakantaConnection()
+    }
+  }, []);
 
   function checkOmakantaConnection() {
     const observationUrl = `${API}/omakanta/Observation?_count=1`;
@@ -79,9 +90,6 @@ const AcceptToc = () => {
         if (!error && section) {
           section.scrollIntoView({ behavior: 'smooth' });
         }
-        if (user.services && user.services.some(s => s.name === 'omakanta')) {
-          setOmatietovarantoInServices(true);
-        }
       });
   }
 
@@ -91,8 +99,8 @@ const AcceptToc = () => {
         <p>Omatietovarantoon ei löytynyt linkitystä, jos kuitenkin sinulla on siellä tietoja,
           joita haluat käyttää Sensotrendin palvelussa, yhdistä se tästä
         </p>
-        <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
-    }`}>Yhdistä</a></button>
+        <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href}?acceptedtoc`)
+            }`}>Yhdistä</a></button>
       </>
     );
     if (omatietovarantoAuthorized && omatietovarantoInServices) {
@@ -113,8 +121,8 @@ const AcceptToc = () => {
       return (
         <>
           <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
-          <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(document.location.href)
-      }`}>Yhdistä</a></button>
+          <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href}?acceptedtoc`)
+            }`}>Yhdistä</a></button>
         </>
       );
     }
@@ -170,7 +178,7 @@ const AcceptToc = () => {
             <div className="happyEmoji">&#128522;</div>
             <div className="bubble">
               <div className="speech-bubble"><p><strong>Jee!</strong></p></div>
-              <div class="triLeft"></div>
+              <div className="triLeft"></div>
             </div>
           </div>
           <TransferData />
