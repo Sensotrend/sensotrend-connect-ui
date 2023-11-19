@@ -1,6 +1,6 @@
 {
   "name": "sensotrend-connect",
-  "version": "2.4.7",
+  "version": "2.4.10",
   "private": true,
   "dependencies": {
     "i18next": "^21.3.2",
@@ -21,6 +21,7 @@
     "cypress": "^8.6.0",
     "cypress-recurse": "^1.8.1",
     "del-cli": "^4.0.0",
+    "eslint-config-airbnb-base": "^15.0.0",
     "eslint-plugin-jest-dom": "^5.1.0",
     "imap-simple": "^5.1.0",
     "mailparser": "^3.2.0",

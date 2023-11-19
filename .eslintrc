@@ -1,25 +1,20 @@
 {
-    "env": {
-      "browser": true,
-      "es2021": true,
-      "node": true
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "extends": [
+    "airbnb-base",
+    "plugin:jest-dom/recommended",
+    "plugin:testing-library/react"
+  ],
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
     },
-    "extends": ["plugin:testing-library/react", "plugin:jest-dom/recommended"],
-    "parserOptions": {
-      "ecmaFeatures": {
-        "jsx": true
-      },
-      "ecmaVersion": 12,
-      "sourceType": "module"
-    },
-    "plugins": ["react", "testing-library", "jest-dom"],
-    "rules": {},
-    "overrides": [
-      {
-        // Enable only for test files for now
-        "files": ["**/__tests__/**/*.[jt]s?(x)", "**/?(*.)+(spec|test).[jt]s?(x)"],
-        "extends": ["plugin:testing-library/react"]
-      }
-    ]
-  }
-  
+  "ecmaVersion": "latest",
+    "sourceType": "module"
+  },
+  "rules": {}
+}
