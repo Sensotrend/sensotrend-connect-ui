@@ -72,8 +72,8 @@ function InstructionsLanding() {
               Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
                 `${
                   navigator.userAgent === 'ReactSnap'
-                  ? `https://www.sensotrend.fi/connect`
-                  : process.env.PUBLIC_URL
+                    ? 'https://www.sensotrend.fi/connect'
+                    : process.env.PUBLIC_URL
                 }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
               }
               rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
@@ -86,9 +86,9 @@ function InstructionsLanding() {
               src={eInstruction}
               alt="Elektronisk instruktion"
             />
-            {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d.*/}
+            {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d. */}
             <p>
-              Denna bruksanvisning tillhandahålls endast i elektronisk form. Du kan begära en pappersversion 
+              Denna bruksanvisning tillhandahålls endast i elektronisk form. Du kan begära en pappersversion
               från <a href="mailto:support@sensotrend.com">support@sensotrend.com</a>.
               Pappersversionen kommer att levereras inom 7 kalenderdagar efter mottagandet av begäran.
             </p>

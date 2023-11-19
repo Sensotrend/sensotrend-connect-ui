@@ -1,13 +1,13 @@
-import React, { Fragment, useContext, useEffect, useState } from 'react';
+import React, {
+  Fragment, useContext, useEffect, useState,
+} from 'react';
 import { useHistory } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import UserSettingsContext from './UserSettingsContext';
 import './form.css';
 
-
 /* Tidepool device names:
-
 
 0: "medtronic600"
     1: "caresensble"
@@ -32,11 +32,7 @@ import './form.css';
     20: "glucocardshine"
     21: "glucocardshinehid"
 
-
 */
-
-
-
 
 const glucometers = [
   {
@@ -488,7 +484,7 @@ export const categories = [
 ];
 
 export const devices = categories.reduce((o, c) => {
-  o[c.name] = c.devices.reduce((o,d) => {
+  o[c.name] = c.devices.reduce((o, d) => {
     o[d.id] = d;
     return o;
   }, {});
@@ -505,12 +501,12 @@ export function populateDevices(devicesString = '') {
 */
 
 export function populateDevices(devicesString = '') {
-  const categorized = (devicesString.split(',') || []).map(s => s.split(''));
+  const categorized = (devicesString.split(',') || []).map((s) => s.split(''));
   return categories.reduce((o, category, i) => {
-    o[category.name] = (categorized[i] || []).map(d => devices[category.name][d]);
+    o[category.name] = (categorized[i] || []).map((d) => devices[category.name][d]);
     return o;
   }, {});
-};
+}
 
 export const noDevices = Object.freeze({
   glucometers: Object.freeze([]),
@@ -520,9 +516,9 @@ export const noDevices = Object.freeze({
 });
 
 export function buildDeviceString(devices = noDevices) {
-  return Object.values(devices).map(arr => arr.map(d => d.id).join('')).join(',');
-};
-  
+  return Object.values(devices).map((arr) => arr.map((d) => d.id).join('')).join(',');
+}
+
 function Devices() {
   const { t } = useTranslation('translations');
 
@@ -587,10 +583,9 @@ function Devices() {
           {categories.map((category, i) => (
             <fieldset key={category.name}>
               <legend>{t(category.title)}</legend>
-              {category.devices.map((entry) =>
-                !search ||
-                entry.title.toLowerCase().indexOf(search) >= 0 ||
-                entry.name.toLowerCase().indexOf(search) >= 0 ? (
+              {category.devices.map((entry) => (!search
+                || entry.title.toLowerCase().indexOf(search) >= 0
+                || entry.name.toLowerCase().indexOf(search) >= 0 ? (
                   <div key={entry.id}>
                     <input
                       id={entry.name}
@@ -609,8 +604,7 @@ function Devices() {
                     />
                     <label htmlFor={entry.name}>{entry.title}</label>
                   </div>
-                ) : undefined
-              )}
+                ) : undefined))}
             </fieldset>
           ))}
           <input type="submit" value="OK" />

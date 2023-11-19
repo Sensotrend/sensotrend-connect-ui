@@ -9,7 +9,7 @@ test('renders welcome', () => {
   const { getByText } = render(
     <MemoryRouter>
       <Welcome />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
   const headingElement = getByText(/Welcome!/i);
   expect(headingElement).toBeInTheDocument();

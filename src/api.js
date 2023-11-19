@@ -5,7 +5,7 @@ import { isLocalhost } from './serviceWorker';
 const { host, port } = document.location;
 
 export const API = isLocalhost
-  ? `https://${port ? host.replace(`:${port}`, '') : host }:8443/api`
+  ? `https://${port ? host.replace(`:${port}`, '') : host}:8443/api`
   : '/api';
 
 export const defaultRequestConfig = {
@@ -39,8 +39,7 @@ export const checkForError = (response) => {
   return response;
 };
 
-export const handleError = (response) => {
-  return checkForError(response)
+export const handleError = (response) => checkForError(response)
   .catch((error = {}) => {
     if (error.status === 205) {
       // TODO: cache something in localstorage?
@@ -48,7 +47,6 @@ export const handleError = (response) => {
       document.location.reload();
     }
   });
-};
 
 export const getJson = (response) => {
   if (!response.json) {

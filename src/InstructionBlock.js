@@ -1,49 +1,46 @@
 import React, { Fragment, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswerOnly = false, 
-  isPrinting = false, restContent = null, QATitle = null} ) {
-
+function InstructionBlock({
+  instructionText, questionsAndAnswers, questionAnswerOnly = false,
+  isPrinting = false, restContent = null, QATitle = null,
+}) {
   const { t } = useTranslation('translations');
-  const [showHelp,setShowHelp] = useState(questionAnswerOnly);
-  const onClick = () => setShowHelp(!showHelp)
+  const [showHelp, setShowHelp] = useState(questionAnswerOnly);
+  const onClick = () => setShowHelp(!showHelp);
 
   const detailsSummarySupported = (typeof HTMLDetailsElement !== 'undefined');
   return (
     <Fragment>
-      { questionAnswerOnly ?  // If only QA, show title text, otherwise null. NOT USED (yet).
-          QATitle
-        :
-          null
+      { questionAnswerOnly // If only QA, show title text, otherwise null. NOT USED (yet).
+        ? QATitle
+        : null
       }
-      { !questionAnswerOnly ? // If this is InstructionBlock is not QA-only, show instruction text as well.
-        <div className="instructionTextContainer">
+      { !questionAnswerOnly // If this is InstructionBlock is not QA-only, show instruction text as well.
+        ? <div className="instructionTextContainer">
           { !isPrinting ? <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span> : null}
           {instructionText}
         </div>
-      :
-        null
+        : null
       }
-      { !questionAnswerOnly && isPrinting  // If printing, refer to the end of the document (pdf or print)
-      ? (
-        <p style={{fontSize:"0.8em", color:"gray", fontStyle:"italic"}}>{t('Problems? See questions and answers at the end of the instructions ')}({t('section ')}<span className="fillMe" />)</p>  
-      )
-      : (
-        showHelp ? // If not printing, and showHelp has been toggled, show help box
-        <div  className="question-helper-details">
+      { !questionAnswerOnly && isPrinting // If printing, refer to the end of the document (pdf or print)
+        ? (
+        <p style={{ fontSize: '0.8em', color: 'gray', fontStyle: 'italic' }}>{t('Problems? See questions and answers at the end of the instructions ')}({t('section ')}<span className="fillMe" />)</p>
+        )
+        : (
+          showHelp // If not printing, and showHelp has been toggled, show help box
+            ? <div className="question-helper-details">
           { Object.entries(questionsAndAnswers)
-            .map(([key, value]) => {
-                return (
+            .map(([key, value]) => (
                   <Fragment>
-                    { detailsSummarySupported ? 
-                      <details key={key} open={questionAnswerOnly} >
+                    { detailsSummarySupported
+                      ? <details key={key} open={questionAnswerOnly} >
                         <summary>
                           {key}
                         </summary>
                         {value}
                       </details>
-                      :
-                      <Fragment>
+                      : <Fragment>
                         <div className="polyfill-summary">
                           {key}
                         </div>
@@ -53,22 +50,19 @@ function InstructionBlock( {instructionText, questionsAndAnswers, questionAnswer
                       </Fragment>
                     }
                   </Fragment>
-                )
-              })
+            ))
             }
-        </div>  
-        : 
-        null // if not printing, and showHelp hasn't been toggled
-      )
+        </div>
+            : null // if not printing, and showHelp hasn't been toggled
+        )
       }
-      { !questionAnswerOnly ?
-        restContent
-      :
-        null
+      { !questionAnswerOnly
+        ? restContent
+        : null
       }
-              
+
     </Fragment>
-  )
+  );
 }
 
 export default InstructionBlock;
