@@ -28,7 +28,7 @@ const AcceptToc = () => {
       setClickedAccept(true);
       checkOmakantaConnection();
     }
-  }, []);
+  }, [user.services]);
 
   function checkOmakantaConnection() {
     const observationUrl = `${API}/omakanta/Observation?_count=1`;
@@ -55,8 +55,9 @@ const AcceptToc = () => {
       },
     }))
       .then(checkForError)
-      .catch((e) => {
-        // console.error(e);
+      .catch(() => {
+        // eslint-disable-next-line no-console
+        console.error(error);
         setError(true);
       })
       .finally(() => {
@@ -82,8 +83,9 @@ const AcceptToc = () => {
       },
     }))
       .then(checkForError)
-      .catch((e) => {
-        // console.error(e);
+      .catch(() => {
+        // eslint-disable-next-line no-console
+        console.error(error);
         setError(true);
       })
       .finally(() => {
