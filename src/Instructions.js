@@ -109,7 +109,8 @@ export function ConnectOmatietovaranto(props) {
           [t(
             'I get an error 404 even though my internet connection is otherwise working normally.',
           )]: (
-            // How to handle email sending to the correct address ("mailto:support@sensotrend.com" vs. "mailto:tuki@sensotrend.com")?
+            // How to handle email sending to the correct address ("mailto:support@sensotrend.com"
+            // vs. "mailto:tuki@sensotrend.com")?
             <span className="answers">
               <img src={emojiThinkingFace} alt="" />{' '}
               {t(

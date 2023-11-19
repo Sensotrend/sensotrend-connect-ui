@@ -127,7 +127,8 @@ export function UploaderConnectUSB(props) {
                 </span>
                 <figure>
                   <img
-                    src={uploaderChooseDevicesImage[i18n.language]?.() || uploaderChooseDevicesImage.en()}
+                    src={uploaderChooseDevicesImage[i18n.language]?.()
+                      || uploaderChooseDevicesImage.en()}
                     style={{ maxWidth: '100%' }}
                     alt={t('Select devices')}
                   />
@@ -195,7 +196,8 @@ export function UploaderTransfer(props) {
                 </span>
                 <figure>
                   <img
-                    src={uploaderChooseDevicesImage[i18n.language]?.() || uploaderChooseDevicesImage.en()}
+                    src={uploaderChooseDevicesImage[i18n.language]?.()
+                      || uploaderChooseDevicesImage.en()}
                     style={{ maxWidth: '100%' }}
                     alt={t('Select devices')}
                   />

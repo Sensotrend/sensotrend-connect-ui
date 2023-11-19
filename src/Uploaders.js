@@ -111,10 +111,10 @@ function Uploaders() {
     // Post selected devices to be part of the user profile
   });
 
-  const uploaderDevices = Object.keys(categories).reduce((o, k) => {
-    o[k] = Object.values(categories[k]).filter((d) => !!d.uploaderDeviceName);
-    return o;
-  }, {});
+  const uploaderDevices = Object.keys(categories).reduce((o, k) => ({
+    ...o,
+    [k]: Object.values(categories[k]).filter((d) => !!d.uploaderDeviceName),
+  }), {});
 
   const { glucometers, cgms, pumps } = devices;
 
@@ -140,8 +140,6 @@ function Uploaders() {
             </Fragment>
           )
         }
-        {true
-          ? (
             <section>
               {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3)
                 && (pumps.length < 3))
@@ -292,9 +290,6 @@ function Uploaders() {
                 : undefined
               }
             </section>
-          )
-          : undefined
-        }
         {!supportedUploaderDevicesSelected
           || Object.values(selectedDevices.services)
             .some((device) => device.title.indexOf('Nightscout') >= 0)

@@ -4,7 +4,7 @@ import {
 } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { dev } from './Routes';
+import { dev } from './api';
 import uploaderImage from './images/sensotrend_uploader_startup.png';
 import './downloads.css';
 import './form.css';

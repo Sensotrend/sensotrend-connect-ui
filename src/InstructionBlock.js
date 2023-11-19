@@ -16,45 +16,62 @@ function InstructionBlock({
         ? QATitle
         : null
       }
-      { !questionAnswerOnly // If this is InstructionBlock is not QA-only, show instruction text as well.
-        ? <div className="instructionTextContainer">
-          { !isPrinting ? <span onClick={onClick} className="question-helper" role="img" aria-label="Kysyttävää">🙋❔</span> : null}
-          {instructionText}
-        </div>
-        : null
-      }
-      { !questionAnswerOnly && isPrinting // If printing, refer to the end of the document (pdf or print)
-        ? (
-        <p style={{ fontSize: '0.8em', color: 'gray', fontStyle: 'italic' }}>{t('Problems? See questions and answers at the end of the instructions ')}({t('section ')}<span className="fillMe" />)</p>
-        )
-        : (
-          showHelp // If not printing, and showHelp has been toggled, show help box
-            ? <div className="question-helper-details">
-          { Object.entries(questionsAndAnswers)
-            .map(([key, value]) => (
-                  <Fragment>
-                    { detailsSummarySupported
-                      ? <details key={key} open={questionAnswerOnly} >
-                        <summary>
-                          {key}
-                        </summary>
-                        {value}
-                      </details>
-                      : <Fragment>
-                        <div className="polyfill-summary">
-                          {key}
-                        </div>
-                        <div className="polyfill-details">
-                          {value}
-                        </div>
-                      </Fragment>
-                    }
-                  </Fragment>
-            ))
+      { // If this is InstructionBlock is not QA-only, show instruction text as well.
+        !questionAnswerOnly
+          ? <div className="instructionTextContainer">
+            { !isPrinting
+              ? (
+                <span
+                  onClick={onClick}
+                  className="question-helper"
+                  role="img"
+                aria-label="Kysyttävää">🙋❔</span>
+              )
+              : null
             }
-        </div>
-            : null // if not printing, and showHelp hasn't been toggled
-        )
+            {instructionText}
+          </div>
+          : null
+      }
+      { // If printing, refer to the end of the document (pdf or print)
+        // eslint-disable-next-line no-nested-ternary
+        (!questionAnswerOnly && isPrinting)
+          ? (
+            <p
+              style={{ fontSize: '0.8em', color: 'gray', fontStyle: 'italic' }}
+            >
+              {t('Problems? See questions and answers at the end of the instructions ')}
+              ({t('section ')}<span className="fillMe" />)
+            </p>
+          )
+          : (
+            showHelp // If not printing, and showHelp has been toggled, show help box
+              ? <div className="question-helper-details">
+                  { Object.entries(questionsAndAnswers)
+                    .map(([key, value]) => (
+                      <Fragment>
+                        { detailsSummarySupported
+                          ? <details key={key} open={questionAnswerOnly} >
+                            <summary>
+                              {key}
+                            </summary>
+                            {value}
+                          </details>
+                          : <Fragment>
+                              <div className="polyfill-summary">
+                                {key}
+                              </div>
+                              <div className="polyfill-details">
+                                {value}
+                              </div>
+                            </Fragment>
+                        }
+                      </Fragment>
+                    ))
+                  }
+              </div>
+              : null // if not printing, and showHelp hasn't been toggled
+          )
       }
       { !questionAnswerOnly
         ? restContent

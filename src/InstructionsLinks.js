@@ -106,7 +106,9 @@ function InstructionsLinks() {
 
         <section>
         <Fragment>
-          <b>Katso myös ohje Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen</b>
+          <b>
+            Katso myös ohje Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen
+          </b>
           <ul>
             <li>
               <Link to="/instructions/dashboard">Sensotrend Dashboardissa.</Link>

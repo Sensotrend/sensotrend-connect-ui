@@ -6,7 +6,7 @@ import {
 } from 'react-router-dom';
 
 import {
-  API, checkForError, defaultRequestConfig, getJson,
+  API, checkForError, defaultRequestConfig, dev, getJson,
 } from './api';
 import { requestedLanguage } from './i18n';
 import Connected from './Connected';
@@ -65,16 +65,6 @@ const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
 const noUser = {};
 
-// Check whether we're just running in dev mode.
-// In that case, don't try to redirect...
-export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
-if (dev) {
-  // eslint-disable-next-line no-console
-  console.log('Running in dev mode, with external links disabled.');
-  // eslint-disable-next-line no-console
-  console.log('Requested language', requestedLanguage);
-}
-
 function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
@@ -120,11 +110,11 @@ function Routes() {
       fetch(`${API}/user`, defaultRequestConfig)
         .then(checkForError)
         .then(getJson)
-        .then((user) => {
-          setUser(user);
+        .then((u) => {
+          setUser(u);
           setUserSettings({
             ...userSettings,
-            user,
+            user: u,
           });
         })
         .catch(() => {
@@ -243,9 +233,13 @@ function Routes() {
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
-          <ProtectedRoute path="/accepttoc">
-            <Route path="/accepttoc" component={AcceptToc} />
+          <ProtectedRoute path="/terms">
+            <AcceptToc />
           </ProtectedRoute>
+          <ProtectedRoute path="/transfer">
+            <AcceptToc />
+          </ProtectedRoute>
+
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
