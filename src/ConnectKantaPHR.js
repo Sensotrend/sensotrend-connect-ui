@@ -25,7 +25,9 @@ function ConnectKantaPHR() {
         <h1>{t('Kanta PHR')}</h1>
       </header>
       <main>
-        {/* FIXME: Is there a better way to deal with sentences with language-specific links in the middle? */}
+        {/* FIXME: Is there a better way to deal with sentences with language-specific links in the
+            middle?
+         */}
         <p>
           {`${t('A part of Kanta services is')} `}
           <a href={t('Link-KantaPHR')} target="_blank" rel="noopener noreferrer">
