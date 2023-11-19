@@ -5,6 +5,7 @@
     "node": true
   },
   "extends": [
+    "airbnb-base",
     "plugin:jest-dom/recommended",
     "plugin:testing-library/react",
     "react-app"
@@ -17,5 +18,7 @@
       "modules": true
     }
   },
-  "rules": {}
+  "rules": {
+    "import/prefer-default-export": "off"
+  }
 }
