@@ -8,28 +8,28 @@ import imageNo from '../images/no/uploader-insuletOmnipod-3.png';
 import imageSv from '../images/sv/uploader-insuletOmnipod-3.png';
 
 export const uploaderUploadingImage = {
-  de: function () {
+  de() {
     return imageDe;
   },
-  en: function () {
+  en() {
     return imageEn;
   },
-  es: function () {
+  es() {
     return imageEs;
   },
-  fi: function () {
+  fi() {
     return imageFi;
   },
-  fr: function () {
+  fr() {
     return imageFr;
   },
-  it: function () {
+  it() {
     return imageIt;
   },
-  no: function () {
+  no() {
     return imageNo;
   },
-  sv: function () {
+  sv() {
     return imageSv;
   },
 };
