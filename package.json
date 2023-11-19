@@ -31,7 +31,7 @@
   "scripts": {
     "postinstall": "node node_modules/puppeteer/install.js",
     "start": "react-scripts start",
-    "lint": "./node_modules/eslint/bin/eslint.js ./src/*.js ./src/**/*.js",
+    "lint": "./node_modules/eslint/bin/eslint.js ./src/**/*.js",
     "test": "react-scripts test",
     "cy:open": "cypress open",
     "cy:run": "cypress run",

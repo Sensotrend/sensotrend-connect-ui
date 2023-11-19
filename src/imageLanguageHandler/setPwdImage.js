@@ -8,28 +8,28 @@ import imageNo from '../images/no/sensotrend_signin_set_pwd.png';
 import imageSv from '../images/sv/sensotrend_signin_set_pwd.png';
 
 export const setPwdImage = {
-  de: function () {
+  de() {
     return imageDe;
   },
-  en: function () {
+  en() {
     return imageEn;
   },
-  es: function () {
+  es() {
     return imageEs;
   },
-  fi: function () {
+  fi() {
     return imageFi;
   },
-  fr: function () {
+  fr() {
     return imageFr;
   },
-  it: function () {
+  it() {
     return imageIt;
   },
-  no: function () {
+  no() {
     return imageNo;
   },
-  sv: function () {
+  sv() {
     return imageSv;
   },
 };
