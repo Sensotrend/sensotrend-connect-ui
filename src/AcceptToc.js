@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
 
 import {
-  API, checkForError, getExtendedRequestConfig,
+  API, checkForError, dev, getExtendedRequestConfig,
 } from './api';
 import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
 
-const AcceptToc = () => {
+function AcceptToc() {
   const history = useHistory();
 
   const [clickedAccept, setClickedAccept] = useState(false);
@@ -18,6 +18,10 @@ const AcceptToc = () => {
     e.preventDefault();
     setLoading(true);
     setClickedAccept(true);
+    if (dev) {
+      history.push('/transfer');
+      return;
+    }
     fetch(`${API}/user`, getExtendedRequestConfig({
       params: {
         method: 'PUT',
@@ -52,18 +56,18 @@ const AcceptToc = () => {
     );
   }
   return (
-    <form action={`${API}/user`} method="POST">
+    <form action={`${API}/user`} method="PUT">
       <input type="hidden" name="acceptedTerms" value={process.env.REACT_APP_VERSION} />
       <section className={clickedAccept ? 'disabled' : ''}>
         <h1>Päivitetyt käyttöehdot</h1>
         <ul>
           <li>
-            Uusi tietosuojaseloste: <a
-              href="https://sensotrend.com/dashboard/privacy">https://sensotrend.com/dashboard/privacy</a>
+            Uusi tietosuojaseloste: <a target="_blank"
+              href="/dashboard/privacy">https://sensotrend.com/dashboard/privacy</a>
           </li>
           <li>
-            Uudet käyttöehdot: <a
-              href="https://sensotrend.com/dashboard/eula">https://sensotrend.com/dashboard/eula</a>
+            Uudet käyttöehdot: <a target="_blank"
+              href="/dashboard/eula">https://sensotrend.com/dashboard/eula</a>
           </li>
         </ul>
         <p>
@@ -76,6 +80,7 @@ const AcceptToc = () => {
         </p>
         <CallToAction
           disabled={loading || clickedAccept}
+          action="/transfer"
           onClick={clickAccept}
         >
           Hyväksy!
@@ -88,6 +93,6 @@ const AcceptToc = () => {
       </section>
     </form>
   );
-};
+}
 
 export default AcceptToc;

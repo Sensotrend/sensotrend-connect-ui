@@ -9,12 +9,16 @@ import {
   API, checkForError, defaultRequestConfig, dev, getJson,
 } from './api';
 import { requestedLanguage } from './i18n';
+import AcceptToc from './AcceptToc';
+import Bye from './Bye';
+import ConnectKantaPHR from './ConnectKantaPHR';
 import Connected from './Connected';
 import Download from './Download';
-import ConnectKantaPHR from './ConnectKantaPHR';
 import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
+import GoodBye1 from './GoodBye1';
+import GoodBye2 from './GoodBye2';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
@@ -48,22 +52,25 @@ import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
 import InstructionsUploaders from './InstructionsUploaderDev';
 import Privacy from './Privacy';
+import Ready from './Ready';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
+import Transfer from './Transfer';
+import Upload from './Upload';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import Welcome from './Welcome';
-import Upload from './Upload';
 import View from './View';
-import Bye from './Bye';
-import GoodBye1 from './GoodBye1';
-import AcceptToc from './AcceptToc';
-import GoodBye2 from './GoodBye2';
+import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
 const noUser = {};
+
+if (dev) {
+  // eslint-disable-next-line no-console
+  console.log('Requested language', requestedLanguage);
+}
 
 function RedirectExternal({ to }) {
   if (dev) {
@@ -237,8 +244,9 @@ function Routes() {
             <AcceptToc />
           </ProtectedRoute>
           <ProtectedRoute path="/transfer">
-            <AcceptToc />
+            <Transfer />
           </ProtectedRoute>
+          <Route path="/ready" component={Ready} />
 
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />

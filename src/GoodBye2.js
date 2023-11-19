@@ -43,7 +43,7 @@ function GoodBye2() {
         tiedoista.
       </p>
       <p>Kirjaudu sisään ja hyväksy käyttöehdot: </p>
-      <CallToAction to={'/terms'}>Siirry hyväksymään</CallToAction>
+      <CallToAction action={'/terms'}>Siirry hyväksymään</CallToAction>
 
       <p>
         Aikaisemman viestin aiheesta löydät <Link to="/goodbye-1">täältä</Link>

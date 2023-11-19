@@ -4,9 +4,6 @@ import { isLocalhost } from './serviceWorker';
 
 const { host, port } = document.location;
 
-export const dev = false;
-
-/*
 // Check whether we're just running in dev mode.
 // In that case, don't try to redirect...
 export const dev = (document.location.host.indexOf(':3000') > 0)
@@ -14,10 +11,7 @@ export const dev = (document.location.host.indexOf(':3000') > 0)
 if (dev) {
   // eslint-disable-next-line no-console
   console.log('Running in dev mode, with external links disabled.');
-  // eslint-disable-next-line no-console
-  console.log('Requested language', requestedLanguage);
 }
-*/
 
 export const API = isLocalhost
   ? `https://${port ? host.replace(`:${port}`, '') : host}:8443/api`
