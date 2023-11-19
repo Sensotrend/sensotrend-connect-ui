@@ -37,6 +37,7 @@ i18n
     (err, t) => {
       if (err) {
         if (debug) {
+          // eslint-disable-next-line no-console
           console.error('Error loading localizations', err);
         }
       }

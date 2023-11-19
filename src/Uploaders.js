@@ -98,7 +98,7 @@ function Uploaders() {
 
   const supportedUploaderDevicesSelected = useMemo(() => {
     const selectedCategories = Object.values(populateDevices(preselectedDevices));
-    console.log({ selectedCategories });
+    // console.log({ selectedCategories });
     return selectedCategories.reduce((found, arr) => found || arr.some((d) => !!d?.uploaderDeviceName), false);
   }, [preselectedDevices]);
 

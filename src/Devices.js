@@ -558,7 +558,7 @@ function Devices() {
     history.push(stateDevices ? `/uploaders?d=${selectedState}` : '/coming');
   }
 
-  console.log('Selected state', { selectedState, selectedDevices });
+  // console.log('Selected state', { selectedState, selectedDevices });
 
   return (
     <Fragment>

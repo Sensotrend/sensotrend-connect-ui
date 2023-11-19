@@ -7,7 +7,7 @@ function GoodBye2() {
   return (
     <Fragment>
       <main id='privacy' className="textPage">
-        
+
       <h1>
           {t('Data transfer between Sensotrend services and Omatietovaranto will end on 30.11.2023')}
         </h1>

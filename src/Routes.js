@@ -69,7 +69,9 @@ const noUser = {};
 // In that case, don't try to redirect...
 export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
+  // eslint-disable-next-line no-console
   console.log('Running in dev mode, with external links disabled.');
+  // eslint-disable-next-line no-console
   console.log('Requested language', requestedLanguage);
 }
 
@@ -77,6 +79,7 @@ function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
     const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
+    // eslint-disable-next-line no-console
     console.log(`In production would redirect to ${to}`);
     document.location = redirect;
   } else if (navigator.userAgent !== 'ReactSnap') {

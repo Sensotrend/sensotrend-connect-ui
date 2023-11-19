@@ -1,9 +1,11 @@
-import { Link } from "react-router-dom";
-import { useContext, useEffect, useState } from "react";
-import { API, Api, checkForError, defaultRequestConfig, getExtendedRequestConfig } from "./api";
-import LoadingSVG from "./Loading";
+import { Link } from 'react-router-dom';
+import { useContext, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  API, Api, checkForError, defaultRequestConfig, getExtendedRequestConfig,
+} from './api';
+import LoadingSVG from './Loading';
 import UserSettingsContext from './UserSettingsContext';
-import { useTranslation } from "react-i18next";
 
 const AcceptToc = () => {
   const { userSettings } = useContext(UserSettingsContext);
@@ -18,13 +20,13 @@ const AcceptToc = () => {
   const [omatietovarantoAuthorized, setOmatietovarantoAuthorized] = useState(false);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);    
-    if (user.services && user.services.some(s => s.name === 'omakanta')) {
+    const params = new URLSearchParams(window.location.search);
+    if (user.services && user.services.some((s) => s.name === 'omakanta')) {
       setOmatietovarantoInServices(true);
     }
     if (params.has('acceptedtoc')) {
       setClickedAccept(true);
-      checkOmakantaConnection()
+      checkOmakantaConnection();
     }
   }, []);
 
@@ -49,12 +51,12 @@ const AcceptToc = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: { 'dataTransferPreferred': true },
-      }
+        body: { dataTransferPreferred: true },
+      },
     }))
       .then(checkForError)
       .catch((e) => {
-        console.error(e);
+        // console.error(e);
         setError(true);
       })
       .finally(() => {
@@ -76,12 +78,12 @@ const AcceptToc = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: { 'acceptedTerms': process.env.REACT_APP_VERSION },
-      }
+        body: { acceptedTerms: process.env.REACT_APP_VERSION },
+      },
     }))
       .then(checkForError)
       .catch((e) => {
-        console.error(e);
+        // console.error(e);
         setError(true);
       })
       .finally(() => {
@@ -94,15 +96,17 @@ const AcceptToc = () => {
   }
 
   const TransferData = () => {
-    if (!omatietovarantoInServices) return (
+    if (!omatietovarantoInServices) {
+      return (
       <>
         <p>Omatietovarantoon ei löytynyt linkitystä, jos kuitenkin sinulla on siellä tietoja,
           joita haluat käyttää Sensotrendin palvelussa, yhdistä se tästä
         </p>
         <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href}?acceptedtoc`)
-            }`}>Yhdistä</a></button>
+        }`}>Yhdistä</a></button>
       </>
-    );
+      );
+    }
     if (omatietovarantoAuthorized && omatietovarantoInServices) {
       return (
         <>
@@ -117,15 +121,14 @@ const AcceptToc = () => {
           </p>
         </>
       );
-    } else {
-      return (
+    }
+    return (
         <>
           <p>Omatietovarannon linkitys on vanhentunut, yhdistä se uudelleen</p>
           <button className="primary"><a className="buttonLink" href={`${Api}/authenticate/omakanta?redirect=${encodeURIComponent(`${document.location.href}?acceptedtoc`)
-            }`}>Yhdistä</a></button>
+          }`}>Yhdistä</a></button>
         </>
-      );
-    }
+    );
   };
 
   if (error) {
@@ -171,8 +174,8 @@ const AcceptToc = () => {
           siihen liitetyt tiedot Sensotrendin palveluista <a href="https://sensotrend.com/dashboard/account">täältä</a>.
         </p>
       </section>
-      {clickedAccept &&
-        <section id="clickedAcceptSection" className={clickedTransfer ? 'disabled' : ''}>
+      {clickedAccept
+        && <section id="clickedAcceptSection" className={clickedTransfer ? 'disabled' : ''}>
           <p>Kiitos kun hyväksyit käyttöehdot! </p>
           <div className="happyWrapper">
             <div className="happyEmoji">&#128522;</div>
@@ -184,8 +187,8 @@ const AcceptToc = () => {
           <TransferData />
         </section>
       }
-      {clickedAccept && (clickedTransfer) &&
-        <section id="clickedTransferSection">
+      {clickedAccept && (clickedTransfer)
+        && <section id="clickedTransferSection">
           <p><strong>Kaikki kunnossa, pyrimme siirtämään tietosi Omatietovarannosta ennen
             kuin yhteydet sinne katkeavat, ja ilmoitamme prosessin etenemisestä.
           </strong></p>
