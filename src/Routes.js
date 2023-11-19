@@ -1,7 +1,13 @@
-import React, { Fragment, useContext, useEffect, useState } from 'react';
-import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
+import React, {
+  Fragment, useContext, useEffect, useState,
+} from 'react';
+import {
+  BrowserRouter as Router, Redirect, Route, Switch,
+} from 'react-router-dom';
 
-import { API, checkForError, defaultRequestConfig, getJson } from './api';
+import {
+  API, checkForError, defaultRequestConfig, getJson,
+} from './api';
 import { requestedLanguage } from './i18n';
 import Connected from './Connected';
 import Download from './Download';
@@ -102,31 +108,28 @@ function Routes() {
     }
   }, [preselectedDevices, setUserSettings, token, userSettings]);
 
-
   useEffect(() => {
     let active = true;
     if (navigator.userAgent === 'ReactSnap') {
-        // No user data to snapshots!
-        setUser(noUser);
+      // No user data to snapshots!
+      setUser(noUser);
     } else if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
-      .then(checkForError)
-      .then(getJson)
-      .then((user) => {
-        setUser(user);
-        console.log('jeee')
-        console.log({user})
-        setUserSettings({
-          ...userSettings,
-          user,
-        });
-      })
-      .catch(() => {
+        .then(checkForError)
+        .then(getJson)
+        .then((user) => {
+          setUser(user);
+          setUserSettings({
+            ...userSettings,
+            user,
+          });
+        })
+        .catch(() => {
         // no user
-        if (active) {
-          setUser(noUser);
-        }
-      });
+          if (active) {
+            setUser(noUser);
+          }
+        });
     }
     return (() => {
       active = false;
@@ -137,31 +140,30 @@ function Routes() {
     return (
       <Route
         {...rest}
-        render={() =>
-          ((user !== noUser) || dev)
-           ? (
+        render={() => (((user !== noUser) || dev)
+          ? (
              <Fragment>
                {children}
              </Fragment>
-            ) : (
+          ) : (
             <RedirectExternal
               to={`/signin/?redirect=${
                 encodeURIComponent(document.location.href)
               }${
                 userSettings.preselectedDevices
-                ? `?d=${userSettings.preselectedDevices}`
-                : ''
+                  ? `?d=${userSettings.preselectedDevices}`
+                  : ''
               }${
                 userSettings.token
-                ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
-                : ''
+                  ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
+                  : ''
               }${
                 requestedLanguage
-                ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
-                : ''
+                  ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
+                  : ''
               }`}
             />
-          )
+          ))
         }
       />
     );
@@ -188,9 +190,9 @@ function Routes() {
                     document.location.search
                   }${
                     requestedLanguage
-                    ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
-                    : ''
-                  }`
+                      ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
+                      : ''
+                  }`,
                 )
               }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
             />
@@ -285,11 +287,10 @@ function Routes() {
           <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
-          <Route path="/ohjeet" render={({ location}) =>
-            <Redirect to={{
-              ...location,
-              pathname: location.pathname.replace('/ohjeet', '/instructions'),
-            }} />
+          <Route path="/ohjeet" render={({ location }) => <Redirect to={{
+            ...location,
+            pathname: location.pathname.replace('/ohjeet', '/instructions'),
+          }} />
           }/>
           <Route path="/">
             <Redirect to="/goodbye-2" />

@@ -1,4 +1,6 @@
-import React, { Fragment, useContext, useEffect, useMemo } from 'react';
+import React, {
+  Fragment, useContext, useEffect, useMemo,
+} from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -67,27 +69,26 @@ function Uploaders() {
   }
 
   function formatFriendlyFrom(glucometers, cgms, pumps) {
-
     const g = glucometers.length
-    ? `${
-      t('glucometers', { count: glucometers.length, list: formatPlural(glucometers.map(getShortName)) })
-    }`
-    : undefined;
+      ? `${
+        t('glucometers', { count: glucometers.length, list: formatPlural(glucometers.map(getShortName)) })
+      }`
+      : undefined;
     const c = cgms.length
-    ? `${
-      t('cgms', { count: cgms.length, list: formatPlural(cgms.map(getShortName)) })
-    }`
-    : undefined;
+      ? `${
+        t('cgms', { count: cgms.length, list: formatPlural(cgms.map(getShortName)) })
+      }`
+      : undefined;
     const p = pumps.length
-    ? `${
-      t('pumps', { count: pumps.length, list: formatPlural(pumps.map(getShortName)) })
-    }`
-    : undefined;
-    const all = formatPlural([g, c, p].filter(e => !!e), t('listLastSeparator2'));
+      ? `${
+        t('pumps', { count: pumps.length, list: formatPlural(pumps.map(getShortName)) })
+      }`
+      : undefined;
+    const all = formatPlural([g, c, p].filter((e) => !!e), t('listLastSeparator2'));
     // Let's make sure the first letter is capitalized, we cannot guarantee that from localizations
     return all.length > 0 ? `${all[0].toLocaleUpperCase()}${all.substring(1)}` : all;
   }
-  
+
   const { userSettings } = useContext(UserSettingsContext);
   const { preselectedDevices = '', selectedDevices = categories } = userSettings;
 
@@ -98,18 +99,18 @@ function Uploaders() {
   const supportedUploaderDevicesSelected = useMemo(() => {
     const selectedCategories = Object.values(populateDevices(preselectedDevices));
     console.log({ selectedCategories });
-    return selectedCategories.reduce((found, arr) => found || arr.some(d => !!d?.uploaderDeviceName), false);
+    return selectedCategories.reduce((found, arr) => found || arr.some((d) => !!d?.uploaderDeviceName), false);
   }, [preselectedDevices]);
 
   useEffect(() => {
     // Post selected devices to be part of the user profile
   });
 
-  const uploaderDevices = Object.keys(categories).reduce((o,k) => {
-    o[k] = Object.values(categories[k]).filter(d => !!d.uploaderDeviceName);
+  const uploaderDevices = Object.keys(categories).reduce((o, k) => {
+    o[k] = Object.values(categories[k]).filter((d) => !!d.uploaderDeviceName);
     return o;
   }, {});
-  
+
   const { glucometers, cgms, pumps } = devices;
 
   return (
@@ -135,7 +136,7 @@ function Uploaders() {
         {true
           ? (
             <section>
-              {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3) && (pumps.length < 3)) 
+              {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3) && (pumps.length < 3))
                 ? (
                   <p>
                     {t('From ')}
@@ -145,11 +146,11 @@ function Uploaders() {
                 )
                 : (
                   <Fragment>
-                    <h4>{t("Sensotrend Uploader supports data transfer from these devices")}:</h4>
+                    <h4>{t('Sensotrend Uploader supports data transfer from these devices')}:</h4>
                     <h5>{t('Blood glucose meters')}:</h5>
                     {
                       <ul>
-                        {uploaderDevices.glucometers.map(device => (
+                        {uploaderDevices.glucometers.map((device) => (
                           <li key={device.name}><strong>{getShortName(device)}</strong></li>
                         ))}
                       </ul>
@@ -157,7 +158,7 @@ function Uploaders() {
                     <h5>{t('Continuous glucose monitors')}:</h5>
                     {
                       <ul>
-                        {uploaderDevices.cgms.map(device => (
+                        {uploaderDevices.cgms.map((device) => (
                           <li key={device.name}><strong>{getShortName(device)}</strong></li>
                         ))}
                       </ul>
@@ -165,7 +166,7 @@ function Uploaders() {
                     <h5>{t('Insulin pumps')}:</h5>
                     {
                       <ul>
-                        {uploaderDevices.pumps.map(device => (
+                        {uploaderDevices.pumps.map((device) => (
                           <li key={device.name}><strong>{getShortName(device)}</strong></li>
                         ))}
                       </ul>
@@ -174,9 +175,9 @@ function Uploaders() {
                 )
               }
               <CallToAction action="/uploader">
-                {t("Download Sensotrend Uploader!")}
+                {t('Download Sensotrend Uploader!')}
               </CallToAction>
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.glucometers).some(device => device.name === 'caresensNPop'))
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.glucometers).some((device) => device.name === 'caresensNPop'))
                 ? (
                   <Fragment>
                     <p className="future info">
@@ -191,23 +192,23 @@ function Uploaders() {
                         encodeURIComponent('CareSens N POP')
                       }&body=${
                         encodeURIComponent(
-                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee CareSens N POP -mittaria.\n\nKiitokset!\n'
+                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee CareSens N POP -mittaria.\n\nKiitokset!\n',
                         )
                       }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                   </Fragment>
-                ) 
+                )
                 : undefined
               }
-              {(Object.values(selectedDevices.glucometers).some(device => device.name.toLowerCase().indexOf('caresens') >= 0))
+              {(Object.values(selectedDevices.glucometers).some((device) => device.name.toLowerCase().indexOf('caresens') >= 0))
                 ? (
                   <Fragment>
                     {/* FIXME: different links for english translations? */}
                     <p className="future info">
                       {t('To transfer data from CareSens N POP blood glucose meter you need a compatible')} <a
                       href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
-                        target="_blank" rel="noopener noreferrer">{t('data transfer cable')}</a>, 
-                      {' ' + t('ask for one from your care team.')}
+                        target="_blank" rel="noopener noreferrer">{t('data transfer cable')}</a>,
+                      {` ${t('ask for one from your care team.')}`}
                     </p>
                     <p className="future info">
                       {t('Alternatively, if available, you can also use a Bluetooth-enabled meter')} (<a
@@ -217,10 +218,10 @@ function Uploaders() {
                       target="_blank" rel="noopener noreferrer">CareSens Dual</a>) {t('. Ask for these meters from your care team!')}
                     </p>
                   </Fragment>
-                ) 
+                )
                 : undefined
               }
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.pumps).some(device => device.title.indexOf('Roche') >= 0))
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.pumps).some((device) => device.title.indexOf('Roche') >= 0))
                 ? (
                   <Fragment>
                     <p className="info">
@@ -235,21 +236,21 @@ function Uploaders() {
                         encodeURIComponent('Accu-Chek-pumput')
                       }&body=${
                         encodeURIComponent(
-                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Accu-Chek-pumpuista.\n\nKiitokset!\n'
+                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Accu-Chek-pumpuista.\n\nKiitokset!\n',
                         )
                       }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                   </Fragment>
-                ) 
+                )
                 : undefined
               }
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.cgms).some(device => device.title.indexOf('Eversense') >= 0))
+              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.cgms).some((device) => device.title.indexOf('Eversense') >= 0))
                 ? (
                   <Fragment>
                     <p className="info">
                       <strong>
                         {t(
-                          'We are considering implementing support for transferring data from the Eversense sensor to Kanta PHR.'
+                          'We are considering implementing support for transferring data from the Eversense sensor to Kanta PHR.',
                         )}
                       </strong>
                     </p>
@@ -259,19 +260,19 @@ function Uploaders() {
                         encodeURIComponent('Accu-Chek-pumput')
                       }&body=${
                         encodeURIComponent(
-                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Eversense-sensorista.\n\nKiitokset!\n'
+                          'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Uploader tukee tiedonsiirtoa Eversense-sensorista.\n\nKiitokset!\n',
                         )
                       }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
                     </p>
                   </Fragment>
-                ) 
+                )
                 : undefined
               }
             </section>
           )
           : undefined
         }
-        {!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Nightscout') >= 0)
+        {!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Nightscout') >= 0)
           ? (
             <Fragment>
               <section>
@@ -292,22 +293,22 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Clarity') >= 0))
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Clarity') >= 0))
           ? (
             <section>
               <p className="future info">
                 {t(
-                  'We are currently working with a link to Dexcom\'s Clarity cloud service to enable automatic transfer of data from there to Kanta PHR.'
+                  'We are currently working with a link to Dexcom\'s Clarity cloud service to enable automatic transfer of data from there to Kanta PHR.',
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-                {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'Clarity'})}, <a
+                {t('If you want to be notified as soon as it is possible to link the nameOfService service', { nameOfService: 'Clarity' })}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Dexcom Clarity')
                 }&body=${
                   encodeURIComponent(
-                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Dexcomin Clarity-pilvipalvelua.\n\nKiitokset!\n'
+                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Dexcomin Clarity-pilvipalvelua.\n\nKiitokset!\n',
                   )
                 }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
@@ -315,22 +316,22 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Medtronic') >= 0))
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Medtronic') >= 0))
           ? (
             <section>
               <p className="future info">
                 {t(
-                  'We are currently working with a link to Medtronic\'s CareLink cloud service to enable automatic transfer of data from there to Kanta PHR.'
+                  'We are currently working with a link to Medtronic\'s CareLink cloud service to enable automatic transfer of data from there to Kanta PHR.',
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-              {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'CareLink'})}, <a
+              {t('If you want to be notified as soon as it is possible to link the nameOfService service', { nameOfService: 'CareLink' })}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('Medtronic CareLink -pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
-                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Medtronicin CareLink-pilvipalvelua.\n\nKiitokset!\n'
+                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee Medtronicin CareLink-pilvipalvelua.\n\nKiitokset!\n',
                   )
                 }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
@@ -338,27 +339,27 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Abbott') >= 0))
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Abbott') >= 0))
           ? (
             <section>
               <p className="future info">
                 {t(
-                  'If you use your smartphone to read the Libre sensor, or if you upload reader data to the LibreView cloud service, in the future you are able to transfer the data directly from the cloud service.'
+                  'If you use your smartphone to read the Libre sensor, or if you upload reader data to the LibreView cloud service, in the future you are able to transfer the data directly from the cloud service.',
                 )}
               </p>
               <p className="future info">
                 {t(
-                  'We are currently working with a link to Abbott\'s LibreView cloud service to enable automatic transfer of data from there to Kanta PHR.'
+                  'We are currently working with a link to Abbott\'s LibreView cloud service to enable automatic transfer of data from there to Kanta PHR.',
                 )}
               </p>
               {/* TODO: email message translation */}
               <p className="future info">
-              {t('If you want to be notified as soon as it is possible to link the nameOfService service', {nameOfService: 'LibreView'})}, <a
+              {t('If you want to be notified as soon as it is possible to link the nameOfService service', { nameOfService: 'LibreView' })}, <a
                 href={`mailto:info@sensotrend.com?subject=${
                   encodeURIComponent('LibreView-pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
-                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee LibreView-pilvipalvelua.\n\nKiitokset!\n'
+                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Connect tukee LibreView-pilvipalvelua.\n\nKiitokset!\n',
                   )
                 }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
               </p>
@@ -366,12 +367,12 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some(device => device.title.indexOf('Tidepool') >= 0))
+        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Tidepool') >= 0))
           ? (
             <section>
               <p className="future info">
                 {t(
-                  'We are currently considering implementing a link to Tidepool\'s cloud service to enable automatic transfer of data from there to Kanta PHR.'
+                  'We are currently considering implementing a link to Tidepool\'s cloud service to enable automatic transfer of data from there to Kanta PHR.',
                 )}
               </p>
               {/* TODO: email message translation */}
@@ -381,7 +382,7 @@ function Uploaders() {
                   encodeURIComponent('Tidepool-pilvipalvelu')
                 }&body=${
                   encodeURIComponent(
-                    'Hei Sensotrend,\n\nMinua kiinnostaisi kuulla suunnitelmista Tidepool-palvelun liittämisestä Omatietovarantoon. Kerrotteko lisää asiasta?\n\nKiitokset!\n'
+                    'Hei Sensotrend,\n\nMinua kiinnostaisi kuulla suunnitelmista Tidepool-palvelun liittämisestä Omatietovarantoon. Kerrotteko lisää asiasta?\n\nKiitokset!\n',
                   )
                 }`}>{t('please be in touch')}</a>{t('and we\'ll discuss the topic in more detail!')}
               </p>
@@ -390,8 +391,7 @@ function Uploaders() {
           : undefined
         }
 
-        
-        {/*!devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
+        {/*! devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
           ? (
             <section>
               <p className="future info">
@@ -419,7 +419,7 @@ function Uploaders() {
         */}
         <p>
           {t(
-            'Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example.'
+            'Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example.',
           )}
         </p>
         <Link className="button" to="/dashboard">

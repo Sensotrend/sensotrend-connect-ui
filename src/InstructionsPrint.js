@@ -2,40 +2,41 @@ import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import useDetectPrinting from './useDetectPrinting';
-import { 
-  Content as ConnectContent, 
+import {
+  Content as ConnectContent,
   Header as ConnectHeader,
   ConnectOmatietovaranto,
   Signin,
   Register,
   SigninOmatietovaranto,
-  } from './Instructions';
-  import {
-    Content as UploaderContent, 
-    Header as UploaderHeader,
-    UploaderDeviceOptions,
-    UploaderDownload,
-    UploaderInstallPhase,
-    UploaderUnzip,
-    UploaderInstall,
-    UploaderCheckbox,
-    TransferDataView,
-    UploaderStartUp,
-    UploaderLogin,
-    UploaderChooseDevices,
-    DeviceTransferGuidesLinks,
-    TransferDoneCheckbox,
-  } from './InstructionsUploader'
-import { Content as DashboardContent, 
+} from './Instructions';
+import {
+  Content as UploaderContent,
+  Header as UploaderHeader,
+  UploaderDeviceOptions,
+  UploaderDownload,
+  UploaderInstallPhase,
+  UploaderUnzip,
+  UploaderInstall,
+  UploaderCheckbox,
+  TransferDataView,
+  UploaderStartUp,
+  UploaderLogin,
+  UploaderChooseDevices,
+  DeviceTransferGuidesLinks,
+  TransferDoneCheckbox,
+} from './InstructionsUploader';
+import {
+  Content as DashboardContent,
   Header as DashboardHeader,
   Continue as DashboardContinue,
   DashboardSharing,
-  DashboardSharingAllow
+  DashboardSharingAllow,
 } from './InstructionsDashboardIntro';
 import './instructions.css';
 
 function TableOfContents() {
-  return(
+  return (
     <Fragment>
       <h1>Sensotrend Hoitopolku palvelukokonaisuus</h1>
       <h3>Sisällysluettelo</h3>
@@ -48,23 +49,23 @@ function TableOfContents() {
         <li><span>Kysymys &amp; Vastaus -osio</span><span>29</span></li>
       </ul>
     </Fragment>
-  )
+  );
 }
 
 function InstructionsPrint() {
   const { t } = useTranslation('translations');
-  
+
   const isPrinting = useDetectPrinting();
 
   if (isPrinting) {
     // Cannot override body with @media print {body...} , so override it here
-    document.body.style.background = "white";
+    document.body.style.background = 'white';
   } else {
     document.body.style.background = null;
   }
-  
+
   return (
-    <main id="instructions" style={{"--startCounterPrevValue": 0}}>
+    <main id="instructions" style={{ '--startCounterPrevValue': 0 }}>
       <TableOfContents /> {/* Manually written TOC, always update this to match generated pdf */}
       <ConnectHeader />
       <ConnectContent isPrinting={isPrinting} />

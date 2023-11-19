@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 
-import CallToAction from './CallToAction';
 import { useTranslation } from 'react-i18next';
+import CallToAction from './CallToAction';
 
 function Connected() {
   const { t } = useTranslation('translations');
