@@ -60,20 +60,18 @@ function AcceptToc() {
       <input type="hidden" name="acceptedTerms" value={process.env.REACT_APP_VERSION} />
       <section className={clickedAccept ? 'disabled' : ''}>
         <h1>Päivitetyt käyttöehdot</h1>
-        <ul>
-          <li>
-            Uusi tietosuojaseloste: <a target="_blank"
-              href="/dashboard/privacy">https://sensotrend.com/dashboard/privacy</a>
-          </li>
-          <li>
-            Uudet käyttöehdot: <a target="_blank"
-              href="/dashboard/eula">https://sensotrend.com/dashboard/eula</a>
-          </li>
-        </ul>
         <p>
           Hyväksymällä uudet käyttöehdot varmistat, että palvelu pysyy käytettävissäsi myös
           jatkossa.
         </p>
+        <ul>
+          <li>
+            Uudet <a target="_blank" href="/dashboard/eula">käyttöehdot</a>
+          </li>
+          <li>
+            Uusi <a target="_blank" href="/dashboard/privacy">tietosuojaseloste</a>
+          </li>
+        </ul>
         <p>
           Lisäksi saat mahdollisuuden kopioida Omatietovarantoon jo tallennetut tiedot Sensotrendin
           palveluun, jotta ne säilyvät käytössäsi etkä menetä tietoja.

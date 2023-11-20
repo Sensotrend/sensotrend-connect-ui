@@ -1,5 +1,6 @@
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 function GoodBye1() {
   const { t } = useTranslation('');
@@ -52,7 +53,10 @@ function GoodBye1() {
           {t('Best regards')}<br/>
           <i>- {t('The Sensotrend team')}</i>
         </p>
-        <h3 id="more-info">{t('For more information:')}</h3>
+        <h3 id="update">Päivitys</h3>
+        <p>Lue myös <Link to="/goodbye-2">uudempi viesti aiheesta</Link>!</p>
+        <p><br /></p>
+        <h3>{t('For more information:')}</h3>
         <ul>
         <li>
             {t('A draft of the new privacy policy:')} <a

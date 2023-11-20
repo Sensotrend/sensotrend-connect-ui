@@ -7,47 +7,48 @@ function GoodBye2() {
   const { t } = useTranslation('');
   return (
     <Fragment>
-      <main id='privacy' className="textPage">
-
-      <h1>
+      <header>
+        <h1>
           {t('Data transfer between Sensotrend services and Omatietovaranto will end on 30.11.2023')}
         </h1>
+      </header>
+      <main id="terms-update">
         <small>{t('We will update this page as the case progresses.')}</small>
-        <hr/>
         <p>
           <small>
-            <strong>Päivitetty diabetesviikolla 17.11.2023</strong>
+            <strong>Päivitetty diabetesviikolla 19.11.2023</strong>
           </small>
         </p>
+        <h2>Käyttöehdot päivittyvät</h2>
         <p>
-          {t('The transfer of data between Sensotrend services and Omatietovaranto will end on 30.11.2023.')}
+          Kanta-järjestelmän Omatietovarannon käyttö Sensotrendin palveluiden tietolähteenä päättyy
+          1.12.2023. Tämän vuoksi myös palveluiden käyttöehdot päivittyvät.
         </p>
-      <h2>Päivitetyt käyttöehdot</h2>
-      <p>
-        Omatietovarannon käyttö osana Sensotrendin palveluita päättyy ja 1.12.2023 alkaen
-        tallennamme tietosi omalle palvelimelleen. Hyväksymällä uudet käyttöehdot, pystyt jatkamaan
-        Sensotrendin palveluita. Omatietovarannosta ei poisteta tietojasi tämän muutoksen
-        yhteydessä. Kokonaisuudessaan löydät uudet käyttöehdot <a
-        href="https://sensotrend.com/dashboard/eula">täältä</a>.
-      </p>
-      <p>
-        Tulemme jatkossakin kunnioittamaan kansalaisen oikeuksia käsitellessämme terveys- ja
-        hyvinvointitietoja. Panostamme vahvasti tietoturvaan ja -suojaan. Kaikki tulevaisuudessa
-        eri pilvipalveluihin (kuten Google Fit, Dropbox, Wellmo jne.) tallennetut tiedot pysyvät
-        kyseisissä palveluissa. Tarvittaessa haemme näitä tietoja omaan palveluumme esimerkiksi
-        visualisointeja varten.
-      </p>
-      <p>
-        Jatkossa Sensotrend Uploader -sovelluksella ladatut tiedot tallentuvat Sensotrendin
-        palveluun, kun kyse on tähän mennessä ladatuista omatietovarantoon tallennetuista
-        tiedoista.
-      </p>
-      <p>Kirjaudu sisään ja hyväksy käyttöehdot: </p>
-      <CallToAction action={'/terms'}>Siirry hyväksymään</CallToAction>
-
-      <p>
-        Aikaisemman viestin aiheesta löydät <Link to="/goodbye-1">täältä</Link>
-      </p>
+        <p>
+          Käyttöehtojen ainoa olennainen muutos on, että tietoja ei enää tallenneta
+          Omatietovarantoon eikä niitä myöskään lueta sieltä. Sen sijaan tietoja on mahdollisuus
+          tallentaa Sensotrendin palveluun.
+        </p>
+        <p>
+          Tämä koskee tällä hetkellä ainoastaan Sensotrend Uploader -sovelluksella palveluun
+          tallennettavia tietoja sekä halutessasi Omatietovarannosta Sensotrendin palveluun ennen
+          1.12.2023 kopioitavia tietoja. Eri pilvipalveluista (Dropbox, Google Fit, Oura,
+          Nightscout) ladattavat tiedot ladataan jatkossakin palvelun osaksi suoraan noista
+          palveluista eikä niitä tallenneta Sensotrendin palveluun.
+        </p>
+        <p>
+          Mitään tietojasi ei katoa muutoksen yhteydessä. Omatietovarantoon tallennetut tiedot
+          jäävät Omatietovarantoon, mutta Sensotrendin palvelut eivät enää kirjoita sinne uusia
+          tietoja eivätkä myöskään lue tietoja sieltä.
+        </p>
+        <p>
+          Jatkaaksesi palvelun käyttöä ja kopioidaksesi tietosi Omatietovarannosta, siirry
+          hyväksymään uudet ehdot.
+        </p>
+        <CallToAction action={'/terms'}>Aloitetaan!</CallToAction>
+        <p>
+          Voit lukea myös <Link to="/goodbye-1">aiemman viestin aiheesta</Link>.
+        </p>
         <p>
           {t('We welcome any thoughts and concerns you may have about this change. Please contact us at')} <a
           href="mailto:info@sensotrend.com">info@sensotrend.com</a>.

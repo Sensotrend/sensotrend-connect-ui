@@ -6,6 +6,7 @@ import {
 } from './api';
 import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
+import { requestedLanguage } from './i18n';
 import UserSettingsContext from './UserSettingsContext';
 
 function Transfer() {
@@ -75,7 +76,7 @@ function Transfer() {
         Jos haluat, että Omatietovarantoon jo tallentuneet tiedot ovat jatkossakin
         käytettävissäsi, merkitse tietosi kopioitaviksi Omatietovarannosta.
       </strong></p>
-      <CallToAction action="/transferOK" onClick={clickTransfer}>Kopioi</CallToAction>
+      <CallToAction action="/ready" onClick={clickTransfer}>Kopioi!</CallToAction>
       <p>
         Kun merkitset tietosi kopioitaviksi, käynnistämme tietojen siirron Omatietovarannosta
         tilillesi Sensotrendin palveluun. Tiedot jäävät myös Omatietovarantoon.
@@ -94,10 +95,17 @@ function Transfer() {
         Käyttäjätilisi yhteys Omatietovarantoon ei näytä olevan aktiivinen. Liitä
         Omatietovaranto uudelleen tietolähteeksi.
       </p>
-      <CallToAction
+      <a
+        className="button primary btn"
         disabled={loading || clickedTransfer}
-        action={`${API}/authenticate/omakanta?redirect=${
-          encodeURIComponent(`${document.location.href}`)}`
+        href={`${API}/authenticate/omakanta?redirect=?${
+          requestedLanguage ? `l=${requestedLanguage}&` : ''
+        }${
+          encodeURIComponent(`${
+            document.location.href
+          }${
+            requestedLanguage ? `?l=${requestedLanguage}` : ''
+          }`)}`
         }
         onClick={dev && ((e) => {
           e.preventDefault();
@@ -106,7 +114,7 @@ function Transfer() {
         })}
       >
         Liitä!
-      </CallToAction>
+      </a>
     </>
   );
 
