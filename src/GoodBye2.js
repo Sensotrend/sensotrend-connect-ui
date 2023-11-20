@@ -16,60 +16,45 @@ function GoodBye2() {
         <small>{t('We will update this page as the case progresses.')}</small>
         <p>
           <small>
-            <strong>Päivitetty diabetesviikolla 19.11.2023</strong>
+            <strong>{t('updated-on-diabetes-week-19-11-2023')}</strong>
           </small>
         </p>
-        <h2>Käyttöehdot päivittyvät</h2>
+        <h2>{t('terms-of-use-will-be-updated')}</h2>
         <p>
-          Kanta-järjestelmän Omatietovarannon käyttö Sensotrendin palveluiden tietolähteenä päättyy
-          1.12.2023. Tämän vuoksi myös palveluiden käyttöehdot päivittyvät.
-        </p>
+          {t('the-use-of-omatietovaranto-of-kanta-system')} </p>
         <p>
-          Käyttöehtojen ainoa olennainen muutos on, että tietoja ei enää tallenneta
-          Omatietovarantoon eikä niitä myöskään lueta sieltä. Sen sijaan tietoja on mahdollisuus
-          tallentaa Sensotrendin palveluun.
-        </p>
+          {t('the-only-essential-change-in-the-terms-of-use-is')} </p>
         <p>
-          Tämä koskee tällä hetkellä ainoastaan Sensotrend Uploader -sovelluksella palveluun
-          tallennettavia tietoja sekä halutessasi Omatietovarannosta Sensotrendin palveluun ennen
-          1.12.2023 kopioitavia tietoja. Eri pilvipalveluista (Dropbox, Google Fit, Oura,
-          Nightscout) ladattavat tiedot ladataan jatkossakin palvelun osaksi suoraan noista
-          palveluista eikä niitä tallenneta Sensotrendin palveluun.
-        </p>
+          {t('this-currently-applies-only-to-data-saved-to-the-service')} </p>
         <p>
-          Mitään tietojasi ei katoa muutoksen yhteydessä. Omatietovarantoon tallennetut tiedot
-          jäävät Omatietovarantoon, mutta Sensotrendin palvelut eivät enää kirjoita sinne uusia
-          tietoja eivätkä myöskään lue tietoja sieltä.
-        </p>
+          {t('none-of-your-data-will-be-lost-during-the-change')} </p>
         <p>
-          Jatkaaksesi palvelun käyttöä ja kopioidaksesi tietosi Omatietovarannosta, siirry
-          hyväksymään uudet ehdot.
-        </p>
-        <CallToAction action={'/terms'}>Aloitetaan!</CallToAction>
+          {t('to-continue-using-the-service')} </p>
+        <CallToAction action={'/terms'}>{t('lets-start')}</CallToAction>
         <p>
-          Voit lukea myös <Link to="/goodbye-1">aiemman viestin aiheesta</Link>.
+          {t('you-can-also-read')} <Link to="/goodbye-1">{t('on-the-topic-of-the-previous-post')}</Link>.
         </p>
         <p>
           {t('We welcome any thoughts and concerns you may have about this change. Please contact us at')} <a
-          href="mailto:info@sensotrend.com">info@sensotrend.com</a>.
+            href="mailto:info@sensotrend.com">info@sensotrend.com</a>.
         </p>
         <p className="signature">
-          {t('Best regards')}<br/>
+          {t('Best regards')}<br />
           <i>- {t('The Sensotrend team')}</i>
         </p>
         <h3 id="more-info">{t('For more information:')}</h3>
         <ul>
-        <li>
-            Uusi tietosuojaseloste: <a
-            href="https://sensotrend.com/dashboard/privacy">https://sensotrend.com/dashboard/privacy</a>
+          <li>
+            {t('new-privacy-statement')} <a
+              href="https://sensotrend.com/dashboard/privacy">https://sensotrend.com/dashboard/privacy</a>
           </li>
           <li>
-            Uudet käyttöehdot: <a
-            href="https://sensotrend.com/dashboard/eula">https://sensotrend.com/dashboard/eula</a>
+            {t('new-terms-of-use')} <a
+              href="https://sensotrend.com/dashboard/eula">https://sensotrend.com/dashboard/eula</a>
           </li>
           <li>
             {t('More information on the Nightscout.fi service:')}  <a
-            href="https://nightscout.fi/shutdown">https://nightscout.fi/shutdown</a>
+              href="https://nightscout.fi/shutdown">https://nightscout.fi/shutdown</a>
           </li>
         </ul>
       </main>
