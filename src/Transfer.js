@@ -98,9 +98,9 @@ function Transfer() {
       <a
         className="button primary btn"
         disabled={loading || clickedTransfer}
-        href={`${API}/authenticate/omakanta?redirect=?${
+        href={`${API}/authenticate/omakanta?${
           requestedLanguage ? `l=${requestedLanguage}&` : ''
-        }${
+        }redirect=${
           encodeURIComponent(`${
             document.location.href
           }${
