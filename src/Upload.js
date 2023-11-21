@@ -26,7 +26,7 @@ function Upload() {
         <section>
           <p>
             {t(
-              'Once you have installed the Sensotrend Uploader, it is time to use it to transfer data to the Kanta PHR.'
+              'Once you have installed the Sensotrend Uploader, it is time to use it to transfer data to the Kanta PHR.',
             )}
           </p>
         </section>
@@ -37,7 +37,7 @@ function Upload() {
           </figure>
           */}
           <p>
-            {t('If you need help with data transfer, read') + ' '}
+            {`${t('If you need help with data transfer, read')} `}
             <strong>
               <Link to="/instructions/uploaders">{t('device specific uploading instructions')}</Link>
             </strong>

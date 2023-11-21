@@ -8,28 +8,28 @@ import imageNo from '../images/no/uploader-ascensiaContourNextMeter-problem-1.pn
 import imageSv from '../images/sv/uploader-ascensiaContourNextMeter-problem-1.png';
 
 export const uploaderChooseDevicesImage = {
-  de: function () {
+  de() {
     return imageDe;
   },
-  en: function () {
+  en() {
     return imageEn;
   },
-  es: function () {
+  es() {
     return imageEs;
   },
-  fi: function () {
+  fi() {
     return imageFi;
   },
-  fr: function () {
+  fr() {
     return imageFr;
   },
-  it: function () {
+  it() {
     return imageIt;
   },
-  no: function () {
+  no() {
     return imageNo;
   },
-  sv: function () {
+  sv() {
     return imageSv;
   },
 };

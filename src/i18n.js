@@ -3,7 +3,6 @@ import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-
 const { hostname, search } = document.location;
 const langParam = search.match(/[?&]l=([^&]+)/);
 export const requestedLanguage = langParam && langParam[1];
@@ -45,7 +44,7 @@ i18n
           console.error('Error loading localizations', err);
         }
       }
-    }
+    },
   );
 
 export default i18n;

@@ -2,7 +2,9 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 function CallToAction(props) {
-  const { action, autoFocus, children, ...rest } = props;
+  const {
+    action, autoFocus, children, ...rest
+  } = props;
   const ref = useRef(undefined);
 
   useEffect(() => {

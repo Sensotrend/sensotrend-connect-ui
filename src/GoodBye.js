@@ -22,7 +22,7 @@ function GoodBye() {
         <p>
         {t('Omatietovaranto was to become')} <a
           href="https://www.linkedin.com/posts/mikaelrinnetmaki_sote-digitalisaatio-kanta-activity-7114349863919628288-iOUT">
-          {t('LinkedIn article')}</a>. 
+          {t('LinkedIn article')}</a>.
         </p>
         <p>
         {t('Decided to disconnect our services')}

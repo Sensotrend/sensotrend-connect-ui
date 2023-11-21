@@ -3,13 +3,12 @@ import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-
 const { hostname, search } = document.location;
-const langParam = search.match(/[?&]l=([^&]+)/); 
+const langParam = search.match(/[?&]l=([^&]+)/);
 
 const defaultLocale = langParam
-? langParam[1]
-: hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
+  ? langParam[1]
+  : hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
 
 const debug = process.env.NODE_ENV === 'development';
 
@@ -41,7 +40,7 @@ i18n
           console.error('Error loading localizations', err);
         }
       }
-    }
+    },
   );
 
 export default i18n;
