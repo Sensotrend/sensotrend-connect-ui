@@ -1,17 +1,18 @@
+import { useTranslation } from "react-i18next";
+
 function Ready() {
+  const { t } = useTranslation('');
+
   return (
     <section id="transfer">
-      <h1>Valmista tuli!</h1>
+      <h1>{t('it-is-ready')}</h1>
       <p>
-        Tietosi siirtyvät nyt Sensotrendin palveluun, jossa ne pysyvät käytettävissäsi myös
-        tulevaisuudessa.
-      </p>
+      {t('your-data-will-now-be-transferred')} </p>
       <p>
-        Kuulemme mielellämme ajatuksiasi siitä, mihin suuntaan palveluitamme kannattaisi jatkossa
-        kehittää. Lähetä meille sähköpostia osoitteeseen <a
-        href="mailto:info@sensotrend.com">info@sensotrend.com</a> tai palautelomakkeella!
+      {t('we-would-be-happy-to-hear-your-thoughts')} <a
+        href="mailto:info@sensotrend.com">info@sensotrend.com</a> {t('or-with-the-feedback-form')}
       </p>
-      <a className="button primary btn" href="/dashboard/feedback">Lähetä viesti!</a>
+      <a className="button primary btn" href="/dashboard/feedback">{t('send-a-message')}</a>
     </section>
   );
 }

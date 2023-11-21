@@ -8,9 +8,11 @@ import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
 import { requestedLanguage } from './i18n';
 import UserSettingsContext from './UserSettingsContext';
+import { useTranslation } from 'react-i18next';
 
 function Transfer() {
   const history = useHistory();
+  const { t } = useTranslation('');
 
   const { userSettings } = useContext(UserSettingsContext);
   const { user = {} } = userSettings;
@@ -80,39 +82,27 @@ function Transfer() {
   const TransferData = () => (
     <>
       <p><strong>
-        Jos haluat, että Omatietovarantoon jo tallentuneet tiedot ovat jatkossakin
-        käytettävissäsi, merkitse tietosi kopioitaviksi Omatietovarannosta.
+
       </strong></p>
       <CallToAction action="/ready" onClick={clickTransfer}>Kopioi!</CallToAction>
       <p>
-        Kun merkitset tietosi kopioitaviksi, käynnistämme tietojen siirron Omatietovarannosta
-        tilillesi Sensotrendin palveluun. Tiedot jäävät myös Omatietovarantoon.
-      </p>
+        {t('if-you-want-the-information-already-stored-in-omatietovaranto')} </p>
       <p>
-        Pyrimme kopioimaan viimeisetkin tiedot mahdollisimman lähellä yhteyksien katkeamista,
-        jotta mahdollisimman suuri osa Omatietovarantoon tallennetuista tiedoista pysyisi
-        käytettävissäsi.
-      </p>
+        {t('we-try-to-copy-the-last-data-as-close-as-possible')} </p>
     </>
   );
 
   const RefreshOmakanta = () => (
     <>
       <p>
-        Käyttäjätilisi yhteys Omatietovarantoon ei näytä olevan aktiivinen. Liitä
-        Omatietovaranto uudelleen tietolähteeksi.
-      </p>
+        {t('your-user-accounts-connection-to-omatietovaranto-does-not-seem-to-be-active')} </p>
       <a
         className="button primary btn"
         disabled={loading || clickedTransfer}
-        href={`${API}/authenticate/omakanta?${
-          requestedLanguage ? `l=${requestedLanguage}&` : ''
-        }redirect=${
-          encodeURIComponent(`${
-            document.location.href
-          }${
-            requestedLanguage ? `?l=${requestedLanguage}` : ''
-          }`)}`
+        href={`${API}/authenticate/omakanta?${requestedLanguage ? `l=${requestedLanguage}&` : ''
+          }redirect=${encodeURIComponent(`${document.location.href
+            }${requestedLanguage ? `?l=${requestedLanguage}` : ''
+            }`)}`
         }
         onClick={dev && ((e) => {
           e.preventDefault();
@@ -120,28 +110,28 @@ function Transfer() {
           setOmatietovarantoAuthorized(true);
         })}
       >
-        Liitä!
+        {t('connect!')}
       </a>
     </>
   );
 
   const Error = () => (
     <strong>
-      Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä
+      {t('something-went-wrong-please-try-again-later-or-contact-us')}
       : <a href="mailto:info@sensotrend.com">info@sensotrend.com</a>
     </strong>
   );
 
   return (
     <section id="transfer">
-      <h1>Tietojen kopiointi</h1>
-      { (loading || clickedTransfer || !user) && <LoadingSVG /> }
+      <h1>{t('data-copying')}</h1>
+      {(loading || clickedTransfer || !user) && <LoadingSVG />}
       {
         !loading && (!omatietovarantoInServices || !omatietovarantoAuthorized)
         && <RefreshOmakanta />
       }
-      { !loading && omatietovarantoInServices && omatietovarantoAuthorized && <TransferData /> }
-      { error && <Error />}
+      {!loading && omatietovarantoInServices && omatietovarantoAuthorized && <TransferData />}
+      {error && <Error />}
     </section>
   );
 }

@@ -6,9 +6,11 @@ import {
 } from './api';
 import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
+import { useTranslation } from 'react-i18next';
 
 function AcceptToc() {
   const history = useHistory();
+  const { t } = useTranslation('');
 
   const [clickedAccept, setClickedAccept] = useState(false);
   const [error, setError] = useState(false);
@@ -45,8 +47,7 @@ function AcceptToc() {
   if (error) {
     return (
       <strong>
-        Jokin meni pieleen. Koita myöhemmin uudestaan, tai ole meihin yhteydessä
-        : <a href="mailto:info@sensotrend.com">info@sensotrend.com</a>
+        {t('something-went-wrong-please-try-again-later-or-contact-us')} <a href="mailto:info@sensotrend.com">info@sensotrend.com</a>
       </strong>
     );
   }
@@ -59,34 +60,29 @@ function AcceptToc() {
     <form action={`${API}/user`} method="PUT">
       <input type="hidden" name="acceptedTerms" value={process.env.REACT_APP_VERSION} />
       <section className={clickedAccept ? 'disabled' : ''}>
-        <h1>Päivitetyt käyttöehdot</h1>
+        <h1>{t('updated-terms-of-use')}</h1>
         <p>
-          Hyväksymällä uudet käyttöehdot varmistat, että palvelu pysyy käytettävissäsi myös
-          jatkossa.
-        </p>
+        {t('by-accepting-the-new-terms-of-use-you-ensure-that-the-service-remains-available-to-you-in-the-future-as-well')} </p>
         <ul>
           <li>
-            Uudet <a target="_blank" href="/dashboard/eula">käyttöehdot</a>
+            {t('new')} <a target="_blank" href="/dashboard/eula">{t('terms-of-use')}</a>
           </li>
           <li>
-            Uusi <a target="_blank" href="/dashboard/privacy">tietosuojaseloste</a>
+            {t('new-0')} <a target="_blank" href="/dashboard/privacy">{t('privacy-statement')}</a>
           </li>
         </ul>
         <p>
-          Lisäksi saat mahdollisuuden kopioida Omatietovarantoon jo tallennetut tiedot Sensotrendin
-          palveluun, jotta ne säilyvät käytössäsi etkä menetä tietoja.
-        </p>
+        {t('in-addition-you-get-the-option-to-copy')} </p>
         <CallToAction
           disabled={loading || clickedAccept}
           action="/transfer"
           onClick={clickAccept}
         >
-          Hyväksy!
+          {t('accept')}
         </CallToAction>
         <p>
-          Mikäli et hyväksy uusia käyttöehtoja, voit halutessasi myös poistaa käyttäjätilisi ja
-          siihen liitetyt tiedot Sensotrendin palveluista <a
-          href="/dashboard/account#remove">Dashboard-sovelluksessa</a>.
+        {t('if-you-do-not-accept-the-new-terms-of-use')} <a
+          href="/dashboard/account#remove">{t('in-the-dashboard-application')}</a>.
         </p>
       </section>
     </form>
