@@ -65,6 +65,13 @@ function Transfer() {
         console.error(error);
         setError(true);
       })
+      .then(() => fetch(`${API}/logout`, defaultRequestConfig))
+      .then(checkForError)
+      .catch(() => {
+        // eslint-disable-next-line no-console
+        console.error(error);
+        setError(true);
+      })
       .finally(() => {
         history.push('/ready');
       });
