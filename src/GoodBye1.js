@@ -53,7 +53,6 @@ function GoodBye1() {
           {t('Best regards')}<br/>
           <i>- {t('The Sensotrend team')}</i>
         </p>
-        <h3 id="update"></h3>
         <p>{t('read-also')} <Link to="/goodbye-2">{t('newer-post-on-the-topic')}</Link>!</p>
         <p><br /></p>
         <h3>{t('For more information:')}</h3>

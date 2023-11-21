@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import {
   API, checkForError, dev, getExtendedRequestConfig,
 } from './api';
 import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
-import { useTranslation } from 'react-i18next';
 
 function AcceptToc() {
   const history = useHistory();

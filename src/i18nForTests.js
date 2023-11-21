@@ -6,9 +6,10 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 const { hostname, search } = document.location;
 const langParam = search.match(/[?&]l=([^&]+)/);
 
+// eslint-disable-next-line no-nested-ternary
 const defaultLocale = langParam
   ? langParam[1]
-  : hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en';
+  : (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
 
 const debug = process.env.NODE_ENV === 'development';
 

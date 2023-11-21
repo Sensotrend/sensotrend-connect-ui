@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { useHistory } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import {
   API, checkForError, defaultRequestConfig, dev, getExtendedRequestConfig,
@@ -8,7 +9,6 @@ import CallToAction from './CallToAction';
 import LoadingSVG from './Loading';
 import { requestedLanguage } from './i18n';
 import UserSettingsContext from './UserSettingsContext';
-import { useTranslation } from 'react-i18next';
 
 function Transfer() {
   const history = useHistory();
@@ -99,10 +99,18 @@ function Transfer() {
       <a
         className="button primary btn"
         disabled={loading || clickedTransfer}
-        href={`${API}/authenticate/omakanta?${requestedLanguage ? `l=${requestedLanguage}&` : ''
-          }redirect=${encodeURIComponent(`${document.location.href
-            }${requestedLanguage ? `?l=${requestedLanguage}` : ''
-            }`)}`
+        href={
+          `${
+            API
+          }/authenticate/omakanta?${
+            requestedLanguage ? `l=${requestedLanguage}&` : ''
+          }redirect=${
+            encodeURIComponent(`${
+              document.location.href
+            }${
+              requestedLanguage ? `?l=${requestedLanguage}` : ''
+            }`)
+          }`
         }
         onClick={dev && ((e) => {
           e.preventDefault();
