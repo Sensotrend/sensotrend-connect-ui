@@ -17,7 +17,7 @@ function Transfer() {
 
   const [clickedTransfer, setClickedTransfer] = useState(false);
   const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(dev);
+  const [loading, setLoading] = useState(true);
   const [omatietovarantoInServices, setOmatietovarantoInServices] = useState(false);
   const [omatietovarantoAuthorized, setOmatietovarantoAuthorized] = useState(false);
 
