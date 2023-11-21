@@ -42,7 +42,7 @@ function Transfer() {
       .then(() => {
         setLoading(false);
       });
-  }, [setLoading, setOmatietovarantoAuthorized]);
+  }, []);
 
   function clickTransfer(e) {
     e.preventDefault();
