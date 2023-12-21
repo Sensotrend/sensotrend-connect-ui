@@ -635,7 +635,7 @@
   "on the subject": "aiheesta",
   "lets-start": "Aloitetaan!  ",
   "Data transfer between Sensotrend services and Kanta PHR has ended on December 1, 2023": "Tietojen siirto Sensotrendin palveluiden ja Omatietovarannon välillä on päättynyt",
-  "Updated December 21, 2023": "Päivitetty 12.12.2023",
+  "Updated December 21, 2023": "Päivitetty 21.12.2023",
   "Terms of Use have been updated": "Käyttöehdot ovat päivittyneet",
   "The use of Kanta PHR (Omatietovaranto) as a data source for Sensotrend's services has ended on December 1, 2023. For this reason, the terms of use of the services are also updated.": "Kanta-järjestelmän Omatietovarannon käyttö Sensotrendin palveluiden tietolähteenä on päättynyt 1.12.2023. Tämän vuoksi olemme päivittäneet myös palveluiden käyttöehdot.",
   "This currently applies only to data saved to the service with the Sensotrend Uploader application and, if you indicated your preference in time, to data copied from the Kanta PHR to Sensotrend's service before December 1, 2023. Data downloaded from different cloud services (Dropbox, Google Fit, Oura, Nightscout, etc.) will continue to be downloaded as part of the service directly from those services and will not be stored in Sensotrend's service.": "Tämä koskee ainoastaan Sensotrend Uploader -sovelluksella palveluun tallennettavia tietoja sekä, mikäli aktivoit tietojen siirron ajoissa, Omatietovarannosta Sensotrendin palveluun kopioituja tietoja. Eri pilvipalveluista (Dropbox, Google Fit, Oura, Nightscout) ladattavat tiedot ladataan jatkossakin palvelun osaksi suoraan noista palveluista eikä niitä tallenneta Sensotrendin palveluun.",
