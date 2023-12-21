@@ -32,7 +32,7 @@ function GoodBye2() {
           {t('to-continue-using-the-service')} </p>
         <CallToAction action={'/terms'}>{t('lets-start')}</CallToAction>
         <p>
-          {t('you-can-also-read')} <Link to="/goodbye-1">{t('on-the-topic-of-the-previous-post')}</Link>.
+          {t('you-can-also-read')} <Link to="/goodbye-1">{t('the-previous-post')}</Link> {t('and')} <Link to="/goodbye-3">{t('a-later-update')}</Link> {t('on the subject')}.
         </p>
         <p>
           {t('We welcome any thoughts and concerns you may have about this change. Please contact us at')} <a

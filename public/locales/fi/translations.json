@@ -630,6 +630,20 @@
   "new-privacy-statement": "Uusi tietosuojaseloste:",
   "new-terms-of-use": "Uudet käyttöehdot:",
   "you-can-also-read": "Voit lukea myös",
-  "on-the-topic-of-the-previous-post": "aiemman viestin aiheesta",
-  "lets-start": "Aloitetaan"
+  "the-previous-post": "aiemman viestin",
+  "a-later-update": "viimeisimmän päivityksen",
+  "on the subject": "aiheesta",
+  "lets-start": "Aloitetaan!  ",
+  "Data transfer between Sensotrend services and Kanta PHR has ended on December 1, 2023": "Tietojen siirto Sensotrendin palveluiden ja Omatietovarannon välillä on päättynyt",
+  "Updated December 21, 2023": "Päivitetty 12.12.2023",
+  "Terms of Use have been updated": "Käyttöehdot ovat päivittyneet",
+  "The use of Kanta PHR (Omatietovaranto) as a data source for Sensotrend's services has ended on December 1, 2023. For this reason, the terms of use of the services are also updated.": "Kanta-järjestelmän Omatietovarannon käyttö Sensotrendin palveluiden tietolähteenä on päättynyt 1.12.2023. Tämän vuoksi olemme päivittäneet myös palveluiden käyttöehdot.",
+  "This currently applies only to data saved to the service with the Sensotrend Uploader application and, if you indicated your preference in time, to data copied from the Kanta PHR to Sensotrend's service before December 1, 2023. Data downloaded from different cloud services (Dropbox, Google Fit, Oura, Nightscout, etc.) will continue to be downloaded as part of the service directly from those services and will not be stored in Sensotrend's service.": "Tämä koskee ainoastaan Sensotrend Uploader -sovelluksella palveluun tallennettavia tietoja sekä, mikäli aktivoit tietojen siirron ajoissa, Omatietovarannosta Sensotrendin palveluun kopioituja tietoja. Eri pilvipalveluista (Dropbox, Google Fit, Oura, Nightscout) ladattavat tiedot ladataan jatkossakin palvelun osaksi suoraan noista palveluista eikä niitä tallenneta Sensotrendin palveluun.",
+  "In the future when you're using the Sensotrend Uploader app, your data is stored in Sensotrend's service.": "Jatkossa käyttäessäsi Sensotrend Uploader -sovellusta lataamasi tiedot tallennetaan Sensotrendin palveluun.",
+  "None of your data has been lost in the change. The data stored in Omatietovaranto remains in omatietovaranto, but Sensotrend's services no longer write new data there, nor do they read data from there.": "Mitään tietojasi ei ole kadonnut muutoksen yhteydessä. Omatietovarantoon tallennetut tiedot jäävät Omatietovarantoon, mutta Sensotrendin palvelut eivät enää kirjoita sinne uusia tietoja eivätkä myöskään lue tietoja sieltä.",
+  "You can also read": "Voit myös lukea",
+  "the first": "ensimmäisen",
+  "the second": "toisen",
+  "update on the subject": "päivityksen aiheesta",
+  "Background": "Syistä muutoksen taustalla "
 }
