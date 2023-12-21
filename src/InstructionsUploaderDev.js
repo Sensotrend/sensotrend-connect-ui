@@ -114,7 +114,10 @@ function UploaderInstructions() {
           </section>
           <section id="eInstruction">
             <img alt={t('Electronic instruction')} title={t('Electronic instruction')} src={eInstruction} />
-            {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d. */}
+            {/* This clause is for EU regulation for electronic instructions (2021/2226),
+                article 6, clause 1 and 3d.
+              */
+            }
             <p>
               {t('This instruction for use is supplied in electronic form only. You can request a paper version from ')}
               <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>

@@ -483,29 +483,17 @@ export const categories = [
   },
 ];
 
-export const devices = categories.reduce((o, c) => {
-  o[c.name] = c.devices.reduce((o, d) => {
-    o[d.id] = d;
-    return o;
-  }, {});
-  return o;
-}, {});
-
-/*
-export function populateDevices(devicesString = '') {
-  return categories.reduce(
-    (arr, category) => [...arr, ...category.devices.filter((device) => devicesString.indexOf(device.id) >= 0)],
-    []
-  );
-}
-*/
+export const devices = categories.reduce((o, c) => ({
+  ...o,
+  [c.name]: c.devices.reduce((o2, d) => ({ ...o2, [d.id]: d }), {}),
+}), {});
 
 export function populateDevices(devicesString = '') {
   const categorized = (devicesString.split(',') || []).map((s) => s.split(''));
-  return categories.reduce((o, category, i) => {
-    o[category.name] = (categorized[i] || []).map((d) => devices[category.name][d]);
-    return o;
-  }, {});
+  return categories.reduce((o, category, i) => ({
+    ...o,
+    [category.name]: (categorized[i] || []).map((d) => devices[category.name][d]),
+  }), {});
 }
 
 export const noDevices = Object.freeze({
@@ -515,8 +503,8 @@ export const noDevices = Object.freeze({
   services: Object.freeze([]),
 });
 
-export function buildDeviceString(devices = noDevices) {
-  return Object.values(devices).map((arr) => arr.map((d) => d.id).join('')).join(',');
+export function buildDeviceString(devs = noDevices) {
+  return Object.values(devs).map((arr) => arr.map((d) => d.id).join('')).join(',');
 }
 
 function Devices() {
@@ -558,7 +546,7 @@ function Devices() {
     history.push(stateDevices ? `/uploaders?d=${selectedState}` : '/coming');
   }
 
-  console.log('Selected state', { selectedState, selectedDevices });
+  // console.log('Selected state', { selectedState, selectedDevices });
 
   return (
     <Fragment>

@@ -6,15 +6,19 @@ import {
 } from 'react-router-dom';
 
 import {
-  API, checkForError, defaultRequestConfig, getJson,
+  API, checkForError, defaultRequestConfig, dev, getJson,
 } from './api';
 import { requestedLanguage } from './i18n';
+import AcceptToc from './AcceptToc';
+import Bye from './Bye';
+import ConnectKantaPHR from './ConnectKantaPHR';
 import Connected from './Connected';
 import Download from './Download';
-import ConnectKantaPHR from './ConnectKantaPHR';
 import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
+import GoodBye1 from './GoodBye1';
+import GoodBye2 from './GoodBye2';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
@@ -48,26 +52,23 @@ import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
 import InstructionsUploaders from './InstructionsUploaderDev';
 import Privacy from './Privacy';
+import Ready from './Ready';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
+import Transfer from './Transfer';
+import Upload from './Upload';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import Welcome from './Welcome';
-import Upload from './Upload';
 import View from './View';
-import Bye from './Bye';
-import GoodBye from './GoodBye';
+import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
 const noUser = {};
 
-// Check whether we're just running in dev mode.
-// In that case, don't try to redirect...
-export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
-  console.log('Running in dev mode, with external links disabled.');
+  // eslint-disable-next-line no-console
   console.log('Requested language', requestedLanguage);
 }
 
@@ -75,6 +76,7 @@ function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
     const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
+    // eslint-disable-next-line no-console
     console.log(`In production would redirect to ${to}`);
     document.location = redirect;
   } else if (navigator.userAgent !== 'ReactSnap') {
@@ -115,11 +117,11 @@ function Routes() {
       fetch(`${API}/user`, defaultRequestConfig)
         .then(checkForError)
         .then(getJson)
-        .then((user) => {
-          setUser(user);
+        .then((u) => {
+          setUser(u);
           setUserSettings({
             ...userSettings,
-            user,
+            user: u,
           });
         })
         .catch(() => {
@@ -238,6 +240,14 @@ function Routes() {
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
+          <ProtectedRoute path="/terms">
+            <AcceptToc />
+          </ProtectedRoute>
+          <ProtectedRoute path="/transfer">
+            <Transfer />
+          </ProtectedRoute>
+          <Route path="/ready" component={Ready} />
+
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
@@ -247,7 +257,8 @@ function Routes() {
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
-          <Route path="/goodbye" component={GoodBye} />
+          <Route path="/goodbye-1" component={GoodBye1} />
+          <Route path="/goodbye-2" component={GoodBye2} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
@@ -287,7 +298,7 @@ function Routes() {
           }} />
           }/>
           <Route path="/">
-            <Redirect to="/goodbye" />
+            <Redirect to="/goodbye-2" />
           </Route>
         </Switch>
         <ScrollToTop />

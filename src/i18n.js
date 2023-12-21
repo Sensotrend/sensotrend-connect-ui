@@ -13,6 +13,7 @@ const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >=
 const debug = process.env.NODE_ENV === 'development';
 
 if (debug) {
+  // eslint-disable-next-line no-console
   console.log('Default locale', defaultLocale, search, langParam, hostname);
 }
 
@@ -41,6 +42,7 @@ i18n
     (err, t) => {
       if (err) {
         if (debug) {
+          // eslint-disable-next-line no-console
           console.error('Error loading localizations', err);
         }
       }

@@ -4,6 +4,15 @@ import { isLocalhost } from './serviceWorker';
 
 const { host, port } = document.location;
 
+// Check whether we're just running in dev mode.
+// In that case, don't try to redirect...
+export const dev = (document.location.host.indexOf(':3000') > 0)
+  || document.location.hostname.indexOf('poolpraxdev') >= 0;
+if (dev) {
+  // eslint-disable-next-line no-console
+  console.log('Running in dev mode, with external links disabled.');
+}
+
 export const API = isLocalhost
   ? `https://${port ? host.replace(`:${port}`, '') : host}:8443/api`
   : '/api';
@@ -55,4 +64,31 @@ export const getJson = (response) => {
     return Promise.reject(error);
   }
   return response.json();
+};
+
+export const getExtendedRequestConfig = ({ params }) => {
+  const config = { ...defaultRequestConfig };
+  if (params.method) {
+    config.method = params.method;
+  }
+  if (params.headers) {
+    // Make a copy we can safely edit
+    config.headers = { ...params.headers };
+    Object.keys(params.headers).forEach((key) => {
+      const value = params.headers[key];
+      if (value === null) {
+        delete config.headers[key];
+      } else {
+        config.headers[key] = value;
+      }
+    });
+  }
+  if (config.headers['Content-Type']
+    && config.headers['Content-Type'].indexOf('application/json') >= 0
+    && params.body) {
+    config.body = JSON.stringify(params.body);
+  } else {
+    config.body = params.body;
+  }
+  return config;
 };

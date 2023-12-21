@@ -71,7 +71,9 @@ function Uploaders() {
   function formatFriendlyFrom(glucometers, cgms, pumps) {
     const g = glucometers.length
       ? `${
-        t('glucometers', { count: glucometers.length, list: formatPlural(glucometers.map(getShortName)) })
+        t('glucometers', {
+          count: glucometers.length, list: formatPlural(glucometers.map(getShortName)),
+        })
       }`
       : undefined;
     const c = cgms.length
@@ -98,18 +100,21 @@ function Uploaders() {
 
   const supportedUploaderDevicesSelected = useMemo(() => {
     const selectedCategories = Object.values(populateDevices(preselectedDevices));
-    console.log({ selectedCategories });
-    return selectedCategories.reduce((found, arr) => found || arr.some((d) => !!d?.uploaderDeviceName), false);
+    // console.log({ selectedCategories });
+    return selectedCategories.reduce(
+      (found, arr) => found || arr.some((d) => !!d?.uploaderDeviceName),
+      false,
+    );
   }, [preselectedDevices]);
 
   useEffect(() => {
     // Post selected devices to be part of the user profile
   });
 
-  const uploaderDevices = Object.keys(categories).reduce((o, k) => {
-    o[k] = Object.values(categories[k]).filter((d) => !!d.uploaderDeviceName);
-    return o;
-  }, {});
+  const uploaderDevices = Object.keys(categories).reduce((o, k) => ({
+    ...o,
+    [k]: Object.values(categories[k]).filter((d) => !!d.uploaderDeviceName),
+  }), {});
 
   const { glucometers, cgms, pumps } = devices;
 
@@ -121,7 +126,9 @@ function Uploaders() {
       <main id="uploaders">
         {supportedUploaderDevicesSelected
           ? (
-            <h2>{t('The following applications are suitable for the devices you have selected')}:</h2>
+            <h2>
+              {t('The following applications are suitable for the devices you have selected')}:
+            </h2>
           )
           : (
             <Fragment>
@@ -133,10 +140,9 @@ function Uploaders() {
             </Fragment>
           )
         }
-        {true
-          ? (
             <section>
-              {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3) && (pumps.length < 3))
+              {((supportedUploaderDevicesSelected) && (glucometers.length < 3) && (cgms.length < 3)
+                && (pumps.length < 3))
                 ? (
                   <p>
                     {t('From ')}
@@ -177,7 +183,11 @@ function Uploaders() {
               <CallToAction action="/uploader">
                 {t('Download Sensotrend Uploader!')}
               </CallToAction>
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.glucometers).some((device) => device.name === 'caresensNPop'))
+              {supportFutureInfo
+                && (!supportedUploaderDevicesSelected
+                  || Object.values(selectedDevices.glucometers)
+                    .some((device) => device.name === 'caresensNPop')
+                )
                 ? (
                   <Fragment>
                     <p className="future info">
@@ -187,7 +197,8 @@ function Uploaders() {
                     </p>
                     {/* TODO: email message translation */}
                     <p className="future info">
-                      {t('If you want to be notified as soon as it is possible to upload the data')}, <a
+                      {t('If you want to be notified as soon as it is possible to upload the data')}
+                      , <a
                       href={`mailto:info@sensotrend.com?subject=${
                         encodeURIComponent('CareSens N POP')
                       }&body=${
@@ -200,14 +211,15 @@ function Uploaders() {
                 )
                 : undefined
               }
-              {(Object.values(selectedDevices.glucometers).some((device) => device.name.toLowerCase().indexOf('caresens') >= 0))
+              {(Object.values(selectedDevices.glucometers)
+                .some((device) => device.name.toLowerCase().indexOf('caresens') >= 0))
                 ? (
                   <Fragment>
                     {/* FIXME: different links for english translations? */}
                     <p className="future info">
                       {t('To transfer data from CareSens N POP blood glucose meter you need a compatible')} <a
                       href="http://www.medcase.fi/diabetes/tuotteet/?id=caresens_smartlog_kaapeli"
-                        target="_blank" rel="noopener noreferrer">{t('data transfer cable')}</a>,
+                      target="_blank" rel="noopener noreferrer">{t('data transfer cable')}</a>,
                       {` ${t('ask for one from your care team.')}`}
                     </p>
                     <p className="future info">
@@ -221,7 +233,11 @@ function Uploaders() {
                 )
                 : undefined
               }
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.pumps).some((device) => device.title.indexOf('Roche') >= 0))
+              {supportFutureInfo
+                && (!supportedUploaderDevicesSelected
+                  || Object.values(selectedDevices.pumps)
+                    .some((device) => device.title.indexOf('Roche') >= 0)
+                )
                 ? (
                   <Fragment>
                     <p className="info">
@@ -231,7 +247,8 @@ function Uploaders() {
                     </p>
                     {/* TODO: email message translation */}
                     <p className="info">
-                      {t('If you want to be notified as soon as it is possible to upload the data')}, <a
+                      {t('If you want to be notified as soon as it is possible to upload the data')}
+                      , <a
                       href={`mailto:info@sensotrend.com?subject=${
                         encodeURIComponent('Accu-Chek-pumput')
                       }&body=${
@@ -244,7 +261,11 @@ function Uploaders() {
                 )
                 : undefined
               }
-              {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.cgms).some((device) => device.title.indexOf('Eversense') >= 0))
+              {supportFutureInfo
+                && (!supportedUploaderDevicesSelected
+                  || Object.values(selectedDevices.cgms)
+                    .some((device) => device.title.indexOf('Eversense') >= 0)
+                )
                 ? (
                   <Fragment>
                     <p className="info">
@@ -269,10 +290,9 @@ function Uploaders() {
                 : undefined
               }
             </section>
-          )
-          : undefined
-        }
-        {!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Nightscout') >= 0)
+        {!supportedUploaderDevicesSelected
+          || Object.values(selectedDevices.services)
+            .some((device) => device.title.indexOf('Nightscout') >= 0)
           ? (
             <Fragment>
               <section>
@@ -293,7 +313,11 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Clarity') >= 0))
+        {supportFutureInfo
+          && (!supportedUploaderDevicesSelected
+            || Object.values(selectedDevices.services)
+              .some((device) => device.title.indexOf('Clarity') >= 0)
+          )
           ? (
             <section>
               <p className="future info">
@@ -316,7 +340,11 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Medtronic') >= 0))
+        {supportFutureInfo
+          && (!supportedUploaderDevicesSelected
+            || Object.values(selectedDevices.services)
+              .some((device) => device.title.indexOf('Medtronic') >= 0)
+          )
           ? (
             <section>
               <p className="future info">
@@ -339,7 +367,11 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Abbott') >= 0))
+        {supportFutureInfo
+          && (!supportedUploaderDevicesSelected
+            || Object.values(selectedDevices.services)
+              .some((device) => device.title.indexOf('Abbott') >= 0)
+          )
           ? (
             <section>
               <p className="future info">
@@ -367,7 +399,11 @@ function Uploaders() {
           )
           : undefined
         }
-        {supportFutureInfo && (!supportedUploaderDevicesSelected || Object.values(selectedDevices.services).some((device) => device.title.indexOf('Tidepool') >= 0))
+        {supportFutureInfo
+          && (!supportedUploaderDevicesSelected
+            || Object.values(selectedDevices.services)
+              .some((device) => device.title.indexOf('Tidepool') >= 0)
+          )
           ? (
             <section>
               <p className="future info">
@@ -390,33 +426,6 @@ function Uploaders() {
           )
           : undefined
         }
-
-        {/*! devices.length || devices.some(device => device.id >= 'F' && device.id <= 'M')
-          ? (
-            <section>
-              <p className="future info">
-                {t('We are currently also working')} <strong>{t('on a mobile application')}</strong> {t('to transfer data from Medtronic\'s pump systems.')}
-              </p>
-              <p className="future info">
-                {t(
-                  'If you own a compatible Android smartphone and a USB-OTG cable, data can also be transferred from Medtronic\'s Minimed pump systems with the Sensotrend Mobile Medtronic Uploader mobile application.'
-                )}
-              </p>
-              {/* TODO: email message translation *}
-              <p className="future info">
-                {t('If you want to be notified as soon as the Sensotrend Mobile Medtronic Uploader application is available for download')}, <a
-                href={`mailto:info@sensotrend.com?subject=${
-                  encodeURIComponent('Sensotrend Mobile Medtronic Uploader')
-                }&body=${
-                  encodeURIComponent(
-                    'Hei Sensotrend,\n\nKertokaa minulle, kun Sensotrend Mobile Medtronic Uploader on ladattavissa.\n\nKiitokset!\n'
-                  )
-                }`}>{t('let us know')}</a>{t(' and we\'ll keep you posted!')}
-              </p>
-            </section>
-          )
-          : undefined
-        */}
         <p>
           {t(
             'Once you have transferred data to Kanta PHR, you are able to visualize it with Sensotrend Dashboard application, for example.',
