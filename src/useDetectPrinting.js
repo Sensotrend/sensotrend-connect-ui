@@ -1,4 +1,4 @@
-import {useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function useDetectPrinting() {
   const [isPrinting, setIsPrinting] = useState(false);
@@ -8,7 +8,7 @@ function useDetectPrinting() {
     const mediaQueryEvent = (mediaQueryList) => setIsPrinting(!!mediaQueryList.matches);
 
     printMediaQuery.addListener(mediaQueryEvent);
-    return () => printMediaQuery.removeListener(mediaQueryEvent)
+    return () => printMediaQuery.removeListener(mediaQueryEvent);
   });
 
   return isPrinting;

@@ -28,7 +28,7 @@ function InstructionsLanding() {
                 - MDR annex XIV, clause 1, 3rd bullet, and annex I, clause 23.4, subclause b).
           */}
           <h2>{t('Safety Information')}</h2>
-          {/* Language reguirements are coming from finnish law 629/2010, 12 §*/}
+          {/* Language reguirements are coming from finnish law 629/2010, 12 § */}
           <small><Link to={t('Link-LocalAdditionalSafetyInfoRequired')}>{t('LinkText-LocalAdditionalSafetyInfoRequired')}</Link></small>
           <h3>{t('Indications for Use')}</h3>
           <p>
@@ -58,7 +58,7 @@ function InstructionsLanding() {
             {t('The measurement data transmitted by the application is only suitable for monitoring your health when your measuring device has been calibrated according to the measuring device manufacturer\'s instructions.')}
           </p>
           <p>
-            {/* This clause is for MDR, annex I, clause 23.4, subclause w).*/}
+            {/* This clause is for MDR, annex I, clause 23.4, subclause w). */}
             {t('The use of the application does not replace the care provided by a healthcare professional, but complements it. If there are significant changes in your glucose balance, contact your healthcare provider.')}
           </p>
           <p>
@@ -68,12 +68,12 @@ function InstructionsLanding() {
             {t('Do not make significant changes to your treatment based on data transferred by Sensotrend Connect alone. Before making a treatment decision, the data transferred by Sensotrend Connect should be compared with the data from the original data source to ensure that the entire data transfer chain has functioned reliably.')}
           </p>
           <p>
-            {/* This clause is for MDR, annex I, clause 23.4 subclause z).*/}
+            {/* This clause is for MDR, annex I, clause 23.4 subclause z). */}
             {t('If you encounter serious incidents while using the application, you should notify our customer support at')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a> {t('and the competent authority.')}
           </p>
           <h3>{t('Information related to System Requirements')}</h3>
           <p>
-            {/* This clause is for MDR, annex I, clause 23.4, subclause ab).*/}
+            {/* This clause is for MDR, annex I, clause 23.4, subclause ab). */}
             {t('Sensotrend Connect is a service that does not have specific system requirements for user equipment. The application\'s user interface is designed to work with the most widely used Internet browsers. However, not all browsers on the market can be verified individually. If you notice incorrect, unexpected or incomplete activity, please contact our customer support by')} <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>{t(' so that we can resolve and, to the best of our ability, correct the problem.')}
           </p>
           <p>
@@ -108,10 +108,10 @@ function InstructionsLanding() {
           */}
           <h2>{t('Product Information')}</h2>
 
-          {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b).*/}
+          {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b). */}
           <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
 
-          {/* This clause is for MDR, annex I, clause 23.2, subclause h).*/}
+          {/* This clause is for MDR, annex I, clause 23.2, subclause h). */}
           <img
             className="labeling"
             src={udi}
@@ -120,13 +120,13 @@ function InstructionsLanding() {
           <p>D-FIMF000000500SC000001F9<br /><br /></p>
 
           <img class="labeling" src={ceImage} alt="CE" />
-          {/* This clause is for MDR, annex I, clause 23.2, subclause q).*/}
+          {/* This clause is for MDR, annex I, clause 23.2, subclause q). */}
           <p>
             {t('Sensotrend Connect is a class I medical device.')}<br />
             {t('See ')}
             <a
               href={`${navigator.userAgent === 'ReactSnap'
-                ? `https://www.sensotrend.fi/connect`
+                ? 'https://www.sensotrend.fi/connect'
                 : process.env.PUBLIC_URL
               }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`}
               rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
@@ -137,7 +137,10 @@ function InstructionsLanding() {
             src={eInstruction}
             alt={t('Electronic instruction')}
           />
-          {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6, clause 1 and 3d.*/}
+          {/* This clause is for EU regulation for electronic instructions (2021/2226), article 6,
+              clause 1 and 3d.
+           */
+          }
           <p>
             {t('This instruction for use is supplied in electronic form only. You can request a paper version from ')}
             <a href={`mailto:${t('support@sensotrend.com')}`}>{t('support@sensotrend.com')}</a>
@@ -160,10 +163,10 @@ function InstructionsLanding() {
             src={manufacturerImage}
             alt={t('Manufacturer')}
           />
-          {/* This clause is for MDR, annex I, clause 23.2, subclause c).*/}
+          {/* This clause is for MDR, annex I, clause 23.2, subclause c). */}
           <address>
             Sensotrend Oy<br />
-            {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2.*/}
+            {/* Address is specified in ISO 1041:2008 & A1:2013, clause 5.1.2. */}
             Tampellan esplanadi 19 A 55<br />
             33180 Tampere{t(', Finland')}<br />
             <br />

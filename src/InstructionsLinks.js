@@ -1,11 +1,10 @@
 import React, { Fragment } from 'react';
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 import InstructionBlock from './InstructionBlock';
 import './instructions.css';
 
 function InstructionsLinks() {
-
-  return (  
+  return (
     <Fragment>
       <header>
         <h1>Käyttöohjeet</h1>
@@ -36,7 +35,7 @@ function InstructionsLinks() {
                   </li>
                   <li>
                     <Link to="/instructions/uploader-abbottXtra">Abbott Precision Xtra</Link>
-                  </li>          
+                  </li>
                   <li>
                   <Link to="/instructions/uploader-animas">Animas</Link>
                   </li>
@@ -96,10 +95,10 @@ function InstructionsLinks() {
             }
             questionsAndAnswers = {
               {
-                "Käyttämälleni laitteelle ei löydy ohjetta" :
+                'Käyttämälleni laitteelle ei löydy ohjetta':
                   <span>
                     <span role="img" aria-label="hymy">😊</span> Vaikka tuettuja laitteita on paljon, tietojen purkaminen Omatietovarantoon ei vielä onnistu aivan kaikilta laitteilta. Otathan yhteyttä tuotetukeemme sähköpostilla <a href="mailto:tuki@sensotrend.com">tuki@sensotrend.com</a>, jos sinulla on laite, joka puuttuu tältä listalta. Olemme erittäin kiinnostuneita kuulemaan, miltä laitteilta meiltä vielä puuttuu tuki!
-                  </span>
+                  </span>,
               }
             }
           />
@@ -107,8 +106,10 @@ function InstructionsLinks() {
 
         <section>
         <Fragment>
-          <b>Katso myös ohje Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen</b>
-          <ul>          
+          <b>
+            Katso myös ohje Omatietovarantoon tallennettujen tietojen katseluun ja hyödyntämiseen
+          </b>
+          <ul>
             <li>
               <Link to="/instructions/dashboard">Sensotrend Dashboardissa.</Link>
             </li>

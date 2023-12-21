@@ -3,7 +3,7 @@ import 'react-app-polyfill/ie9';
 import 'react-app-polyfill/stable';
 
 import React from 'react';
-import { hydrate, render } from "react-dom";
+import { hydrate, render } from 'react-dom';
 
 import App from './App';
 import * as serviceWorker from './serviceWorker';
@@ -15,13 +15,15 @@ if (rootElement.hasChildNodes()) {
     <React.StrictMode>
       <App />
     </React.StrictMode>,
-  rootElement);
+    rootElement,
+  );
 } else {
   render(
     <React.StrictMode>
       <App />
     </React.StrictMode>,
-  rootElement);
+    rootElement,
+  );
 }
 
 // If you want your app to work offline and load faster, you can change

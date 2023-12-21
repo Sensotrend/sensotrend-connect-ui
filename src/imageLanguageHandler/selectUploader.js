@@ -8,28 +8,28 @@ import imageNo from '../images/no/sensotrend_connect_select_uploader.png';
 import imageSv from '../images/sv/sensotrend_connect_select_uploader.png';
 
 export const selectUploaderImage = {
-  de: function () {
+  de() {
     return imageDe;
   },
-  en: function () {
+  en() {
     return imageEn;
   },
-  es: function () {
+  es() {
     return imageEs;
   },
-  fi: function () {
+  fi() {
     return imageFi;
   },
-  fr: function () {
+  fr() {
     return imageFr;
   },
-  it: function () {
+  it() {
     return imageIt;
   },
-  no: function () {
+  no() {
     return imageNo;
   },
-  sv: function () {
+  sv() {
     return imageSv;
   },
 };

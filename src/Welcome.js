@@ -16,12 +16,12 @@ function Welcome() {
         <section>
           <p>
             {t(
-              'Sensotrend Connect helps you transfer data from blood glucose meters, glucose sensors and insulin pumps to Kanta PHR of Kanta services.'
+              'Sensotrend Connect helps you transfer data from blood glucose meters, glucose sensors and insulin pumps to Kanta PHR of Kanta services.',
             )}
           </p>
           <p>
             {t(
-              'Once the data is in Kanta PHR, you are able to use your preferred applications to visualize and analyze the data. You can also share your data with your doctor and nurse.'
+              'Once the data is in Kanta PHR, you are able to use your preferred applications to visualize and analyze the data. You can also share your data with your doctor and nurse.',
             )}
           </p>
           <CallToAction action="/kanta">{t("Let's continue!")}</CallToAction>

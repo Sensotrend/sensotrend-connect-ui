@@ -20,7 +20,7 @@ export function Header() {
       <h1>{t('Deployment instructions')}</h1>
       <h3>{t('Viewing the data')}</h3>
     </header>
-  )
+  );
 }
 
 export function Continue(props) {
@@ -38,25 +38,25 @@ export function Continue(props) {
         }
         questionsAndAnswers = {
           {
-            [t('Do I have other ways to see the data I uploaded to the PHR with the Sensotrend Uploader?')] :
+            [t('Do I have other ways to see the data I uploaded to the PHR with the Sensotrend Uploader?')]:
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('The PHR you are using is likely to have an interface for viewing data.')}
-              </span>
+              </span>,
           }
         }
         restContent = {
           <Fragment>
             <figure>
               <img
-                src={viewDataImage[i18n.language]?.() || viewDataImage['en']()}
+                src={viewDataImage[i18n.language]?.() || viewDataImage.en()}
                 alt={t('View your data')}
               />
             </figure>
             {t('You should now have a view like this.')}
             <figure>
               <img
-                src={dashboardAGPImage[i18n.language]?.() || dashboardAGPImage['en']()}
-                style={{maxWidth:"100%"}}
+                src={dashboardAGPImage[i18n.language]?.() || dashboardAGPImage.en()}
+                style={{ maxWidth: '100%' }}
                 alt={t('AGP report')}
               />
             </figure>
@@ -64,7 +64,7 @@ export function Continue(props) {
         }
       />
     </section>
-  )
+  );
 }
 
 export function DashboardSharing(props) {
@@ -81,24 +81,24 @@ export function DashboardSharing(props) {
         }
         questionsAndAnswers = {
           {
-            [t('To whom will my data end up if I give the health care unit permission to view it?')] :
+            [t('To whom will my data end up if I give the health care unit permission to view it?')]:
             <span className="answers">
               <img src={emojiSmilingFace} alt="" /> {t('Only your care team will be able to view your information using the patient information system at their disposal. The same applies to this in practice as to your other information that the professional treating you will have to deal with when treating you.')}
-            </span>
+            </span>,
           }
         }
         restContent = {
           <figure>
             <img
-              src={dashboardSharingLinkImage[i18n.language]?.() || dashboardSharingLinkImage['en']()}
-              style={{maxWidth:"100%"}}
+              src={dashboardSharingLinkImage[i18n.language]?.() || dashboardSharingLinkImage.en()}
+              style={{ maxWidth: '100%' }}
               alt={t('Data sharing')}
             />
           </figure>
         }
       />
     </section>
-  )
+  );
 }
 
 export function DashboardSharingAllow(props) {
@@ -115,37 +115,35 @@ export function DashboardSharingAllow(props) {
         }
         questionsAndAnswers = {
           {
-            [t('Do I have the option to revoke my permit?')] :
+            [t('Do I have the option to revoke my permit?')]:
               <span className="answers">
               <img src={emojiSmilingFace} alt="" /> {t('Yes you do. You will be able to manage the permissions you grant through this interface. You can revoke the permit and reissue it whenever you want. Your healthcare professional will not be able to see information through our service if you revoke your permission. Please note, however, that information transmitted through our services will not be available when a professional is treating you if the authorization is not valid.')}
-              </span>
-            ,
-            [t('Where will my data be transferred if I give permission to use it?')] :
+              </span>,
+            [t('Where will my data be transferred if I give permission to use it?')]:
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('With the permission, your data will not be transferred anywhere. When you give permission, that healthcare unit has the right to view your information as part of the treatment you are receiving.')}
-              </span>
-            ,
-            [t('Do I have the option to delete data that has been used in my treatment?')] :
+              </span>,
+            [t('Do I have the option to delete data that has been used in my treatment?')]:
               <span className="answers">
                 <img src={emojiSmilingFace} alt="" /> {t('You have the rights to your data under the European Data Protection Regulation (GDPR). If you wish to exercise these rights with respect to your information stored in connection with the treatment you have received, you may contact the healthcare department where your information was processed.')}
-              </span>
+              </span>,
           }
         }
         restContent = {
           <figure>
             <img
-              src={dashboardSharingImage[i18n.language]?.() || dashboardSharingImage['en']()}
-              style={{maxWidth:"100%"}}
+              src={dashboardSharingImage[i18n.language]?.() || dashboardSharingImage.en()}
+              style={{ maxWidth: '100%' }}
               alt={t('Data sharing')}
             />
           </figure>
         }
       />
   </section>
-  )
+  );
 }
 
-export function SmileyDone () {
+export function SmileyDone() {
   const { t } = useTranslation('translations');
 
   return (
@@ -155,35 +153,34 @@ export function SmileyDone () {
         {t('We are ready!')} <br/><br/>{t('The set of services has now been successfully deployed!')}
       </p>
     </section>
-  )
+  );
 }
 
-export function LinkToDashboardGuide({isPrinting}) {
+export function LinkToDashboardGuide({ isPrinting }) {
   const { t } = useTranslation('translations');
 
   return (
     <section>
         <b>{t('Instructions for viewing and utilizing the data stored in the PHR can be found from')}
           { !isPrinting ? <a href="https://www.sensotrend.fi/dashboard/helpIntro"> {t('here.')}</a>
-          :
-          <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
+            : <a href="https://www.sensotrend.fi/connect/instructions/dashboard" className="forceWrap"> https://www.sensotrend.fi/connect/instructions/dashboard</a>
           }
         </b>
         <p></p>
     </section>
-  )
+  );
 }
 
 export function Content(props) {
   return (
     <Fragment>
-      <Continue  {...props} />
-      <DashboardSharing  {...props} />
-      <DashboardSharingAllow  {...props} />
+      <Continue {...props} />
+      <DashboardSharing {...props} />
+      <DashboardSharingAllow {...props} />
       <SmileyDone />
-      <LinkToDashboardGuide  {...props} />
+      <LinkToDashboardGuide {...props} />
     </Fragment>
-  )
+  );
 }
 
 function InstructionsDashboardIntro() {
@@ -192,7 +189,7 @@ function InstructionsDashboardIntro() {
   return (
     <Fragment>
       <Header />
-      <main id="instructions" style={{"--startCounterPrevValue": 17}}>
+      <main id="instructions" style={{ '--startCounterPrevValue': 17 }}>
         <Content />
         <CallToAction action="/instructions/sensotrend-uploader">&larr; {t('Previous step')}</CallToAction>
       </main>

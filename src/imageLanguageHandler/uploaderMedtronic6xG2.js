@@ -8,28 +8,28 @@ import imageNo from '../images/no/uploader-medtronic6xG-2-1.png';
 import imageSv from '../images/sv/uploader-medtronic6xG-2-1.png';
 
 export const uploaderSendDeviceImage = {
-  de: function () {
+  de() {
     return imageDe;
   },
-  en: function () {
+  en() {
     return imageEn;
   },
-  es: function () {
+  es() {
     return imageEs;
   },
-  fi: function () {
+  fi() {
     return imageFi;
   },
-  fr: function () {
+  fr() {
     return imageFr;
   },
-  it: function () {
+  it() {
     return imageIt;
   },
-  no: function () {
+  no() {
     return imageNo;
   },
-  sv: function () {
+  sv() {
     return imageSv;
   },
 };

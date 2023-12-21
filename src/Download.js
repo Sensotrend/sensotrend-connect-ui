@@ -1,8 +1,10 @@
 import React, { Fragment, useEffect, useState } from 'react';
-import { Link, Redirect, useHistory, useParams } from 'react-router-dom';
+import {
+  Link, Redirect, useHistory, useParams,
+} from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { dev } from './Routes';
+import { dev } from './api';
 import uploaderImage from './images/sensotrend_uploader_startup.png';
 import './downloads.css';
 import './form.css';
@@ -42,14 +44,14 @@ function Download() {
             <strong>{t('The installation file should now be downloading to your computer.')}</strong>
           </p>
           <p>
-            {t('If the download didn\'t start, download the file') + ' '}
+            {`${t('If the download didn\'t start, download the file')} `}
             <a download href={downloadFile}>
               {t('from here')}
             </a>
             .
           </p>
           <p>
-            {t('If you need help with installing the application, read') + ' '}
+            {`${t('If you need help with installing the application, read')} `}
             <strong>
               <Link to="/instructions/installation">{t('detailed installation instructions')}</Link>
             </strong>
@@ -76,7 +78,7 @@ function Download() {
                 name="installed"
                 title={t('Tick this once you have Sensotrend Uploader application installed on your computer')}
                 checked={installed}
-                onChange={event => setInstalled(event.target.checked)}
+                onChange={(event) => setInstalled(event.target.checked)}
               />
               <label htmlFor="installed">{t('I have installed the Sensotrend Uploader application')}</label>
             </div>

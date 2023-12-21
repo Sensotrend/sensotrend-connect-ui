@@ -1,14 +1,25 @@
-import React, { Fragment, useContext, useEffect, useState } from 'react';
-import { BrowserRouter as Router, Redirect, Route, Switch } from "react-router-dom";
+import React, {
+  Fragment, useContext, useEffect, useState,
+} from 'react';
+import {
+  BrowserRouter as Router, Redirect, Route, Switch,
+} from 'react-router-dom';
 
-import { API, checkForError, defaultRequestConfig, getJson } from './api';
+import {
+  API, checkForError, defaultRequestConfig, dev, getJson,
+} from './api';
 import { requestedLanguage } from './i18n';
+import AcceptToc from './AcceptToc';
+import Bye from './Bye';
+import ConnectKantaPHR from './ConnectKantaPHR';
 import Connected from './Connected';
 import Download from './Download';
-import ConnectKantaPHR from './ConnectKantaPHR';
 import Devices from './Devices';
 import Eula from './Eula';
 import Footer from './Footer';
+import GoodBye1 from './GoodBye1';
+import GoodBye2 from './GoodBye2';
+import GoodBye3 from './GoodBye3';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
@@ -42,26 +53,23 @@ import InstructionsUploaderTrividia from './InstructionsUploaderTrividia';
 import InstructionsUploaderTrividiaGo from './InstructionsUploaderTrividiaGo';
 import InstructionsUploaders from './InstructionsUploaderDev';
 import Privacy from './Privacy';
+import Ready from './Ready';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
+import Transfer from './Transfer';
+import Upload from './Upload';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
 import UserSettingsContext from './UserSettingsContext';
-import Welcome from './Welcome';
-import Upload from './Upload';
 import View from './View';
-import Bye from './Bye';
-import GoodBye from './GoodBye';
+import Welcome from './Welcome';
 
 const base = process.env.PUBLIC_URL;
 const supportsHistory = 'pushState' in window.history;
 const noUser = {};
 
-// Check whether we're just running in dev mode.
-// In that case, don't try to redirect...
-export const dev = (document.location.host.indexOf(':3000') > 0) || document.location.hostname.indexOf('poolpraxdev') >= 0;
 if (dev) {
-  console.log('Running in dev mode, with external links disabled.');
+  // eslint-disable-next-line no-console
   console.log('Requested language', requestedLanguage);
 }
 
@@ -69,6 +77,7 @@ function RedirectExternal({ to }) {
   if (dev) {
     const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
     const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
+    // eslint-disable-next-line no-console
     console.log(`In production would redirect to ${to}`);
     document.location = redirect;
   } else if (navigator.userAgent !== 'ReactSnap') {
@@ -100,29 +109,28 @@ function Routes() {
     }
   }, [preselectedDevices, setUserSettings, token, userSettings]);
 
-
   useEffect(() => {
     let active = true;
     if (navigator.userAgent === 'ReactSnap') {
-        // No user data to snapshots!
-        setUser(noUser);
+      // No user data to snapshots!
+      setUser(noUser);
     } else if (user === undefined) {
       fetch(`${API}/user`, defaultRequestConfig)
-      .then(checkForError)
-      .then(getJson)
-      .then((user) => {
-        setUser(user);
-        setUserSettings({
-          ...userSettings,
-          user,
-        });
-      })
-      .catch(() => {
+        .then(checkForError)
+        .then(getJson)
+        .then((u) => {
+          setUser(u);
+          setUserSettings({
+            ...userSettings,
+            user: u,
+          });
+        })
+        .catch(() => {
         // no user
-        if (active) {
-          setUser(noUser);
-        }
-      });
+          if (active) {
+            setUser(noUser);
+          }
+        });
     }
     return (() => {
       active = false;
@@ -133,31 +141,30 @@ function Routes() {
     return (
       <Route
         {...rest}
-        render={() =>
-          ((user !== noUser) || dev)
-           ? (
+        render={() => (((user !== noUser) || dev)
+          ? (
              <Fragment>
                {children}
              </Fragment>
-            ) : (
+          ) : (
             <RedirectExternal
               to={`/signin/?redirect=${
                 encodeURIComponent(document.location.href)
               }${
                 userSettings.preselectedDevices
-                ? `?d=${userSettings.preselectedDevices}`
-                : ''
+                  ? `?d=${userSettings.preselectedDevices}`
+                  : ''
               }${
                 userSettings.token
-                ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
-                : ''
+                  ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
+                  : ''
               }${
                 requestedLanguage
-                ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
-                : ''
+                  ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
+                  : ''
               }`}
             />
-          )
+          ))
         }
       />
     );
@@ -184,9 +191,9 @@ function Routes() {
                     document.location.search
                   }${
                     requestedLanguage
-                    ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
-                    : ''
-                  }`
+                      ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
+                      : ''
+                  }`,
                 )
               }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
             />
@@ -234,6 +241,14 @@ function Routes() {
           <ProtectedRoute path="/connected">
             <Connected />
           </ProtectedRoute>
+          <ProtectedRoute path="/terms">
+            <AcceptToc />
+          </ProtectedRoute>
+          <ProtectedRoute path="/transfer">
+            <Transfer />
+          </ProtectedRoute>
+          <Route path="/ready" component={Ready} />
+
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
@@ -243,7 +258,9 @@ function Routes() {
           <Route path="/coming" component={Connected} />
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
-          <Route path="/goodbye" component={GoodBye} />
+          <Route path="/goodbye-1" component={GoodBye1} />
+          <Route path="/goodbye-2" component={GoodBye2} />
+          <Route path="/goodbye-3" component={GoodBye3} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
@@ -277,14 +294,13 @@ function Routes() {
           <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
           <Route path="/bye" component={Bye} />
-          <Route path="/ohjeet" render={({ location}) =>
-            <Redirect to={{
-              ...location,
-              pathname: location.pathname.replace('/ohjeet', '/instructions'),
-            }} />
+          <Route path="/ohjeet" render={({ location }) => <Redirect to={{
+            ...location,
+            pathname: location.pathname.replace('/ohjeet', '/instructions'),
+          }} />
           }/>
           <Route path="/">
-            <Redirect to="/goodbye" />
+            <Redirect to="/goodbye-3" />
           </Route>
         </Switch>
         <ScrollToTop />

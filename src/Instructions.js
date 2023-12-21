@@ -38,7 +38,7 @@ export function Intro({ isPrinting }) {
     <section>
       <p>
         {t(
-          "With the help of Sensotrend's service package, your information is stored in PHR and visualized in a way that supports your self-care."
+          "With the help of Sensotrend's service package, your information is stored in PHR and visualized in a way that supports your self-care.",
         )}{' '}
         {t('A pdf version of the instructions can be found')}{' '}
         <a
@@ -59,7 +59,7 @@ export function Intro({ isPrinting }) {
           <img src={emojiSmilingFace} alt="" />
         </span>
         {t(
-          'These instructions will help you set up a service package that you only need to do once.'
+          'These instructions will help you set up a service package that you only need to do once.',
         )}
       </p>
     </section>
@@ -83,7 +83,7 @@ export function ConnectOmatietovaranto(props) {
               {t('Link-ConnectWelcomePage')}
             </a>{' '}
             {t(
-              '(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Register!” button (4).'
+              '(1). Start deploying the service with the “Let’s continue!” button (2), after which the login page of our service will open for you. At this point, you can log in with your already existing Sensotrend usernames with the “Log in!” button (3) or register as a new user with the “Register!” button (4).',
             )}
           </Fragment>
         }
@@ -92,28 +92,29 @@ export function ConnectOmatietovaranto(props) {
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
-                'Try copying or typing the address into the address field of your Internet browser.'
+                'Try copying or typing the address into the address field of your Internet browser.',
               )}
             </span>
           ),
           [t(
-            'I have a paper copy of the instructions and I don’t know how to get to the address.'
+            'I have a paper copy of the instructions and I don’t know how to get to the address.',
           )]: (
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
-                'This is an internet address. Turn on your computer, open an Internet browser, and type the address in the address field of the browser.'
+                'This is an internet address. Turn on your computer, open an Internet browser, and type the address in the address field of the browser.',
               )}
             </span>
           ),
           [t(
-            'I get an error 404 even though my internet connection is otherwise working normally.'
+            'I get an error 404 even though my internet connection is otherwise working normally.',
           )]: (
-            // How to handle email sending to the correct address ("mailto:support@sensotrend.com" vs. "mailto:tuki@sensotrend.com")?
+            // How to handle email sending to the correct address ("mailto:support@sensotrend.com"
+            // vs. "mailto:tuki@sensotrend.com")?
             <span className="answers">
               <img src={emojiThinkingFace} alt="" />{' '}
               {t(
-                'Strange, this should not happen. I wonder if our service is having some problems at this moment. Would you be kind and contact our product support by email'
+                'Strange, this should not happen. I wonder if our service is having some problems at this moment. Would you be kind and contact our product support by email',
               )}{' '}
               <a href="mailto:support@sensotrend.com">{t('support@sensotrend.com')}</a>
               {t(', so we try to figure out the problem.')}
@@ -124,13 +125,13 @@ export function ConnectOmatietovaranto(props) {
           <Fragment>
             <figure>
               <img
-                src={wellcomeImage[i18n.language]?.() || wellcomeImage['en']()}
+                src={wellcomeImage[i18n.language]?.() || wellcomeImage.en()}
                 alt={t('Welcome page')}
               />
             </figure>
             <figure>
               <img
-                src={signupImage[i18n.language]?.() || signupImage['en']()}
+                src={signupImage[i18n.language]?.() || signupImage.en()}
                 style={{ maxWidth: '50%' }}
                 alt={t('Logging in to Sensotrend Connect')}
               />
@@ -153,7 +154,7 @@ export function Signin(props) {
           <Fragment>
             <h4>{t('If you selected “Log in!” in step 1')}</h4>
             {t(
-              ', you will be redirected to the login page. You can log in with your Sensotrend account by entering your email address and password (1) and then pressing the “OK” button (2).'
+              ', you will be redirected to the login page. You can log in with your Sensotrend account by entering your email address and password (1) and then pressing the “OK” button (2).',
             )}
           </Fragment>
         }
@@ -166,7 +167,7 @@ export function Signin(props) {
               </span>
               <figure>
                 <img
-                  src={setPwdImage[i18n.language]?.() || setPwdImage['en']()}
+                  src={setPwdImage[i18n.language]?.() || setPwdImage.en()}
                   alt={t('Logging in to Sensotrend Connect')}
                 />
               </figure>
@@ -176,7 +177,7 @@ export function Signin(props) {
         restContent={
           <figure>
             <img
-              src={loginImage[i18n.language]?.() || loginImage['en']()}
+              src={loginImage[i18n.language]?.() || loginImage.en()}
               style={{ maxWidth: '100%' }}
               alt={t('Log in')}
             />
@@ -198,7 +199,7 @@ export function Register(props) {
           <Fragment>
             <h4>{t('If you selected “Register!” in step 1')}</h4>
             {t(
-              ', you will be redirected to the registration page. Enter your name, e-mail address and choose a password for yourself (1). Create a new password for this username. Do not use a password that you use to log in to other services. Then press the “OK” button (2). You will receive a confirmation email in your email.'
+              ', you will be redirected to the registration page. Enter your name, e-mail address and choose a password for yourself (1). Create a new password for this username. Do not use a password that you use to log in to other services. Then press the “OK” button (2). You will receive a confirmation email in your email.',
             )}
           </Fragment>
         }
@@ -207,12 +208,12 @@ export function Register(props) {
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
-                'Have you looked at spam messages? Unfortunately, sometimes the messages sent by our service are redirected there.'
+                'Have you looked at spam messages? Unfortunately, sometimes the messages sent by our service are redirected there.',
               )}
               <br />
               <br />
               {t(
-                'There may also be a slight delay in forwarding the emails. It\'s worth waiting for a moment if the message is not delivered right away.'
+                'There may also be a slight delay in forwarding the emails. It\'s worth waiting for a moment if the message is not delivered right away.',
               )}
             </span>
           ),
@@ -221,26 +222,26 @@ export function Register(props) {
           <Fragment>
             <figure>
               <img
-                src={accountCreationImage[i18n.language]?.() || accountCreationImage['en']()}
+                src={accountCreationImage[i18n.language]?.() || accountCreationImage.en()}
                 style={{ maxWidth: '100%' }}
                 alt={t('Sign up for Sensotrend Connect')}
               />
             </figure>
             {t(
-              'The service will ask you for the verification code you received in your email. You can confirm your login with the link in the email or alternatively enter the code in the “Verification code” field (1) and press the “OK” button (2).'
-            )}
-            <figure>
-              <img 
-                src={checkEmailImage[i18n.language]?.() || checkEmailImage['en']()}
-                alt={t('Check your email')} 
-              />
-            </figure>
-            {t(
-              'Once your username has been successfully registered, a successful registration message will be displayed. Now press “Log in!” button (1), then you can enter your email address and password (2) and press the “OK” button (3).'
+              'The service will ask you for the verification code you received in your email. You can confirm your login with the link in the email or alternatively enter the code in the “Verification code” field (1) and press the “OK” button (2).',
             )}
             <figure>
               <img
-                src={loginComplete[i18n.language]?.() || loginComplete['en']()}
+                src={checkEmailImage[i18n.language]?.() || checkEmailImage.en()}
+                alt={t('Check your email')}
+              />
+            </figure>
+            {t(
+              'Once your username has been successfully registered, a successful registration message will be displayed. Now press “Log in!” button (1), then you can enter your email address and password (2) and press the “OK” button (3).',
+            )}
+            <figure>
+              <img
+                src={loginComplete[i18n.language]?.() || loginComplete.en()}
                 style={{ maxWidth: '100%' }}
                 alt={t('Everything is ready')}
               />
@@ -263,7 +264,7 @@ export function SigninOmatietovaranto(props) {
           <Fragment>
             <h4>
               {t(
-                'Next, you will be directed to My Kanta identification so that you can connect the service to Kanta PHR.'
+                'Next, you will be directed to My Kanta identification so that you can connect the service to Kanta PHR.',
               )}
             </h4>{' '}
             {t('Now press “Navigate to My Kanta!” button (1).')}
@@ -271,12 +272,12 @@ export function SigninOmatietovaranto(props) {
         }
         questionsAndAnswers={{
           [t(
-            'Why do I have to log in to Kanta PHR and Sensotrend services separately? Why is one login not enough?'
+            'Why do I have to log in to Kanta PHR and Sensotrend services separately? Why is one login not enough?',
           )]: (
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
-                'Kanta PHR is a service belonging to the Kanta services and maintained by Kela. Therefore, a separate login to Kanta PHR is required. However, authentication only needs to be done when implementing Sensotrend services. When using our services, you no longer have to worry about logging in to Kanta PHR.'
+                'Kanta PHR is a service belonging to the Kanta services and maintained by Kela. Therefore, a separate login to Kanta PHR is required. However, authentication only needs to be done when implementing Sensotrend services. When using our services, you no longer have to worry about logging in to Kanta PHR.',
               )}
             </span>
           ),
@@ -285,16 +286,16 @@ export function SigninOmatietovaranto(props) {
           <Fragment>
             <figure>
               <img
-                src={goToKantaImage[i18n.language]?.() || goToKantaImage['en']()}
-                alt={t('Navigate to My Kanta')} 
+                src={goToKantaImage[i18n.language]?.() || goToKantaImage.en()}
+                alt={t('Navigate to My Kanta')}
               />
             </figure>
             {t(
-              'Select the authentication method, perform the authentication and finally press the “Continue to service” button (1) in the authentication window.'
+              'Select the authentication method, perform the authentication and finally press the “Continue to service” button (1) in the authentication window.',
             )}
             <figure>
               <img
-                src={kantaIdentificationImage[i18n.language]?.() || kantaIdentificationImage['en']()}
+                src={kantaIdentificationImage[i18n.language]?.() || kantaIdentificationImage.en()}
                 style={{ maxWidth: '100%' }}
                 alt={t('Kanta identification')}
               />
@@ -318,27 +319,27 @@ export function ApprovalOmatietovaranto(props) {
             <p>
               <h4>{t('If this is the first application you have deployed in Kanta PHR,')}</h4>{' '}
               {t(
-                "the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to Sensotrend's services."
+                "the service asks you to accept the terms of use of Kanta PHR. Accept the terms of use, after which the service will automatically proceed to accept the access rights to Sensotrend's services.",
               )}
             </p>
             {t(
-              'Kanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “Authorize” button (1).'
+              'Kanta PHR will now ask you to accept the licenses for Sensotrend Connect. Press the “Authorize” button (1).',
             )}
           </Fragment>
         }
         questionsAndAnswers={{
           [t(
-            'Where will my data end up if I give Sensotrend Connect permission to process my data?'
+            'Where will my data end up if I give Sensotrend Connect permission to process my data?',
           )]: (
             <span className="answers">
               <img src={emojiSmilingFace} alt="" />{' '}
               {t(
-                'Our service will not pass on your information without your permission. We also do not store your own information or use it for profiling.'
+                'Our service will not pass on your information without your permission. We also do not store your own information or use it for profiling.',
               )}
               <br />
               <br />
               {t(
-                'The Sensotrend Connect service stores your data in Kanta PHR, from which other services can use it. However, even this will only happen with your permission. Each service separately requests permission to process your data.'
+                'The Sensotrend Connect service stores your data in Kanta PHR, from which other services can use it. However, even this will only happen with your permission. Each service separately requests permission to process your data.',
               )}
             </span>
           ),
@@ -346,7 +347,7 @@ export function ApprovalOmatietovaranto(props) {
         restContent={
           <figure>
             <img
-              src={kantaApprovalImage[i18n.language]?.() || kantaApprovalImage['en']()}
+              src={kantaApprovalImage[i18n.language]?.() || kantaApprovalImage.en()}
               style={{ maxWidth: '100%' }}
               alt={t('Access rights for Sensotrend Connect')}
             />

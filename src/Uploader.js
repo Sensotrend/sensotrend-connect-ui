@@ -7,12 +7,11 @@ import './downloads.css';
 
 const [Windows, Mac, Linux, unknown] = ['Windows', 'Mac', 'Linux', 'unknown'];
 
-export const OS =
-  (navigator.appVersion.indexOf('Win') >= 0 && Windows) ||
-  (navigator.appVersion.indexOf('Mac') >= 0 && Mac) ||
-  (navigator.appVersion.indexOf('Linux') >= 0 && Linux) ||
-  (navigator.appVersion.indexOf('X11') >= 0 && Linux) ||
-  unknown;
+export const OS = (navigator.appVersion.indexOf('Win') >= 0 && Windows)
+  || (navigator.appVersion.indexOf('Mac') >= 0 && Mac)
+  || (navigator.appVersion.indexOf('Linux') >= 0 && Linux)
+  || (navigator.appVersion.indexOf('X11') >= 0 && Linux)
+  || unknown;
 
 const others = [Windows, Mac, Linux].filter((os) => os !== OS);
 
@@ -30,7 +29,7 @@ function Uploader() {
         {OS !== unknown ? (
           <Fragment>
             <h3>{t('Our best bet for you')}:</h3>
-            <CallToAction action={`/download/${OS}`}>{t('Download uploader', { OS: OS })}</CallToAction>
+            <CallToAction action={`/download/${OS}`}>{t('Download uploader', { OS })}</CallToAction>
             <h3>{t('Other operating systems')}:</h3>
           </Fragment>
         ) : undefined}

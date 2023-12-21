@@ -20,12 +20,12 @@ function View() {
           </p>
           <p>
             {t(
-              'Please note that if you only just uploaded your data it may take a few minutes (up to half an hour) for all the data to be stored in Kanta PHR.'
+              'Please note that if you only just uploaded your data it may take a few minutes (up to half an hour) for all the data to be stored in Kanta PHR.',
             )}
           </p>
           <p>
             {t(
-              'So if you want, feel free to take a short break in the meantime and congratulate yourself on the introduction of the service!'
+              'So if you want, feel free to take a short break in the meantime and congratulate yourself on the introduction of the service!',
             )}
           </p>
           <CallToAction action="/dashboard">{t('Visualize the data!')}</CallToAction>

@@ -165,6 +165,105 @@ input[type="submit"]:enabled {
   }
 }
 
+button.primary,
+input[type="submit"] {
+  color: white;
+  background-color: #578AD6;
+  margin: 1em 0;
+  font-weight: 400;
+  border-radius: 0.3em;
+  box-shadow: -2px 3px 6px darkgray;
+}
+
+button.primary {
+  display: inline-block;
+  min-width: 6em;
+  font-size: 1.5rem;
+  padding: 0.75em 2em;
+  text-decoration: none;
+  color: white;
+  border: none;
+}
+
+button.primary:hover,
+button.primary:focus,
+input[type="submit"]:enabled:hover,
+input[type="submit"]:enabled:focus {
+  background: #3f66a0;
+}
+
+button.primary:active,
+input[type="submit"]:active{
+  margin-top: calc(1em + 2px);
+  margin-bottom: calc(1em - 2px);
+  box-shadow: -1px 1px 3px darkgray;
+}
+
+button.primary:disabled {
+  background-color: #d3d3d3;
+  color: #a9a9a9;
+  cursor: not-allowed;
+}
+
+.buttonLink {
+  color: white;
+  text-decoration: none;
+}
+
+.happyEmoji{
+  animation: bounce2 3s;
+  float:left;
+  margin: 0;
+}
+@keyframes bounce2 {
+  0%, 50%, 100% {transform: translateY(0);}
+  20% {transform: translateY(-30px);}
+  60% {transform: translateY(-30px);}
+}
+
+.happyWrapper{
+  display: flex;
+  align-items: baseline;
+  margin: 50px 0 10px 10px;
+}
+
+.speech-bubble {
+  padding-left: 15px;
+  padding-right: 15px;
+  border-radius: 10px;
+  margin: 2em auto;
+  box-sizing: border-box;
+  position: absolute;
+  background: #2e8db9;  
+  font: 1em Candara, Calibri, Segoe, "Segoe UI", Optima, Arial, sans-serif;
+  text-align: center;
+}
+
+.speech-bubble p {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.bubble{
+  position: relative;
+  margin-top: -90px;
+  margin-left: 30px;
+}
+
+.triLeft {
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-right: 15px solid #2e8db9;
+  border-bottom: 15px solid transparent;
+  border-left: 15px solid transparent;
+  left: -27px; 
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
 a.button:hover,
 a.button:focus,
 input[type="submit"]:enabled:hover,
