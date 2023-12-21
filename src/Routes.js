@@ -19,7 +19,6 @@ import Eula from './Eula';
 import Footer from './Footer';
 import GoodBye1 from './GoodBye1';
 import GoodBye2 from './GoodBye2';
-import GoodBye3 from './GoodBye3';
 import Instructions from './Instructions';
 import InstructionsConnectSE from './InstructionsConnectSE';
 import InstructionsLanding from './InstructionsLanding';
@@ -260,7 +259,6 @@ function Routes() {
           <Route path="/privacy" component={Privacy} />
           <Route path="/goodbye-1" component={GoodBye1} />
           <Route path="/goodbye-2" component={GoodBye2} />
-          <Route path="/goodbye-3" component={GoodBye3} />
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
@@ -300,7 +298,7 @@ function Routes() {
           }} />
           }/>
           <Route path="/">
-            <Redirect to="/goodbye-3" />
+            <Redirect to="/goodbye-2" />
           </Route>
         </Switch>
         <ScrollToTop />

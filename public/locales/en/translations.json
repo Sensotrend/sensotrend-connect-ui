@@ -629,20 +629,6 @@
   "new-privacy-statement": "New privacy statement:",
   "new-terms-of-use": "New terms of use:",
   "you-can-also-read": "You can also read",
-  "the-previous-post": "the previous post",
-  "a-later-update": "a later update",
-  "on the subject": "on the subject",
-  "lets-start": "Start!",
-  "Data transfer between Sensotrend services and Kanta PHR has ended on December 1, 2023": "Data transfer between Sensotrend services and Kanta PHR has ended on December 1, 2023",
-  "Updated December 21, 2023": "Updated December 21, 2023",
-  "Terms of Use have been updated": "Terms of Use have been updated",
-  "The use of Kanta PHR (Omatietovaranto) as a data source for Sensotrend's services has ended on December 1, 2023. For this reason, the terms of use of the services are also updated.": "The use of Kanta PHR (Omatietovaranto) as a data source for Sensotrend's services has ended on December 1, 2023. For this reason, the terms of use of the services are also updated.",
-  "This currently applies only to data saved to the service with the Sensotrend Uploader application and, if you indicated your preference in time, to data copied from the Kanta PHR to Sensotrend's service before December 1, 2023. Data downloaded from different cloud services (Dropbox, Google Fit, Oura, Nightscout, etc.) will continue to be downloaded as part of the service directly from those services and will not be stored in Sensotrend's service.": "This currently applies only to data saved to the service with the Sensotrend Uploader application and, if you indicated your preference in time, to data copied from the Kanta PHR to Sensotrend's service before December 1, 2023. Data downloaded from different cloud services (Dropbox, Google Fit, Oura, Nightscout, etc.) will continue to be downloaded as part of the service directly from those services and will not be stored in Sensotrend's service.",
-  "In the future when you're using the Sensotrend Uploader app, your data is stored in Sensotrend's service.":   "In the future when you're using the Sensotrend Uploader app, your data is stored in Sensotrend's service.",
-  "None of your data has been lost in the change. The data stored in Omatietovaranto remains in omatietovaranto, but Sensotrend's services no longer write new data there, nor do they read data from there.": "None of your data has been lost in the change. The data stored in Omatietovaranto remains in omatietovaranto, but Sensotrend's services no longer write new data there, nor do they read data from there.",
-  "You can also read": "You can also read",
-  "the first": "the first",
-  "the second": "the second",
-  "update on the subject": "update on the subject",
-  "Backgroundd": "The background for the change on "
+  "on-the-topic-of-the-previous-post": "on the topic of the previous post",
+  "lets-start": "Start!"
 }
