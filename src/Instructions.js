@@ -17,7 +17,7 @@ import { accountCreationImage } from './imageLanguageHandler/accountCreationImag
 import { checkEmailImage } from './imageLanguageHandler/checkEmailImage.js';
 import { kantaIdentificationImage } from './imageLanguageHandler/kantaIdentificationImage.js';
 import { kantaApprovalImage } from './imageLanguageHandler/kantaApprovalImage.js';
-import pdf from './insructions/Sensotrend_kayttoon-otto.pdf';
+import pdf from './instructions/Sensotrend_kayttoon-otto.pdf';
 import './instructions.css';
 
 export function Header() {
