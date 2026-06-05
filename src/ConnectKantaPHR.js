@@ -1,11 +1,16 @@
-import React, { Fragment, useContext } from 'react';
+import React from 'react';
+// import React, { Fragment, useContext } from 'react';
 import { Redirect } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+// import { useTranslation } from 'react-i18next';
 
-import CallToAction from './CallToAction';
-import UserSettingsContext from './UserSettingsContext';
+// import CallToAction from './CallToAction';
+// import UserSettingsContext from './UserSettingsContext';
 
 function ConnectKantaPHR() {
+  // SKIP OMAKANTA ALTOGETHER
+  return <Redirect to="/devices" />;
+
+  /*
   const { t } = useTranslation('translations');
 
   const { userSettings } = useContext(UserSettingsContext);
@@ -21,13 +26,9 @@ function ConnectKantaPHR() {
   return (
     <Fragment>
       <header>
-        {/* FIXME: find out a way to have "Omatieto&shy;varanto" in the finnish translation */}
         <h1>{t('Kanta PHR')}</h1>
       </header>
       <main>
-        {/* FIXME: Is there a better way to deal with sentences with language-specific links in the
-            middle?
-         */}
         <p>
           {`${t('A part of Kanta services is')} `}
           <a href={t('Link-KantaPHR')} target="_blank" rel="noopener noreferrer">
@@ -41,6 +42,7 @@ function ConnectKantaPHR() {
       </main>
     </Fragment>
   );
+  */
 }
 
 export default ConnectKantaPHR;

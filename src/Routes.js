@@ -300,7 +300,7 @@ function Routes() {
           }} />
           }/>
           <Route path="/">
-            <Redirect to="/goodbye-3" />
+            <Redirect to="/devices" />
           </Route>
         </Switch>
         <ScrollToTop />
