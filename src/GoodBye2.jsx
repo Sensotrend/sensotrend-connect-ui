@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import CallToAction from './CallToAction';
 
 function GoodBye2() {
   const { t } = useTranslation('');
@@ -30,7 +29,6 @@ function GoodBye2() {
           {t('none-of-your-data-will-be-lost-during-the-change')} </p>
         <p>
           {t('to-continue-using-the-service')} </p>
-        <CallToAction action={'/terms'}>{t('lets-start')}</CallToAction>
         <p>
           {t('you-can-also-read')} <Link to="/goodbye-1">{t('the-previous-post')}</Link> {t('and')} <Link to="/goodbye-3">{t('a-later-update')}</Link> {t('on the subject')}.
         </p>

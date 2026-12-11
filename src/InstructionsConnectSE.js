@@ -5,7 +5,6 @@ import ceImage from './images/ce.svg';
 import eInstruction from './images/e-instruction.png';
 import udi from './images/udi.png';
 import manufacturingDate from './images/manufacturingDate.png';
-import BuildTime from './BuildTime';
 import './instructions.css';
 import './index.css';
 
@@ -74,16 +73,12 @@ function InstructionsLanding() {
         </section>
         <aside id="label">
           <h2>Produktinformation</h2>
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
+          <p>Sensotrend Connect v{__APP_VERSION__}</p>
           <section id="ce">
             <img className="labeling" src={ceImage} alt="CE" />
             <p>
               Sensotrend Connect är en medicinteknisk produkt av klass I. Se <a href={
-                `${
-                  navigator.userAgent === 'ReactSnap'
-                    ? 'https://www.sensotrend.fi/connect'
-                    : process.env.PUBLIC_URL
-                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
+                `${import.meta.env.BASE_URL}DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`
               }
               rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
             </p>
@@ -114,7 +109,7 @@ function InstructionsLanding() {
           </section>
           <section id="date">
           <img alt="Tillverkningsdatum" title="Tillverkningsdatum" src={manufacturingDate} />
-          {BuildTime}
+          <time dateTime={__BUILD_DATE__}>{__BUILD_DATE__}</time>
           </section>
           <section id="manufacturer">
             <img className="labeling" src={manufacturerImage} alt="Tillverkare" />

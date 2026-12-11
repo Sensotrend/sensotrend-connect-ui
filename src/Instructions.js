@@ -43,8 +43,8 @@ export function Intro({ isPrinting }) {
         {t('A pdf version of the instructions can be found')}{' '}
         <a
           href={
-            isPrinting || navigator.userAgent === 'ReactSnap'
-              ? `https://www.sensotrend.fi/connect${pdf}`
+            isPrinting
+              ? new URL(pdf, window.location.href).href
               : pdf
           }
           rel="noopener noreferrer"

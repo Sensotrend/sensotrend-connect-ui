@@ -8,7 +8,6 @@ import manufacturerImage from './images/manufacturer.png';
 import manufacturingDate from './images/manufacturingDate.png';
 import udi from './images/udi.png';
 
-import BuildTime from './BuildTime';
 import './instructions.css';
 import './index.css';
 
@@ -109,7 +108,7 @@ function InstructionsLanding() {
           <h2>{t('Product Information')}</h2>
 
           {/* This clause is for MDR, annex I, clause 23.2, subclauses a) and b). */}
-          <p>Sensotrend Connect v{process.env.REACT_APP_VERSION}</p>
+          <p>Sensotrend Connect v{__APP_VERSION__}</p>
 
           {/* This clause is for MDR, annex I, clause 23.2, subclause h). */}
           <img
@@ -125,10 +124,7 @@ function InstructionsLanding() {
             {t('Sensotrend Connect is a class I medical device.')}<br />
             {t('See ')}
             <a
-              href={`${navigator.userAgent === 'ReactSnap'
-                ? 'https://www.sensotrend.fi/connect'
-                : process.env.PUBLIC_URL
-              }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`}
+              href={`${import.meta.env.BASE_URL}DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Connect_-_signed.pdf`}
               rel="noopener noreferrer" target="_blank">{t('Declaration of Conformity')}</a>.
           </p>
 
@@ -155,7 +151,7 @@ function InstructionsLanding() {
             src={manufacturingDate}
             alt={t('Date of manufacture')}
           />
-          <p>{BuildTime}</p>
+          <p><time dateTime={__BUILD_DATE__}>{__BUILD_DATE__}</time></p>
           <br />
 
           <img

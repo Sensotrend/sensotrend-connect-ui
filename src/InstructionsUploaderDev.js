@@ -2,7 +2,6 @@ import React, { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import BuildTime from './BuildTime';
 import ce from './images/ce.svg';
 import eInstruction from './images/e-instruction.png';
 import manufacturer from './images/manufacturer.png';
@@ -104,10 +103,7 @@ function UploaderInstructions() {
             <p>
               {t('Sensotrend Uploader is a class I medical device.')}<br />
               {t('See ')}<a
-                href={`${navigator.userAgent === 'ReactSnap'
-                  ? 'https://www.sensotrend.fi/connect'
-                  : process.env.PUBLIC_URL
-                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`}
+                href={`${import.meta.env.BASE_URL}DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`}
                 rel="noopener noreferrer" target="_blank"
               >{t('Declaration of Conformity')}</a>.
             </p>
@@ -134,7 +130,7 @@ function UploaderInstructions() {
                 Date format is specified in ISO 1041:2008 & A1:2013, clause 4.4.
               */}
             <img alt={t('Date of manufacture')} title={t('Date of manufacture')} src={manufacturingDate} />
-            {BuildTime}
+            <time dateTime={__BUILD_DATE__}>{__BUILD_DATE__}</time>
           </section>
           <section id="manufacturer">
             <img alt={t('Manufacturer')} title={t('Manufacturer')} src={manufacturer} />
