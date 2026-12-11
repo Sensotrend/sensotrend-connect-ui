@@ -1,71 +1,43 @@
 # sensotrend-connect-ui
-GUI of the Sensotrend Connect service
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Sensotrend Connect was the onboarding and data transfer service that connected Sensotrend's
+services to the Kanta PHR (Omatietovaranto). Data transfer between Sensotrend services and the
+Kanta PHR ended on 1 December 2023.
 
-## Available Scripts
+This repository is now a static single-page app on GitHub Pages that keeps the service's pages
+online as an archive:
 
-In the project directory, you can run:
+- The end-of-service notices: `/` (the latest), `/goodbye-1` and `/goodbye-2`
+- The instructions (`/instructions/...`), including the device-specific Uploader guides
+- The onboarding flow (`/welcome`, `/kanta`, `/devices`, `/uploaders`, ...), the terms of use
+  (`/eula`) and the privacy statement (`/privacy`)
 
-### `yarn start`
+Every page other than the notices shows a banner saying the service has ended and the page is an
+archive. Nothing is sent to a server: the buttons only move between pages. The two flow steps
+that only worked against the server (accepting the updated terms and the final data copy) and the
+build for the old Tomcat hosting are still in the git history.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+The version number and date shown on the instruction pages are fixed to the last release
+(`vite.config.js`).
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+The pages are translated with i18next; the translations are in `public/locales/`.
 
-### `yarn test`
+## Development
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # static site into dist/
+```
 
-### `yarn build`
+## Deployment
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`.github/workflows/pages.yml` builds the site and deploys it to GitHub Pages on every push to
+`master`. In the repository settings, set **Pages → Source** to **GitHub Actions**.
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+The site is built for the root path (`/`), which suits a custom domain. To serve it from
+`https://sensotrend.github.io/sensotrend-connect-ui/` instead, add a repository variable
+`BASE_PATH` with the value `/sensotrend-connect-ui/`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `yarn build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+`dist/404.html` is a copy of `index.html`, so deep links still open the app. Old links under
+`/connect/...` (the app's former path on www.sensotrend.fi) redirect to the matching page.

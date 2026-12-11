@@ -369,3 +369,17 @@ aside#label address {
   text-align: center;
   margin-bottom: 1em;
 }
+
+aside.archive-notice {
+  display: block;
+  margin: 0 0 2em;
+  padding: 1em 1.5em;
+  border: 3px solid #d33;
+  border-radius: 0.5em;
+  line-height: 150%;
+}
+
+aside.archive-notice a {
+  display: block;
+  margin-top: 0.5em;
+}

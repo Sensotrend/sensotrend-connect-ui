@@ -1,15 +1,10 @@
-import React, {
-  Fragment, useContext, useEffect, useState,
-} from 'react';
+import React, { useContext, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  BrowserRouter as Router, Redirect, Route, Switch,
+  BrowserRouter as Router, Link, Redirect, Route, Switch,
 } from 'react-router-dom';
 
-import {
-  API, checkForError, defaultRequestConfig, dev, getJson,
-} from './api';
-import { requestedLanguage } from './i18n';
-import AcceptToc from './AcceptToc';
+import { SENSOTREND } from './api';
 import Bye from './Bye';
 import ConnectKantaPHR from './ConnectKantaPHR';
 import Connected from './Connected';
@@ -56,7 +51,6 @@ import Privacy from './Privacy';
 import Ready from './Ready';
 import Registered from './Registered';
 import ScrollToTop from './ScrollToTop';
-import Transfer from './Transfer';
 import Upload from './Upload';
 import Uploader from './Uploader';
 import Uploaders from './Uploaders';
@@ -64,203 +58,97 @@ import UserSettingsContext from './UserSettingsContext';
 import View from './View';
 import Welcome from './Welcome';
 
-const base = process.env.PUBLIC_URL;
-const supportsHistory = 'pushState' in window.history;
-const noUser = {};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-if (dev) {
-  // eslint-disable-next-line no-console
-  console.log('Requested language', requestedLanguage);
-}
+// Pages that only forwarded the visitor to Sensotrend's other services.
+const externalRedirects = {
+  '/dashboard': `${SENSOTREND}/dashboard/agp`,
+  '/sharing': `${SENSOTREND}/dashboard/sharing/`,
+  '/nightscout-direct': `${SENSOTREND}/api/authenticate/nightscout?redirect=${encodeURIComponent(`${SENSOTREND}/dashboard/agp`)}`,
+  '/nightscout-connect': 'https://connect.nightscout.fi/',
+};
 
 function RedirectExternal({ to }) {
-  if (dev) {
-    const redirectMatch = to.match(/(\?redirect=|&redirect=)([^&]+)/) || [];
-    const redirect = redirectMatch.length ? decodeURIComponent(redirectMatch[2]) : '/connect';
-    // eslint-disable-next-line no-console
-    console.log(`In production would redirect to ${to}`);
-    document.location = redirect;
-  } else if (navigator.userAgent !== 'ReactSnap') {
-    document.location.replace(to.pathname || to);
-  }
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
   return null;
+}
+
+// The end-of-service notices are current; every other page is kept as an archive.
+const currentPages = ['/', '/goodbye-1', '/goodbye-2'];
+
+function ArchiveNotice() {
+  const { t } = useTranslation('translations');
+  return (
+    <Route
+      render={({ location }) => (currentPages.includes(location.pathname) ? null : (
+        <aside className="archive-notice">
+          <strong>
+            {t('Data transfer between Sensotrend services and Kanta PHR has ended on December 1, 2023')}
+          </strong>
+          {' '}
+          {t('This page has been preserved as an archive of the Sensotrend Connect service. Its content is no longer up to date.')}
+          {' '}
+          <Link to="/">{t('Read more')}</Link>
+        </aside>
+      ))}
+    />
+  );
 }
 
 function Routes() {
   const { userSettings, setUserSettings } = useContext(UserSettingsContext);
-  const [user, setUser] = useState(undefined);
 
   const search = document.location.search || '';
-
-  const tokenMatch = search.match(/(\?t=|&t=)([^&]+)/) || [];
-  const token = tokenMatch[2];
-
   const devicesMatch = search.match(/(\?d=|&d=)([^&]+)/) || [];
   const preselectedDevices = devicesMatch[2];
 
   useEffect(() => {
-    if (preselectedDevices !== userSettings.preselectedDevices
-      || token !== userSettings.token) {
-      setUserSettings({
-        ...userSettings,
-        preselectedDevices,
-        token,
-      });
+    if (preselectedDevices !== userSettings.preselectedDevices) {
+      setUserSettings({ ...userSettings, preselectedDevices });
     }
-  }, [preselectedDevices, setUserSettings, token, userSettings]);
-
-  useEffect(() => {
-    let active = true;
-    if (navigator.userAgent === 'ReactSnap') {
-      // No user data to snapshots!
-      setUser(noUser);
-    } else if (user === undefined) {
-      fetch(`${API}/user`, defaultRequestConfig)
-        .then(checkForError)
-        .then(getJson)
-        .then((u) => {
-          setUser(u);
-          setUserSettings({
-            ...userSettings,
-            user: u,
-          });
-        })
-        .catch(() => {
-        // no user
-          if (active) {
-            setUser(noUser);
-          }
-        });
-    }
-    return (() => {
-      active = false;
-    });
-  }, [user, setUser, setUserSettings, userSettings]);
-
-  function ProtectedRoute({ children, ...rest }) {
-    return (
-      <Route
-        {...rest}
-        render={() => (((user !== noUser) || dev)
-          ? (
-             <Fragment>
-               {children}
-             </Fragment>
-          ) : (
-            <RedirectExternal
-              to={`/signin/?redirect=${
-                encodeURIComponent(document.location.href)
-              }${
-                userSettings.preselectedDevices
-                  ? `?d=${userSettings.preselectedDevices}`
-                  : ''
-              }${
-                userSettings.token
-                  ? `${userSettings.preselectedDevices ? '&' : '?'}t=${userSettings.token}`
-                  : ''
-              }${
-                requestedLanguage
-                  ? `${(userSettings.preselectedDevices || userSettings.token) ? '&' : '?'}l=${requestedLanguage}`
-                  : ''
-              }`}
-            />
-          ))
-        }
-      />
-    );
-  }
-
-  if (user === undefined) {
-    // Still initializing
-    return (
-      <div>...</div>
-    );
-  }
+  }, [preselectedDevices, setUserSettings, userSettings]);
 
   return (
-    <Router basename={base} forceRefresh={!supportsHistory}>
+    <Router basename={base}>
       <article>
+        <ArchiveNotice />
         <Switch>
-          <Route path="/signin">
-            <RedirectExternal
-              to={`/signin?redirect=${
-                encodeURIComponent(
-                  `${
-                    document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                  }/registered${
-                    document.location.search
-                  }${
-                    requestedLanguage
-                      ? `${document.location.search.length ? '&' : '?'}l=${requestedLanguage}`
-                      : ''
-                  }`,
-                )
-              }${requestedLanguage ? `&l=${requestedLanguage}` : ''}`}
-            />
+          <Route exact path="/" component={GoodBye3} />
+          <Route path="/goodbye-1" component={GoodBye1} />
+          <Route path="/goodbye-2" component={GoodBye2} />
+          <Route path="/goodbye-3">
+            <Redirect to="/" />
           </Route>
-          <Route path="/dashboard">
-            <RedirectExternal to="/dashboard/agp" />
-          </Route>
-          <Route path="/sharing">
-            <RedirectExternal to="/dashboard/sharing/" />
-          </Route>
-          <Route path="/nightscout-direct">
-            <RedirectExternal to={
-              `/api/authenticate/nightscout?redirect=https%3A%2F%2Fwww.sensotrend.fi%2Fdashboard%2Fagp${
-                requestedLanguage ? `&l=${requestedLanguage}` : ''
-              }`}
-            />
-          </Route>
-          <Route path="/nightscout-connect">
-            <RedirectExternal to="https://connect.nightscout.fi/" />
-          </Route>
-          <Route path="/welcome" component={Welcome} />
-          <ProtectedRoute path="/registered">
-            <Registered />
-          </ProtectedRoute>
-          <ProtectedRoute path="/kanta">
-              <ConnectKantaPHR />
-           </ProtectedRoute>
-          <ProtectedRoute path="/omakanta">
-            <RedirectExternal
-              to={`${
-                document.location.protocol
-              }//${
-                document.location.host
-              }/api/authenticate/omakanta?${
-                requestedLanguage ? `l=${requestedLanguage}&` : ''
-              }redirect=${
-                encodeURIComponent(`${
-                  document.location.href.substring(0, document.location.href.lastIndexOf('/'))
-                }/connected${
-                  requestedLanguage ? `?l=${requestedLanguage}` : ''
-                }`)
-              }`}
-            />
-          </ProtectedRoute>
-          <ProtectedRoute path="/connected">
-            <Connected />
-          </ProtectedRoute>
-          <ProtectedRoute path="/terms">
-            <AcceptToc />
-          </ProtectedRoute>
-          <ProtectedRoute path="/transfer">
-            <Transfer />
-          </ProtectedRoute>
-          <Route path="/ready" component={Ready} />
+          {/* The app used to live under www.sensotrend.fi/connect/ */}
+          <Route path="/connect" render={({ location }) => (
+            <Redirect to={{ ...location, pathname: location.pathname.replace(/^\/connect/, '') || '/' }} />
+          )} />
+          {Object.entries(externalRedirects).map(([path, to]) => (
+            <Route key={path} path={path}>
+              <RedirectExternal to={to} />
+            </Route>
+          ))}
 
+          {/* The onboarding flow, kept as an archive */}
+          <Route path="/welcome" component={Welcome} />
+          <Route path="/registered" component={Registered} />
+          <Route path="/kanta" component={ConnectKantaPHR} />
+          <Route path="/connected" component={Connected} />
+          <Route path="/coming" component={Connected} />
+          <Route path="/ready" component={Ready} />
           <Route path="/devices" component={Devices} />
           <Route path="/uploaders" component={Uploaders} />
           <Route path="/uploader" component={Uploader} />
           <Route path="/download/:os" component={Download} />
           <Route path="/upload" component={Upload} />
           <Route path="/view" component={View} />
-          <Route path="/coming" component={Connected} />
+          <Route path="/bye" component={Bye} />
+
           <Route path="/eula" component={Eula} />
           <Route path="/privacy" component={Privacy} />
-          <Route path="/goodbye-1" component={GoodBye1} />
-          <Route path="/goodbye-2" component={GoodBye2} />
-          <Route path="/goodbye-3" component={GoodBye3} />
+
           <Route path="/instructions/sensotrend-connect" component={Instructions} />
           <Route path="/instructions/print" component={InstructionsPrint} />
           <Route path="/instructions/sensotrend-connectSE" component={InstructionsConnectSE} />
@@ -293,20 +181,15 @@ function Routes() {
           <Route path="/instructions/uploader-triviaGo" component={InstructionsUploaderTrividiaGo} />
           <Route path={['/instructions/uploader', '/instructions/uploaders']} component={InstructionsUploaders} />
           <Route strict path="/instructions" component={InstructionsLanding} />
-          <Route path="/bye" component={Bye} />
-          <Route path="/ohjeet" render={({ location }) => <Redirect to={{
-            ...location,
-            pathname: location.pathname.replace('/ohjeet', '/instructions'),
-          }} />
-          }/>
-          <Route path="/">
-            <Redirect to="/goodbye-3" />
-          </Route>
+          <Route path="/ohjeet" render={({ location }) => (
+            <Redirect to={{ ...location, pathname: location.pathname.replace('/ohjeet', '/instructions') }} />
+          )} />
+          <Redirect to="/" />
         </Switch>
         <ScrollToTop />
       </article>
       <Footer />
-    </Router >
+    </Router>
   );
 }
 

@@ -4,7 +4,7 @@ import {
 } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import { dev } from './api';
+import { dev, SENSOTREND } from './api';
 import uploaderImage from './images/sensotrend_uploader_startup.png';
 import './downloads.css';
 import './form.css';
@@ -14,7 +14,7 @@ function Download() {
 
   const history = useHistory();
   const { os } = useParams();
-  const downloadFile = `/download/uploader?os=${os}`;
+  const downloadFile = `${SENSOTREND}/download/uploader?os=${os}`;
 
   const [installed, setInstalled] = useState(false);
 

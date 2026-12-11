@@ -10,7 +10,7 @@ export const requestedLanguage = langParam && langParam[1];
 // const defaultLocale = 'fi';    // For testing purposes only.
 const defaultLocale = requestedLanguage || (hostname.indexOf('sensotrend.fi') >= 0 ? 'fi' : 'en');
 
-const debug = process.env.NODE_ENV === 'development';
+const debug = import.meta.env.DEV;
 
 if (debug) {
   // eslint-disable-next-line no-console
@@ -24,7 +24,7 @@ i18n
   .init(
     {
       backend: {
-        loadPath: `${process.env.PUBLIC_URL}/locales/{{lng}}/{{ns}}.json?n=${new Date().getTime()}`,
+        loadPath: `${import.meta.env.BASE_URL}locales/{{lng}}/{{ns}}.json`,
       },
       debug,
       lng: defaultLocale,

@@ -11,11 +11,11 @@ function Footer() {
         <Link className="inline" to="/">
           Sensotrend Connect
         </Link>{' '}
-        v{process.env.REACT_APP_VERSION}
+        v{__APP_VERSION__}
       </div>
       <div>
         &copy;2020+{' '}
-        <a className="inline" href="/">
+        <a className="inline" href="https://www.sensotrend.com/">
           Sensotrend Oy
         </a>
       </div>

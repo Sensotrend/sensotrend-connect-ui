@@ -1,6 +1,5 @@
 import React, { Fragment } from 'react';
 
-import BuildTime from './BuildTime';
 import manufacturerImage from './images/manufacturer.png';
 import ceImage from './images/ce.svg';
 import eInstruction from './images/e-instruction.png';
@@ -72,11 +71,7 @@ function InstructionsUploaderSE() {
             <img className="labeling" src={ceImage} alt="CE" />
             <p>
               Sensotrend Uploader är en medicinteknisk produkt av klass I. Se <a href={
-                `${
-                  navigator.userAgent === 'ReactSnap'
-                    ? 'https://www.sensotrend.fi/connect'
-                    : process.env.PUBLIC_URL
-                }/DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`
+                `${import.meta.env.BASE_URL}DECO-T5-DC-MDD_EU_Declaration_of_Conformity_-_Sensotrend_Uploader_-_signed.pdf`
               }
               rel="noopener noreferrer" target="_blank">försäkran om överensstämmelse</a>.
             </p>
@@ -106,7 +101,7 @@ function InstructionsUploaderSE() {
           </section>
           <section id="date">
           <img alt="Tillverkningsdatum" title="Tillverkningsdatum" src={manufacturingDate} />
-          {BuildTime}
+          <time dateTime={__BUILD_DATE__}>{__BUILD_DATE__}</time>
           </section>
           <section id="manufacturer">
             <img className="labeling" src={manufacturerImage} alt="Tillverkare" />
